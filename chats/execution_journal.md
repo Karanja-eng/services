@@ -69,3 +69,13 @@
    - Injected elements are parsed into `StructuralElement` entities in `InteractiveStructureBuilder.jsx`.
    - Structural grid auto-aligns dynamically.
    - Engineer executes analysis (`/api/framed_full/analyze-full`) and automated design (`/api/automated_design/run-design`), viewing 2D/3D frames and design outputs directly in Fundi Studio.
+
+
+## 6. CAD/BIM Webpack Build & Interop Fix (2026-10-25)
+- Inspected dependencies: `@mlightcad/cad-simple-viewer` (1.7.5), `web-ifc` (0.0.78), `@thatopen/components` (3.3.3), `@thatopen/components-front` (3.3.3), `three` (0.172.0).
+- Confirmed resolution of all 4 required packages from local `node_modules`.
+- Validated compatibility modules in `src/components/interop/compat/` (`cadSimpleViewer.js`, `webIfc.js`, `thatOpenComponents.js`, `thatOpenComponentsFront.js`).
+- Resolved Webpack module export warnings for `@mlightcad/cad-simple-viewer` (`./dist/*`) in `scripts/fix-three-exports.js`.
+- Verified worker and WASM assets in both `public/` and `build/`.
+- Executed `scripts/verify/verify-interop-engines.mjs`: all 4 interop engines confirmed ready and verified.
+- Production build (`npm run build`) succeeded with exit code 0.

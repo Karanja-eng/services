@@ -24,12 +24,14 @@
 //      the icons subpath resolves to ./src/ui/icons.ts, which CRA cannot load.
 //    Fix: point the subpath at the compiled lib file when it exists.
 //
+// 4. exports subpath for dist/* in @mlightcad/cad-simple-viewer
+//    dynamic imports in cad-simple-viewer require webpack context resolution
+//    over ./dist/ which requires package.json exports mapping.
+//
 // Every change is additive, idempotent and verified against the filesystem
 // before being applied. The script touches only node_modules, never application
 // source, and becomes a no-op once the packages fix their imports or CRA is
 // replaced by a bundler with relaxed resolution.
-'use strict';
-
 'use strict';
 
 const fs = require('fs');
@@ -217,10 +219,44 @@ function fixTypeScriptExportTargets() {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 4. exports subpaths for dist in @mlightcad/cad-simple-viewer
+// ---------------------------------------------------------------------------
+
+function fixViewerDistExports() {
+  if (!fs.existsSync(mlightcadDir)) return;
+
+  const viewerPkgPath = path.join(mlightcadDir, 'cad-simple-viewer', 'package.json');
+  if (!fs.existsSync(viewerPkgPath)) return;
+
+  const pkg = JSON.parse(fs.readFileSync(viewerPkgPath, 'utf8'));
+  if (!pkg.exports || typeof pkg.exports !== 'object') return;
+
+  let patched = 0;
+  const distEntries = [
+    './dist/*',
+    './dist/cad-simple-viewer.js',
+    './dist/cad-simple-viewer.umd.cjs',
+    './dist/mtext-renderer-worker.js',
+  ];
+  for (const entry of distEntries) {
+    if (!pkg.exports[entry]) {
+      pkg.exports[entry] = entry;
+      patched += 1;
+    }
+  }
+
+  if (patched > 0) {
+    fs.writeFileSync(viewerPkgPath, `${JSON.stringify(pkg, null, 2)}\n`, 'utf8');
+    changes.push(`@mlightcad/cad-simple-viewer: exports ./dist/* (${patched} entries added)`);
+  }
+}
+
 try {
   fixThreeExports();
   fixRelativeImports();
   fixTypeScriptExportTargets();
+  fixViewerDistExports();
 } catch (error) {
   log(`warning: ${error.message}`);
   process.exit(0); // never break install
