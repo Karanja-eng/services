@@ -88,8 +88,8 @@ export default function PlumbingSidebar() {
             onClick={() => setActiveTab(tab)}
             className={`px-2 py-1 rounded text-[10px] font-semibold transition-colors ${
               activeTab === tab
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                ? 'bg-amber-500 text-white'
+                : 'bg-gray-100 dark:bg-[#111C38] text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
             }`}
           >
             {tab}

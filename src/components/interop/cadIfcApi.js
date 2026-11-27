@@ -6,10 +6,10 @@
 //
 // Root cause fixed here
 // ---------------------
-// The base URL used to be `process.env.REACT_APP_API_BASE || 'http://127.0.0.1:8001'`.
+// The base URL used to be `process.env.REACT_APP_API_BASE || '${API_BASE}'`.
 // `127.0.0.1` is resolved by the *browser*, so a phone (or any second device)
 // could never reach a backend running on another machine, and the resulting error
-// ("Cannot reach the CAD/IFC backend at http://127.0.0.1:8001") named an address
+// ("Cannot reach the CAD/IFC backend at ${API_BASE}") named an address
 // that could not possibly work there. The origin now comes from `src/config/runtime.js`,
 // which prefers an explicit `REACT_APP_API_BASE`, then the page's own hostname on
 // the backend port, and reports where the value came from.

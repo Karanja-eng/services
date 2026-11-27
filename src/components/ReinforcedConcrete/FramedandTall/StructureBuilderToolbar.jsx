@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import {
     Eye, Play, Box, Layout, Plus, Square, Minus, Grid, X,
     MousePointer, Save, FolderOpen, Maximize2, Minimize2,
-    Settings, Calculator, Library, Trash2, Copy, Activity, Layers, CheckCircle
+    Settings, Calculator, Library, Trash2, Copy, Activity, Layers, CheckCircle, Zap
 } from 'lucide-react';
 
 /**
@@ -109,7 +109,14 @@ const StructureBuilderToolbar = ({
                         )}
                         <div className={DIVIDER} />
 
-                        <div className="flex flex-wrap items-center gap-1 rounded-lg bg-gray-100 p-0.5 dark:bg-slate-800">
+                        <div className="flex flex-wrap items-center gap-1 rounded-lg bg-gray-100 p-0.5 dark:bg-[#111C38]">
+                            <ToolbarButton
+                                active={analysisMethod === 'opensees_3d'}
+                                onClick={() => onAnalysisMethodChange('opensees_3d')}
+                                icon={Zap}
+                                label="OpenSees 3D FEM"
+                                color={analysisMethod === 'opensees_3d' ? '#9C27B0' : undefined}
+                            />
                             <ToolbarButton
                                 active={analysisMethod === 'moment_distribution'}
                                 onClick={() => onAnalysisMethodChange('moment_distribution')}
@@ -256,7 +263,7 @@ const StructureBuilderToolbar = ({
     };
 
     return (
-        <div className="flex flex-col border-b border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col border-b border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#0B132B]">
             {/* Main tabs — wrap instead of clipping on narrow screens. */}
             <div className="flex flex-wrap items-center justify-between gap-1 border-b border-gray-100 pl-1 dark:border-slate-800">
                 <div role="tablist" aria-label="Structure builder sections" className="flex flex-wrap items-stretch gap-0.5">

@@ -8,7 +8,7 @@ import {
     Maximize2, Trash2, Cpu, Ruler, Activity
 } from "lucide-react";
 
-const API_BASE = "http://localhost:8001";
+const API_BASE = "${API_BASE}";
 
 // ============================================================================
 // 3D COMPONENTS (REACTIVE)
@@ -277,7 +277,7 @@ export default function FloorPlanVisualizer() {
             {/* Left Sidebar: Elements & Controls */}
             <aside className={`w-80 flex flex-col border-r ${darkMode ? "border-slate-800" : "border-slate-200"}`}>
                 <div className="p-4 border-b border-inherit bg-slate-900/50 flex items-center gap-3">
-                    <Box className="text-blue-500" />
+                    <Box className="text-amber-500" />
                     <h1 className="font-bold text-lg tracking-tight">ArchCAD Pro</h1>
                 </div>
 
@@ -296,7 +296,7 @@ export default function FloorPlanVisualizer() {
                                     onChange={(e) => setBuildingData({ ...buildingData, wallHeight: parseFloat(e.target.value) })}
                                     className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
                                 />
-                                <div className="text-right text-xs text-blue-500 font-mono">{buildingData?.wallHeight.toFixed(1)}m</div>
+                                <div className="text-right text-xs text-amber-500 font-mono">{buildingData?.wallHeight.toFixed(1)}m</div>
                             </div>
                         </div>
                     </section>
@@ -305,19 +305,19 @@ export default function FloorPlanVisualizer() {
                     {selectedElement && (
                         <section className={`p-4 rounded-xl border animate-in slide-in-from-left duration-300 ${darkMode ? "bg-slate-900 border-slate-700" : "bg-white border-slate-200 shadow-sm"}`}>
                             <div className="flex justify-between items-center mb-4">
-                                <label className="text-xs font-bold text-blue-500 uppercase tracking-wider">Inspector</label>
+                                <label className="text-xs font-bold text-amber-500 uppercase tracking-wider">Inspector</label>
                                 <button onClick={() => setSelectedElement(null)} className="text-slate-500 hover:text-white"><X size={16} /></button>
                             </div>
                             <div className="space-y-4">
-                                <div className="flex items-center gap-3 p-2 bg-blue-500/10 rounded-lg">
-                                    <Cpu size={18} className="text-blue-500" />
+                                <div className="flex items-center gap-3 p-2 bg-amber-500/10 rounded-lg">
+                                    <Cpu size={18} className="text-amber-500" />
                                     <span className="text-sm font-medium capitalize">{selectedElement.type?.replace(/_/g, " ") || "Element"}</span>
                                 </div>
                                 {selectedElement.width !== undefined && (
                                     <div className="space-y-2">
                                         <label className="text-xs flex items-center justify-between">
                                             <span>Width (m)</span>
-                                            <span className="font-mono text-blue-400">{selectedElement.width.toFixed(2)}</span>
+                                            <span className="font-mono text-amber-400">{selectedElement.width.toFixed(2)}</span>
                                         </label>
                                         <input type="range" min="0.5" max="5" step="0.05" value={selectedElement.width} onChange={(e) => updateElement(selectedElement.id, "width", e.target.value)} className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500" />
                                     </div>
@@ -326,7 +326,7 @@ export default function FloorPlanVisualizer() {
                                     <div className="space-y-2">
                                         <label className="text-xs flex items-center justify-between">
                                             <span>Height (m)</span>
-                                            <span className="font-mono text-blue-400">{selectedElement.height.toFixed(2)}</span>
+                                            <span className="font-mono text-amber-400">{selectedElement.height.toFixed(2)}</span>
                                         </label>
                                         <input type="range" min="0.5" max="3" step="0.05" value={selectedElement.height} onChange={(e) => updateElement(selectedElement.id, "height", e.target.value)} className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500" />
                                     </div>
@@ -335,7 +335,7 @@ export default function FloorPlanVisualizer() {
                                     <div className="space-y-2">
                                         <label className="text-xs flex items-center justify-between">
                                             <span>Sill Height (m)</span>
-                                            <span className="font-mono text-blue-400">{selectedElement.sillHeight.toFixed(2)}</span>
+                                            <span className="font-mono text-amber-400">{selectedElement.sillHeight.toFixed(2)}</span>
                                         </label>
                                         <input type="range" min="0" max="2" step="0.05" value={selectedElement.sillHeight} onChange={(e) => updateElement(selectedElement.id, "sillHeight", e.target.value)} className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500" />
                                     </div>
@@ -349,7 +349,7 @@ export default function FloorPlanVisualizer() {
                             <Upload className="text-slate-700" size={32} />
                             <p className="text-sm text-slate-500 leading-relaxed">Upload building plan to begin architectural modeling</p>
                             <input type="file" onChange={handleUpload} className="hidden" id="plan-upload" />
-                            <label htmlFor="plan-upload" className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-bold cursor-pointer transition-all active:scale-95">Select Image</label>
+                            <label htmlFor="plan-upload" className="px-6 py-2.5 bg-amber-500 hover:bg-amber-500 rounded-xl text-sm font-bold cursor-pointer transition-all active:scale-95">Select Image</label>
                         </div>
                     )}
                 </div>
@@ -358,7 +358,7 @@ export default function FloorPlanVisualizer() {
                     <button
                         onClick={generateHighResGLB}
                         disabled={!fileId || generating3D}
-                        className="w-full flex items-center justify-center gap-2 py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20"
+                        className="w-full flex items-center justify-center gap-2 py-3 bg-amber-500 hover:bg-amber-500 disabled:opacity-50 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20"
                     >
                         {generating3D ? <Loader2 className="animate-spin" /> : <Layers size={18} />}
                         {generating3D ? "Blender Processing..." : "Export Pro 3D"}
@@ -375,8 +375,8 @@ export default function FloorPlanVisualizer() {
                 {loading && (
                     <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-md">
                         <div className="relative">
-                            <Loader2 className="animate-spin text-blue-500 mb-6" size={64} />
-                            <div className="absolute inset-0 blur-xl bg-blue-500/20 animate-pulse"></div>
+                            <Loader2 className="animate-spin text-amber-500 mb-6" size={64} />
+                            <div className="absolute inset-0 blur-xl bg-amber-500/20 animate-pulse"></div>
                         </div>
                         <p className="text-xl font-bold tracking-tight mb-2">Analyzing Floorplan...</p>
                         <p className="text-sm text-slate-500 font-mono italic">YOLO CV v8 active_</p>
@@ -390,13 +390,13 @@ export default function FloorPlanVisualizer() {
                         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">System Status: Live Render</span>
                     </div>
                     <div className="flex items-center gap-3 px-4 py-2 bg-slate-900/80 border border-slate-800 rounded-2xl backdrop-blur-xl shadow-2xl">
-                        <Ruler size={16} className="text-blue-500" />
+                        <Ruler size={16} className="text-amber-500" />
                         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Analysis Units: Metric (m)</span>
                     </div>
                 </div>
 
                 <div className="absolute bottom-6 right-6 z-10 flex flex-col gap-3">
-                    <button onClick={() => setShowFloor(!showFloor)} title="Toggle Foundation" className={`p-4 rounded-2xl shadow-2xl backdrop-blur-md transition-all active:scale-90 ${showFloor ? "bg-blue-600 text-white" : "bg-slate-900 text-slate-400 border border-slate-800"}`}>
+                    <button onClick={() => setShowFloor(!showFloor)} title="Toggle Foundation" className={`p-4 rounded-2xl shadow-2xl backdrop-blur-md transition-all active:scale-90 ${showFloor ? "bg-amber-500 text-slate-950 font-semibold" : "bg-slate-900 text-slate-400 border border-slate-800"}`}>
                         <Maximize2 size={24} />
                     </button>
                     <button onClick={() => setSelectedElement(null)} title="Clear Selection" className="p-4 bg-slate-900 text-slate-400 border border-slate-800 rounded-2xl shadow-2xl backdrop-blur-md hover:text-white transition-all active:scale-90">

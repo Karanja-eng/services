@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import {
   Calculator,
@@ -25,8 +26,8 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
   const isDark = theme === "dark";
 
   // Theme-aware classes
-  const bgPrimary = isDark ? "bg-gray-900" : "bg-white";
-  const bgSecondary = isDark ? "bg-gray-800" : "bg-gray-50";
+  const bgPrimary = isDark ? "bg-[#070D1E]" : "bg-[#F8FAFC]";
+  const bgSecondary = isDark ? "bg-[#111C38]" : "bg-white";
   const bgTertiary = isDark ? "bg-gray-700" : "bg-gray-100";
   const textPrimary = isDark ? "text-gray-100" : "text-gray-900";
   const textSecondary = isDark ? "text-gray-300" : "text-gray-600";
@@ -36,11 +37,11 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
     ? "hover:border-gray-600"
     : "hover:border-gray-300";
   const inputBg = isDark
-    ? "bg-gray-800 border-gray-600"
+    ? "bg-[#111C38] border-[#1E305C]"
     : "bg-white border-gray-300";
-  const tableBg = isDark ? "bg-gray-800" : "bg-white";
+  const tableBg = isDark ? "bg-[#111C38]" : "bg-white";
   const tableHeaderBg = isDark ? "bg-gray-700" : "bg-gray-100";
-  const tableRowBg = isDark ? "bg-gray-800" : "bg-gray-50";
+  const tableRowBg = isDark ? "bg-[#111C38]" : "bg-white";
 
   const [inputs, setInputs] = useState({
     // Actions (EN 1991) - kN, kNm
@@ -232,7 +233,7 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
     const mappedType = foundationTypeMap[foundationType] || "pad";
 
     try {
-      const response = await axios.post("http://localhost:8001/api/export-foundation-dxf", {
+      const response = await axios.post("${API_BASE}/api/export-foundation-dxf", {
         foundation_type: mappedType,
         params: {
           ...inputs,
@@ -279,7 +280,7 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
                 key={type.id}
                 onClick={() => setFoundationType(type.id)}
                 className={`p-3 rounded border-2 transition-all ${textPrimary} ${foundationType === type.id
-                  ? "border-blue-500 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400"
+                  ? "border-amber-500 bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 dark:text-amber-400"
                   : `${border} ${borderHover}`
                   }`}
               >
@@ -649,7 +650,7 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
           <button
             onClick={calculateFoundation}
             disabled={loading}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 disabled:bg-gray-400"
+            className="px-6 py-3 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 transition-colors flex items-center gap-2 disabled:bg-gray-400"
           >
             <Calculator className="w-5 h-5" />
             {loading ? "Calculating..." : "Verify Design"}
@@ -1111,7 +1112,7 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
                 key={idx}
                 className={`text-sm ${textSecondary} flex items-start gap-2`}
               >
-                <span className="text-blue-600 dark:text-blue-400 mt-1">•</span>
+                <span className="text-amber-500 mt-1">•</span>
                 <span>{ref}</span>
               </li>
             ))}
@@ -1195,8 +1196,8 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
       {/* 2D Drawing Modal */}
       {isDrawingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-slate-900 w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
-            <div className="p-4 bg-gray-800 text-white flex justify-between items-center">
+          <div className="bg-white dark:bg-[#0B132B] w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
+            <div className="p-4 bg-[#0B132B] text-[#F8FAFC] border-b border-[#1E305C] flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <FileText className="text-blue-400" />
                 <h3 className="text-lg font-bold">Foundation Detailing (Eurocode 2D)</h3>
@@ -1232,8 +1233,8 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
       {/* 3D Visualizer Modal */}
       {isVisualizerModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-slate-900 w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
-            <div className="p-4 bg-gray-800 text-white flex justify-between items-center">
+          <div className="bg-white dark:bg-[#0B132B] w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
+            <div className="p-4 bg-[#0B132B] text-[#F8FAFC] border-b border-[#1E305C] flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <Box className="text-purple-400" />
                 <h3 className="text-lg font-bold">Foundation Structural Analysis (Eurocode 3D)</h3>
@@ -1303,7 +1304,7 @@ const InputField = ({
 const TabButton = ({ active, onClick, children, icon, disabled, theme }) => {
   const isDark = theme === "dark";
   const activeClasses = active
-    ? "text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20"
+    ? "text-amber-500 border-b-2 border-amber-500 dark:border-blue-400 bg-amber-500/10 dark:bg-blue-900/20"
     : isDark
       ? "text-gray-300 hover:text-gray-100 hover:bg-gray-700"
       : "text-gray-600 hover:text-gray-800 hover:bg-gray-50";

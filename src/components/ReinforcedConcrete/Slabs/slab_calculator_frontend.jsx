@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import { Calculator, FileText, AlertCircle, CheckCircle2, Eye } from "lucide-react";
 import Slab3DVisualization from "../../components/slab_3d_helper";
@@ -71,7 +72,7 @@ const SlabCalculator = () => {
       };
 
       // Call enhanced backend API
-      const response = await fetch("http://localhost:8001/slab_backend/api/calculate", {
+      const response = await fetch("${API_BASE}/slab_backend/api/calculate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -95,12 +96,12 @@ const SlabCalculator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-800 p-6">
+    <div className="min-h-screen bg-gray-100 dark:bg-[#070D1E] p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-8 mb-6 border border-gray-200 dark:border-gray-600">
+        <div className="bg-white dark:bg-[#0B132B] rounded-2xl shadow-md p-8 mb-6 border border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-blue-500 rounded-xl">
+            <div className="p-3 bg-amber-500/100 rounded-xl">
               <Calculator className="w-8 h-8 text-white" />
             </div>
             <div>
@@ -116,7 +117,7 @@ const SlabCalculator = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Input Panel */}
-          <div className="lg:col-span-2 bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 border border-gray-200 dark:border-gray-600">
+          <div className="lg:col-span-2 bg-white dark:bg-[#0B132B] rounded-2xl shadow-md p-6 border border-gray-200 dark:border-[#1E305C]">
             <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-6 flex items-center gap-2">
               <FileText className="w-5 h-5" />
               Design Parameters
@@ -133,8 +134,8 @@ const SlabCalculator = () => {
                     key={type}
                     onClick={() => setSlabType(type)}
                     className={`px-4 py-3 rounded-lg font-medium transition-all ${slabType === type
-                      ? "bg-blue-500 text-white shadow-md dark:bg-blue-400 dark:text-white"
-                      : "bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+                      ? "bg-amber-500/100 text-white shadow-md dark:bg-blue-400 dark:text-white"
+                      : "bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-[#111C38] dark:text-gray-300 dark:hover:bg-[#1E305C]"
                       }`}
                   >
                     {type
@@ -159,7 +160,7 @@ const SlabCalculator = () => {
                       onClick={() => setSupport(supp)}
                       className={`px-4 py-3 rounded-lg font-medium transition-all ${support === supp
                         ? "bg-green-500 text-white shadow-md dark:bg-green-400 dark:text-white"
-                        : "bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+                        : "bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-[#111C38] dark:text-gray-300 dark:hover:bg-[#1E305C]"
                         }`}
                     >
                       {supp
@@ -370,14 +371,14 @@ const SlabCalculator = () => {
             <button
               onClick={calculateSlab}
               disabled={loading}
-              className="w-full bg-blue-500 text-white font-bold py-4 px-6 rounded-xl hover:bg-blue-600 dark:bg-blue-400 dark:hover:bg-blue-500 transition-all shadow-md disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
+              className="w-full bg-amber-500/100 text-white font-bold py-4 px-6 rounded-xl hover:bg-amber-500 dark:bg-blue-400 dark:hover:bg-amber-500/100 transition-all shadow-md disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:cursor-not-allowed"
             >
               {loading ? "Calculating..." : "Calculate Design"}
             </button>
           </div>
 
           {/* Results Panel */}
-          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 border border-gray-200 dark:border-gray-600">
+          <div className="bg-white dark:bg-[#0B132B] rounded-2xl shadow-md p-6 border border-gray-200 dark:border-[#1E305C]">
             <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-6">
               Design Results
             </h2>
@@ -393,7 +394,7 @@ const SlabCalculator = () => {
 
             {results ? (
               <div className="space-y-4">
-                <div className="bg-gray-50 dark:bg-gray-700 border border-blue-500 dark:border-blue-400 rounded-lg p-4">
+                <div className="bg-gray-50 dark:bg-[#111C38] border border-amber-500 dark:border-amber-400 rounded-lg p-4">
                   <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-2">
                     {results.slabType}
                   </h3>
@@ -433,7 +434,7 @@ const SlabCalculator = () => {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 dark:bg-gray-700 border border-green-500 dark:border-green-400 rounded-lg p-4">
+                <div className="bg-gray-50 dark:bg-[#111C38] border border-green-500 dark:border-green-400 rounded-lg p-4">
                   <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-2">
                     Dimensions
                   </h3>
@@ -451,7 +452,7 @@ const SlabCalculator = () => {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 dark:bg-gray-700 border border-blue-500 dark:border-blue-400 rounded-lg p-4">
+                <div className="bg-gray-50 dark:bg-[#111C38] border border-amber-500 dark:border-amber-400 rounded-lg p-4">
                   <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-2">
                     Reinforcement
                   </h3>
@@ -507,7 +508,7 @@ const SlabCalculator = () => {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-4">
+                <div className="bg-gray-50 dark:bg-[#111C38] border border-gray-200 dark:border-[#1E305C] rounded-lg p-4">
                   <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-2">
                     Design Checks
                   </h3>
@@ -526,7 +527,7 @@ const SlabCalculator = () => {
 
                 {/* Detailing Information */}
                 {results.nominalCover && (
-                  <div className="bg-gray-50 dark:bg-gray-700 border border-purple-500 dark:border-purple-400 rounded-lg p-4">
+                  <div className="bg-gray-50 dark:bg-[#111C38] border border-purple-500 dark:border-purple-400 rounded-lg p-4">
                     <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-2">
                       Detailing Information
                     </h3>

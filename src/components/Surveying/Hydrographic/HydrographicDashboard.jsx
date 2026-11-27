@@ -5,7 +5,7 @@ import { Camera, Droplets, Mountain, Ruler, TrendingDown, AlertTriangle, Chevron
 const ReservoirCurveChart = ({ storageTable, deadStorageLevel }: any) => (
     <div className="h-96 bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
         <div className="text-center">
-            <Droplets className="w-16 h-16 mx-auto text-blue-400 mb-4" />
+            <Droplets className="w-16 h-16 mx-auto text-amber-400 mb-4" />
             <p className="text-gray-600">Reservoir Curve Chart</p>
             <p className="text-sm text-gray-400 mt-2">Import actual component to display data</p>
         </div>
@@ -123,7 +123,7 @@ const HydrographicDashboard: React.FC = () => {
 
     const getColorClasses = (color: string, variant: 'bg' | 'text' | 'border' | 'hover') => {
         const colors: Record<string, Record<string, string>> = {
-            blue: { bg: 'bg-blue-500', text: 'text-blue-600', border: 'border-blue-500', hover: 'hover:bg-blue-50' },
+            blue: { bg: 'bg-amber-500', text: 'text-amber-500', border: 'border-amber-500', hover: 'hover:bg-amber-500/10' },
             green: { bg: 'bg-green-500', text: 'text-green-600', border: 'border-green-500', hover: 'hover:bg-green-50' },
             cyan: { bg: 'bg-cyan-500', text: 'text-cyan-600', border: 'border-cyan-500', hover: 'hover:bg-cyan-50' },
             gray: { bg: 'bg-gray-700', text: 'text-gray-600', border: 'border-gray-500', hover: 'hover:bg-gray-50' },
@@ -141,7 +141,7 @@ const HydrographicDashboard: React.FC = () => {
                                 <h2 className="text-2xl font-bold text-gray-900">Reservoir Storage Analysis</h2>
                                 <p className="text-gray-600 mt-1">Calculate area-capacity curves for dam design and safety</p>
                             </div>
-                            <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                            <button className="flex items-center gap-2 px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 transition">
                                 <Upload className="w-4 h-4" />
                                 Load Survey Data
                             </button>
@@ -391,9 +391,9 @@ const HydrographicDashboard: React.FC = () => {
                         })}
 
                         <div className="pt-4 border-t border-gray-200">
-                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3">
                                 <div className="flex items-start gap-2">
-                                    <AlertTriangle className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                                    <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
                                     <div className="text-xs text-blue-900">
                                         <div className="font-semibold">Decision-Grade Outputs</div>
                                         <div className="mt-1">All calculations follow established civil engineering practice.</div>
@@ -412,7 +412,7 @@ const HydrographicDashboard: React.FC = () => {
                         <div className="max-w-4xl mx-auto">
                             <div className="text-center py-12">
                                 <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                                    <Ruler className="w-10 h-10 text-blue-600" />
+                                    <Ruler className="w-10 h-10 text-amber-500" />
                                 </div>
                                 <h2 className="text-3xl font-bold text-gray-900 mb-3">
                                     Welcome to Hydrographic Analysis Platform
@@ -446,7 +446,7 @@ const HydrographicDashboard: React.FC = () => {
                                 <h3 className="text-xl font-bold mb-4">Engineering Rigor</h3>
                                 <div className="grid grid-cols-3 gap-6">
                                     <div>
-                                        <div className="text-3xl font-bold text-blue-400 mb-2">Zero</div>
+                                        <div className="text-3xl font-bold text-amber-400 mb-2">Zero</div>
                                         <div className="text-sm text-gray-300">Silent corrections or hidden assumptions</div>
                                     </div>
                                     <div>
@@ -465,19 +465,19 @@ const HydrographicDashboard: React.FC = () => {
                                     <h4 className="font-semibold text-gray-900 mb-3">Critical Applications</h4>
                                     <ul className="space-y-2 text-sm text-gray-600">
                                         <li className="flex items-center gap-2">
-                                            <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
                                             Dam safety and reservoir design
                                         </li>
                                         <li className="flex items-center gap-2">
-                                            <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
                                             Flood risk assessment
                                         </li>
                                         <li className="flex items-center gap-2">
-                                            <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
                                             Environmental impact studies
                                         </li>
                                         <li className="flex items-center gap-2">
-                                            <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
                                             Dredging and sedimentation analysis
                                         </li>
                                     </ul>

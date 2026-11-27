@@ -443,7 +443,7 @@ const SlabDrawer = ({
         <div className="flex flex-col items-center w-full p-6 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
             <div className="w-full flex justify-between items-center mb-6">
                 <h3 className="text-lg font-bold text-slate-800 tracking-tight flex items-center">
-                    <svg className="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
                     </svg>
                     2D Slab Detailing View

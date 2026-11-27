@@ -76,6 +76,15 @@ describe('resolveApiOrigin', () => {
     expect(result.origin).toBe('http://127.0.0.1:8001');
     expect(result.source).toBe('fallback');
   });
+
+  test('Capacitor Android virtual host resolves to 10.0.2.2:8001 instead of https://app.fundistudio.com:8001', () => {
+    const result = resolveApiOrigin({
+      explicit: '',
+      location: { protocol: 'https:', hostname: 'app.fundistudio.com', port: '' },
+    });
+    expect(result.origin).toBe('http://10.0.2.2:8001');
+    expect(result.source).toBe('capacitor-default');
+  });
 });
 
 describe('backendStartCommands', () => {

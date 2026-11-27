@@ -27,7 +27,7 @@ export const LoadingSpinner = ({ size = 'md', message = 'Loading...' }) => {
 
 export const LoadingOverlay = ({ message = 'Processing...' }) => {
     return (
-        <div className="absolute inset-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="absolute inset-0 bg-white/80 dark:bg-[#0B132B]/80 backdrop-blur-sm flex items-center justify-center z-50">
             <LoadingSpinner size="xl" message={message} />
         </div>
     );

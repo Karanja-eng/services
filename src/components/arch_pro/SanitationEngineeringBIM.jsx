@@ -621,7 +621,7 @@ export default function SanitaryEngineeringBIM() {
                                 max="100"
                                 value={designParams.population}
                                 onChange={(e) => setDesignParams({ ...designParams, population: parseInt(e.target.value) })}
-                                className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                             />
                         </div>
 
@@ -635,7 +635,7 @@ export default function SanitaryEngineeringBIM() {
                                     const selected = Object.values(SOIL_TYPES).find(s => s.name === e.target.value);
                                     setDesignParams({ ...designParams, soilType: selected });
                                 }}
-                                className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                className="w-full px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                             >
                                 {Object.values(SOIL_TYPES).map(soil => (
                                     <option key={soil.name} value={soil.name}>
@@ -701,7 +701,7 @@ export default function SanitaryEngineeringBIM() {
 
                         <button
                             onClick={designSystem}
-                            className="w-full px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow-lg"
+                            className="w-full px-4 py-3 bg-amber-500 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors shadow-lg"
                         >
                             Redesign System
                         </button>

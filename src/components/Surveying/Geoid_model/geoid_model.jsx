@@ -280,7 +280,7 @@ const GNSSModuleDemo = () => {
                 {/* Header */}
                 <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
                     <div className="flex items-center gap-3 mb-2">
-                        <Navigation className="w-8 h-8 text-blue-600" />
+                        <Navigation className="w-8 h-8 text-amber-500" />
                         <h1 className="text-3xl font-bold text-gray-900">GNSS & Modern Surveying Module</h1>
                     </div>
                     <p className="text-gray-600">High-precision geodetic calculations and coordinate transformations</p>
@@ -291,7 +291,7 @@ const GNSSModuleDemo = () => {
                     <div className="flex border-b overflow-x-auto">
                         <button
                             onClick={() => setActiveTab('baseline')}
-                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'baseline' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'baseline' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600'}`}
                         >
                             <div className="flex items-center gap-2">
                                 <Activity className="w-4 h-4" />
@@ -300,7 +300,7 @@ const GNSSModuleDemo = () => {
                         </button>
                         <button
                             onClick={() => setActiveTab('utm')}
-                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'utm' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'utm' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600'}`}
                         >
                             <div className="flex items-center gap-2">
                                 <Globe className="w-4 h-4" />
@@ -309,7 +309,7 @@ const GNSSModuleDemo = () => {
                         </button>
                         <button
                             onClick={() => setActiveTab('geoid')}
-                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'geoid' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'geoid' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600'}`}
                         >
                             <div className="flex items-center gap-2">
                                 <Layers className="w-4 h-4" />
@@ -318,7 +318,7 @@ const GNSSModuleDemo = () => {
                         </button>
                         <button
                             onClick={() => setActiveTab('rtk')}
-                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'rtk' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'rtk' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600'}`}
                         >
                             <div className="flex items-center gap-2">
                                 <Zap className="w-4 h-4" />
@@ -327,7 +327,7 @@ const GNSSModuleDemo = () => {
                         </button>
                         <button
                             onClick={() => setActiveTab('helmert')}
-                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'helmert' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'helmert' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600'}`}
                         >
                             <div className="flex items-center gap-2">
                                 <Globe className="w-4 h-4" />
@@ -336,7 +336,7 @@ const GNSSModuleDemo = () => {
                         </button>
                         <button
                             onClick={() => setActiveTab('network')}
-                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'network' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+                            className={`px-6 py-3 font-medium whitespace-nowrap ${activeTab === 'network' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600'}`}
                         >
                             <div className="flex items-center gap-2">
                                 <Activity className="w-4 h-4" />
@@ -427,7 +427,7 @@ const GNSSModuleDemo = () => {
 
                                 <button
                                     onClick={handleComputeBaseline}
-                                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                                    className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded hover:bg-amber-600"
                                 >
                                     Compute Baseline
                                 </button>
@@ -438,9 +438,9 @@ const GNSSModuleDemo = () => {
                             <h2 className="text-xl font-bold text-gray-900 mb-4">Baseline Results</h2>
                             {baselineResult ? (
                                 <div className="space-y-4">
-                                    <div className="bg-blue-50 p-4 rounded">
+                                    <div className="bg-amber-500/10 p-4 rounded">
                                         <div className="text-sm text-gray-600 mb-1">Baseline Length</div>
-                                        <div className="text-2xl font-bold text-blue-600">{baselineResult.length.toFixed(3)} m</div>
+                                        <div className="text-2xl font-bold text-amber-500">{baselineResult.length.toFixed(3)} m</div>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-4">
@@ -534,7 +534,7 @@ const GNSSModuleDemo = () => {
 
                                 <button
                                     onClick={handleComputeUTM}
-                                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                                    className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded hover:bg-amber-600"
                                 >
                                     Convert to UTM
                                 </button>
@@ -551,9 +551,9 @@ const GNSSModuleDemo = () => {
                             <h2 className="text-xl font-bold text-gray-900 mb-4">UTM Coordinates</h2>
                             {utmResult ? (
                                 <div className="space-y-4">
-                                    <div className="bg-blue-50 p-4 rounded">
+                                    <div className="bg-amber-500/10 p-4 rounded">
                                         <div className="text-sm text-gray-600 mb-1">UTM Zone</div>
-                                        <div className="text-2xl font-bold text-blue-600">
+                                        <div className="text-2xl font-bold text-amber-500">
                                             {utmResult.zone}{utmResult.hemisphere}
                                         </div>
                                     </div>
@@ -664,7 +664,7 @@ const GNSSModuleDemo = () => {
 
                                 <button
                                     onClick={handleAnalyzeRTK}
-                                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                                    className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded hover:bg-amber-600"
                                 >
                                     Analyze RTK Quality
                                 </button>
@@ -676,13 +676,13 @@ const GNSSModuleDemo = () => {
                             {rtkResult ? (
                                 <div className="space-y-4">
                                     <div className={`p-4 rounded ${rtkResult.quality === 'excellent' ? 'bg-green-50 border-2 border-green-200' :
-                                        rtkResult.quality === 'good' ? 'bg-blue-50 border-2 border-blue-200' :
+                                        rtkResult.quality === 'good' ? 'bg-amber-500/10 border-2 border-amber-500/20' :
                                             rtkResult.quality === 'fair' ? 'bg-yellow-50 border-2 border-yellow-200' :
                                                 'bg-red-50 border-2 border-red-200'
                                         }`}>
                                         <div className="text-sm text-gray-600 mb-1">Overall Quality</div>
                                         <div className={`text-2xl font-bold uppercase ${rtkResult.quality === 'excellent' ? 'text-green-600' :
-                                            rtkResult.quality === 'good' ? 'text-blue-600' :
+                                            rtkResult.quality === 'good' ? 'text-amber-500' :
                                                 rtkResult.quality === 'fair' ? 'text-yellow-600' :
                                                     'text-red-600'
                                             }`}>{rtkResult.quality}</div>
@@ -730,9 +730,9 @@ const GNSSModuleDemo = () => {
                                         </div>
                                     )}
 
-                                    <div className="bg-blue-50 p-3 rounded text-sm">
+                                    <div className="bg-amber-500/10 p-3 rounded text-sm">
                                         <div className="font-semibold text-blue-800 mb-1">Accuracy Formula</div>
-                                        <div className="text-blue-700 font-mono text-xs">
+                                        <div className="text-amber-500 font-mono text-xs">
                                             σ = base_accuracy + ppm × baseline_length
                                         </div>
                                     </div>
@@ -815,7 +815,7 @@ const GNSSModuleDemo = () => {
 
                                 <button
                                     onClick={handleHelmertTransform}
-                                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                                    className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded hover:bg-amber-600"
                                 >
                                     Apply Helmert Transform
                                 </button>
@@ -866,9 +866,9 @@ const GNSSModuleDemo = () => {
                                         </div>
                                     </div>
 
-                                    <div className="bg-blue-50 border border-blue-200 p-3 rounded text-sm">
+                                    <div className="bg-amber-500/10 border border-amber-500/20 p-3 rounded text-sm">
                                         <div className="font-semibold text-blue-800 mb-1">Accuracy</div>
-                                        <div className="text-blue-700">
+                                        <div className="text-amber-500">
                                             Typical accuracy: ±50mm for well-defined datum pairs
                                         </div>
                                     </div>
@@ -893,7 +893,7 @@ const GNSSModuleDemo = () => {
                                     <div key={idx} className="border p-3 rounded">
                                         <div className="flex items-center justify-between mb-2">
                                             <div className="font-semibold text-gray-700">{station.id}</div>
-                                            <div className={`px-2 py-1 rounded text-xs ${station.fixed ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
+                                            <div className={`px-2 py-1 rounded text-xs ${station.fixed ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-amber-500'}`}>
                                                 {station.fixed ? 'FIXED' : 'UNKNOWN'}
                                             </div>
                                         </div>
@@ -916,7 +916,7 @@ const GNSSModuleDemo = () => {
 
                                 <button
                                     onClick={handleNetworkAdjustment}
-                                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                                    className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded hover:bg-amber-600"
                                 >
                                     Perform Least Squares Adjustment
                                 </button>
@@ -936,17 +936,17 @@ const GNSSModuleDemo = () => {
                             {adjustmentResult ? (
                                 <div className="space-y-4">
                                     <div className="grid grid-cols-3 gap-4">
-                                        <div className="bg-blue-50 p-3 rounded">
+                                        <div className="bg-amber-500/10 p-3 rounded">
                                             <div className="text-xs text-gray-600">Iterations</div>
-                                            <div className="text-lg font-bold text-blue-600">{adjustmentResult.iterations}</div>
+                                            <div className="text-lg font-bold text-amber-500">{adjustmentResult.iterations}</div>
                                         </div>
-                                        <div className="bg-blue-50 p-3 rounded">
+                                        <div className="bg-amber-500/10 p-3 rounded">
                                             <div className="text-xs text-gray-600">σ₀</div>
-                                            <div className="text-lg font-bold text-blue-600">{adjustmentResult.sigma_0.toFixed(3)}</div>
+                                            <div className="text-lg font-bold text-amber-500">{adjustmentResult.sigma_0.toFixed(3)}</div>
                                         </div>
-                                        <div className="bg-blue-50 p-3 rounded">
+                                        <div className="bg-amber-500/10 p-3 rounded">
                                             <div className="text-xs text-gray-600">DOF</div>
-                                            <div className="text-lg font-bold text-blue-600">{adjustmentResult.dof}</div>
+                                            <div className="text-lg font-bold text-amber-500">{adjustmentResult.dof}</div>
                                         </div>
                                     </div>
 

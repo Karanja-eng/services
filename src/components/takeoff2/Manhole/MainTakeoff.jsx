@@ -130,7 +130,7 @@ const DrainageComponenet = () => {
       )}
 
       {activeTab === "takeoff" && (
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B]">
           <EnglishMethodTakeoffSheet
             key={editorKey}
             initialItems={takeoffData.length > 0 ? takeoffData : undefined}

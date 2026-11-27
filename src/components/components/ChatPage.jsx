@@ -6,6 +6,7 @@ import {
   Calculator,
   ChevronRight,
   FolderOpen,
+  Layers,
   Ruler,
   Search,
   X,
@@ -24,18 +25,18 @@ const QUICK_ACTIONS = [
   {
     id: "structural",
     label: "Structural design",
-    description: "Beams, columns, slabs, foundations and frames.",
-    path: "/structural/manual/beam",
+    description: "Multi-storey frames, member design and analysis.",
+    path: "/structural/workspace",
     icon: Building2,
-    iconClass: "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300",
+    iconClass: "bg-amber-500/10 text-amber-500 dark:bg-blue-900/30 dark:text-blue-300",
   },
   {
-    id: "measurement",
-    label: "Drawing measurement",
-    description: "Dimensions, annotation and drawing-based quantities.",
-    path: "/drawing/dimensions",
-    icon: Ruler,
-    iconClass: "bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300",
+    id: "templates",
+    label: "Templates",
+    description: "Engineering templates, archetypes and drawing catalog.",
+    path: "/templates",
+    icon: Layers,
+    iconClass: "bg-violet-50 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300",
   },
   {
     id: "boq",
@@ -66,11 +67,11 @@ const TOOL_GROUPS = [
     description:
       "Concrete, steel, timber and masonry design with geotechnical checks.",
     icon: Building2,
-    iconClass: "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300",
+    iconClass: "bg-amber-500/10 text-amber-500 dark:bg-blue-900/30 dark:text-blue-300",
     chipClass:
-      "bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-200 dark:hover:bg-blue-900/50",
+      "bg-amber-500/10 text-amber-500 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-200 dark:hover:bg-blue-900/50",
     borderHover:
-      "hover:border-blue-300 dark:hover:border-blue-800",
+      "hover:border-amber-500/30 dark:hover:border-blue-800",
     sections: [
       {
         id: "reinforced-concrete",
@@ -232,6 +233,7 @@ const TOOL_GROUPS = [
         items: [
           { label: "2D CAD Drawer", path: "/drawing" },
           { label: "3D Visualization", path: "/visualise" },
+          { label: "Template Library", path: "/templates" },
           { label: "CAD / BIM / IFC Workbench", path: "/interop/cad-bim" },
           { label: "Road & Site Design", path: "/drawing/roads" },
           { label: "Columns & Beams", path: "/drawing/columns_beams" },
@@ -267,7 +269,7 @@ const QuickActionCard = ({ action, onNavigate }) => {
     <button
       type="button"
       onClick={() => onNavigate(action.path)}
-      className="group flex h-full flex-col rounded-2xl border border-gray-200/80 bg-white/75 p-3.5 text-left shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-gray-800 dark:bg-gray-900/70 dark:hover:border-blue-800 sm:p-4"
+      className="group flex h-full flex-col rounded-2xl border border-gray-200/80 bg-white/75 p-3.5 text-left shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-amber-500/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B]/70 dark:hover:border-blue-800 sm:p-4"
     >
       <span className="flex w-full items-center justify-between">
         <span className={`rounded-xl p-2 ${action.iconClass}`}>
@@ -276,7 +278,7 @@ const QuickActionCard = ({ action, onNavigate }) => {
         <ArrowRight
           size={16}
           aria-hidden="true"
-          className="text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400"
+          className="text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-500 dark:group-hover:text-amber-400"
         />
       </span>
       <span className="mt-3 block text-sm font-semibold text-gray-900 dark:text-white">
@@ -301,7 +303,7 @@ const CategoryCard = ({ group, onNavigate, onOpenDirectory }) => {
 
   return (
     <article
-      className={`flex flex-col rounded-2xl border border-gray-200/80 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-colors dark:border-gray-800 dark:bg-gray-900/70 ${group.borderHover}`}
+      className={`flex flex-col rounded-2xl border border-gray-200/80 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-colors dark:border-[#1E305C] dark:bg-[#0B132B]/70 ${group.borderHover}`}
     >
       <div className="flex items-start justify-between gap-3">
         <span className={`rounded-xl p-2 ${group.iconClass}`}>
@@ -332,7 +334,7 @@ const CategoryCard = ({ group, onNavigate, onOpenDirectory }) => {
       <button
         type="button"
         onClick={(event) => onOpenDirectory(group.id, event.currentTarget)}
-        className="mt-4 inline-flex items-center gap-1 self-start rounded text-xs font-semibold text-blue-700 transition-colors hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+        className="mt-4 inline-flex items-center gap-1 self-start rounded text-xs font-semibold text-amber-500 transition-colors hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-amber-400 dark:hover:text-blue-300"
       >
         Browse all {group.buttonLabel} tools
         <ArrowRight size={12} aria-hidden="true" />
@@ -370,9 +372,9 @@ const ToolDirectoryDialog = ({
         aria-modal="true"
         aria-labelledby="tool-directory-title"
         aria-describedby="tool-directory-description"
-        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-900 sm:max-h-[85vh] sm:max-w-4xl sm:rounded-2xl"
+        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-gray-200 bg-white shadow-2xl dark:border-[#1E305C] dark:bg-[#0B132B] sm:max-h-[85vh] sm:max-w-4xl sm:rounded-2xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-gray-200 px-4 py-3 dark:border-gray-800 sm:px-6 sm:py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-gray-200 px-4 py-3 dark:border-[#1E305C] sm:px-6 sm:py-4">
           <div>
             <h2
               id="tool-directory-title"
@@ -397,7 +399,7 @@ const ToolDirectoryDialog = ({
           </button>
         </div>
 
-        <div className="space-y-3 border-b border-gray-200 px-4 py-3 dark:border-gray-800 sm:px-6">
+        <div className="space-y-3 border-b border-gray-200 px-4 py-3 dark:border-[#1E305C] sm:px-6">
           <div
             role="group"
             aria-label="Filter tools by category"
@@ -411,8 +413,8 @@ const ToolDirectoryDialog = ({
                 onClick={() => setActiveGroup(group.id)}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                   activeGroup === group.id
-                    ? "bg-blue-600 text-white"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                    ? "bg-amber-500 text-slate-950 font-semibold"
+                    : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-[#111C38] dark:text-gray-300 dark:hover:bg-gray-700"
                 }`}
               >
                 {group.title}
@@ -436,7 +438,7 @@ const ToolDirectoryDialog = ({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search tools, e.g. beam, BOQ, roof, IFC"
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2 pl-9 pr-3 text-sm text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500"
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2 pl-9 pr-3 text-sm text-gray-800 placeholder-gray-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 dark:border-[#1E305C] dark:bg-gray-950 dark:text-gray-100 dark:placeholder-gray-500"
             />
           </div>
 
@@ -462,7 +464,7 @@ const ToolDirectoryDialog = ({
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="mt-2 text-xs font-semibold text-blue-700 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+                className="mt-2 text-xs font-semibold text-amber-500 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-amber-400 dark:hover:text-blue-300"
               >
                 Clear search
               </button>
@@ -484,7 +486,7 @@ const ToolDirectoryDialog = ({
                     {group.sections.map((section) => (
                       <div
                         key={section.id}
-                        className="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-gray-800 dark:bg-gray-950/40"
+                        className="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-[#1E305C] dark:bg-gray-950/40"
                       >
                         <h4 className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
                           {section.title}
@@ -495,7 +497,7 @@ const ToolDirectoryDialog = ({
                               <button
                                 type="button"
                                 onClick={() => onNavigate(item.path)}
-                                className="group flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-gray-700 transition-colors hover:bg-white hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-blue-300"
+                                className="group flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-gray-700 transition-colors hover:bg-white hover:text-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-blue-300"
                               >
                                 <span className="truncate">{item.label}</span>
                                 <ChevronRight
@@ -516,7 +518,7 @@ const ToolDirectoryDialog = ({
           )}
         </div>
 
-        <div className="border-t border-gray-200 px-4 py-3 text-[11px] text-gray-500 dark:border-gray-800 dark:text-gray-400 sm:px-6">
+        <div className="border-t border-gray-200 px-4 py-3 text-[11px] text-gray-500 dark:border-[#1E305C] dark:text-gray-400 sm:px-6">
           All {TOTAL_TOOL_COUNT} tool routes are preserved. Press Esc to close.
         </div>
       </div>
@@ -655,9 +657,9 @@ const ChatPage = ({ renderSearch, isDark }) => {
       <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
         {/* Agent input is the primary interaction. */}
         <section aria-labelledby="home-heading" className="text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-white/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-700 backdrop-blur dark:border-blue-900/60 dark:bg-gray-900/60 dark:text-blue-300">
+          <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/20/70 bg-white/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-500 backdrop-blur dark:border-blue-900/60 dark:bg-[#0B132B]/60 dark:text-blue-300">
             <span
-              className="h-1.5 w-1.5 rounded-full bg-blue-500"
+              className="h-1.5 w-1.5 rounded-full bg-amber-500"
               aria-hidden="true"
             />
             Fundi Studio · Agent workspace
@@ -668,11 +670,6 @@ const ChatPage = ({ renderSearch, isDark }) => {
           >
             What are we engineering today?
           </h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-gray-700 dark:text-gray-300">
-            Describe the task in your own words, or jump straight into a tool.
-            Every engineering module stays one step away.
-          </p>
-
           <div className="mx-auto mt-6 w-full max-w-2xl text-left">
             {renderSearch ? renderSearch() : null}
           </div>
@@ -692,9 +689,6 @@ const ChatPage = ({ renderSearch, isDark }) => {
               >
                 Quick actions
               </h2>
-              <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
-                Start from a common engineering task.
-              </p>
             </div>
             <span className="shrink-0 text-[11px] text-gray-500 dark:text-gray-400">
               {TOTAL_TOOL_COUNT} tools available
@@ -721,14 +715,11 @@ const ChatPage = ({ renderSearch, isDark }) => {
               >
                 Tool categories
               </h2>
-              <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
-                Compact entry points. Open the directory for the full list.
-              </p>
             </div>
             <button
               type="button"
               onClick={(event) => openDirectory("all", event.currentTarget)}
-              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm backdrop-blur transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-gray-700 dark:bg-gray-900/70 dark:text-gray-200 dark:hover:border-blue-800 dark:hover:text-blue-300"
+              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm backdrop-blur transition-colors hover:border-amber-500/30 hover:text-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B]/70 dark:text-gray-200 dark:hover:border-blue-800 dark:hover:text-blue-300"
             >
               All tools
               <span className="font-normal text-gray-500 dark:text-gray-400">
@@ -764,7 +755,7 @@ const ChatPage = ({ renderSearch, isDark }) => {
                   <button
                     type="button"
                     onClick={() => navigate(project.path)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/80 px-4 py-3 text-left shadow-sm transition-colors hover:border-blue-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-gray-800 dark:bg-gray-900/70 dark:hover:border-blue-800"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/80 px-4 py-3 text-left shadow-sm transition-colors hover:border-amber-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B]/70 dark:hover:border-blue-800"
                   >
                     <span>
                       <span className="block text-sm font-medium text-gray-900 dark:text-white">
@@ -784,16 +775,15 @@ const ChatPage = ({ renderSearch, isDark }) => {
               ))}
             </ul>
           ) : (
-            <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-gray-300 bg-white/60 px-6 py-8 text-center backdrop-blur dark:border-gray-700 dark:bg-gray-900/50">
-              <span className="rounded-xl bg-gray-100 p-2.5 text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+            <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-gray-300 bg-white/60 px-6 py-8 text-center backdrop-blur dark:border-[#1E305C] dark:bg-[#0B132B]/50">
+              <span className="rounded-xl bg-gray-100 p-2.5 text-gray-500 dark:bg-[#111C38] dark:text-gray-400">
                 <FolderOpen size={18} aria-hidden="true" />
               </span>
               <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
                 No saved projects
               </p>
-              <p className="max-w-md text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                Projects you save will appear here once a project store is
-                connected. This build does not persist project data.
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Save a project from any workspace to see it here.
               </p>
             </div>
           )}

@@ -180,13 +180,13 @@ export const BuildingScopeSelector = ({ value, onChange }) => {
             onClick={() => onChange?.(opt.id)}
             className={`flex min-h-[44px] items-start gap-3 rounded-xl border p-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
               active
-                ? "border-blue-500 bg-blue-50 dark:border-blue-500 dark:bg-blue-900/25"
-                : "border-gray-200 bg-white hover:border-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800"
+                ? "border-amber-500 bg-amber-500/10 dark:border-amber-500 dark:bg-blue-900/25"
+                : "border-gray-200 bg-white hover:border-amber-500/30 dark:border-[#1E305C] dark:bg-[#0B132B] dark:hover:border-blue-800"
             }`}
           >
             <span
               className={`mt-0.5 shrink-0 ${
-                active ? "text-blue-600 dark:text-blue-300" : "text-gray-400 dark:text-slate-500"
+                active ? "text-amber-500 dark:text-blue-300" : "text-gray-400 dark:text-slate-500"
               }`}
             >
               {opt.icon}

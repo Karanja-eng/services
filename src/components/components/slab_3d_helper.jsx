@@ -1,77 +1,39 @@
-import { useState } from "react";
-import StructuralVisualizationComponent from "../Drawings/visualise_component";
+import React from "react";
+import RcCadBimModal from "./RcCadBimModal";
 
 export default function Slab3DVisualization({
-  inputs,
-  results,
+  inputs = {},
+  results = {},
   theme = "light",
   slabType = "flat",
 }) {
-  const [show3D, setShow3D] = useState(false);
-  const handleClose = () => setShow3D(false);
+  const labels = {
+    flat: "Flat Slab",
+    "two-way": "Two-Way Slab",
+    waffle: "Waffle Slab",
+    "ribbed-slab": "Ribbed Slab",
+    "solid-slab": "Solid Slab",
+    "one-way": "One-Way Slab",
+  };
+  const label = labels[slabType] || slabType;
 
-  const getSlabLabel = () => {
-    const labels = {
-      flat: "Flat Slab",
-      "two-way": "Two-Way Slab",
-      waffle: "Waffle Slab",
-      "ribbed-slab": "Ribbed Slab",
-      "solid-slab": "Solid Slab",
-      "one-way": "One-Way Slab",
-    };
-    return labels[slabType] || slabType;
+  const params = {
+    lx_mm: Number(inputs.lx || 4000),
+    ly_mm: Number(inputs.ly || 5000),
+    thickness_mm: Number(inputs.h || inputs.thickness || 200),
+    cover_mm: Number(inputs.cover || 25),
   };
 
   return (
-    <>
-      <button
-        onClick={() => setShow3D(true)}
-        className="w-full mt-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg"
-      >
-        Show 3D Visualization
-      </button>
-
-      {show3D && (
-        <div
-          className="fixed inset-0 z-50 flex items-stretch justify-center"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="absolute inset-0 bg-black/60" onClick={handleClose} />
-          <div className="relative m-6 w-[calc(100%-3rem)] h-[calc(100%-3rem)] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="p-4 border-b flex items-center justify-between border-gray-200 dark:border-gray-700">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={handleClose}
-                  className="px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-                >
-                  ← Back
-                </button>
-                <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white">
-                    {getSlabLabel()} - 3D Visualization
-                  </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Slab Design
-                  </p>
-                </div>
-              </div>
-              <button className="px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 text-sm text-gray-600 dark:text-gray-300">
-                Fit
-              </button>
-            </div>
-            <div className="w-full h-[calc(100%-64px)]">
-              <StructuralVisualizationComponent
-                theme={theme}
-                visible={show3D}
-                onClose={handleClose}
-                elementType="slab_MS1"
-                elementData={{ inputs, results }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+    <RcCadBimModal
+      buttonLabel="Show 2D/3D CAD & BIM"
+      title={`${label} — CAD & BIM`}
+      subtitle="Slab Design"
+      generator="slab"
+      params={params}
+      theme={theme}
+      legacyElementType="slab_MS1"
+      legacyElementData={{ inputs, results }}
+    />
   );
 }

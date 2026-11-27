@@ -238,7 +238,7 @@ const UtilitiesInfrastructureModule = () => {
         <div className="min-h-screen bg-gray-50 p-6">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
-                <div className="bg-white border-b-4 border-blue-600 rounded-t-lg p-6 shadow-sm">
+                <div className="bg-white border-b-4 border-amber-500 rounded-t-lg p-6 shadow-sm">
                     <h1 className="text-3xl font-bold text-gray-900">Utilities & Infrastructure Surveying Module</h1>
                     <p className="text-gray-600 mt-2">Engineering-accurate gravity sewer and stormwater drainage design</p>
                     <p className="text-sm text-gray-500 mt-1">Municipal-grade | Construction-ready | Legally defensible</p>
@@ -249,13 +249,13 @@ const UtilitiesInfrastructureModule = () => {
                     <div className="flex">
                         <button
                             onClick={() => setActiveTab('sewer')}
-                            className={`px-6 py-3 font-medium ${activeTab === 'sewer' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600 hover:text-gray-900'}`}
+                            className={`px-6 py-3 font-medium ${activeTab === 'sewer' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600 hover:text-gray-900'}`}
                         >
                             Gravity Sewer Design
                         </button>
                         <button
                             onClick={() => setActiveTab('stormwater')}
-                            className={`px-6 py-3 font-medium ${activeTab === 'stormwater' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600 hover:text-gray-900'}`}
+                            className={`px-6 py-3 font-medium ${activeTab === 'stormwater' ? 'border-b-2 border-amber-500 text-amber-500' : 'text-gray-600 hover:text-gray-900'}`}
                         >
                             Stormwater Drainage
                         </button>
@@ -278,7 +278,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="0.001"
                                             value={sewerFlow}
                                             onChange={(e) => setSewerFlow(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                                         />
                                     </div>
 
@@ -287,7 +287,7 @@ const UtilitiesInfrastructureModule = () => {
                                         <select
                                             value={pipeDiameter}
                                             onChange={(e) => setPipeDiameter(parseFloat(e.target.value))}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         >
                                             <option value={0.15}>150mm (0.15m)</option>
                                             <option value={0.225}>225mm (0.225m)</option>
@@ -304,7 +304,7 @@ const UtilitiesInfrastructureModule = () => {
                                         <select
                                             value={pipeMaterial}
                                             onChange={(e) => setPipeMaterial(e.target.value)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         >
                                             <option value="CONCRETE">Concrete (n=0.013)</option>
                                             <option value="PVC">PVC (n=0.010)</option>
@@ -319,7 +319,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="0.0001"
                                             value={pipeSlope}
                                             onChange={(e) => setPipeSlope(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                         <p className="text-xs text-gray-500 mt-1">{(pipeSlope * 100).toFixed(2)}% or 1:{(1 / pipeSlope).toFixed(0)}</p>
                                     </div>
@@ -335,7 +335,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="1"
                                             value={pipeLength}
                                             onChange={(e) => setPipeLength(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                     </div>
 
@@ -346,7 +346,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="0.01"
                                             value={upstreamGL}
                                             onChange={(e) => setUpstreamGL(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                     </div>
 
@@ -357,7 +357,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="0.01"
                                             value={downstreamGL}
                                             onChange={(e) => setDownstreamGL(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                     </div>
                                 </div>
@@ -573,7 +573,7 @@ const UtilitiesInfrastructureModule = () => {
                             {/* Advanced Options Toggle */}
                             <button
                                 onClick={() => setShowAdvanced(!showAdvanced)}
-                                className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium"
+                                className="flex items-center gap-2 text-amber-500 hover:text-amber-500 font-medium"
                             >
                                 {showAdvanced ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                                 {showAdvanced ? 'Hide' : 'Show'} Advanced Engineering Data
@@ -619,7 +619,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="0.1"
                                             value={catchmentArea}
                                             onChange={(e) => setCatchmentArea(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                     </div>
 
@@ -632,7 +632,7 @@ const UtilitiesInfrastructureModule = () => {
                                             max="1"
                                             value={runoffCoeff}
                                             onChange={(e) => setRunoffCoeff(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                         <p className="text-xs text-gray-500 mt-1">Typical values: Residential 0.4-0.6, Commercial 0.7-0.9, Impervious 0.9-0.95</p>
                                     </div>
@@ -644,7 +644,7 @@ const UtilitiesInfrastructureModule = () => {
                                             step="1"
                                             value={rainfallIntensity}
                                             onChange={(e) => setRainfallIntensity(parseFloat(e.target.value) || 0)}
-                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                                            className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500"
                                         />
                                         <p className="text-xs text-gray-500 mt-1">Based on IDF curves for design storm return period</p>
                                     </div>
@@ -653,7 +653,7 @@ const UtilitiesInfrastructureModule = () => {
                                 <div className="space-y-4">
                                     <h3 className="font-semibold text-gray-900 border-b pb-2">Rational Method Results</h3>
 
-                                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                    <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-4">
                                         <p className="text-sm text-gray-700 mb-2">Design Runoff (Q)</p>
                                         <p className="text-3xl font-bold text-blue-900">{stormwaterRunoff.toFixed(4)}</p>
                                         <p className="text-sm text-gray-600">m³/s</p>

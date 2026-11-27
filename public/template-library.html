@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Fundi Studio — Template Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* Design tokens */
+:root{
+  --bg:#0D1117;--surface:#161B22;--card:#1C2128;--hover:#21262D;--active:#2D333B;
+  --accent:#3B82F6;--accent-dim:rgba(59,130,246,.15);--accent-glow:rgba(59,130,246,.25);
+  --amber:#F59E0B;--amber-dim:rgba(245,158,11,.12);
+  --green:#22C55E;--green-dim:rgba(34,197,94,.1);
+  --red:#EF4444;--red-dim:rgba(239,68,68,.1);
+  --purple:#A78BFA;--teal:#14B8A6;--pink:#EC4899;--lime:#84CC16;
+  --t1:#E6EDF3;--t2:#8B949E;--t3:#484F58;
+  --border:#30363D;--border-sub:#21262D;
+  --r:6px;--rlg:10px;--rxl:14px;
+  --shadow:0 8px 32px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--t1);font-family:'Inter',system-ui,sans-serif;font-size:13px;line-height:1.5;overflow:hidden}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+input,select{font:inherit;color:inherit}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+/* Layout */
+.app{display:flex;flex-direction:column;height:100vh}
+/* Top bar */
+.bar{display:flex;align-items:center;height:48px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 16px;flex-shrink:0;position:relative;z-index:200;gap:0}
+.logo{display:flex;align-items:center;gap:10px;margin-right:24px}
+.logo-ic{width:30px;height:30px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--accent-dim)}
+.logo-t{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.logo-t span{color:var(--accent)}
+.logo-b{font-size:9px;background:var(--accent-dim);border:1px solid var(--accent-glow);color:var(--accent);padding:1px 5px;border-radius:3px;font-weight:600;letter-spacing:.5px;margin-left:4px;align-self:flex-end;margin-bottom:3px}
+.search-wrap{flex:1;max-width:460px;margin:0 auto;position:relative}
+.search-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none}
+.search-in{width:100%;padding:8px 12px 8px 34px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);font-size:12.5px;color:var(--t1);outline:none;transition:all .15s}
+.search-in::placeholder{color:var(--t3)}
+.search-in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.bar-right{margin-left:24px;display:flex;align-items:center;gap:8px}
+.btn-pr{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--r);font-size:12px;font-weight:500;background:var(--accent);color:#fff;box-shadow:0 0 12px var(--accent-dim);transition:all .1s}
+.btn-pr:hover{background:#2563EB}
+.btn-gh{color:var(--t2);padding:6px 10px;border-radius:var(--r);font-size:12px;transition:all .1s}
+.btn-gh:hover{background:var(--hover);color:var(--t1)}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+/* Body */
+.body{display:flex;flex:1;overflow:hidden}
+/* Sidebar */
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.nav-sec{padding:16px 0 6px}
+.nav-lbl{padding:0 14px 6px;font-size:10px;font-weight:600;letter-spacing:.8px;color:var(--t3);text-transform:uppercase}
+.nav-it{display:flex;align-items:center;gap:9px;padding:7px 14px;cursor:pointer;border-left:2px solid transparent;color:var(--t2);font-size:12px;transition:all .1s;user-select:none}
+.nav-it:hover{background:var(--hover);color:var(--t1)}
+.nav-it.on{color:var(--accent);border-left-color:var(--accent);background:var(--accent-dim);font-weight:500}
+.nav-it .cnt{margin-left:auto;font-size:10px;color:var(--t3);background:var(--active);padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace}
+.nav-it.on .cnt{color:var(--accent);background:var(--accent-dim)}
+.nav-div{height:1px;background:var(--border-sub);margin:8px 14px}
+.nav-disc{display:flex;align-items:center;gap:8px;padding:5px 14px;cursor:pointer;color:var(--t2);font-size:11.5px;transition:all .1s}
+.nav-disc:hover{color:var(--t1)}
+.nav-disc.on{color:var(--t1)}
+.nd-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nd-cnt{margin-left:auto;font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace}
+.sidebar-ft{margin-top:auto;padding:12px 14px;border-top:1px solid var(--border-sub)}
+.sf-row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t3);padding:4px 0}
+.sf-dot{width:6px;height:6px;border-radius:50%}
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+/* Filter bar */
+.fbar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto}
+.fbar::-webkit-scrollbar{height:0}
+.fpill{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:500;white-space:nowrap;border:1px solid var(--border);color:var(--t2);background:var(--card);cursor:pointer;transition:all .12s;flex-shrink:0}
+.fpill:hover{border-color:var(--t3);color:var(--t1)}
+.fpill.on{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.fp-dot{width:6px;height:6px;border-radius:50%}
+.fp-sep{width:1px;height:20px;background:var(--border);flex-shrink:0;margin:0 2px}
+.sort-sel{padding:5px 10px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);font-size:11.5px;color:var(--t2);outline:none;cursor:pointer}
+.vtog{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;flex-shrink:0}
+.vbtn{padding:5px 9px;color:var(--t3);display:flex;align-items:center;transition:all .1s}
+.vbtn:hover{background:var(--hover);color:var(--t2)}
+.vbtn.on{background:var(--accent);color:#fff}
+.rcnt{font-size:11px;color:var(--t3);white-space:nowrap;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+/* Gallery */
+.gallery{flex:1;overflow-y:auto;padding:20px 16px}
+.gsh{display:flex;align-items:center;gap:10px;margin-bottom:14px;margin-top:4px}
+.gsh-line{flex:1;height:1px;background:var(--border-sub)}
+.gsh-title{font-size:11.5px;font-weight:600;color:var(--t3);letter-spacing:.5px;white-space:nowrap}
+.gsh-cnt{font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.glist{display:flex;flex-direction:column;gap:4px;margin-bottom:28px}
+/* Template card */
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;cursor:pointer;transition:all .18s;position:relative;display:flex;flex-direction:column}
+.tcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 0 1px var(--accent-dim)}
+.tcard.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.tcard-dbar{height:3px;flex-shrink:0}
+.tcard-prev{height:120px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border-bottom:1px solid var(--border-sub)}
+.tcard-prev svg{width:100%;height:100%}
+.tcard-ov{position:absolute;inset:0;background:rgba(13,17,23,.85);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .15s}
+.tcard:hover .tcard-ov{opacity:1}
+.ov-btn{padding:6px 12px;border-radius:var(--r);font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:5px;transition:all .1s}
+.ov-p{background:var(--accent);color:#fff}.ov-p:hover{background:#2563EB}
+.ov-s{background:var(--hover);color:var(--t1);border:1px solid var(--border)}.ov-s:hover{background:var(--active)}
+.tcard-fav{position:absolute;top:8px;right:8px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:rgba(13,17,23,.7);border:1px solid var(--border);color:var(--t3);transition:all .1s;z-index:5}
+.tcard-fav:hover,.tcard-fav.on{color:var(--amber);border-color:rgba(245,158,11,.4);background:var(--amber-dim)}
+.tcard-body{padding:10px 12px 12px}
+.tcard-name{font-size:12.5px;font-weight:600;color:var(--t1);line-height:1.3;margin-bottom:5px}
+.tcard-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
+.tag{font-size:9.5px;padding:2px 6px;border-radius:3px;border:1px solid;font-weight:500;white-space:nowrap;letter-spacing:.2px}
+.tag-b{color:var(--accent);border-color:rgba(59,130,246,.3);background:var(--accent-dim)}
+.tag-a{color:var(--amber);border-color:rgba(245,158,11,.3);background:var(--amber-dim)}
+.tag-g{color:var(--green);border-color:rgba(34,197,94,.3);background:var(--green-dim)}
+.tag-r{color:var(--red);border-color:rgba(239,68,68,.3);background:var(--red-dim)}
+.tag-p{color:var(--purple);border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.1)}
+.tag-t{color:var(--teal);border-color:rgba(20,184,166,.3);background:rgba(20,184,166,.1)}
+.tag-k{color:var(--pink);border-color:rgba(236,72,153,.3);background:rgba(236,72,153,.1)}
+.tag-l{color:var(--lime);border-color:rgba(132,204,22,.3);background:rgba(132,204,22,.1)}
+.tag-grey{color:var(--t2);border-color:var(--border);background:var(--hover)}
+.tcard-desc{font-size:11px;color:var(--t2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* List card */
+.lcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:9px 14px;cursor:pointer;transition:all .12s}
+.lcard:hover{border-color:var(--accent);background:var(--hover)}
+.lcard.sel{border-color:var(--accent);background:var(--accent-dim)}
+.lcard-disc{width:4px;height:40px;border-radius:2px;flex-shrink:0}
+.lcard-thumb{width:64px;height:44px;border-radius:5px;overflow:hidden;background:var(--bg);border:1px solid var(--border-sub);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.lcard-info{flex:1;min-width:0}
+.lcard-name{font-size:12.5px;font-weight:600;color:var(--t1)}
+.lcard-meta{display:flex;gap:5px;margin-top:3px}
+.lcard-desc{font-size:11px;color:var(--t2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard-acts{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.lcard-act{width:28px;height:28px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--t3);border:1px solid var(--border);transition:all .1s}
+.lcard-act:hover{color:var(--t1);background:var(--hover);border-color:var(--t3)}
+.lcard-act.on{color:var(--amber);border-color:rgba(245,158,11,.4);background:var(--amber-dim)}
+/* Badge: synthetic */
+.badge-syn{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);color:var(--amber);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+/* Badge: needs prep */
+.badge-prep{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:1px 5px;border-radius:3px;background:var(--red-dim);border:1px solid rgba(239,68,68,.3);color:var(--red);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+/* Badge: partial */
+.badge-part{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:1px 5px;border-radius:3px;background:var(--amber-dim);border:1px solid rgba(245,158,11,.3);color:var(--amber);font-weight:600}
+/* Empty state */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:60px 20px;min-height:200px}
+.empty-ic{opacity:.2;margin-bottom:4px}
+.empty-t{font-size:14px;font-weight:600;color:var(--t2)}
+.empty-s{font-size:12px;color:var(--t3);text-align:center;max-width:280px;line-height:1.6}
+.empty-btn{margin-top:4px;padding:7px 16px;background:var(--accent);color:#fff;border-radius:var(--r);font-size:12px;font-weight:500}
+.empty-btn:hover{background:#2563EB}
+/* Spinner */
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--t3);font-size:12px}
+/* Preview panel */
+.pv{width:380px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:width .22s cubic-bezier(.4,0,.2,1)}
+.pv.closed{width:0}
+.pv-inner{width:380px;display:flex;flex-direction:column;height:100%;overflow:hidden}
+.pv-hdr{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.pv-disc{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pv-title{font-size:13px;font-weight:700;color:var(--t1);flex:1;min-width:0;line-height:1.3}
+.pv-cls{width:26px;height:26px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .1s;flex-shrink:0}
+.pv-cls:hover{background:var(--hover);color:var(--t1)}
+.pv-draw{background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:16px;position:relative;flex-shrink:0}
+.pv-draw svg{width:100%;max-height:200px}
+.pv-draw-lbl{position:absolute;bottom:8px;right:10px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--t3);background:var(--card);border:1px solid var(--border);border-radius:3px;padding:2px 6px}
+.pv-tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;background:var(--card)}
+.pv-tabs::-webkit-scrollbar{height:0}
+.pv-tab{padding:8px 13px;font-size:11.5px;color:var(--t3);border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer;transition:all .1s}
+.pv-tab:hover{color:var(--t2)}
+.pv-tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.pv-cnt{flex:1;overflow-y:auto;padding:14px}
+.pv-sec{margin-bottom:16px}
+.pv-sec-t{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pv-sec-t::after{content:'';flex:1;height:1px;background:var(--border-sub)}
+.pv-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border-sub);font-size:11.5px}
+.pv-row:last-child{border-bottom:none}
+.pv-lbl{color:var(--t2)}
+.pv-val{color:var(--t1);font-weight:500;text-align:right;max-width:60%;word-break:break-word}
+.pv-mono{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent)}
+.pv-desc{font-size:12px;color:var(--t2);line-height:1.7;padding:4px 0}
+.pv-li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--border-sub);font-size:11.5px}
+.pv-li:last-child{border-bottom:none}
+.pv-li-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+.pv-li-body{flex:1}
+.pv-li-name{font-weight:500;color:var(--t1);font-size:11.5px}
+.pv-li-desc{font-size:10.5px;color:var(--t2);margin-top:1px}
+.pv-stds{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.pv-acts{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:7px;flex-shrink:0;background:var(--card)}
+.pv-btn-p{flex:1;padding:9px 14px;background:var(--accent);color:#fff;border-radius:var(--r);font-size:12px;font-weight:600;text-align:center;transition:all .1s;box-shadow:0 0 12px var(--accent-dim)}
+.pv-btn-p:hover:not(:disabled){background:#2563EB;box-shadow:0 0 20px var(--accent-glow)}
+.pv-btn-p:disabled{opacity:.5;cursor:not-allowed}
+.pv-btn-ic{width:34px;height:34px;border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .1s}
+.pv-btn-ic:hover{border-color:var(--t3);color:var(--t1);background:var(--hover)}
+.pv-btn-ic.on{border-color:rgba(245,158,11,.4);color:var(--amber);background:var(--amber-dim)}
+/* Statusbar */
+.sbar{display:flex;align-items:center;gap:12px;padding:4px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:10.5px;color:var(--t3);font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.sb-sep{color:var(--border);margin:0 2px}
+.sb-sel{color:var(--accent);font-weight:500}
+/* Responsive */
+@media(max-width:900px){.pv{width:340px}.pv-inner{width:340px}}
+@media(max-width:720px){
+  .sidebar{display:none}
+  .pv{position:fixed;right:0;top:48px;bottom:0;width:100%!important;z-index:300;border-left:none;box-shadow:var(--shadow)}
+  .pv.closed{width:0!important}
+  .pv-inner{width:100vw}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+if (typeof React === 'undefined' || typeof ReactDOM === 'undefined') {
+  const root = document.getElementById('root');
+  if (root) {
+    root.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;padding:24px;text-align:center;font-family:system-ui,sans-serif;background:#0D1117;color:#E6EDF3;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <h2 style="font-size:16px;font-weight:700;margin-bottom:8px;">Template Library Initializing</h2>
+        <p style="font-size:13px;color:#8B949E;max-width:380px;line-height:1.5;margin-bottom:20px;">
+          The template engine requires an active network connection to load its interface runtime. Please verify network connectivity and refresh.
+        </p>
+        <button onclick="window.location.reload()" style="padding:8px 16px;background:#3B82F6;color:#fff;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;">
+          Reload Workspace
+        </button>
+      </div>
+    `;
+  }
+  throw new Error('React is not defined — runtime offline');
+}
+
+const {useState,useEffect,useMemo,useCallback,useRef}=React;
+
+// ── API client ──────────────────────────────────────────────────────────────
+const urlParams = new URLSearchParams(window.location.search);
+let API_BASE = urlParams.get('api_base') || window.FUNDI_API_BASE;
+if (!API_BASE) {
+  try {
+    if (window.parent && window.parent.FUNDI_API_BASE) {
+      API_BASE = window.parent.FUNDI_API_BASE;
+    }
+  } catch (e) {}
+}
+if (!API_BASE) {
+  const host = window.location.hostname || 'localhost';
+  API_BASE = `http://${host}:8000`;
+}
+
+async function apiFetch(path, opts={}) {
+  const r = await fetch(API_BASE + path, opts);
+  if (!r.ok) throw new Error(`API ${r.status}: ${await r.text()}`);
+  return r.json();
+}
+
+const api = {
+  list: (params={}) => apiFetch('/api/templates?' + new URLSearchParams(params)),
+  facets: () => apiFetch('/api/templates/facets'),
+  archetypes: () => apiFetch('/api/templates/archetypes'),
+  detail: id => apiFetch(`/api/templates/${id}`),
+  boq: id => apiFetch(`/api/templates/${id}/boq-link`),
+  fileUrl: (id, kind) => `${API_BASE}/api/templates/${id}/file/${kind}`,
+  instantiate: (id, body={}) => apiFetch(`/api/templates/${id}/instantiate`, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(body)
+  }),
+};
+
+// ── Discipline config ───────────────────────────────────────────────────────
+const DISC = {
+  rc:          {label:'RC Structural',       color:'#3B82F6',cls:'tag-b'},
+  steel:       {label:'Steel',               color:'#F59E0B',cls:'tag-a'},
+  timber:      {label:'Timber',              color:'#FB923C',cls:'tag-a'},
+  masonry:     {label:'Masonry',             color:'#A78BFA',cls:'tag-p'},
+  civil:       {label:'Civil Works',         color:'#22C55E',cls:'tag-g'},
+  water:       {label:'Water & Sanitation',  color:'#14B8A6',cls:'tag-t'},
+  building:    {label:'Buildings',           color:'#EC4899',cls:'tag-k'},
+  foundation:  {label:'Foundations',         color:'#EF4444',cls:'tag-r'},
+  boq:         {label:'BOQ',                 color:'#8B5CF6',cls:'tag-p'},
+  standards:   {label:'Standards',           color:'#64748B',cls:'tag-grey'},
+  site:        {label:'Site Works',          color:'#84CC16',cls:'tag-l'},
+  architectural:{label:'Architectural',      color:'#EC4899',cls:'tag-k'},
+  structural:  {label:'Structural',          color:'#3B82F6',cls:'tag-b'},
+  mep:         {label:'MEP',                 color:'#F59E0B',cls:'tag-a'},
+  unknown:     {label:'Unknown',             color:'#64748B',cls:'tag-grey'},
+};
+
+function getDisciplineConfig(disc) {
+  return DISC[disc] || {label: disc || '?', color:'#64748B', cls:'tag-grey'};
+}
+
+// ── SVG Thumbnail ───────────────────────────────────────────────────────────
+// Simplified engineering-style SVG thumbnails by category
+function ThumbnailSVG({category, discipline}) {
+  const cfg = getDisciplineConfig(discipline);
+  const c = cfg.color;
+
+  const inner = useMemo(() => {
+    const cat = (category||'').toLowerCase();
+    if (cat.includes('school') || cat.includes('classroom'))
+      return `<rect x="10" y="20" width="200" height="120" fill="none" stroke="${c}" stroke-width="1.5"/>
+        <line x1="10" y1="20" x2="10" y2="28" stroke="${c}" stroke-width="2.5"/>
+        <line x1="210" y1="20" x2="210" y2="28" stroke="${c}" stroke-width="2.5"/>
+        <rect x="80" y="140" width="60" height="4" fill="none" stroke="${c}" stroke-width="1"/>
+        <line x1="80" y1="140" x2="110" y2="158" stroke="${c}" stroke-width="0.8"/>
+        <line x1="140" y1="140" x2="110" y2="158" stroke="${c}" stroke-width="0.8"/>
+        <rect x="30" y="38" width="60" height="8" fill="none" stroke="${c}" stroke-width="0.8"/>
+        <rect x="130" y="38" width="60" height="8" fill="none" stroke="${c}" stroke-width="0.8"/>
+        <text x="110" y="90" text-anchor="middle" font-size="9" fill="${c}" opacity="0.6">CLASSROOM</text>
+        <text x="110" y="104" text-anchor="middle" font-size="7" fill="#8B949E">FLOOR PLAN</text>`;
+    if (cat.includes('hospital') || cat.includes('clinic'))
+      return `<rect x="10" y="20" width="200" height="120" fill="none" stroke="${c}" stroke-width="1.5"/>
+        <line x1="110" y1="20" x2="110" y2="140" stroke="${c}" stroke-width="1"/>
+        <line x1="10" y1="80" x2="110" y2="80" stroke="${c}" stroke-width="1"/>
+        <text x="60" y="55" text-anchor="middle" font-size="9" fill="${c}" opacity="0.6">CONSULTING</text>
+        <text x="160" y="55" text-anchor="middle" font-size="9" fill="${c}" opacity="0.6">CONSULTING</text>
+        <text x="60" y="110" text-anchor="middle" font-size="8" fill="#8B949E">RECEPTION</text>
+        <text x="110" y="90" text-anchor="middle" font-size="9" fill="${c}" opacity="0.4">+</text>`;
+    if (cat.includes('beam') && !cat.includes('column'))
+      return `<line x1="10" y1="70" x2="210" y2="70" stroke="${c}" stroke-width="1.5"/>
+        <rect x="10" y="58" width="200" height="24" fill="none" stroke="${c}" stroke-width="1.2"/>
+        <line x1="40" y1="58" x2="40" y2="82" stroke="${c}" stroke-width="0.8"/>
+        <line x1="80" y1="58" x2="80" y2="82" stroke="${c}" stroke-width="0.8"/>
+        <line x1="120" y1="58" x2="120" y2="82" stroke="${c}" stroke-width="0.8"/>
+        <line x1="160" y1="58" x2="160" y2="82" stroke="${c}" stroke-width="0.8"/>
+        <line x1="10" y1="78" x2="210" y2="78" stroke="${c}" stroke-width="1.5" opacity="0.4"/>
+        <text x="110" y="104" text-anchor="middle" font-size="8" fill="#8B949E">RC BEAM DETAIL</text>
+        <text x="110" y="50" text-anchor="middle" font-size="7" fill="${c}" opacity="0.5">SECTION A-A</text>`;
+    if (cat.includes('column'))
+      return `<rect x="80" y="20" width="60" height="120" fill="none" stroke="${c}" stroke-width="1.2"/>
+        <circle cx="90" cy="30" r="4" fill="${c}" opacity="0.8"/>
+        <circle cx="130" cy="30" r="4" fill="${c}" opacity="0.8"/>
+        <circle cx="90" cy="130" r="4" fill="${c}" opacity="0.8"/>
+        <circle cx="130" cy="130" r="4" fill="${c}" opacity="0.8"/>
+        <circle cx="110" cy="30" r="3" fill="${c}" opacity="0.6"/>
+        <circle cx="110" cy="130" r="3" fill="${c}" opacity="0.6"/>
+        <rect x="84" y="24" width="52" height="112" fill="none" stroke="${c}" stroke-width="0.8"/>
+        <text x="110" y="85" text-anchor="middle" font-size="8" fill="#8B949E">RC COLUMN</text>`;
+    if (cat.includes('foundation') || cat.includes('pad') || cat.includes('raft'))
+      return `<rect x="20" y="80" width="180" height="40" fill="none" stroke="${c}" stroke-width="1.2"/>
+        <rect x="80" y="50" width="60" height="32" fill="none" stroke="${c}" stroke-width="0.8"/>
+        <line x1="80" y1="50" x2="80" y2="80" stroke="${c}" stroke-width="0.8"/>
+        <line x1="140" y1="50" x2="140" y2="80" stroke="${c}" stroke-width="0.8"/>
+        <line x1="22" y1="88" x2="198" y2="88" stroke="${c}" stroke-width="1.2" opacity="0.5"/>
+        <line x1="22" y1="96" x2="198" y2="96" stroke="${c}" stroke-width="1.2" opacity="0.5"/>
+        <text x="110" y="135" text-anchor="middle" font-size="8" fill="#8B949E">FOUNDATION</text>`;
+    if (cat.includes('water') || cat.includes('tank') || cat.includes('pool'))
+      return `<rect x="20" y="30" width="180" height="100" fill="none" stroke="${c}" stroke-width="1.5"/>
+        <line x1="20" y1="80" x2="200" y2="80" stroke="${c}" stroke-width="0.8" stroke-dasharray="6,3"/>
+        <text x="110" y="68" text-anchor="middle" font-size="7" fill="${c}" opacity="0.7">WATER LEVEL</text>
+        <rect x="20" y="30" width="180" height="10" fill="${c}" opacity="0.15"/>
+        <rect x="20" y="120" width="180" height="10" fill="${c}" opacity="0.15"/>
+        <text x="110" y="104" text-anchor="middle" font-size="8" fill="#8B949E">WATER STRUCTURE</text>`;
+    if (cat.includes('road') || cat.includes('pav'))
+      return `<line x1="10" y1="90" x2="210" y2="90" stroke="#8B949E" stroke-width="0.8"/>
+        <polygon points="10,90 10,100 210,100 210,90 190,70 30,70" fill="none" stroke="${c}" stroke-width="1.2"/>
+        <rect x="10" y="100" width="200" height="14" fill="none" stroke="${c}" stroke-width="0.8"/>
+        <rect x="10" y="114" width="200" height="10" fill="none" stroke="${c}" stroke-width="0.5"/>
+        <line x1="110" y1="70" x2="110" y2="100" stroke="${c}" stroke-width="0.8" stroke-dasharray="4,2"/>
+        <text x="110" y="134" text-anchor="middle" font-size="7" fill="#8B949E">ROAD SECTION</text>`;
+    if (cat.includes('boq') || cat.includes('bill'))
+      return `<rect x="10" y="20" width="200" height="120" fill="none" stroke="${c}" stroke-width="0.5"/>
+        <rect x="10" y="20" width="200" height="14" fill="${c}" opacity="0.3"/>
+        <line x1="10" y1="34" x2="210" y2="34" stroke="${c}" stroke-width="0.3"/>
+        <line x1="10" y1="46" x2="210" y2="46" stroke="${c}" stroke-width="0.3"/>
+        <line x1="10" y1="58" x2="210" y2="58" stroke="${c}" stroke-width="0.3"/>
+        <line x1="10" y1="70" x2="210" y2="70" stroke="${c}" stroke-width="0.3"/>
+        <line x1="10" y1="82" x2="210" y2="82" stroke="${c}" stroke-width="0.3"/>
+        <line x1="140" y1="20" x2="140" y2="140" stroke="${c}" stroke-width="0.3"/>
+        <line x1="170" y1="20" x2="170" y2="140" stroke="${c}" stroke-width="0.3"/>
+        <text x="110" y="104" text-anchor="middle" font-size="8" fill="#8B949E">BILL OF QUANTITIES</text>`;
+    // Generic structural/civil
+    return `<rect x="30" y="30" width="160" height="100" fill="none" stroke="${c}" stroke-width="1.2"/>
+      <line x1="30" y1="30" x2="30" y2="38" stroke="${c}" stroke-width="2.5"/>
+      <line x1="190" y1="30" x2="190" y2="38" stroke="${c}" stroke-width="2.5"/>
+      <line x1="30" y1="130" x2="190" y2="130" stroke="${c}" stroke-width="1.5"/>
+      <text x="110" y="85" text-anchor="middle" font-size="9" fill="${c}" opacity="0.6">${(category||'TEMPLATE').toUpperCase()}</text>
+      <text x="110" y="100" text-anchor="middle" font-size="7" fill="#8B949E">${(discipline||'').toUpperCase()}</text>`;
+  }, [category, discipline, c]);
+
+  return React.createElement('div', {
+    dangerouslySetInnerHTML: {
+      __html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" style="background:#0D1117;width:100%;height:100%"><rect width="220" height="160" fill="#0D1117"/>
+        <rect x="0" y="0" width="220" height="12" fill="${c}" opacity="0.8"/>
+        <text x="4" y="9" font-size="6" fill="#0D1117" font-weight="bold" font-family="monospace">${(category||'').toUpperCase()}</text>
+        ${inner}
+      </svg>`
+    },
+    style: {width:'100%',height:'100%'}
+  });
+}
+
+// ── Icons ───────────────────────────────────────────────────────────────────
+const Icon = {
+  grid: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:14,height:14},
+    React.createElement('rect',{x:1,y:1,width:5,height:5}),React.createElement('rect',{x:9,y:1,width:5,height:5}),
+    React.createElement('rect',{x:1,y:9,width:5,height:5}),React.createElement('rect',{x:9,y:9,width:5,height:5})),
+  list: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:14,height:14},
+    React.createElement('line',{x1:5,y1:4,x2:14,y2:4}),React.createElement('line',{x1:5,y1:8,x2:14,y2:8}),
+    React.createElement('line',{x1:5,y1:12,x2:14,y2:12}),
+    React.createElement('circle',{cx:2,cy:4,r:1,fill:'currentColor'}),React.createElement('circle',{cx:2,cy:8,r:1,fill:'currentColor'}),
+    React.createElement('circle',{cx:2,cy:12,r:1,fill:'currentColor'})),
+  search: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:14,height:14},
+    React.createElement('circle',{cx:7,cy:7,r:4}),React.createElement('line',{x1:10,y1:10,x2:14,y2:14})),
+  close: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:12,height:12},
+    React.createElement('line',{x1:3,y1:3,x2:13,y2:13}),React.createElement('line',{x1:13,y1:3,x2:3,y2:13})),
+  star: (f) => React.createElement('svg',{viewBox:'0 0 16 16',fill:f?'currentColor':'none',stroke:'currentColor',strokeWidth:1.5,width:12,height:12},
+    React.createElement('polygon',{points:'8,2 10,6 14,6.5 11,9.5 11.5,14 8,12 4.5,14 5,9.5 2,6.5 6,6'})),
+  clock: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:14,height:14},
+    React.createElement('circle',{cx:8,cy:8,r:6}),React.createElement('polyline',{points:'8,5 8,8 10,10'})),
+  layers: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:14,height:14},
+    React.createElement('polygon',{points:'8,2 14,5 8,8 2,5'}),React.createElement('polyline',{points:'2,8 8,11 14,8'}),
+    React.createElement('polyline',{points:'2,11 8,14 14,11'})),
+  chevR: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:10,height:10},
+    React.createElement('polyline',{points:'5,3 11,8 5,13'})),
+  plus: () => React.createElement('svg',{viewBox:'0 0 12 12',fill:'none',stroke:'currentColor',strokeWidth:2,width:10,height:10},
+    React.createElement('line',{x1:6,y1:2,x2:6,y2:10}),React.createElement('line',{x1:2,y1:6,x2:10,y2:6})),
+  warn: () => React.createElement('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor',strokeWidth:1.5,width:12,height:12},
+    React.createElement('polygon',{points:'8,2 14,13 2,13'}),React.createElement('line',{x1:8,y1:7,x2:8,y2:10})),
+};
+
+// ── Badges ──────────────────────────────────────────────────────────────────
+function SyntheticBadge() {
+  return React.createElement('span',{className:'badge-syn'},'⚠ SYNTHETIC');
+}
+function NeedsPrepBadge() {
+  return React.createElement('span',{className:'badge-prep'},'Needs Prep');
+}
+function PartialBadge() {
+  return React.createElement('span',{className:'badge-part'},React.createElement(Icon.warn,null),' PARTIAL DXF');
+}
+
+// ── Template Card (grid) ────────────────────────────────────────────────────
+function TCard({t, selected, onSelect, isFav, onFavToggle}) {
+  const cfg = getDisciplineConfig(t.discipline);
+  const isRaster = t.source_kind === 'raster_needs_prep';
+  const isPartial = t.canonical?.dxf_status === 'PARTIAL';
+  return React.createElement('div', {
+    className: `tcard${selected?' sel':''}`,
+    onClick: () => onSelect(t),
+  },
+    React.createElement('div', {className:'tcard-dbar', style:{background:cfg.color}}),
+    React.createElement('div', {className:'tcard-prev'},
+      React.createElement(ThumbnailSVG, {category:t.category, discipline:t.discipline}),
+      React.createElement('button', {
+        className:`tcard-fav${isFav?' on':''}`,
+        onClick: e => {e.stopPropagation(); onFavToggle(t.id)},
+      }, React.createElement(Icon.star, null, isFav)),
+      React.createElement('div', {className:'tcard-ov'},
+        React.createElement('button', {className:'ov-btn ov-p', onClick:e=>{e.stopPropagation();onSelect(t)}},'Open'),
+        React.createElement('button', {className:'ov-btn ov-s', onClick:e=>{e.stopPropagation();onSelect(t)}},'Preview')
+      )
+    ),
+    React.createElement('div', {className:'tcard-body'},
+      React.createElement('div', {className:'tcard-name'}, t.title),
+      React.createElement('div', {className:'tcard-tags'},
+        React.createElement('span', {className:`tag ${cfg.cls}`}, cfg.label),
+        t.tier && React.createElement('span', {className:'tag tag-grey'}, t.tier),
+        t.quality?.confidence && React.createElement('span', {className:`tag ${t.quality.confidence==='high'?'tag-g':t.quality.confidence==='medium'?'tag-a':'tag-grey'}`}, t.quality.confidence),
+        t.synthetic && React.createElement(SyntheticBadge, null),
+        isRaster && React.createElement(NeedsPrepBadge, null),
+        isPartial && React.createElement(PartialBadge, null),
+      ),
+      React.createElement('div', {className:'tcard-desc'}, t.description || `${t.category} · ${t.view}`)
+    )
+  );
+}
+
+// ── List Card ───────────────────────────────────────────────────────────────
+function LCard({t, selected, onSelect, isFav, onFavToggle}) {
+  const cfg = getDisciplineConfig(t.discipline);
+  return React.createElement('div', {
+    className: `lcard${selected?' sel':''}`,
+    onClick: () => onSelect(t),
+  },
+    React.createElement('div', {className:'lcard-disc', style:{background:cfg.color}}),
+    React.createElement('div', {className:'lcard-thumb'},
+      React.createElement(ThumbnailSVG, {category:t.category, discipline:t.discipline})
+    ),
+    React.createElement('div', {className:'lcard-info'},
+      React.createElement('div', {className:'lcard-name'}, t.title),
+      React.createElement('div', {className:'lcard-meta'},
+        React.createElement('span', {className:`tag ${cfg.cls}`}, cfg.label),
+        t.tier && React.createElement('span', {className:'tag tag-grey'}, t.tier),
+        t.synthetic && React.createElement(SyntheticBadge, null),
+      ),
+      React.createElement('div', {className:'lcard-desc'}, t.description || `${t.category} · ${t.view}`)
+    ),
+    React.createElement('div', {className:'lcard-acts'},
+      React.createElement('button', {
+        className:`lcard-act${isFav?' on':''}`,
+        onClick:e=>{e.stopPropagation();onFavToggle(t.id)},
+      }, React.createElement(Icon.star,null,isFav)),
+      React.createElement('button', {className:'lcard-act'}, React.createElement(Icon.chevR,null))
+    )
+  );
+}
+
+// ── Preview Panel ───────────────────────────────────────────────────────────
+function PreviewPanel({t, onClose, isFav, onFavToggle, onInstantiate}) {
+  const [tab, setTab] = useState('overview');
+  const [detail, setDetail] = useState(null);
+  const [instStatus, setInstStatus] = useState(null);
+
+  useEffect(() => {
+    if (!t) return;
+    setTab('overview'); setDetail(null); setInstStatus(null);
+    api.detail(t.id).then(setDetail).catch(()=>setDetail(t));
+  }, [t?.id]);
+
+  if (!t) return null;
+  const d = detail || t;
+  const cfg = getDisciplineConfig(d.discipline);
+  const isRaster = d.source_kind === 'raster_needs_prep';
+
+  async function handleInstantiate() {
+    setInstStatus('loading');
+    try {
+      const res = await onInstantiate(d.id);
+      setInstStatus({ok:true, id:res.new_drawing_id});
+    } catch(e) {
+      setInstStatus({ok:false, msg:e.message});
+    }
+  }
+
+  const TABS = [
+    {id:'overview', l:'Overview'},
+    {id:'variants', l:'Variants'},
+    {id:'provenance', l:'Provenance'},
+    {id:'boq', l:'BOQ'},
+  ];
+
+  function renderTab() {
+    if (tab==='overview') return React.createElement('div',null,
+      React.createElement('div',{className:'pv-sec'},
+        React.createElement('div',{className:'pv-sec-t'},'Description'),
+        React.createElement('p',{className:'pv-desc'},d.description||`${d.category} · ${d.discipline} · ${d.view}`)
+      ),
+      React.createElement('div',{className:'pv-sec'},
+        React.createElement('div',{className:'pv-sec-t'},'Summary'),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Category'),React.createElement('span',{className:'pv-val'},d.category)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Discipline'),React.createElement('span',{className:'pv-val'},d.discipline)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'View'),React.createElement('span',{className:'pv-val'},d.view)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Tier'),React.createElement('span',{className:'pv-val'},d.tier)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Confidence'),React.createElement('span',{className:'pv-val'},d.quality?.confidence||'—')),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Members'),React.createElement('span',{className:'pv-val'},d.n_members)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Tenders'},React.createElement('span',{className:'pv-val'},d.n_tenders)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Drawing ID'),React.createElement('span',{className:'pv-mono'},d.id)),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Source'),React.createElement('span',{className:'pv-val'},'ezdxf / cad_Builder')),
+        React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Synthetic'),React.createElement('span',{className:'pv-val'},d.synthetic?React.createElement(SyntheticBadge,null):'No')),
+        isRaster&&React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Note'),React.createElement(NeedsPrepBadge,null)),
+      )
+    );
+
+    if (tab==='variants') {
+      const members = d.members||[];
+      return React.createElement('div',null,
+        React.createElement('div',{className:'pv-sec'},
+          React.createElement('div',{className:'pv-sec-t'},`Variants (${members.length})`),
+          members.length===0
+            ? React.createElement('p',{className:'pv-desc',style:{color:'var(--t3)'}}, 'No variants loaded.')
+            : members.map((m,i)=>React.createElement('div',{key:m.drawing_id||i,className:'pv-li'},
+                React.createElement('div',{className:'pv-li-dot'}),
+                React.createElement('div',{className:'pv-li-body'},
+                  React.createElement('div',{className:'pv-li-name'},m.is_canonical?'Canonical':'Variant '+i),
+                  React.createElement('div',{className:'pv-li-desc'},
+                    `Tender: ${m.tender_id||'—'} · Page ${m.page||'?'} · Sim: ${m.similarity_to_canonical!=null?(m.similarity_to_canonical*100).toFixed(0)+'%':'—'}`
+                  ),
+                  m.dxf_status==='PARTIAL'&&React.createElement(PartialBadge,null)
+                )
+              ))
+        )
+      );
+    }
+
+    if (tab==='provenance') {
+      const prov = d.provenance||{};
+      return React.createElement('div',null,
+        React.createElement('div',{className:'pv-sec'},
+          React.createElement('div',{className:'pv-sec-t'},'Provenance'),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Built from rev'),React.createElement('span',{className:'pv-mono'},prov.built_from_rev||'—')),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Tender ID'),React.createElement('span',{className:'pv-mono'},d.canonical?.tender_id||'—')),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Doc ID'),React.createElement('span',{className:'pv-mono'},d.canonical?.doc_id||'—')),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'SHA'},React.createElement('span',{className:'pv-mono'},d.canonical?.sha||'—')),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Page'),React.createElement('span',{className:'pv-val'},d.canonical?.page||'—')),
+        ),
+        prov.source_urls?.length>0&&React.createElement('div',{className:'pv-sec'},
+          React.createElement('div',{className:'pv-sec-t'},'Source URLs'),
+          prov.source_urls.map((u,i)=>React.createElement('div',{key:i,className:'pv-li'},
+            React.createElement('div',{className:'pv-li-dot'}),
+            React.createElement('div',{className:'pv-li-body'},
+              React.createElement('a',{href:u,target:'_blank',rel:'noreferrer',style:{color:'var(--accent)',fontSize:11,wordBreak:'break-all'}},u)
+            )
+          ))
+        )
+      );
+    }
+
+    if (tab==='boq') {
+      const boq = d.boq_link||{};
+      return React.createElement('div',null,
+        React.createElement('div',{className:'pv-sec'},
+          React.createElement('div',{className:'pv-sec-t'},'BOQ Link'),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Tenders with BOQ'),React.createElement('span',{className:'pv-val'},boq.tenders_with_boq??'—')),
+          React.createElement('div',{className:'pv-row'},React.createElement('span',{className:'pv-lbl'},'Item count'),React.createElement('span',{className:'pv-val'},boq.item_count??'—')),
+        ),
+        boq.bills_sample?.length>0&&React.createElement('div',{className:'pv-sec'},
+          React.createElement('div',{className:'pv-sec-t'},'Sample bills'),
+          boq.bills_sample.map((b,i)=>React.createElement('div',{key:i,className:'pv-li'},
+            React.createElement('div',{className:'pv-li-dot'}),
+            React.createElement('div',{className:'pv-li-body'},
+              React.createElement('div',{className:'pv-li-name'},b.item||b.bill||JSON.stringify(b)),
+              b.bill&&React.createElement('div',{className:'pv-li-desc'},b.bill+(b.unit?' · '+b.unit:''))
+            )
+          ))
+        )
+      );
+    }
+  }
+
+  return React.createElement('div',{className:'pv-inner'},
+    React.createElement('div',{className:'pv-hdr'},
+      React.createElement('div',{className:'pv-disc',style:{background:cfg.color+'22'}},
+        React.createElement('svg',{viewBox:'0 0 12 12',width:16,height:16},
+          React.createElement('circle',{cx:6,cy:6,r:5,fill:cfg.color,opacity:.9}))
+      ),
+      React.createElement('div',{className:'pv-title'},d.title),
+      React.createElement('button',{className:'pv-cls',onClick:onClose},React.createElement(Icon.close,null))
+    ),
+    React.createElement('div',{className:'pv-draw'},
+      React.createElement(ThumbnailSVG,{category:d.category,discipline:d.discipline}),
+      React.createElement('div',{className:'pv-draw-lbl'},`${d.discipline||''}·${d.category||''}`)
+    ),
+    React.createElement('div',{className:'pv-tabs'},
+      TABS.map(({id,l})=>React.createElement('button',{key:id,className:`pv-tab${tab===id?' on':''}`,onClick:()=>setTab(id)},l))
+    ),
+    React.createElement('div',{className:'pv-cnt'},renderTab()),
+    instStatus?.ok&&React.createElement('div',{style:{padding:'8px 14px',background:'var(--green-dim)',borderTop:'1px solid rgba(34,197,94,.2)',fontSize:11,color:'var(--green)'}},
+      `✓ Instantiated: ${instStatus.id}`
+    ),
+    instStatus?.ok===false&&React.createElement('div',{style:{padding:'8px 14px',background:'var(--red-dim)',borderTop:'1px solid rgba(239,68,68,.2)',fontSize:11,color:'var(--red)'}},
+      `Error: ${instStatus.msg}`
+    ),
+    React.createElement('div',{className:'pv-acts'},
+      React.createElement('button',{
+        className:'pv-btn-p',
+        disabled:isRaster||instStatus==='loading',
+        onClick:handleInstantiate,
+        title:isRaster?'Drawing needs preparation first':''
+      }, instStatus==='loading'?React.createElement('span',{className:'spin'}):isRaster?'Needs Prep':'Use Template'),
+      React.createElement('button',{className:`pv-btn-ic${isFav?' on':''}`,onClick:()=>onFavToggle(d.id)},
+        React.createElement(Icon.star,null,isFav)
+      )
+    )
+  );
+}
+
+// ── Discipline nav disciplines ───────────────────────────────────────────────
+const DISC_GROUPS = [
+  {label:'Structural', items:[
+    ['rc','RC Structural'],['steel','Steel'],['timber','Timber'],['masonry','Masonry'],['foundation','Foundations']
+  ]},
+  {label:'Civil & Building', items:[
+    ['civil','Civil Works'],['water','Water & Sanitation'],['site','Site Works'],['building','Buildings'],
+    ['boq','BOQ Templates'],['standards','Standards']
+  ]},
+];
+
+const FILTER_PILLS = [
+  {id:'all',label:'All',dot:null},
+  ...Object.entries(DISC).map(([id,{label,color}])=>({id,label,dot:color}))
+];
+
+// ── Main App ─────────────────────────────────────────────────────────────────
+function App() {
+  const [nav, setNav] = useState('all');
+  const [filterDisc, setFilterDisc] = useState('all');
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('title');
+  const [view, setView] = useState('grid');
+  const [selected, setSelected] = useState(null);
+  const [favs, setFavs] = useState(new Set());
+  const [recentIds, setRecentIds] = useState([]);
+  const [lastSelected, setLastSelected] = useState(null);
+
+  // API state
+  const [templates, setTemplates] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [facets, setFacets] = useState({});
+
+  const searchRef = useRef(null);
+
+  // Load data
+  useEffect(() => {
+    setLoading(true); setError(null);
+    Promise.all([api.list({page_size:100}), api.facets()])
+      .then(([data, fdata]) => {
+        setTemplates(data.items || []);
+        setFacets(fdata || {});
+        setLoading(false);
+      })
+      .catch(e => {
+        setError(e.message);
+        setLoading(false);
+        // Fall back to demo data hint
+        setTemplates([]);
+      });
+  }, []);
+
+  useEffect(() => {
+    const fn = e => {if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();searchRef.current?.focus();}};
+    window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn);
+  }, []);
+
+  function toggleFav(id) {
+    setFavs(p => {const n=new Set(p);n.has(id)?n.delete(id):n.add(id);return n;});
+  }
+
+  function handleSelect(t) {
+    setSelected(t);
+    setRecentIds(p=>[t.id,...p.filter(id=>id!==t.id)].slice(0,10));
+    setLastSelected(t);
+  }
+
+  async function handleInstantiate(id) {
+    return api.instantiate(id);
+  }
+
+  const counts = useMemo(() => {
+    const c = {all:templates.length, recent:recentIds.length, favorites:favs.size};
+    Object.keys(DISC).forEach(d => {c[d] = templates.filter(t=>t.discipline===d).length;});
+    return c;
+  }, [templates, favs, recentIds]);
+
+  const filtered = useMemo(() => {
+    let list = [...templates];
+    if (nav==='favorites') list=list.filter(t=>favs.has(t.id));
+    else if (nav==='recent') list=recentIds.map(id=>list.find(t=>t.id===id)).filter(Boolean);
+    else if (nav!=='all' && DISC[nav]) list=list.filter(t=>t.discipline===nav);
+
+    if (filterDisc!=='all') list=list.filter(t=>t.discipline===filterDisc);
+
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      list = list.filter(t =>
+        (t.title||'').toLowerCase().includes(q) ||
+        (t.category||'').toLowerCase().includes(q) ||
+        (t.discipline||'').toLowerCase().includes(q) ||
+        (t.keywords||[]).some(k=>(k||'').toLowerCase().includes(q))
+      );
+    }
+
+    if (sort==='title') list.sort((a,b)=>(a.title||'').localeCompare(b.title||''));
+    else if (sort==='category') list.sort((a,b)=>(a.category||'').localeCompare(b.category||''));
+    else if (sort==='discipline') list.sort((a,b)=>(a.discipline||'').localeCompare(b.discipline||''));
+    return list;
+  }, [templates, nav, filterDisc, search, sort, favs, recentIds]);
+
+  const sections = useMemo(() => {
+    if (nav==='recent'||search||filterDisc!=='all') return [{title:null,items:filtered}];
+    const groups = {};
+    filtered.forEach(t => {
+      const g = getDisciplineConfig(t.discipline).label;
+      if (!groups[g]) groups[g]=[];
+      groups[g].push(t);
+    });
+    return Object.entries(groups).map(([title,items])=>({title,items}));
+  }, [filtered, nav, search, filterDisc]);
+
+  return React.createElement('div',{className:'app'},
+    // ── Topbar ──
+    React.createElement('header',{className:'bar'},
+      React.createElement('div',{className:'logo'},
+        React.createElement('div',{className:'logo-ic'},
+          React.createElement('svg',{viewBox:'0 0 20 20',fill:'none',stroke:'white',strokeWidth:1.5,width:16,height:16},
+            React.createElement('rect',{x:2,y:2,width:6,height:6}),React.createElement('rect',{x:11,y:2,width:6,height:6}),
+            React.createElement('rect',{x:2,y:11,width:6,height:6}),React.createElement('rect',{x:11,y:11,width:6,height:6}))
+        ),
+        React.createElement('div',null,
+          React.createElement('div',{className:'logo-t'},'Fundi',React.createElement('span',null,'Studio'))
+        ),
+        React.createElement('span',{className:'logo-b'},'BETA')
+      ),
+      React.createElement('div',{className:'search-wrap'},
+        React.createElement('span',{className:'search-ic'},React.createElement(Icon.search,null)),
+        React.createElement('input',{ref:searchRef,type:'text',className:'search-in',
+          placeholder:'Search templates, disciplines, standards…',
+          value:search,onChange:e=>setSearch(e.target.value)})
+      ),
+      React.createElement('div',{className:'bar-right'},
+        React.createElement('button',{className:'btn-gh'},'Docs'),
+        React.createElement('button',{className:'btn-pr',
+          style:{display:'flex',alignItems:'center',gap:5}},
+          React.createElement(Icon.plus,null),' New'),
+        React.createElement('div',{className:'avatar'},'E')
+      )
+    ),
+    // ── Body ──
+    React.createElement('div',{className:'body'},
+      // ── Sidebar ──
+      React.createElement('aside',{className:'sidebar'},
+        React.createElement('div',{className:'nav-sec'},
+          React.createElement('div',{className:'nav-lbl'},'Library'),
+          [{id:'all',label:'All Templates',icon:'grid'},{id:'recent',label:'Recent',icon:'clock'},{id:'favorites',label:'Favorites',icon:'star'}].map(n=>
+            React.createElement('div',{key:n.id,className:`nav-it${nav===n.id?' on':''}`,onClick:()=>setNav(n.id)},
+              React.createElement('span',null,React.createElement(Icon[n.icon],null)),
+              n.label,
+              React.createElement('span',{className:'cnt'},counts[n.id]||0)
+            )
+          )
+        ),
+        DISC_GROUPS.map(grp =>
+          React.createElement('div',{key:grp.label},
+            React.createElement('div',{className:'nav-div'}),
+            React.createElement('div',{className:'nav-sec'},
+              React.createElement('div',{className:'nav-lbl'},grp.label),
+              grp.items.map(([d,label])=>{
+                const cfg=getDisciplineConfig(d);
+                return React.createElement('div',{key:d,className:`nav-disc${nav===d?' on':''}`,onClick:()=>setNav(d)},
+                  React.createElement('div',{className:'nd-dot',style:{background:cfg.color}}),
+                  React.createElement('span',{style:{fontSize:12}},label),
+                  React.createElement('span',{className:'nd-cnt'},counts[d]||0)
+                );
+              })
+            )
+          )
+        ),
+        React.createElement('div',{className:'sidebar-ft'},
+          React.createElement('div',{className:'sf-row'},
+            React.createElement('div',{className:'sf-dot',style:{background:'var(--green)',boxShadow:'0 0 6px var(--green)'}}),
+            'ezdxf engine'
+          ),
+          error?React.createElement('div',{className:'sf-row',style:{color:'var(--red)'}},
+            React.createElement('div',{className:'sf-dot',style:{background:'var(--red)'}}),
+            'API offline'
+          ):React.createElement('div',{className:'sf-row',style:{color:'var(--amber)'}},
+            React.createElement('div',{className:'sf-dot',style:{background:'var(--amber)'}}),
+            'Synthetic data'
+          )
+        )
+      ),
+      // ── Main ──
+      React.createElement('main',{className:'main'},
+        // Filter bar
+        React.createElement('div',{className:'fbar'},
+          FILTER_PILLS.map(p=>React.createElement('button',{key:p.id,className:`fpill${filterDisc===p.id?' on':''}`,onClick:()=>setFilterDisc(p.id)},
+            p.dot&&React.createElement('div',{className:'fp-dot',style:{background:filterDisc===p.id?'currentColor':p.dot}}),
+            p.label
+          )),
+          React.createElement('div',{className:'fp-sep'}),
+          React.createElement('select',{className:'sort-sel',value:sort,onChange:e=>setSort(e.target.value)},
+            React.createElement('option',{value:'title'},'Name A→Z'),
+            React.createElement('option',{value:'category'},'Category'),
+            React.createElement('option',{value:'discipline'},'Discipline'),
+          ),
+          React.createElement('div',{className:'vtog'},
+            React.createElement('button',{className:`vbtn${view==='grid'?' on':''}`,onClick:()=>setView('grid')},React.createElement(Icon.grid,null)),
+            React.createElement('button',{className:`vbtn${view==='list'?' on':''}`,onClick:()=>setView('list')},React.createElement(Icon.list,null))
+          ),
+          React.createElement('div',{className:'rcnt'},`${filtered.length} template${filtered.length!==1?'s':''}`)
+        ),
+        // Gallery
+        React.createElement('div',{className:'gallery'},
+          loading
+            ? React.createElement('div',{className:'loading'},React.createElement('div',{className:'spin'}),
+                React.createElement('span',null,'Loading templates…'))
+            : error
+            ? React.createElement('div',{className:'empty'},
+                React.createElement('div',{className:'empty-ic'},
+                  React.createElement('svg',{width:40,height:40,viewBox:'0 0 40 40',fill:'none',stroke:'var(--red)',strokeWidth:1.5},
+                    React.createElement('circle',{cx:20,cy:20,r:15}),
+                    React.createElement('line',{x1:20,y1:12,x2:20,y2:22}),
+                    React.createElement('circle',{cx:20,cy:27,r:1.5,fill:'var(--red)'})
+                  )
+                ),
+                React.createElement('div',{className:'empty-t'},'Cannot reach API'),
+                React.createElement('div',{className:'empty-s'},
+                  `Connect the backend: uvicorn src.Backend.main:app --reload\n\nThe UI is built and ready. Set window.FUNDI_API_BASE to your server URL.`
+                )
+              )
+            : sections.length===0 || (sections.length===1&&sections[0].items.length===0)
+            ? React.createElement('div',{className:'empty'},
+                React.createElement('div',{className:'empty-ic'},
+                  React.createElement('svg',{width:40,height:40,viewBox:'0 0 40 40',fill:'none',stroke:'var(--t3)',strokeWidth:1.5},
+                    React.createElement('rect',{x:4,y:8,width:32,height:28,rx:2}),React.createElement('circle',{cx:20,cy:22,r:6}))
+                ),
+                React.createElement('div',{className:'empty-t'},search?`No results for "${search}"`:'No templates'),
+                React.createElement('div',{className:'empty-s'},search?'Try different keywords.':nav==='favorites'?'Save templates with the star button.':'No data for this filter.'),
+                search&&React.createElement('button',{className:'empty-btn',onClick:()=>setSearch('')},'Clear search')
+              )
+            : sections.map(({title,items},si)=>
+                React.createElement('div',{key:si},
+                  title&&React.createElement('div',{className:'gsh'},
+                    React.createElement('div',{className:'gsh-line'}),
+                    React.createElement('span',{className:'gsh-title'},title),
+                    React.createElement('span',{className:'gsh-cnt'},items.length),
+                    React.createElement('div',{className:'gsh-line'})
+                  ),
+                  view==='grid'
+                    ? React.createElement('div',{className:'ggrid'},
+                        items.map(t=>React.createElement(TCard,{key:t.id,t,selected:selected?.id===t.id,
+                          onSelect:handleSelect,isFav:favs.has(t.id),onFavToggle:toggleFav}))
+                      )
+                    : React.createElement('div',{className:'glist'},
+                        items.map(t=>React.createElement(LCard,{key:t.id,t,selected:selected?.id===t.id,
+                          onSelect:handleSelect,isFav:favs.has(t.id),onFavToggle:toggleFav}))
+                      )
+                )
+              )
+        ),
+        // Status bar
+        React.createElement('div',{className:'sbar'},
+          React.createElement('span',null,`${templates.length} templates`),
+          React.createElement('span',{className:'sb-sep'},'·'),
+          React.createElement('span',null,`${Object.keys(DISC).length} disciplines`),
+          React.createElement('span',{className:'sb-sep'},'·'),
+          React.createElement('span',null,'fundi-template-bundle/0.1'),
+          lastSelected&&React.createElement(React.Fragment,null,
+            React.createElement('span',{className:'sb-sep'},'·'),
+            React.createElement('span',null,'Selected:'),
+            React.createElement('span',{className:'sb-sel'},lastSelected.title),
+          ),
+          React.createElement('span',{style:{marginLeft:'auto',fontSize:10.5}},
+            '⌘K search · API: '+(error?'offline':'connected'))
+        )
+      ),
+      // ── Preview Panel ──
+      React.createElement('div',{className:`pv${selected?'':' closed'}`},
+        React.createElement(PreviewPanel,{
+          t:selected,
+          onClose:()=>setSelected(null),
+          isFav:favs.has(selected?.id),
+          onFavToggle:toggleFav,
+          onInstantiate:handleInstantiate
+        })
+      )
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App,null));
+</script>
+</body>
+</html>

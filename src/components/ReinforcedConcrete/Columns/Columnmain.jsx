@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Calculator, FileText, Settings, Download, Save } from "lucide-react";
@@ -11,6 +12,7 @@ import {
   Legend,
   Scatter,
   ComposedChart,
+  ResponsiveContainer,
 } from "recharts";
 import Column3DVisualization from "../../components/column_3d_helper";
 import ColumnDrawer from "./ColumnDrawer";
@@ -51,7 +53,7 @@ const ColumnApp = () => {
   const [chartData, setChartData] = useState([]);
 
   // backend API base for column interaction endpoints (mounted in FastAPI as /column_interaction)
-  const API = "http://127.0.0.1:8001/column_interaction";
+  const API = `${API_BASE}/column_interaction`;
 
   // Submit design request
   const handleSubmit = async (e) => {
@@ -151,46 +153,51 @@ const ColumnApp = () => {
       }
     }
 
+    const PALETTE = ["#2563eb", "#0284c7", "#059669", "#7c3aed", "#db2777", "#ea580c", "#0d9488", "#4f46e5"];
     return (
-      <ComposedChart
-        width={800}
-        height={400}
-        margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis
-          dataKey="M"
-          type="number"
-          domain={["auto", "auto"]}
-          label={{ value: "M/bh² (N/mm²)", position: "bottom" }}
-        />
-        <YAxis
-          dataKey="N"
-          type="number"
-          label={{ value: "N/bh (N/mm²)", angle: -90, position: "insideLeft" }}
-          domain={["auto", "auto"]}
-        />
-        <Tooltip />
-        <Legend verticalAlign="middle" align="right" layout="vertical" />
-        {chartData.map((dataset, idx) => (
-          <Line
-            key={idx}
-            data={dataset.points}
-            dataKey="N"
-            name={`${dataset.steelPercentage}%`}
-            stroke={randColor()}
-            strokeWidth={1}
-            dot={false}
-          />
-        ))}
-        {scatterPoints.length > 0 && (
-          <Scatter
-            name="Analysis Points"
-            data={scatterPoints}
-            fill="#e11d48"
-          />
-        )}
-      </ComposedChart>
+      <div className="w-full h-[320px] sm:h-[380px] min-w-0">
+        <ResponsiveContainer width="100%" height="100%" minHeight={280}>
+          <ComposedChart
+            margin={{ top: 16, right: 16, left: 10, bottom: 28 }}
+          >
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis
+              dataKey="M"
+              type="number"
+              domain={["auto", "auto"]}
+              tick={{ fontSize: 11 }}
+              label={{ value: "M/bh² (N/mm²)", position: "insideBottom", offset: -12, fontSize: 11 }}
+            />
+            <YAxis
+              dataKey="N"
+              type="number"
+              tick={{ fontSize: 11 }}
+              label={{ value: "N/bh (N/mm²)", angle: -90, position: "insideLeft", fontSize: 11 }}
+              domain={["auto", "auto"]}
+            />
+            <Tooltip />
+            <Legend verticalAlign="bottom" align="center" layout="horizontal" wrapperStyle={{ fontSize: 11, paddingTop: 10 }} />
+            {chartData.map((dataset, idx) => (
+              <Line
+                key={idx}
+                data={dataset.points}
+                dataKey="N"
+                name={`${dataset.steelPercentage}%`}
+                stroke={PALETTE[idx % PALETTE.length]}
+                strokeWidth={1.75}
+                dot={false}
+              />
+            ))}
+            {scatterPoints.length > 0 && (
+              <Scatter
+                name="Analysis Points"
+                data={scatterPoints}
+                fill="#e11d48"
+              />
+            )}
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
     );
   };
 
@@ -495,7 +502,7 @@ const ColumnApp = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                  className="px-6 py-3 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 transition-colors flex items-center gap-2"
                 >
                   <Calculator className="w-5 h-5" />
                   Design Column
@@ -524,8 +531,8 @@ const ColumnApp = () => {
                       </div>
                       {result.status === "success" ? (
                         <div className="space-y-4">
-                          <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                            <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Classification</p>
+                          <div className="bg-amber-500/10 p-4 rounded-lg border border-blue-100">
+                            <p className="text-xs font-bold text-amber-500 uppercase tracking-wider mb-1">Classification</p>
                             <p className="text-lg font-bold text-blue-900">
                               {result.is_inclined ? `Inclined (${result.classification})` : result.classification}
                             </p>
@@ -675,7 +682,7 @@ const ColumnApp = () => {
                           window.CAD_PENDING_MEMBER = memberData;
                           navigate("/drawing");
                         }}
-                        className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition text-sm"
+                        className="bg-amber-500 text-slate-950 font-semibold px-3 py-1 rounded hover:bg-amber-600 transition text-sm"
                       >
                         Export to CAD
                       </button>
@@ -751,7 +758,7 @@ const TabButton = ({ active, onClick, children, icon, disabled }) => (
     onClick={onClick}
     disabled={disabled}
     className={`px-6 py-4 font-medium transition-all flex items-center gap-2 ${active
-      ? "text-blue-600 border-b-2 border-blue-600 bg-blue-50"
+      ? "text-amber-500 border-b-2 border-amber-500 bg-amber-500/10"
       : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
       } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
   >

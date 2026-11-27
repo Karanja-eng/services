@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 import React, { useState, useEffect } from 'react';
 import { Calculator, Ruler, Layers, Droplets, Box, TrendingUp, Grid3x3 } from 'lucide-react';
 import axios from 'axios';
@@ -100,7 +101,7 @@ const BasementTakeoffApp = () => {
                 has_waterbar: inputs.has_waterbar
             };
 
-            const response = await axios.post("http://localhost:8001/basement_router/api/calculate", payload);
+            const response = await axios.post("${API_BASE}/basement_router/api/calculate", payload);
             const data = response.data;
 
             if (data && data.items) {
@@ -291,7 +292,7 @@ const BasementTakeoffApp = () => {
                                 <>
                                     <TableScrollRegion label="Basement takeoff summary" minWidth="26rem" hint={false}>
                                         <table className="w-full text-sm">
-                                            <thead className="bg-gray-100 dark:bg-slate-800">
+                                            <thead className="bg-gray-100 dark:bg-[#111C38]">
                                                 <tr>
                                                     <th className="px-2 py-2 text-left font-semibold sm:px-3">Description</th>
                                                     <th className="px-2 py-2 text-center font-semibold">Unit</th>
@@ -300,7 +301,7 @@ const BasementTakeoffApp = () => {
                                             </thead>
                                             <tbody>
                                                 {takeoffData.map((item, idx) => (
-                                                    <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+                                                    <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50 dark:border-[#1E305C] dark:hover:bg-slate-800/50">
                                                         <td className="px-2 py-2 text-xs sm:px-3 sm:text-sm">{item.description}</td>
                                                         <td className="px-2 py-2 text-center text-xs">{item.unit}</td>
                                                         <td className="px-2 py-2 text-right font-mono text-xs sm:px-3 sm:text-sm">
@@ -331,7 +332,7 @@ const BasementTakeoffApp = () => {
             )}
 
             {activeTab === "takeoff" && (
-                <div className="overflow-hidden rounded-lg bg-white shadow-sm dark:bg-slate-900">
+                <div className="overflow-hidden rounded-lg bg-white shadow-sm dark:bg-[#0B132B]">
                     <EnglishMethodTakeoffSheet
                         key={editorKey}
                         initialItems={takeoffData}

@@ -14,6 +14,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stage } from "@react-three/drei";
 import BeamColumnDrawer from "./BeamDrawer";
 import { MultiSpanBeam3D } from "./Beam_THree";
+import { API_BASE } from "../../../config/runtime";
 import {
   WorkspacePage,
   PageHeader,
@@ -50,7 +51,7 @@ const RCBeamDesigner = ({
   onBack, // Function to go back to analysis
 }) => {
   const navigate = useNavigate();
-  const API_BASE_URL = "http://localhost:8001/beam_analysis/rc_design";
+  const API_BASE_URL = `${API_BASE}/beam_analysis/rc_design`;
 
   const [designResults, setDesignResults] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -186,7 +187,7 @@ const RCBeamDesigner = ({
         depth: designParams.depth || 500,
       };
 
-      const response = await axios.post("http://localhost:8001/api/export-dxf", payload, {
+      const response = await axios.post(`${API_BASE}/api/export-dxf`, payload, {
         responseType: "blob", // Important
       });
 
@@ -489,9 +490,9 @@ const RCBeamDesigner = ({
           {spans.map((span, idx) => (
             <div
               key={idx}
-              className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]"
             >
-              <div className="flex flex-col gap-2 bg-gray-50 px-3 py-2 dark:bg-slate-800/60 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-2 bg-gray-50 px-3 py-2 dark:bg-[#0D1730] border-b border-gray-200 dark:border-[#1E305C] sm:flex-row sm:items-center sm:justify-between">
                 <h4 className={`text-sm font-bold ${text.title}`}>
                   Span {idx + 1} ({span.span_length} m)
                 </h4>
@@ -529,7 +530,7 @@ const RCBeamDesigner = ({
         title="3D reinforcement model"
         subtitle="Drag to orbit · scroll or pinch to zoom"
         isDark={isDark}
-        bodyClassName="relative bg-gray-100 dark:bg-slate-950"
+        bodyClassName="relative bg-gray-100 dark:bg-[#070D1E]"
         footer={
           <div className="flex flex-wrap items-center gap-4 text-[11px] text-gray-600 dark:text-slate-300">
             <span className="flex items-center gap-1.5">
@@ -537,17 +538,17 @@ const RCBeamDesigner = ({
               steel
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-600" aria-hidden="true" /> Links
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" aria-hidden="true" /> Links
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-gray-600" aria-hidden="true" /> Supports
+              <span className="h-2.5 w-2.5 rounded-full bg-gray-500" aria-hidden="true" /> Supports
             </span>
           </div>
         }
       >
         <div className="h-full min-h-[45vh] w-full">
           <Canvas camera={{ position: [5, 5, 5], fov: 50 }} shadows>
-            <color attach="background" args={[isDark ? "#101010" : "#f0f0f0"]} />
+            <color attach="background" args={[isDark ? "#070D1E" : "#f0f0f0"]} />
             <ambientLight intensity={0.5} />
             <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
             {/* HDR Environment removed – replaced with local hemisphere light */}

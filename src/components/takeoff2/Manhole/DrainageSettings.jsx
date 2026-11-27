@@ -30,7 +30,7 @@ const DrainageSettings = ({ settings = defaultDrainageSettings, onSettingsChange
                     className="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer"
                     style={{ right: value ? 0 : 'auto', left: value ? 'auto' : 0, borderColor: value ? '#3b82f6' : '#9ca3af' }}
                 />
-                <label htmlFor={label} className={`toggle-label block overflow-hidden h-5 rounded-full cursor-pointer ${value ? 'bg-blue-500' : 'bg-gray-300'}`}></label>
+                <label htmlFor={label} className={`toggle-label block overflow-hidden h-5 rounded-full cursor-pointer ${value ? 'bg-amber-500' : 'bg-gray-300'}`}></label>
             </div>
         </label>
     );

@@ -169,6 +169,22 @@ export default function ThatOpenBimViewer({
         state.world = world;
         state.loader = loader;
 
+        // Keep WebGL renderer & camera aspect synced when container resizes or becomes visible.
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver((entries) => {
+            const rect = entries[0]?.contentRect;
+            if (!rect || rect.width <= 0 || rect.height <= 0) return;
+            try {
+              world.renderer?.resize?.(new THREE.Vector2(rect.width, rect.height));
+              world.camera?.updateAspect?.();
+            } catch {
+              /* ignore resize race during teardown */
+            }
+          });
+          ro.observe(container);
+          state.resizeObserver = ro;
+        }
+
         // Optional capabilities, each feature-detected and reported honestly.
         const detector = { highlighter: false, clipper: false, measure: false, visibility: false };
         try {
@@ -249,6 +265,7 @@ export default function ThatOpenBimViewer({
       cancelled = true;
       state.disposed = true;
       try {
+        state.resizeObserver?.disconnect?.();
         state.world?.dispose?.();
         state.components?.dispose?.();
       } catch {

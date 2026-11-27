@@ -78,7 +78,7 @@ export const DoorWindowSettings = ({ settings, setSettings }) => {
                         type="checkbox"
                         checked={settings.showWireframe}
                         onChange={(e) => handleChange('showWireframe', e.target.checked)}
-                        className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                        className="w-4 h-4 text-amber-500 rounded focus:ring-amber-500"
                     />
                 </div>
             </div>

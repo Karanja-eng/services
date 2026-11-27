@@ -52,7 +52,7 @@ const ExternalWorksSettings = ({ settings = defaultExternalWorksSettings, onSett
                 max={max}
                 step={step}
                 onChange={(e) => onChange(type === "number" || type === "range" ? parseFloat(e.target.value) || 0 : e.target.value)}
-                className={`w-full p-2 text-sm rounded border ${isDark ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-300'} focus:outline-none focus:border-blue-500 transition-colors`}
+                className={`w-full p-2 text-sm rounded border ${isDark ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-300'} focus:outline-none focus:border-amber-500 transition-colors`}
             />
         </label>
     );
@@ -61,7 +61,7 @@ const ExternalWorksSettings = ({ settings = defaultExternalWorksSettings, onSett
         <div className="space-y-4">
             {/* Main Road */}
             <section className={`p-3 rounded ${isDark ? "bg-gray-750" : "bg-gray-50"}`}>
-                <h3 className="text-sm font-semibold mb-3 flex items-center text-blue-500">
+                <h3 className="text-sm font-semibold mb-3 flex items-center text-amber-500">
                     <Map className="w-4 h-4 mr-2" />
                     Main Road
                 </h3>
@@ -74,7 +74,7 @@ const ExternalWorksSettings = ({ settings = defaultExternalWorksSettings, onSett
 
             {/* Parking */}
             <section className={`p-3 rounded ${isDark ? "bg-gray-750" : "bg-gray-50"}`}>
-                <h3 className="text-sm font-semibold mb-3 flex items-center text-blue-500">
+                <h3 className="text-sm font-semibold mb-3 flex items-center text-amber-500">
                     <Move className="w-4 h-4 mr-2" />
                     Access Road / Parking
                 </h3>
@@ -89,7 +89,7 @@ const ExternalWorksSettings = ({ settings = defaultExternalWorksSettings, onSett
 
             {/* Junction */}
             <section className={`p-3 rounded ${isDark ? "bg-gray-750" : "bg-gray-50"}`}>
-                <h3 className="text-sm font-semibold mb-3 flex items-center text-blue-500">
+                <h3 className="text-sm font-semibold mb-3 flex items-center text-amber-500">
                     <Ruler className="w-4 h-4 mr-2" />
                     Bellmouth Junction
                 </h3>
@@ -105,7 +105,7 @@ const ExternalWorksSettings = ({ settings = defaultExternalWorksSettings, onSett
                 <select
                     value={settings.surfaceType}
                     onChange={(e) => handleChange('surfaceType', e.target.value)}
-                    className={`w-full p-2 text-sm rounded border ${isDark ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-300'} focus:outline-none focus:border-blue-500`}
+                    className={`w-full p-2 text-sm rounded border ${isDark ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-300'} focus:outline-none focus:border-amber-500`}
                 >
                     <option value="bitumen">Bitumen / Tar</option>
                     <option value="cabro">Cabro Blocks</option>
@@ -124,8 +124,8 @@ const ExternalWorksSettings = ({ settings = defaultExternalWorksSettings, onSett
                             key={layer}
                             onClick={() => handleLayerToggle(layer)}
                             className={`px-2 py-1 text-xs rounded border transition-colors ${settings.showLayers[layer]
-                                    ? 'bg-blue-100 dark:bg-blue-900 border-blue-500 text-blue-600 dark:text-blue-300'
-                                    : 'bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-500'
+                                    ? 'bg-blue-100 dark:bg-blue-900 border-amber-500 text-amber-500 dark:text-blue-300'
+                                    : 'bg-gray-100 dark:bg-[#111C38] border-gray-300 dark:border-[#1E305C] text-gray-500'
                                 }`}
                         >
                             {layer.replace(/([A-Z])/g, " $1").trim()}

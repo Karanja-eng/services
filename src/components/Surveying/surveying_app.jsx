@@ -17,33 +17,33 @@ export default function SurveyingApp({ isDark = false }) {
 
   return (
     <div className={isDark ? "dark" : ""}>
-      <div className="min-h-full bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
+      <div className="min-h-full bg-gray-50 dark:bg-[#070D1E] text-gray-900 dark:text-slate-100">
         {/* Header */}
-        <header className="bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-lg dark:from-slate-800 dark:to-slate-900">
-          <div className="mx-auto max-w-7xl px-3 py-3 sm:px-4 sm:py-6">
-            <h1 className="flex items-center gap-2 text-lg font-bold leading-tight sm:gap-3 sm:text-2xl lg:text-3xl">
-              <Grid3x3 className="h-6 w-6 shrink-0 text-teal-400 sm:h-8 sm:w-8" aria-hidden="true" />
+        <header className="border-b border-gray-200 dark:border-[#1E305C] bg-white dark:bg-[#0B132B] shadow-sm">
+          <div className="mx-auto max-w-7xl px-3 py-3 sm:px-4 sm:py-5">
+            <h1 className="flex items-center gap-2 text-lg font-bold leading-tight text-gray-900 dark:text-white sm:gap-3 sm:text-2xl">
+              <Grid3x3 className="h-6 w-6 shrink-0 text-blue-600 dark:text-blue-400 sm:h-7 sm:w-7" aria-hidden="true" />
               Civil Engineering Surveying Calculator
             </h1>
-            <p className="mt-1 hidden text-xs text-slate-300 dark:text-slate-400 sm:block sm:mt-2 sm:text-sm">
+            <p className="mt-1 hidden text-xs text-gray-500 dark:text-slate-400 sm:block sm:text-sm">
               Professional field surveying tools
             </p>
           </div>
         </header>
 
         {/* Navigation Tabs */}
-        <nav className="border-b-2 border-slate-200 bg-white shadow-md dark:border-slate-700 dark:bg-slate-800">
+        <nav className="border-b border-slate-200 bg-white shadow-sm dark:border-[#1E305C] dark:bg-[#111C38]">
           <div className="mx-auto max-w-7xl px-1 sm:px-4">
-            <div className="flex gap-1 overflow-x-auto sm:gap-2">
+            <div className="flex gap-1 overflow-x-auto no-scrollbar sm:gap-2">
               {tabs.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
                   aria-current={activeTab === id ? 'page' : undefined}
-                  className={`flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b-4 px-3 py-2.5 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:gap-2 sm:px-6 sm:py-4 sm:text-base ${activeTab === id
-                    ? 'border-teal-500 bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400'
-                    : 'border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-200'
+                  className={`flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:gap-2 sm:px-5 sm:py-3 sm:text-sm ${activeTab === id
+                    ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    : 'border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-300 dark:hover:bg-[#162344] dark:hover:text-slate-200'
                     }`}
                 >
                   <Icon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
@@ -188,7 +188,7 @@ function LevellingModule({ isDark = false }) {
   return (
     <div className="space-y-6">
       {/* Method Selection */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-6">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-md p-6">
         <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-4">Levelling Calculations</h2>
 
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
@@ -299,7 +299,7 @@ function LevellingModule({ isDark = false }) {
                     </td>
                   </>
                 )}
-                <td className="border border-slate-300 px-4 py-2 bg-blue-50 text-center font-semibold text-blue-700">
+                <td className="border border-slate-300 px-4 py-2 bg-amber-500/10 text-center font-semibold text-amber-500">
                   {row.rl}
                 </td>
                 <td className="border border-slate-300 px-4 py-2 text-sm text-slate-600">
@@ -505,8 +505,8 @@ function TraverseModule() {
                     className="w-full px-2 py-1 border border-slate-300 rounded focus:border-teal-500 focus:outline-none"
                   />
                 </td>
-                <td className="border border-slate-300 px-3 py-2 bg-blue-50 text-center font-semibold">{station.latitude}</td>
-                <td className="border border-slate-300 px-3 py-2 bg-blue-50 text-center font-semibold">{station.departure}</td>
+                <td className="border border-slate-300 px-3 py-2 bg-amber-500/10 text-center font-semibold">{station.latitude}</td>
+                <td className="border border-slate-300 px-3 py-2 bg-amber-500/10 text-center font-semibold">{station.departure}</td>
                 <td className="border border-slate-300 px-3 py-2 bg-teal-50 text-center font-semibold">{station.corrLat}</td>
                 <td className="border border-slate-300 px-3 py-2 bg-teal-50 text-center font-semibold">{station.corrDep}</td>
                 <td className="border border-slate-300 px-3 py-2 bg-green-50 text-center font-semibold text-green-700">{station.easting}</td>
@@ -630,9 +630,9 @@ function TacheometricModule() {
         <div className="bg-white rounded-lg shadow-md p-6">
           <h3 className="text-xl font-bold text-slate-800 mb-4">Results</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border-2 border-blue-200">
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border-2 border-amber-500/20">
               <p className="text-sm text-slate-600 mb-1">Staff Intercept</p>
-              <p className="text-2xl font-bold text-blue-700">{result.staffIntercept} m</p>
+              <p className="text-2xl font-bold text-amber-500">{result.staffIntercept} m</p>
             </div>
             <div className="bg-gradient-to-br from-teal-50 to-teal-100 p-4 rounded-lg border-2 border-teal-200">
               <p className="text-sm text-slate-600 mb-1">Horizontal Distance</p>
@@ -757,7 +757,7 @@ function SewerDesignModule() {
                       className="w-full px-2 py-1 border border-slate-300 rounded focus:border-teal-500 focus:outline-none"
                     />
                   </td>
-                  <td className="border border-slate-300 px-4 py-2 bg-blue-50 text-center font-semibold text-blue-700">
+                  <td className="border border-slate-300 px-4 py-2 bg-amber-500/10 text-center font-semibold text-amber-500">
                     {mh.depth}
                   </td>
                   <td className="border border-slate-300 px-4 py-2">
@@ -785,7 +785,7 @@ function SewerDesignModule() {
         </div>
       </div>
 
-      <div className="bg-gradient-to-r from-blue-50 to-teal-50 rounded-lg shadow-md p-6 border-2 border-blue-200">
+      <div className="bg-gradient-to-r from-blue-50 to-teal-50 rounded-lg shadow-md p-6 border-2 border-amber-500/20">
         <h3 className="text-lg font-bold text-slate-800 mb-3">Design Guidelines</h3>
         <ul className="space-y-2 text-sm text-slate-700">
           <li className="flex items-start gap-2">
@@ -890,10 +890,10 @@ function ControlSurveyModule({ isDark = false }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-6">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-md p-6">
         <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">Horizontal & Vertical Control</h2>
 
-        <div className="flex border-b mb-6 border-slate-200 dark:border-slate-700">
+        <div className="flex border-b mb-6 border-slate-200 dark:border-[#1E305C]">
           <button
             onClick={() => { setActiveSubTab('intersection'); setResult(null); }}
             className={`px-4 py-2 font-semibold ${activeSubTab === 'intersection' ? 'border-b-2 border-teal-500 text-teal-600' : 'text-slate-500'}`}
@@ -913,24 +913,24 @@ function ControlSurveyModule({ isDark = false }) {
             <div className="space-y-4">
               <h3 className="font-bold text-slate-700 dark:text-slate-300">Base Point 1</h3>
               <div className="grid grid-cols-2 gap-4">
-                <input type="number" placeholder="Easting" value={intersection.p1.easting} onChange={e => setIntersection({ ...intersection, p1: { ...intersection.p1, easting: e.target.value } })} className="px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
-                <input type="number" placeholder="Northing" value={intersection.p1.northing} onChange={e => setIntersection({ ...intersection, p1: { ...intersection.p1, northing: e.target.value } })} className="px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                <input type="number" placeholder="Easting" value={intersection.p1.easting} onChange={e => setIntersection({ ...intersection, p1: { ...intersection.p1, easting: e.target.value } })} className="px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
+                <input type="number" placeholder="Northing" value={intersection.p1.northing} onChange={e => setIntersection({ ...intersection, p1: { ...intersection.p1, northing: e.target.value } })} className="px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
               </div>
               <h3 className="font-bold text-slate-700 dark:text-slate-300">Base Point 2</h3>
               <div className="grid grid-cols-2 gap-4">
-                <input type="number" placeholder="Easting" value={intersection.p2.easting} onChange={e => setIntersection({ ...intersection, p2: { ...intersection.p2, easting: e.target.value } })} className="px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
-                <input type="number" placeholder="Northing" value={intersection.p2.northing} onChange={e => setIntersection({ ...intersection, p2: { ...intersection.p2, northing: e.target.value } })} className="px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                <input type="number" placeholder="Easting" value={intersection.p2.easting} onChange={e => setIntersection({ ...intersection, p2: { ...intersection.p2, easting: e.target.value } })} className="px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
+                <input type="number" placeholder="Northing" value={intersection.p2.northing} onChange={e => setIntersection({ ...intersection, p2: { ...intersection.p2, northing: e.target.value } })} className="px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
               </div>
             </div>
             <div className="space-y-4">
               <h3 className="font-bold text-slate-700 dark:text-slate-300">Observations</h3>
-              <select value={intersection.method} onChange={e => setIntersection({ ...intersection, method: e.target.value })} className="w-full px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100">
+              <select value={intersection.method} onChange={e => setIntersection({ ...intersection, method: e.target.value })} className="w-full px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100">
                 <option value="angular">Angular Intersection (Bearings)</option>
                 <option value="distance">Distance Intersection (Radii)</option>
               </select>
               <div className="grid grid-cols-2 gap-4">
-                <input type="number" placeholder={intersection.method === 'angular' ? 'Bearing 1 (°)' : 'Distance 1 (m)'} value={intersection.obs1} onChange={e => setIntersection({ ...intersection, obs1: e.target.value })} className="px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
-                <input type="number" placeholder={intersection.method === 'angular' ? 'Bearing 2 (°)' : 'Distance 2 (m)'} value={intersection.obs2} onChange={e => setIntersection({ ...intersection, obs2: e.target.value })} className="px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                <input type="number" placeholder={intersection.method === 'angular' ? 'Bearing 1 (°)' : 'Distance 1 (m)'} value={intersection.obs1} onChange={e => setIntersection({ ...intersection, obs1: e.target.value })} className="px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
+                <input type="number" placeholder={intersection.method === 'angular' ? 'Bearing 2 (°)' : 'Distance 2 (m)'} value={intersection.obs2} onChange={e => setIntersection({ ...intersection, obs2: e.target.value })} className="px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
               </div>
               <button
                 onClick={handleCalculateIntersection}
@@ -953,17 +953,17 @@ function ControlSurveyModule({ isDark = false }) {
                     const next = [...resection.pts];
                     next[i].coords.easting = e.target.value;
                     setResection({ ...resection, pts: next });
-                  }} className="w-full px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                  }} className="w-full px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
                   <input type="number" placeholder="Northing" value={resection.pts[i].coords.northing} onChange={e => {
                     const next = [...resection.pts];
                     next[i].coords.northing = e.target.value;
                     setResection({ ...resection, pts: next });
-                  }} className="w-full px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                  }} className="w-full px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
                   <input type="number" placeholder="Angle at P (°)" value={resection.angles[i]} onChange={e => {
                     const next = [...resection.angles];
                     next[i] = e.target.value;
                     setResection({ ...resection, angles: next });
-                  }} className="w-full px-4 py-2 border rounded bg-blue-50 dark:bg-blue-900/40 dark:border-slate-600 dark:text-slate-100" />
+                  }} className="w-full px-4 py-2 border rounded bg-amber-500/10 dark:bg-amber-900/40/40 dark:border-[#1E305C] dark:text-slate-100" />
                 </div>
               ))}
             </div>
@@ -979,7 +979,7 @@ function ControlSurveyModule({ isDark = false }) {
       </div>
 
       {result && result.result && (
-        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-6">
+        <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-md p-6">
           <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-4">Results</h3>
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <div className="p-4 bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded">
@@ -1035,7 +1035,7 @@ function CorrectionsModule({ isDark = false }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-6">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-md p-6">
         <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">Angle & Distance Corrections</h2>
 
         <div className="mb-6">
@@ -1044,14 +1044,14 @@ function CorrectionsModule({ isDark = false }) {
             type="number"
             value={distance}
             onChange={e => setDistance(e.target.value)}
-            className="w-full px-4 py-2 border rounded dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100"
+            className="w-full px-4 py-2 border rounded dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100"
           />
         </div>
 
         <div className="space-y-4">
           <h3 className="font-bold text-slate-700 dark:text-slate-300">Applicable Corrections</h3>
           {corrections.map((c, i) => (
-            <div key={i} className="flex items-center gap-4 p-4 border rounded border-slate-200 dark:border-slate-700">
+            <div key={i} className="flex items-center gap-4 p-4 border rounded border-slate-200 dark:border-[#1E305C]">
               <input type="checkbox" checked={c.active} onChange={e => {
                 const next = [...corrections];
                 next[i].active = e.target.checked;
@@ -1065,7 +1065,7 @@ function CorrectionsModule({ isDark = false }) {
                       const next = [...corrections];
                       next[i].temp = e.target.value;
                       setCorrections(next);
-                    }} className="px-2 py-1 border rounded w-24 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                    }} className="px-2 py-1 border rounded w-24 dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
                     <span className="text-sm text-slate-500">°C</span>
                   </div>
                 )}
@@ -1075,7 +1075,7 @@ function CorrectionsModule({ isDark = false }) {
                       const next = [...corrections];
                       next[i].tension = e.target.value;
                       setCorrections(next);
-                    }} className="px-2 py-1 border rounded w-24 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100" />
+                    }} className="px-2 py-1 border rounded w-24 dark:bg-[#1E305C] dark:border-[#1E305C] dark:text-slate-100" />
                     <span className="text-sm text-slate-500">N</span>
                   </div>
                 )}
@@ -1087,17 +1087,17 @@ function CorrectionsModule({ isDark = false }) {
         <button
           onClick={calculate}
           disabled={loading}
-          className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition"
+          className="w-full mt-6 bg-amber-500 text-slate-950 font-semibold py-3 rounded-lg font-bold hover:bg-amber-600 transition"
         >
           {loading ? 'Calculating...' : 'Apply Corrections'}
         </button>
       </div>
 
       {result && (
-        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-6">
+        <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-md p-6">
           <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-4">Corrected Results</h3>
           <div className="grid md:grid-cols-2 gap-4 mb-6">
-            <div className="p-4 bg-slate-50 dark:bg-slate-900/20 border rounded dark:border-slate-700">
+            <div className="p-4 bg-slate-50 dark:bg-[#0B132B]/20 border rounded dark:border-[#1E305C]">
               <p className="text-sm text-slate-500">Original Distance</p>
               <p className="text-2xl font-bold dark:text-slate-200">{result.original_value} m</p>
             </div>
@@ -1111,7 +1111,7 @@ function CorrectionsModule({ isDark = false }) {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-slate-100 dark:bg-slate-700">
+                  <tr className="bg-slate-100 dark:bg-[#1E305C]">
                     <th className="px-2 py-1 text-left">Correction</th>
                     <th className="px-2 py-1 text-right">Value (m)</th>
                     <th className="px-2 py-1 text-left">Parameters</th>
@@ -1119,7 +1119,7 @@ function CorrectionsModule({ isDark = false }) {
                 </thead>
                 <tbody>
                   {result.components.map((c, i) => (
-                    <tr key={i} className="border-t border-slate-200 dark:border-slate-700">
+                    <tr key={i} className="border-t border-slate-200 dark:border-[#1E305C]">
                       <td className="px-2 py-2 dark:text-slate-300">{c.name}</td>
                       <td className={`px-2 py-2 text-right font-bold ${c.value >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                         {c.value.toFixed(5)}

@@ -16,7 +16,7 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
 
     const fieldStyle = "block w-full px-2 py-1.5 text-[10px] font-mono rounded border transition-colors";
     const labelStyle = "block text-[9px] font-bold uppercase tracking-wider text-gray-500 mb-1";
-    const inputBg = isDark ? "bg-gray-900/50 border-gray-700 text-gray-200 focus:border-blue-500" : "bg-gray-50 border-gray-200 text-gray-800 focus:border-blue-500";
+    const inputBg = isDark ? "bg-gray-900/50 border-gray-700 text-gray-200 focus:border-amber-500" : "bg-gray-50 border-gray-200 text-gray-800 focus:border-amber-500";
 
     const Field = ({ label, keyPath, type = 'text', options }) => {
         // Handle nested keys like 'start.x'
@@ -41,7 +41,7 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
                     </select>
                 ) : type === 'checkbox' ? (
                     <div className="flex items-center gap-2 mt-1">
-                        <input type="checkbox" checked={!!getValue()} onChange={handleChange} className="w-3.5 h-3.5 accent-blue-600 rounded" />
+                        <input type="checkbox" checked={!!getValue()} onChange={handleChange} className="w-3.5 h-3.5 accent-amber-500 rounded" />
                         <span className="text-[10px] text-gray-500 font-mono italic">Enabled</span>
                     </div>
                 ) : (
@@ -64,16 +64,16 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
     return (
         <div className="flex-1 overflow-y-auto p-4 space-y-6 font-mono custom-scrollbar">
             {/* Header / Summary */}
-            <div className="p-3 rounded-lg border border-blue-500/20 bg-blue-500/5 overflow-hidden">
+            <div className="p-3 rounded-lg border border-amber-500/20 bg-amber-500/5 overflow-hidden">
                 <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">{item.id}</span>
+                    <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">{item.id}</span>
                     <span className={`text-[8px] px-1.5 py-0.5 rounded-full uppercase font-bold ${isMember ? 'bg-orange-100 text-orange-600' : 'bg-green-100 text-green-600'}`}>
                         {isMember ? 'Member' : 'Connection'}
                     </span>
                 </div>
                 <div className="text-xs font-bold text-gray-800 dark:text-gray-100 truncate">{item.label}</div>
                 {isMember && (
-                    <div className="flex items-center gap-2 mt-2 pt-2 border-t border-blue-500/10">
+                    <div className="flex items-center gap-2 mt-2 pt-2 border-t border-amber-500/10">
                         <div className="text-[10px] text-gray-500">
                             {colorBar(rc(item.role))}
                             {item.role.replace('-', ' ').toUpperCase()}
@@ -94,7 +94,7 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
                         <Field label="Layer Group" keyPath="layer" type="select" options={['STRUCTURE', 'TRUSS', 'PORTAL', 'BRIDGE', 'TOWER', 'DOME', 'SECONDARY', 'SUPPORT', 'CRANE']} />
 
                         <div className="pt-2">
-                            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 dark:border-gray-800 pb-1">3D Geometry (m)</div>
+                            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 dark:border-[#1E305C] pb-1">3D Geometry (m)</div>
                             <div className="grid grid-cols-2 gap-x-4">
                                 <Field label="Start X" keyPath="start.x" type="number" />
                                 <Field label="End X" keyPath="end.x" type="number" />
@@ -107,7 +107,7 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
                     </>
                 ) : (
                     <>
-                        <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 dark:border-gray-800 pb-1">Connection Details</div>
+                        <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 border-b border-gray-100 dark:border-[#1E305C] pb-1">Connection Details</div>
                         <Field label="Custom Label" keyPath="label" />
                         <div className="grid grid-cols-2 gap-x-4">
                             <Field label="Plate Width (mm)" keyPath="plateW" type="number" />
@@ -125,7 +125,7 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
                         </div>
 
                         {item.type === 'base_plate' && (
-                            <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800">
+                            <div className="pt-4 mt-4 border-t border-gray-100 dark:border-[#1E305C]">
                                 <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Anchor Logic</div>
                                 <div className="grid grid-cols-2 gap-x-4">
                                     <Field label="Anchor Dia" keyPath="anchorDia" type="number" />

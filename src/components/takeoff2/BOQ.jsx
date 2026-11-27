@@ -116,13 +116,13 @@ const BOQ = ({
 
   const PreviewModal = () => (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-800 rounded-lg max-w-6xl max-h-[90vh] overflow-auto w-full">
-        <div className="p-4 border-b dark:border-slate-700 flex justify-between items-center  top-0 bg-white dark:bg-slate-800 z-10">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg max-w-6xl max-h-[90vh] overflow-auto w-full">
+        <div className="p-4 border-b dark:border-[#1E305C] flex justify-between items-center  top-0 bg-white dark:bg-[#111C38] z-10">
           <h3 className="text-lg font-semibold">BOQ Preview</h3>
           <div className="flex gap-2">
             <button
               onClick={() => window.print()}
-              className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
+              className="px-3 py-1 bg-amber-500 text-slate-950 font-semibold rounded hover:bg-amber-600 text-sm"
             >
               Print
             </button>
@@ -164,7 +164,7 @@ const BOQ = ({
 
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="bg-gray-50 dark:bg-slate-700">
+          <tr className="bg-gray-50 dark:bg-[#1E305C]">
             <th className="border border-gray-300 p-3 text-left font-semibold w-24">
               Item Code
             </th>
@@ -322,7 +322,7 @@ const BOQ = ({
           )}
         </tbody>
         <tfoot>
-          <tr className="bg-gray-100 dark:bg-slate-700 font-bold">
+          <tr className="bg-gray-100 dark:bg-[#1E305C] font-bold">
             <td
               colSpan={isManual && !preview ? 6 : 5}
               className="border border-gray-300 p-3 text-right text-lg"
@@ -361,7 +361,7 @@ const BOQ = ({
               <div>Date: ________________</div>
             </div>
           </div>
-          <div className="mt-6 p-4 bg-gray-50 dark:bg-slate-800 rounded border dark:border-slate-700">
+          <div className="mt-6 p-4 bg-gray-50 dark:bg-[#111C38] rounded border dark:border-[#1E305C]">
             <h4 className="font-semibold mb-2">Notes:</h4>
             <ul className="text-xs space-y-1">
               <li>• All rates are in Kenyan Shillings (KSh)</li>
@@ -377,7 +377,7 @@ const BOQ = ({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border dark:border-slate-700 p-6">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-sm border dark:border-[#1E305C] p-6">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
           <div>
             <h2 className="text-xl font-bold text-gray-800">
@@ -400,7 +400,7 @@ const BOQ = ({
             </button>
             <button
               onClick={onGoToTakeoff}
-              className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium flex items-center gap-1"
+              className="px-3 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 text-sm font-medium flex items-center gap-1"
             >
               <Calculator className="h-4 w-4" />
               Take-off
@@ -454,7 +454,7 @@ const BOQ = ({
           <button
             onClick={() => setActiveTab("auto")}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${activeTab === "auto"
-              ? "bg-blue-600 text-white"
+              ? "bg-amber-500 text-slate-950 font-semibold"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
           >
@@ -463,7 +463,7 @@ const BOQ = ({
           <button
             onClick={() => setActiveTab("manual")}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${activeTab === "manual"
-              ? "bg-blue-600 text-white"
+              ? "bg-amber-500 text-slate-950 font-semibold"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
           >
@@ -492,7 +492,7 @@ const BOQ = ({
                   <span className="text-lg font-semibold text-blue-800">
                     Project Total:
                   </span>
-                  <p className="text-sm text-blue-600 mt-1">
+                  <p className="text-sm text-amber-500 mt-1">
                     {activeTab === "auto"
                       ? "Auto-generated from approximate quantities"
                       : "Manual entry BOQ"}
@@ -524,7 +524,7 @@ const BOQ = ({
               <div className="flex justify-center gap-3">
                 <button
                   onClick={onGoToTakeoff}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                  className="px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 font-medium"
                 >
                   Start Take-off
                 </button>

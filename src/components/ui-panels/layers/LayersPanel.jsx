@@ -96,7 +96,7 @@ export default function LayersPanel({ isOpen, onClose }) {
                     {/* Visibility Toggle */}
                     <button
                         onClick={() => layerController.setLayerVisibility(group.id, layer.id, !state.visible)}
-                        className={`p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ${!state.visible ? 'text-gray-400' : 'text-blue-500'}`}
+                        className={`p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ${!state.visible ? 'text-gray-400' : 'text-amber-500'}`}
                         title={state.visible ? "Hide Layer" : "Show Layer"}
                     >
                         {state.visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -125,11 +125,11 @@ export default function LayersPanel({ isOpen, onClose }) {
     };
 
     return (
-        <div className="absolute right-4 top-16 w-72 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg shadow-2xl flex flex-col z-50 max-h-[80vh]">
+        <div className="absolute right-4 top-16 w-72 bg-white dark:bg-[#0B132B] border border-gray-300 dark:border-[#1E305C] rounded-lg shadow-2xl flex flex-col z-50 max-h-[80vh]">
             {/* Header */}
-            <div className="flex items-center justify-between p-3 border-b border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-t-lg">
+            <div className="flex items-center justify-between p-3 border-b border-gray-300 dark:border-[#1E305C] bg-gray-50 dark:bg-[#111C38] rounded-t-lg">
                 <div className="flex items-center space-x-2 font-bold text-sm uppercase tracking-wider">
-                    <Target className="w-4 h-4 text-blue-500" />
+                    <Target className="w-4 h-4 text-amber-500" />
                     <span>Layer Control</span>
                 </div>
                 <button onClick={onClose} className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
@@ -153,7 +153,7 @@ export default function LayersPanel({ isOpen, onClose }) {
                         </button>
 
                         {expandedGroups.includes(group.id) && (
-                            <div className="bg-gray-50 dark:bg-gray-900/50">
+                            <div className="bg-gray-50 dark:bg-[#0B132B]/50">
                                 {group.layers.map(layer => (
                                     <LayerRow key={layer.id} group={group} layer={layer} />
                                 ))}
@@ -164,7 +164,7 @@ export default function LayersPanel({ isOpen, onClose }) {
             </div>
 
             {/* Footer */}
-            <div className="p-3 border-t border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-b-lg text-[10px] text-gray-500 flex justify-between">
+            <div className="p-3 border-t border-gray-300 dark:border-[#1E305C] bg-gray-50 dark:bg-[#111C38] rounded-b-lg text-[10px] text-gray-500 flex justify-between">
                 <span>BIM STANDARDS EQUIVALENT</span>
                 <span>ISO 19650</span>
             </div>

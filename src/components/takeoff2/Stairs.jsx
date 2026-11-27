@@ -125,7 +125,7 @@ const StaircaseTakeoffApp = () => {
                         </div>
                         <div>
                             <h1 className="text-3xl font-bold text-gray-800 tracking-tight">Staircase Takeoff</h1>
-                            <p className="text-xs font-black text-blue-600 uppercase tracking-widest mt-1">Manual Estimator - SMM7/CESMM4 Standards</p>
+                            <p className="text-xs font-black text-amber-500 uppercase tracking-widest mt-1">Manual Estimator - SMM7/CESMM4 Standards</p>
                         </div>
                     </div>
 
@@ -141,7 +141,7 @@ const StaircaseTakeoffApp = () => {
                                 <div className="lg:col-span-1 border rounded-2xl overflow-hidden bg-white shadow-sm h-fit">
                                     <div className="bg-slate-900 px-6 py-4">
                                         <h2 className="text-[10px] font-black text-white uppercase tracking-[0.2em] flex items-center gap-2">
-                                            <Calculator size={14} className="text-blue-400" /> Manual Specifications
+                                            <Calculator size={14} className="text-amber-400" /> Manual Specifications
                                         </h2>
                                     </div>
                                     <div className="p-6 space-y-4">

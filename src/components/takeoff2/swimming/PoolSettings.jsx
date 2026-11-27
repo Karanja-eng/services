@@ -64,7 +64,7 @@ export function PoolSettings({ settings, onSettingsChange, isDark = false }) {
                             step="0.1"
                             value={settings.waterOpacity}
                             onChange={(e) => handleChange('waterOpacity', parseFloat(e.target.value))}
-                            className="w-full h-11 accent-blue-600"
+                            className="w-full h-11 accent-amber-500"
                         />
                     </div>
                     <div>
@@ -79,22 +79,22 @@ export function PoolSettings({ settings, onSettingsChange, isDark = false }) {
                             step="0.1"
                             value={settings.wallOpacity}
                             onChange={(e) => handleChange('wallOpacity', parseFloat(e.target.value))}
-                            className="w-full h-11 accent-blue-600"
+                            className="w-full h-11 accent-amber-500"
                         />
                     </div>
                 </div>
             </section>
 
             {/* Pool Info */}
-            <section className={`p-3 rounded-lg ${isDark ? 'bg-blue-900/20' : 'bg-blue-50'}`}>
+            <section className={`p-3 rounded-lg ${isDark ? 'bg-blue-900/20' : 'bg-amber-500/10'}`}>
                 <h3 className={`text-sm font-semibold mb-2 ${text.title}`}>Pool info</h3>
                 <div className={`space-y-1.5 text-xs ${text.helper}`}>
                     <div className="flex items-center gap-2">
-                        <Box className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                        <Box className="w-4 h-4 text-amber-500" aria-hidden="true" />
                         <span>Swimming pool structure</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <Ruler className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                        <Ruler className="w-4 h-4 text-amber-500" aria-hidden="true" />
                         <span>Dimensions shown in metres</span>
                     </div>
                 </div>

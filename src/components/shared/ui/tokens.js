@@ -16,12 +16,12 @@
 
 /* ------------------------------------------------------------------ surfaces */
 export const surface = {
-  page: "bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-slate-100",
-  card: "bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800",
-  cardMuted: "bg-gray-50 dark:bg-slate-900/60 border border-gray-200 dark:border-slate-800",
-  inset: "bg-gray-100 dark:bg-slate-800/60",
+  page: "bg-gray-50 text-gray-900 dark:bg-[#070D1E] dark:text-slate-100",
+  card: "bg-white dark:bg-[#111C38] border border-gray-200 dark:border-[#1E305C]",
+  cardMuted: "bg-gray-50 dark:bg-[#0B132B]/80 border border-gray-200 dark:border-[#1E305C]",
+  inset: "bg-gray-100 dark:bg-[#0B132B]",
   stickyBar:
-    "bg-white/95 dark:bg-slate-900/95 backdrop-blur border-gray-200 dark:border-slate-800",
+    "bg-white/95 dark:bg-[#0B132B]/95 backdrop-blur border-gray-200 dark:border-[#1E305C]",
 };
 
 /* --------------------------------------------------------------------- text */
@@ -52,9 +52,9 @@ export const shadow = {
 /* 44px minimum height on phones, 40px from sm upwards. */
 export const control = {
   base:
-    "w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-sm sm:text-base " +
-    "bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 " +
-    "border border-gray-300 dark:border-slate-600 rounded-lg " +
+    "w-full min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-sm " +
+    "bg-white dark:bg-[#0D1730] text-gray-900 dark:text-slate-100 " +
+    "border border-gray-300 dark:border-[#1E305C] rounded-lg " +
     "placeholder-gray-400 dark:placeholder-slate-500 " +
     "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 " +
     "disabled:opacity-60 disabled:cursor-not-allowed",
@@ -65,7 +65,7 @@ export const control = {
    * the module white.
    */
   onDark:
-    "w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-sm sm:text-base " +
+    "w-full min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-sm " +
     "bg-white/5 text-white border border-white/20 rounded-lg " +
     "placeholder-gray-400 " +
     "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent " +
@@ -78,21 +78,23 @@ export const control = {
 
 export const action = {
   base:
-    "inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 " +
-    "text-sm font-semibold rounded-lg transition-colors " +
+    "inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[36px] px-3.5 py-1.5 " +
+    "text-xs sm:text-sm font-semibold rounded-lg transition-colors " +
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 " +
-    "focus-visible:ring-blue-500 dark:focus-visible:ring-offset-slate-900 " +
+    "focus-visible:ring-blue-500 dark:focus-visible:ring-offset-[#070D1E] " +
     "disabled:opacity-50 disabled:cursor-not-allowed",
-  primary: "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800",
+  primary: "bg-blue-600 text-white font-semibold hover:bg-blue-700 active:bg-blue-800 shadow-sm",
   success: "bg-green-600 text-white hover:bg-green-700 active:bg-green-800",
   secondary:
-    "bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
+    "bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-[#162344] dark:text-slate-100 dark:hover:bg-[#1E305C] dark:border dark:border-[#1E305C]",
+  tertiary:
+    "bg-sky-50 text-sky-700 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-sky-900/50 border border-sky-200/60 dark:border-sky-800/50",
   ghost:
-    "bg-transparent text-gray-700 hover:bg-gray-100 dark:text-slate-200 dark:hover:bg-slate-800",
+    "bg-transparent text-gray-700 hover:bg-gray-100 dark:text-slate-200 dark:hover:bg-[#162344]",
   danger: "bg-red-600 text-white hover:bg-red-700",
   icon:
-    "inline-flex items-center justify-center h-11 w-11 rounded-lg " +
-    "text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800 " +
+    "inline-flex items-center justify-center h-10 w-10 sm:h-9 sm:w-9 rounded-lg " +
+    "text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-[#162344] " +
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
 };
 
@@ -132,10 +134,10 @@ export const status = {
     label: "INFO",
   },
   idle: {
-    badge: "bg-gray-100 text-gray-700 dark:bg-slate-800 dark:text-slate-300",
+    badge: "bg-gray-100 text-gray-700 dark:bg-[#111C38] dark:text-slate-300",
     bar: "bg-gray-400",
-    border: "border-gray-300 dark:border-slate-700",
-    surface: "bg-gray-50 dark:bg-slate-900/60",
+    border: "border-gray-300 dark:border-[#1E305C]",
+    surface: "bg-gray-50 dark:bg-[#0B132B]/60",
     icon: "text-gray-500 dark:text-slate-400",
     label: "PENDING",
   },

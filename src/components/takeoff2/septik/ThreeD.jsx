@@ -541,7 +541,7 @@ export const SepticSystem3DView = ({ config, darkMode = false }) => {
                     <div className="text-white text-xl">Loading 3D Model...</div>
                 </div>
             )}
-            <div className="absolute top-4 right-4 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-lg">
+            <div className="absolute top-4 right-4 bg-white dark:bg-[#111C38] p-3 rounded-lg shadow-lg">
                 <p className="text-xs text-gray-600 dark:text-gray-300 mb-2 font-semibold">
                     Camera Controls
                 </p>

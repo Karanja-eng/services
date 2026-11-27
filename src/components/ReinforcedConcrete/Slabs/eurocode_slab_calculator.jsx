@@ -367,7 +367,7 @@ const EurocodeSlabCalculator = ({ theme = "light" }) => {
           className={`${cardBg} backdrop-blur-md rounded-2xl shadow-xl p-8 mb-6 border ${borderColor}`}
         >
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-blue-600 rounded-xl">
+            <div className="p-3 bg-amber-500 rounded-xl">
               <Euro className="w-8 h-8 text-white" />
             </div>
             <div>
@@ -407,7 +407,7 @@ const EurocodeSlabCalculator = ({ theme = "light" }) => {
                     onClick={() => setSlabType(type)}
                     className={`px-4 py-3 rounded-lg font-medium transition-all ${
                       slabType === type
-                        ? "bg-blue-600 text-white shadow-lg"
+                        ? "bg-amber-500 text-slate-950 font-semibold shadow-lg"
                         : `${inputBg} ${textPrimary} hover:bg-blue-100 ${
                             isDark ? "hover:bg-gray-600" : ""
                           }`
@@ -744,7 +744,7 @@ const EurocodeSlabCalculator = ({ theme = "light" }) => {
 
             {results ? (
               <div className="space-y-4">
-                <div className="bg-blue-300/20 border border-blue-500 rounded-lg p-4">
+                <div className="bg-blue-300/20 border border-amber-500 rounded-lg p-4">
                   <h3 className="font-bold text-blue-800 mb-2">
                     {results.slabType}
                   </h3>

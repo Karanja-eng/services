@@ -87,13 +87,13 @@ export default function Structural3DVisualization({
           <div className="absolute inset-0 bg-black/60" onClick={handleClose} />
 
           {/* content */}
-          <div className="relative m-6 w-[calc(100%-3rem)] h-[calc(100%-3rem)] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative m-6 w-[calc(100%-3rem)] h-[calc(100%-3rem)] bg-white dark:bg-[#0B132B] rounded-2xl shadow-2xl overflow-hidden">
             {/* header with Back button */}
             <div className="p-4 border-b flex items-center justify-between border-gray-200 dark:border-gray-700">
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleClose}
-                  className="px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                  className="px-3 py-1 rounded-lg bg-gray-100 dark:bg-[#111C38] hover:bg-gray-200 dark:hover:bg-[#1E305C] transition-colors"
                 >
                   ← Back
                 </button>
@@ -113,7 +113,7 @@ export default function Structural3DVisualization({
                   onClick={() => {
                     /* zoom to fit - can be exposed via ref */
                   }}
-                  className="px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="px-2 py-1 rounded-lg bg-gray-50 dark:bg-[#111C38] text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E305C] transition-colors"
                 >
                   Fit
                 </button>

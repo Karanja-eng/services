@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+data/fundi.db
+data/drawings/
+tests/tmp_files/
+*.egg-info/
+dist/
+build/
+.DS_Store
+node_modules/
+*.log

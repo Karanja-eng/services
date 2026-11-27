@@ -205,7 +205,7 @@ const DoorWindowTakeoff = () => {
             };
 
             const endpoint = itemType === 'door' ? "door" : "window";
-            const response = await axios.post(`http://localhost:8001/Door_window_router/api/calculate/${endpoint}`, payload);
+            const response = await axios.post(`${API_BASE}/Door_window_router/api/calculate/${endpoint}`, payload);
             const data = response.data;
 
             if (data && Array.isArray(data)) {
@@ -272,7 +272,7 @@ const DoorWindowTakeoff = () => {
                                         <button
                                             key={tab}
                                             onClick={() => setCalcSubTab(tab)}
-                                            className={`flex-1 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'bg-white border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:bg-gray-100'}`}
+                                            className={`flex-1 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'bg-white border-b-2 border-amber-500 text-amber-500' : 'text-gray-500 hover:bg-gray-100'}`}
                                         >
                                             {tab === 'automation' ? 'AI Detection' : 'Manual Settings'}
                                         </button>
@@ -283,15 +283,15 @@ const DoorWindowTakeoff = () => {
                                         <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 text-center">
                                             {processing ? (
                                                 <div className="flex flex-col items-center py-4">
-                                                    <Loader2 className="w-8 h-8 text-blue-600 animate-spin mb-2" />
+                                                    <Loader2 className="w-8 h-8 text-amber-500 animate-spin mb-2" />
                                                     <span className="text-xs text-gray-500 font-medium">Extracting Openings...</span>
                                                 </div>
                                             ) : (
                                                 <div className="flex flex-col items-center">
-                                                    <Upload className="w-8 h-8 text-blue-400 mb-2" />
+                                                    <Upload className="w-8 h-8 text-amber-400 mb-2" />
                                                     <p className="text-xs text-gray-500 mb-3">Upload plan to list all doors & windows</p>
                                                     <input type="file" id="dw-upload" className="hidden" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
-                                                    <label htmlFor="dw-upload" className="bg-blue-600 text-white px-4 py-1.5 rounded text-xs font-bold cursor-pointer hover:bg-blue-700">Upload Plan (Img/CAD)</label>
+                                                    <label htmlFor="dw-upload" className="bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded text-xs font-bold cursor-pointer hover:bg-amber-600">Upload Plan (Img/CAD)</label>
                                                     {buildingData && (
                                                         <button
                                                             onClick={() => setShowPlanModal(true)}
@@ -318,12 +318,12 @@ const DoorWindowTakeoff = () => {
                                                     </div>
                                                 ))}
                                                 {buildingData.floors[0].windows.map((w, i) => (
-                                                    <div key={`w-${i}`} onClick={() => selectExtractedItem(w, 'window')} className="flex items-center justify-between p-2 bg-blue-50 rounded border border-blue-100 cursor-pointer hover:bg-blue-100 transition-colors">
+                                                    <div key={`w-${i}`} onClick={() => selectExtractedItem(w, 'window')} className="flex items-center justify-between p-2 bg-amber-500/10 rounded border border-blue-100 cursor-pointer hover:bg-blue-100 transition-colors">
                                                         <div className="flex items-center gap-2">
-                                                            <Box className="w-3 h-3 text-blue-600" />
+                                                            <Box className="w-3 h-3 text-amber-500" />
                                                             <span className="text-[11px] font-medium">Window {i + 1} ({w.width.toFixed(1)}x{w.height.toFixed(1)}m)</span>
                                                         </div>
-                                                        <span className="text-[10px] bg-blue-200 text-blue-700 px-1.5 rounded italic">Pick</span>
+                                                        <span className="text-[10px] bg-blue-200 text-amber-500 px-1.5 rounded italic">Pick</span>
                                                     </div>
                                                 ))}
                                             </div>
@@ -362,7 +362,7 @@ const DoorWindowTakeoff = () => {
 
                                 {itemType === 'door' ? (
                                     <>
-                                        <div className={`${layout.formGrid} mt-3 border-t border-gray-200 pt-3 dark:border-slate-800`}>
+                                        <div className={`${layout.formGrid} mt-3 border-t border-gray-200 pt-3 dark:border-[#1E305C]`}>
                                             <NumberField label="Number of doors" unit="no." step="1" min={0} inputMode="numeric" value={formData.num_doors} onChange={setField('num_doors')} />
                                             <NumberField label="Leaf thickness" unit="mm" step="1" min={0} value={formData.leaf_thick} onChange={setField('leaf_thick')} />
                                             <div className="sm:col-span-2">
@@ -375,7 +375,7 @@ const DoorWindowTakeoff = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <div className={`${layout.formGrid} mt-3 border-t border-gray-200 pt-3 dark:border-slate-800`}>
+                                        <div className={`${layout.formGrid} mt-3 border-t border-gray-200 pt-3 dark:border-[#1E305C]`}>
                                             <NumberField label="Number of windows" unit="no." step="1" min={0} inputMode="numeric" value={formData.num_windows} onChange={setField('num_windows')} />
                                             <NumberField label="Number of panes" unit="no." step="1" min={0} inputMode="numeric" value={formData.num_panes} onChange={setField('num_panes')} />
                                             <NumberField label="Glazing thickness" unit="mm" step="1" min={0} value={formData.glazing_thick} onChange={setField('glazing_thick')} />
@@ -387,7 +387,7 @@ const DoorWindowTakeoff = () => {
                                     </>
                                 )}
 
-                                <div className="mt-3 grid grid-cols-1 gap-3 border-t border-gray-200 pt-3 dark:border-slate-800 sm:grid-cols-2">
+                                <div className="mt-3 grid grid-cols-1 gap-3 border-t border-gray-200 pt-3 dark:border-[#1E305C] sm:grid-cols-2">
                                     <NumberField label="Lintel bearing" unit="m" step="0.01" min={0} value={formData.lintel_bearing} onChange={setField('lintel_bearing')} />
                                     <NumberField label="Lintel height" unit="m" step="0.01" min={0} value={formData.lintel_H} onChange={setField('lintel_H')} />
                                 </div>
@@ -446,7 +446,7 @@ const DoorWindowTakeoff = () => {
                                 icon={<FileText size={18} aria-hidden="true" />}
                                 className="h-full"
                             >
-                                <p className={`mb-3 rounded-lg bg-gray-50 p-3 text-xs leading-relaxed dark:bg-slate-800/60 ${text.subtitle}`}>
+                                <p className={`mb-3 rounded-lg bg-gray-50 p-3 text-xs leading-relaxed dark:bg-[#111C38]/60 ${text.subtitle}`}>
                                     Fill in the measurements and calculate. Switch to <strong>Takeoff sheet</strong> to edit
                                     descriptions and values, and to the <strong>Dimension paper</strong> for measurement breakdowns.
                                 </p>
@@ -454,7 +454,7 @@ const DoorWindowTakeoff = () => {
                                 {takeoffData.length > 0 ? (
                                     <TableScrollRegion label="Door and window takeoff summary" minWidth="32rem" hint={false}>
                                         <table className="w-full text-sm">
-                                            <thead className="bg-gray-100 dark:bg-slate-800">
+                                            <thead className="bg-gray-100 dark:bg-[#111C38]">
                                                 <tr>
                                                     <th className="px-2 py-2 text-left font-semibold sm:px-3">Description</th>
                                                     <th className="px-2 py-2 text-center font-semibold">Unit</th>
@@ -463,7 +463,7 @@ const DoorWindowTakeoff = () => {
                                             </thead>
                                             <tbody>
                                                 {takeoffData.map((item, idx) => (
-                                                    <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+                                                    <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50 dark:border-[#1E305C] dark:hover:bg-slate-800/50">
                                                         <td className="px-2 py-2 text-xs sm:px-3 sm:text-sm">{item.description}</td>
                                                         <td className="px-2 py-2 text-center text-xs">{item.unit}</td>
                                                         <td className="px-2 py-2 text-right font-mono text-xs sm:px-3 sm:text-sm">
@@ -529,7 +529,7 @@ const DoorWindowTakeoff = () => {
                                 </div>
                                 <button
                                     onClick={() => { setActiveTab('calculator'); setCalcSubTab('automation'); }}
-                                    className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold"
+                                    className="px-6 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg text-sm font-bold"
                                 >
                                     Start Detection
                                 </button>
@@ -546,7 +546,7 @@ const DoorWindowTakeoff = () => {
                         <div className="bg-white w-full max-w-6xl h-full max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-200">
                             <div className="p-4 border-b flex items-center justify-between bg-white">
                                 <div className="flex items-center gap-3">
-                                    <div className="bg-blue-600 p-2 rounded-lg">
+                                    <div className="bg-amber-500 p-2 rounded-lg">
                                         <Layers className="text-white w-5 h-5" />
                                     </div>
                                     <div>
@@ -562,7 +562,7 @@ const DoorWindowTakeoff = () => {
                                 <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                                     {planImageUrl === "cad_placeholder" ? (
                                         <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                                            <Box size={64} className="text-blue-400" />
+                                            <Box size={64} className="text-amber-400" />
                                             <h3 className="text-xl font-bold">CAD File Render</h3>
                                             <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                                         </div>

@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   {
     id: "structural",
     label: "Structural design",
-    path: "/structural/manual/beam",
+    path: "/structural/workspace",
     icon: Building2,
   },
   {
@@ -37,6 +37,12 @@ const NAV_ITEMS = [
     label: "CAD / BIM / IFC",
     path: "/interop/cad-bim",
     icon: Box,
+  },
+  {
+    id: "templates",
+    label: "Templates",
+    path: "/templates",
+    icon: LayoutGrid,
   },
 ];
 
@@ -66,6 +72,9 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
     }
     if (item.path === "/interop/cad-bim") {
       return location.pathname.startsWith("/interop/");
+    }
+    if (item.path === "/templates") {
+      return location.pathname.startsWith("/templates");
     }
     return location.pathname === item.path;
   };
@@ -126,10 +135,10 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
         aria-label="Navigation and history"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-white/60 dark:bg-gray-900/60 backdrop-blur-md border-r border-gray-200 dark:border-gray-700 transform transition-transform duration-300 ${isOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-white/95 dark:bg-[#0B132B]/95 backdrop-blur-md border-r border-gray-200 dark:border-[#1E305C] transform transition-transform duration-300 ${isOpen ? "translate-x-0" : "-translate-x-full"
           } shadow-2xl flex flex-col`}
       >
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-[#1E305C]">
           <h2 className="text-lg font-semibold text-gray-800 dark:text-white flex items-center gap-2">
             <LayoutGrid size={20} className="text-blue-600 dark:text-blue-400" />
             Workspace
@@ -185,7 +194,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
           </nav>
 
           {/* Current tool — keeps the active workflow identifiable on phones. */}
-          <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800/60">
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-[#1E305C] dark:bg-[#111C38]/60">
             <h3 className="mb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
               Current tool
             </h3>
@@ -195,7 +204,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
             <button
               type="button"
               onClick={() => handleNavigation("/")}
-              className="mt-2 inline-flex min-h-[36px] items-center gap-1 rounded-lg text-xs font-semibold text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-300"
+              className="mt-2 inline-flex min-h-[36px] items-center gap-1 rounded-lg text-xs font-semibold text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-300"
             >
               Open tool directory
               <ChevronRight size={12} aria-hidden="true" />
@@ -224,7 +233,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
             </div>
 
             {recentTools.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-gray-300 p-3 text-[11px] leading-relaxed text-gray-500 dark:border-gray-700 dark:text-gray-400">
+              <p className="rounded-xl border border-dashed border-gray-300 p-3 text-[11px] leading-relaxed text-gray-500 dark:border-[#1E305C] dark:text-gray-400">
                 No tools opened yet. Tools you open are listed here; only the tool
                 name and route are stored on this device.
               </p>
@@ -239,7 +248,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
                       key={`${item.path}-${item.visitedAt}`}
                       type="button"
                       onClick={() => handleNavigation(item.path)}
-                      className="group w-full rounded-xl border border-transparent bg-gray-50 p-3 text-left transition-colors hover:border-blue-200 hover:bg-blue-50/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-gray-800 dark:hover:border-blue-900 dark:hover:bg-gray-700/70"
+                      className="group w-full rounded-xl border border-transparent bg-gray-50 p-3 text-left transition-colors hover:border-blue-500/20 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-[#111C38] dark:hover:border-blue-900 dark:hover:bg-gray-700/70"
                     >
                       <div className="mb-1 flex items-start justify-between gap-2">
                         <span className="truncate text-[10px] font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calculator, Building2, AlertCircle, CheckCircle2, FileText } from 'lucide-react';
 
-const API_BASE_URL = "http://localhost:8001/BS_walls";
+const API_BASE_URL = "${API_BASE}/BS_walls";
 
 const WallDesignCalculator = () => {
   const [wallType, setWallType] = useState('shear');
@@ -85,7 +85,7 @@ const WallDesignCalculator = () => {
         {/* Header */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-6">
           <div className="flex items-center gap-3 mb-2">
-            <Building2 className="w-8 h-8 text-blue-600" />
+            <Building2 className="w-8 h-8 text-amber-500" />
             <h1 className="text-3xl font-bold text-gray-800">
               RC Wall Design Calculator
             </h1>
@@ -468,9 +468,9 @@ const WallDesignCalculator = () => {
                 </div>
 
                 {/* Code References */}
-                <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-6 border-l-4 border-blue-500">
+                <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-6 border-l-4 border-amber-500">
                   <div className="flex items-start gap-3">
-                    <FileText className="w-5 h-5 text-blue-600 mt-1" />
+                    <FileText className="w-5 h-5 text-amber-500 mt-1" />
                     <div>
                       <h3 className="font-semibold text-gray-800 mb-2">
                         Design Standards Applied

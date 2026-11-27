@@ -255,7 +255,7 @@ export default function Pool3DVisualization({ poolData = {} }) {
                         onClick={() => setViewMode('perspective')}
                         className={`px - 4 py - 2 rounded text - sm font - medium transition - colors flex items - center gap - 2 ${
     viewMode === 'perspective'
-        ? 'bg-blue-600 text-white'
+        ? 'bg-amber-500 text-slate-950 font-semibold'
         : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
 } `}
                     >
@@ -266,7 +266,7 @@ export default function Pool3DVisualization({ poolData = {} }) {
                         onClick={() => setViewMode('top')}
                         className={`px - 4 py - 2 rounded text - sm font - medium transition - colors flex items - center gap - 2 ${
     viewMode === 'top'
-        ? 'bg-blue-600 text-white'
+        ? 'bg-amber-500 text-slate-950 font-semibold'
         : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
 } `}
                     >

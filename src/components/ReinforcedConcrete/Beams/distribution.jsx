@@ -27,8 +27,9 @@ import {
   Move,
   Maximize
 } from "lucide-react";
+import { API_BASE } from "../../../config/runtime";
 
-const API_BASE_URL = "http://localhost:8001/moment_distribution";
+const API_BASE_URL = `${API_BASE}/moment_distribution`;
 
 const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
   const [joints, setJoints] = useState([
@@ -418,7 +419,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
       >
         <h3 className="text-lg font-semibold mb-2 flex items-center justify-between">
           <div className="flex items-center">
-            <Move className="h-5 w-5 mr-2 text-blue-600" />
+            <Move className="h-5 w-5 mr-2 text-amber-500" />
             Interactive Frame Editor {readOnly && "(View Only)"}
           </div>
           <span className="text-xs text-slate-500 font-normal bg-slate-100 px-2 py-1 rounded">
@@ -676,7 +677,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
     // The instruction says "EndLine: 1850".
     return (
       // ... (Same implementation as before)
-      <div className="bg-white p-6 rounded-lg shadow-lg overflow-x-auto">
+      <div className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg overflow-x-auto">
         <h3 className="text-lg font-semibold mb-4">Moment Distribution Table</h3>
         {/* ... (reusing previous table logic) ... */}
         <div className="text-sm text-gray-500 italic mb-2">Detailed iteration results available below.</div>
@@ -709,14 +710,14 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
     if (!results || !results.iteration_history) return null;
 
     return (
-      <div className="bg-white p-6 rounded-lg shadow-lg">
+      <div className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg">
         <h3 className="text-lg font-semibold mb-4 flex items-center">
           <Zap className="h-5 w-5 mr-2 text-yellow-600" />
           Hardy Cross Iteration History
         </h3>
 
-        <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <div className="text-sm text-blue-800">
+        <div className="mb-4 p-4 bg-amber-500/10 rounded-lg border border-amber-500/20">
+          <div className="text-sm text-amber-400">
             <div className="font-semibold mb-2">
               Moment Distribution Process:
             </div>
@@ -810,7 +811,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
                       ([jointId, change]) => (
                         <div
                           key={jointId}
-                          className="text-sm text-gray-600 mb-1"
+                          className="text-sm text-gray-600 dark:text-slate-400 mb-1"
                         >
                           Joint {jointId}: Distributed{" "}
                           {Math.abs(change.unbalanced_moment).toFixed(2)} kN⋅m
@@ -845,7 +846,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
     if (!results || !results.distribution_factors) return null;
 
     return (
-      <div className="bg-white p-6 rounded-lg shadow-lg">
+      <div className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg">
         <h3 className="text-lg font-semibold mb-4">
           Distribution Factors & Stiffness
         </h3>
@@ -1020,7 +1021,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
           }
 
           return (
-            <div key={memberId} className="bg-white p-6 rounded-lg shadow-lg">
+            <div key={memberId} className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg">
               <h3 className="text-lg font-semibold mb-4">
                 Member {memberId} - Force Diagrams
               </h3>
@@ -1135,18 +1136,18 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#070D1E] text-slate-900 dark:text-[#F8FAFC]">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b">
+      <div className="bg-white dark:bg-[#0B132B] shadow-sm border-b border-gray-200 dark:border-[#1E305C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <GitBranch className="h-8 w-8 text-blue-600" />
+              <GitBranch className="h-8 w-8 text-amber-500" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
                   Moment Distribution Method (Hardy Cross)
                 </h1>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-600 dark:text-slate-400">
                   Professional Frame Analysis with BS 8110 Design Integration
                 </p>
               </div>
@@ -1167,11 +1168,11 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Navigation Tabs */}
         <div className="mb-6">
-          <div className="flex space-x-1 bg-gray-200 rounded-lg p-1">
+          <div className="flex space-x-1 bg-gray-200 dark:bg-[#0B132B] border dark:border-[#1E305C] rounded-lg p-1">
             <button
               onClick={() => setActiveTab("input")}
               className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "input"
-                ? "bg-white text-blue-600 shadow-sm"
+                ? "bg-white text-amber-500 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
                 }`}
             >
@@ -1181,7 +1182,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             <button
               onClick={() => setActiveTab("results")}
               className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "results"
-                ? "bg-white text-blue-600 shadow-sm"
+                ? "bg-white text-amber-500 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
                 }`}
               disabled={!results}
@@ -1192,7 +1193,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             <button
               onClick={() => setActiveTab("design-config")}
               className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "design-config"
-                ? "bg-white text-blue-600 shadow-sm"
+                ? "bg-white text-amber-500 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
                 }`}
             >
@@ -1224,12 +1225,12 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
         {activeTab === "input" && (
           <div className="space-y-6">
             {/* Joints Configuration */}
-            <div className="bg-white p-6 rounded-lg shadow-lg">
+            <div className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-semibold">Joints Configuration</h2>
                 <button
                   onClick={addJoint}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center"
+                  className="px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 transition-colors flex items-center"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Add Joint
@@ -1339,7 +1340,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             </div>
 
             {/* Members Configuration - Interactive Mode */}
-            <div className="bg-white p-6 rounded-lg shadow-lg">
+            <div className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-semibold">Members Configuration</h2>
                 <button
@@ -1638,7 +1639,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             </div>
 
             {/* Analysis Settings */}
-            <div className="bg-white p-6 rounded-lg shadow-lg">
+            <div className="bg-white dark:bg-[#111C38] border border-transparent dark:border-[#1E305C] p-6 rounded-lg shadow-lg">
               <h2 className="text-xl font-semibold mb-4">Analysis Settings</h2>
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -1693,7 +1694,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
               <button
                 onClick={analyzeMomentDistribution}
                 disabled={loading}
-                className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center text-lg font-semibold"
+                className="px-8 py-3 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center text-lg font-semibold"
               >
                 {loading ? (
                   <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>

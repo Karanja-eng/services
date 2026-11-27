@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect, useMemo, lazy, Suspense } from "react";
 import "./floatingPalette.css";
 import {
   BrowserRouter as Router,
@@ -17,13 +17,17 @@ import {
   X,
   Maximize2,
   Minimize2,
-  Hammer,
+  Building2,
   MessageSquare,
   ChevronLeft,
+  Loader2,
 } from "lucide-react";
 import Sidebar from "./components/Sidebar";
 import RightSidebar from "./components/RightSidebar";
+import MobileBottomNav from "./components/MobileBottomNav";
+import { useSwipeSidebar } from "../hooks/useSwipeSidebar";
 import ChatPage from "./components/ChatPage"; // Home Page
+import EngineeringMessageRenderer from "./chat/EngineeringMessageRenderer";
 import SurveyingApp from "./Surveying/surveying_app";
 import EarthworksQSModule from "./Surveying/Earthworks/erathworks";
 import GNSSModuleDemo from "./Surveying/Geoid_model/geoid_model";
@@ -33,12 +37,7 @@ import SurveyingDashboard from "./Surveying/Setting_&_construction/surveying_das
 import TerrainModeler from "./Surveying/Contouring/Contouring_terrain";
 import MonitoringDashboard from "./Surveying/Deformation_&_Monitoring/monitoring_deformation";
 import SoilMechanicsModule from "./Soil_mechanics/soil_mechanics";
-import CadDrawer from "./Drawings/cad_drawing";
-import StructuralVisualizationComponent from "./Drawings/visualise_component";
-// Isolated CAD/BIM/IFC interoperability workbench (MLightCAD + web-ifc).
-// The existing Konva drawing page (/drawing) and R3F visualiser (/visualise)
-// are untouched; this route is additive and can be removed independently.
-import InteropWorkbench from "./interop/InteropWorkbench";
+
 import RoadApp from "./Drawing_Components/Roads/RoadApp";
 import ColumnsBeamsApp from "./Drawing_Components/Columns_Beams/ColumnsBeamsApp";
 import { RoofStructureApp } from "./Drawing_Components/roof-structure/index";
@@ -57,6 +56,7 @@ import MainSlabApp from "./ReinforcedConcrete/Slabs/main_slab_app";
 import MainRetainingApp from "./ReinforcedConcrete/Rwall/main_app_component";
 
 import FramedStructureComponent from "./ReinforcedConcrete/FramedandTall/eurocode_structural_app";
+import { StructuralWorkspace } from "./structural-workspace";
 
 import SteelDesignApp from "./SteelDesign/steel_design_app";
 import BoltedConnectionsModule from "./SteelDesign/bolted_connections_frontend";
@@ -107,6 +107,26 @@ import { API_BASE } from "../config/runtime";
 import { TakeoffBridgeProvider } from "../state/TakeoffBridgeContext";
 import { rememberToolVisit } from "../state/recentTools";
 
+// Lazy-loaded heavy CAD, BIM & 3D visualization engines (loaded on-demand to protect V8 heap memory)
+const CadDrawer = lazy(() => import("./Drawings/cad_drawing"));
+const StructuralVisualizationComponent = lazy(() => import("./Drawings/visualise_component"));
+const InteropWorkbench = lazy(() => import("./interop/InteropWorkbench"));
+const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
+
+const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
+  <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#070D1E] text-slate-400">
+    <div className="flex flex-col items-center gap-3">
+      <Loader2 className="animate-spin text-amber-500" size={32} />
+      <span className="text-sm font-semibold tracking-wide text-gray-800 dark:text-slate-200">
+        Loading {title}...
+      </span>
+      <span className="text-xs text-slate-500">
+        Initializing workspace
+      </span>
+    </div>
+  </div>
+);
+
 /**
  * Assistant endpoint.
  *
@@ -132,7 +152,7 @@ const ASSISTANT_URL = `${API_BASE}/qwen_model/generate_stream`;
 
 const DocumentShell = ({ title, subtitle, actions, children }) => (
   <div className="flex h-full min-h-0 flex-col">
-    <div className="flex flex-col gap-2 border-b border-gray-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+    <div className="flex flex-col gap-2 border-b border-gray-200 bg-white px-3 py-2.5 dark:border-[#1E305C] dark:bg-[#0B132B] sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
       <div className="min-w-0">
         <h1 className="truncate text-base font-bold text-gray-900 dark:text-white sm:text-xl">
           {title}
@@ -145,7 +165,7 @@ const DocumentShell = ({ title, subtitle, actions, children }) => (
       </div>
       <div className="flex flex-wrap gap-2">{actions}</div>
     </div>
-    <div className="min-h-0 flex-1 overflow-auto bg-gray-50 p-2 dark:bg-slate-950 sm:p-4">
+    <div className="min-h-0 flex-1 overflow-auto bg-gray-50 p-2 dark:bg-[#070D1E] sm:p-4">
       {children}
     </div>
   </div>
@@ -325,7 +345,7 @@ const ChatInputWithLogic = ({
       <div className="relative w-full transition-all duration-300">
         <div className="relative group">
           <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl opacity-75 group-hover:opacity-100 transition duration-200 blur shadow-lg filter"></div>
-          <div className="relative flex items-end bg-white dark:bg-gray-900 rounded-2xl shadow-xl overflow-hidden p-1">
+          <div className="relative flex items-end bg-white dark:bg-[#0B132B] rounded-2xl shadow-xl overflow-hidden p-1">
             <div className="flex-1 min-h-[36px]">
               <textarea
                 ref={textareaRef}
@@ -344,7 +364,7 @@ const ChatInputWithLogic = ({
               <button
                 type="button"
                 onClick={handleExpandToggle}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 title="Expand to fullscreen"
                 aria-label="Expand query editor"
               >
@@ -361,7 +381,7 @@ const ChatInputWithLogic = ({
               <button
                 type="button"
                 onClick={handleSend}
-                className="inline-flex h-11 w-11 items-center justify-center bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="inline-flex h-11 w-11 items-center justify-center bg-amber-500 text-slate-950 font-semibold rounded-xl hover:bg-amber-600 transition shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 aria-label="Send message"
               >
                 <Send size={18} />
@@ -371,7 +391,7 @@ const ChatInputWithLogic = ({
           </div>
         </div>
         {attachments.length > 0 && (
-          <div className="absolute top-full mt-2 left-0 bg-white dark:bg-gray-800 p-2 rounded-lg shadow-lg flex gap-2 text-xs z-50">
+          <div className="absolute top-full mt-2 left-0 bg-white dark:bg-[#111C38] p-2 rounded-lg shadow-lg flex gap-2 text-xs z-50">
             {attachments.length} file(s) attached
           </div>
         )}
@@ -380,8 +400,8 @@ const ChatInputWithLogic = ({
       {/* Expanded Fullscreen Input Modal */}
       {isExpanded && (
         <div className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-white dark:bg-gray-900 w-full max-w-4xl h-[90dvh] sm:h-[80vh] rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950">
+          <div className="bg-white dark:bg-[#0B132B] w-full max-w-4xl h-[90dvh] sm:h-[80vh] rounded-2xl shadow-2xl border border-gray-200 dark:border-[#1E305C] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+            <div className="flex justify-between items-center p-4 border-b border-gray-200 dark:border-[#1E305C] bg-gray-50 dark:bg-gray-950">
               <h3 className="font-semibold text-gray-700 dark:text-gray-200">Detailed Query Editor</h3>
               <button
                 type="button"
@@ -402,7 +422,7 @@ const ChatInputWithLogic = ({
                 autoFocus
               />
             </div>
-            <div className="p-4 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 flex flex-wrap justify-between items-center gap-2">
+            <div className="p-4 border-t border-gray-200 dark:border-[#1E305C] bg-gray-50 dark:bg-gray-950 flex flex-wrap justify-between items-center gap-2">
               <div className="text-xs text-gray-500">
                 {attachments.length} attachment(s)
               </div>
@@ -661,6 +681,12 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
   // Stop the thinking timer if the shell unmounts mid-stream.
   useEffect(() => () => clearInterval(timerRef.current), []);
 
+  useSwipeSidebar({
+    isOpen: leftSidebarOpen,
+    onOpen: () => setLeftSidebarOpen(true),
+    onClose: () => setLeftSidebarOpen(false),
+  });
+
   const aiStatusMeta = {
     live: {
       badge: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
@@ -678,7 +704,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
       label: "Connecting",
     },
     standby: {
-      badge: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300",
+      badge: "bg-gray-100 text-gray-600 dark:bg-[#111C38] dark:text-gray-300",
       dot: "bg-gray-400",
       label: "AI Standby",
     },
@@ -710,7 +736,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
         className={`relative z-40 shrink-0 ${
           isHomePage
             ? "bg-transparent"
-            : "border-b border-gray-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95"
+            : "border-b border-gray-200 bg-white/95 backdrop-blur dark:border-[#1E305C] dark:bg-[#0B132B]/95"
         }`}
       >
         <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-4">
@@ -747,8 +773,8 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             </button>
 
             <span className="hidden items-center gap-1 pl-1 sm:flex">
-              <Hammer size={16} className="text-blue-600" aria-hidden="true" />
-              <span className="text-sm font-bold text-blue-600">Fundi</span>
+              <Building2 size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              <span className="text-sm font-bold text-blue-600 dark:text-blue-400">Fundi</span>
             </span>
           </div>
 
@@ -800,16 +826,16 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
       {/* ------------------------------------------------------- chat overlay */}
       {chatOpen && (
         <div
-          className="fixed inset-0 z-[70] flex h-[100dvh] flex-col bg-gray-50 dark:bg-black animate-in slide-in-from-bottom-5 duration-300"
+          className="fixed inset-0 z-[70] flex h-[100dvh] flex-col bg-gray-50 dark:bg-[#070D1E] animate-in slide-in-from-bottom-5 duration-300"
           role="dialog"
           aria-modal="true"
           aria-label="Fundi engineering assistant conversation"
         >
           {/* Overlay header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2 dark:border-slate-800 sm:px-4">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2 dark:border-[#1E305C] dark:bg-[#0B132B] sm:px-4">
             <div className="flex min-w-0 items-center gap-2">
-              <div className="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
-                <Hammer size={18} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              <div className="rounded-lg bg-blue-100 p-2 dark:bg-blue-500/20 border border-blue-500/30">
+                <MessageSquare size={18} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
@@ -868,13 +894,13 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
                   <div
                     className={`relative max-w-[92%] rounded-2xl p-3 shadow-sm sm:max-w-[80%] sm:p-4 ${
                       msg.user
-                        ? "rounded-br-none bg-blue-600 text-white"
-                        : "rounded-bl-none border border-gray-100 bg-white text-gray-800 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200"
+                        ? "rounded-br-none bg-blue-600 text-white font-medium"
+                        : "rounded-bl-none border border-gray-100 bg-white text-gray-800 dark:border-[#1E305C] dark:bg-[#0B132B] dark:text-gray-200"
                     }`}
                   >
-                    {/* Message Text */}
-                    <div className="whitespace-pre-wrap break-words leading-relaxed">
-                      {msg.text}
+                    {/* Message Content: rendered with engineering code/CAD/BOQ support */}
+                    <div className="leading-relaxed">
+                      <EngineeringMessageRenderer content={msg.text} isUser={msg.user} />
                     </div>
 
                     {/* Attachments included with the message */}
@@ -908,8 +934,8 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
 
               {loading && (
                 <div className="flex w-full justify-start">
-                  <div className="flex items-center gap-3 rounded-2xl rounded-bl-none border border-gray-100 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-                    <Hammer className="animate-hit origin-top text-blue-600 dark:text-blue-400" size={24} />
+                  <div className="flex items-center gap-3 rounded-2xl rounded-bl-none border border-gray-100 bg-white p-4 shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]">
+                    <Loader2 className="animate-spin text-blue-600 dark:text-blue-400" size={24} />
                     <div className="flex flex-col">
                       <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
                         Fundi is thinking...
@@ -931,7 +957,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           </div>
 
           {/* Input Area - pinned below the scroll region, safe-area aware */}
-          <div className="shrink-0 border-t border-gray-200 bg-white/90 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/90 sm:px-4 sm:py-3">
+          <div className="shrink-0 border-t border-gray-200 bg-white/90 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg dark:border-[#1E305C] dark:bg-gray-950/90 sm:px-4 sm:py-3">
             <div className="mx-auto max-w-4xl">{renderSearchInput()}</div>
           </div>
         </div>
@@ -961,9 +987,21 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <Route path="/surveying/contouring" element={<TerrainModeler isDark={isDark} />} />
           <Route path="/surveying/monitoring" element={<MonitoringDashboard isDark={isDark} />} />
           <Route path="/surveying/soil-mechanics" element={<SoilMechanicsModule isDark={isDark} />} />
-          <Route path="/visualise" element={<StructuralVisualizationComponent isDark={isDark} />} />
-          <Route path="/drawing" element={<CadDrawer isDark={isDark} />} />
-          <Route path="/interop/cad-bim" element={<InteropWorkbench isDark={isDark} />} />
+          <Route path="/visualise" element={
+            <Suspense fallback={<WorkspaceSuspenseFallback title="3D BIM Visualization (Open)" />}>
+              <InteropWorkbench isDark={isDark} initialView="bim" />
+            </Suspense>
+          } />
+          <Route path="/drawing" element={
+            <Suspense fallback={<WorkspaceSuspenseFallback title="2D CAD Drawer (MLightCAD)" />}>
+              <InteropWorkbench isDark={isDark} initialView="cad" />
+            </Suspense>
+          } />
+          <Route path="/interop/cad-bim" element={
+            <Suspense fallback={<WorkspaceSuspenseFallback title="CAD/BIM Interop Workbench" />}>
+              <InteropWorkbench isDark={isDark} />
+            </Suspense>
+          } />
           <Route path="/drawing/roads" element={<RoadApp isDark={isDark} />} />
           <Route path="/drawing/columns_beams" element={<ColumnsBeamsApp isDark={isDark} />} />
           <Route path="/drawing/roof_structure" element={<RoofStructureApp isDark={isDark} />} />
@@ -1021,13 +1059,39 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           {/* Masonry */}
           <Route path="/structural/manual/Masonry_design" element={<MasonryUI isDark={isDark} />} />
 
+          {/* ---- Fundi Studio — Unified Structural Workspace ---- */}
+          {/* New route, additive — all existing routes remain intact. */}
+          <Route
+            path="/structural/workspace"
+            element={
+              <StructuralWorkspace
+                projectName="Standard Commercial Center"
+                buildingName="Building A (6 Storeys)"
+              />
+            }
+          />
+          {/* ---- Fundi Studio — Template Library Workspace ---- */}
+          <Route
+            path="/templates"
+            element={
+              <Suspense fallback={<WorkspaceSuspenseFallback title="Template Library" />}>
+                <TemplateLibrary isDark={isDark} />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </TakeoffBridgeProvider>
       </main>
 
-      {/* ---------------------------------------------------------- footer */}
-      <footer className="relative z-30 shrink-0 border-t border-gray-200 bg-white/90 px-3 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] text-[10px] text-gray-500 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-400 sm:px-4">
+      {/* ---------------------------------------------------------- mobile bottom nav */}
+      <MobileBottomNav
+        onOpenSettings={() => setRightSidebarOpen(true)}
+        onOpenSidebar={() => setLeftSidebarOpen(true)}
+      />
+
+      {/* ---------------------------------------------------------- footer (desktop) */}
+      <footer className="relative z-30 hidden md:block shrink-0 border-t border-gray-200 bg-white/90 px-3 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] text-[10px] text-gray-500 dark:border-[#1E305C] dark:bg-[#0B132B]/95 dark:text-slate-400 sm:px-4">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate">Fundi Engineering Suite v2.0</span>
           <span className="hidden sm:inline">&copy; 2025 All Rights Reserved</span>

@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 import React, { useState } from "react";
 import { Calculator, Building2, Ruler, Layers, CircleDot } from "lucide-react";
 import axios from "axios";
@@ -84,7 +85,7 @@ const UnderGroundTankComponent = () => {
         int_W: tankInput.tank_type === "rectangular" ? parseFloat(tankInput.int_W) : null,
       };
 
-      const response = await axios.post("http://localhost:8001/underground_tank_router/api/calculate", payload);
+      const response = await axios.post(`${API_BASE}/underground_tank_router/api/calculate`, payload);
       const data = response.data;
 
       if (data && data.items) {
@@ -301,7 +302,7 @@ const UnderGroundTankComponent = () => {
       )}
 
       {activeTab === 'takeoff' && (
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]">
           <EnglishMethodTakeoffSheet
             key={editorKey}
             initialItems={takeoffData}
@@ -339,7 +340,7 @@ const ProjectText = ({ label, value, onChange }) => (
       type="text"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 sm:min-h-[40px]"
+      className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:border-[#1E305C] dark:bg-[#111C38] dark:text-slate-100 sm:min-h-[40px]"
     />
   </label>
 );

@@ -12,7 +12,7 @@ export default function NumericField({ label, value, onChange, min, max, step, u
                     max={max}
                     step={step}
                     disabled={disabled}
-                    className="flex-1 bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500 disabled:opacity-50 disabled:cursor-not-allowed"
                 />
                 {unit && <span className="text-xs text-gray-500">{unit}</span>}
             </div>

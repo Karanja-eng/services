@@ -17,8 +17,8 @@ export default function PlumbingApp({ isDark }) {
     <div className={`relative w-full h-screen overflow-hidden ${isDark ? 'dark bg-gray-950' : 'bg-gray-100'}`}>
 
       {/* ── Top toolbar ──────────────────────────────────── */}
-      <div className="absolute top-0 left-0 right-0 h-14 bg-white/80 dark:bg-gray-900/80
-        backdrop-blur-md border-b border-gray-200/60 dark:border-gray-800/60
+      <div className="absolute top-0 left-0 right-0 h-14 bg-white/80 dark:bg-[#0B132B]/80
+        backdrop-blur-md border-b border-gray-200/60 dark:border-[#1E305C]/60
         z-40 flex items-center px-4 justify-between shadow-sm">
 
         <div className="flex items-center gap-3">
@@ -30,13 +30,13 @@ export default function PlumbingApp({ isDark }) {
         </div>
 
         {/* View toggle */}
-        <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl shadow-inner">
+        <div className="flex bg-gray-100 dark:bg-[#111C38] p-1 rounded-xl shadow-inner">
           {['2D', '3D'].map(mode => (
             <button key={mode}
               onClick={() => setViewMode(mode)}
               className={`px-5 py-1.5 text-xs font-bold rounded-lg transition-all ${
                 viewMode === mode
-                  ? 'bg-white dark:bg-gray-700 shadow text-cyan-600 dark:text-cyan-400'
+                  ? 'bg-white dark:bg-[#0D1730] shadow text-cyan-600 dark:text-cyan-400'
                   : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
               }`}
             >{mode === '2D' ? '2D Plan' : '3D View'}</button>
@@ -49,7 +49,7 @@ export default function PlumbingApp({ isDark }) {
             className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
               showLibrary
                 ? 'bg-cyan-650 text-white shadow'
-                : 'text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-855'
+                : 'text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-[#1E305C] hover:bg-gray-50 dark:hover:bg-gray-855'
             }`}
           >
             PLUMBING LIBRARY
@@ -59,12 +59,12 @@ export default function PlumbingApp({ isDark }) {
             className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
               showProperties
                 ? 'bg-cyan-650 text-white shadow'
-                : 'text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-855'
+                : 'text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-[#1E305C] hover:bg-gray-50 dark:hover:bg-gray-855'
             }`}
           >
             PROPERTIES
           </button>
-          <div className="w-px h-6 bg-gray-200 dark:bg-gray-800 mx-1" />
+          <div className="w-px h-6 bg-gray-200 dark:bg-[#111C38] mx-1" />
           <button className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold rounded-lg shadow">
             Generate Schedule
           </button>
@@ -103,8 +103,8 @@ export default function PlumbingApp({ isDark }) {
 
       {/* ── Status bar ───────────────────────────────────── */}
       <div className="absolute bottom-0 left-0 right-0 h-7 z-40
-        bg-white/70 dark:bg-gray-900/70 backdrop-blur-sm
-        border-t border-gray-200/60 dark:border-gray-800/60
+        bg-white/70 dark:bg-[#0B132B]/70 backdrop-blur-sm
+        border-t border-gray-200/60 dark:border-[#1E305C]/60
         flex items-center px-4 justify-between text-[10px] text-gray-500">
         <div className="flex gap-4">
           <span>View: {viewMode}</span>

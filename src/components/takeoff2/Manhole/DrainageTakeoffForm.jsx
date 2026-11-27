@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import axios from "axios";
 import { Layers } from "lucide-react";
@@ -126,7 +127,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:8001/manholes_router/calculate",
+        "${API_BASE}/manholes_router/calculate",
         projectData
       );
       onCalculationComplete(response.data);
@@ -145,7 +146,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
     <div className="w-full">
       {/* Tab strip — scrolls on phones instead of wrapping/overflowing. */}
       <div className="-mx-1 mb-4 overflow-x-auto">
-        <div className="flex w-max min-w-full gap-1 rounded-xl border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800">
+        <div className="flex w-max min-w-full gap-1 rounded-xl border border-gray-200 bg-white p-1 dark:border-[#1E305C] dark:bg-[#111C38]">
           {["project", "manholes", "pipes", "ancillary"].map((tab) => (
             <button
               key={tab}
@@ -154,7 +155,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
               aria-current={activeTab === tab ? 'page' : undefined}
               className={`min-h-[44px] shrink-0 rounded-lg px-4 py-2 text-xs font-bold capitalize transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:text-sm ${
                 activeTab === tab
-                  ? "bg-blue-600 text-white shadow"
+                  ? "bg-amber-500 text-slate-950 font-semibold shadow"
                   : "text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
               }`}
             >
@@ -235,7 +236,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
             Manhole Details
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 dark:bg-slate-700 rounded">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 dark:bg-[#1E305C] rounded">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Manhole ID
@@ -246,7 +247,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentManhole((prev) => ({ ...prev, id: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                 placeholder="e.g., MH1"
               />
             </div>
@@ -263,7 +264,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     type: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="rect">Rectangular</option>
                 <option value="square">Square</option>
@@ -283,7 +284,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     wall_material: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="concrete">Concrete</option>
                 <option value="stone">Stone Masonry</option>
@@ -306,7 +307,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                       internal_diameter: parseFloat(e.target.value),
                     }))
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             ) : (
@@ -325,7 +326,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                         internal_length: parseFloat(e.target.value),
                       }))
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
                 <div>
@@ -342,7 +343,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                         internal_width: parseFloat(e.target.value),
                       }))
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </>
@@ -362,7 +363,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     ground_level: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -380,7 +381,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     invert_level: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -398,7 +399,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     bed_thickness: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -416,7 +417,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     wall_thickness: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -434,7 +435,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     slab_thickness: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -453,7 +454,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                       cover_length: parseFloat(e.target.value),
                     }))
                   }
-                  className="w-1/2 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-1/2 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                   placeholder="L"
                 />
                 <input
@@ -466,7 +467,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                       cover_width: parseFloat(e.target.value),
                     }))
                   }
-                  className="w-1/2 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-1/2 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                   placeholder="W"
                 />
               </div>
@@ -486,7 +487,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     position_x: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -504,14 +505,14 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     position_y: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
             <div className="md:col-span-3">
               <button
                 onClick={addManhole}
-                className="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
+                className="w-full bg-amber-500 text-slate-950 font-semibold py-2 px-4 rounded hover:bg-amber-600 transition"
               >
                 Add Manhole
               </button>
@@ -560,7 +561,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
             Pipe Details
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 dark:bg-slate-700 rounded">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 dark:bg-[#1E305C] rounded">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Pipe ID
@@ -571,7 +572,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, id: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
                 placeholder="e.g., P1"
               />
             </div>
@@ -585,7 +586,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, from_point: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="">Select Manhole</option>
                 {projectData.manholes.map((mh) => (
@@ -605,7 +606,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, to_point: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="">Select Manhole</option>
                 {projectData.manholes.map((mh) => (
@@ -627,7 +628,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, length: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -642,7 +643,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, diameter_mm: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -655,7 +656,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, pipe_material: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="upvc">uPVC</option>
                 <option value="pcc">Concrete (PCC)</option>
@@ -673,7 +674,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, trench_depth_start: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -688,7 +689,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, trench_depth_end: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -703,7 +704,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, trench_width: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -716,7 +717,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, bedding_type: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="granular">Granular</option>
                 <option value="sand">Sand</option>
@@ -736,7 +737,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, surround_thickness: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -751,14 +752,14 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                 onChange={(e) =>
                   setCurrentPipe((prev) => ({ ...prev, gradient: parseFloat(e.target.value) }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
             <div className="md:col-span-3">
               <button
                 onClick={addPipe}
-                className="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
+                className="w-full bg-amber-500 text-slate-950 font-semibold py-2 px-4 rounded hover:bg-amber-600 transition"
               >
                 Add Pipe Run
               </button>
@@ -818,7 +819,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     boundary_area: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -836,7 +837,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     road_reinstatement_area: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -854,12 +855,12 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
                     pavement_reinstatement_area: parseFloat(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded">
+          <div className="mt-6 p-4 bg-amber-500/10 border border-amber-500/20 rounded">
             <h3 className="font-semibold text-blue-900 mb-2">
               Note on Ancillary Works
             </h3>
@@ -918,7 +919,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
       </div>
 
       {/* Summary */}
-      <div className="mt-6 p-4 bg-gray-50 dark:bg-slate-800 rounded">
+      <div className="mt-6 p-4 bg-gray-50 dark:bg-[#111C38] rounded">
         <h3 className="font-semibold text-gray-700 mb-2">Project Summary</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           <div>

@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -65,7 +66,7 @@ export default function RoofComponent({ isDark = false }) {
         include_rainwater_goods: roofConfig.includeRainwaterGoods
       };
 
-      const response = await axios.post("http://localhost:8001/roof_router/api/generate-takeoff", payload);
+      const response = await axios.post("${API_BASE}/roof_router/api/generate-takeoff", payload);
       const data = response.data;
 
       if (data && data.takeoff) {
@@ -111,9 +112,9 @@ export default function RoofComponent({ isDark = false }) {
   };
 
   return (
-    <div className="flex min-h-full flex-col bg-gray-50 font-sans dark:bg-slate-900">
+    <div className="flex min-h-full flex-col bg-gray-50 font-sans dark:bg-[#0B132B]">
       {/* Top Header */}
-      <div className="z-20 flex flex-col gap-2 border-b border-gray-200 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
+      <div className="z-20 flex flex-col gap-2 border-b border-gray-200 bg-white px-3 py-2.5 dark:border-[#1E305C] dark:bg-[#111C38] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
         <div className="min-w-0">
           <h1 className="truncate bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-lg font-bold text-transparent sm:text-2xl">
             Roof takeoff
@@ -143,7 +144,7 @@ export default function RoofComponent({ isDark = false }) {
             type="button"
             onClick={handleCalculate}
             disabled={loading}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-4 text-sm font-bold text-white transition-all hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-amber-500 px-4 text-sm font-bold text-white transition-all hover:bg-amber-600 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
             {loading ? "Calculating…" : "Run analysis"}
           </button>
@@ -166,7 +167,7 @@ export default function RoofComponent({ isDark = false }) {
 
       {/* Main Content Area */}
       <div className="flex-1 overflow-hidden relative p-6">
-        <div className="h-full bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-700 overflow-hidden">
+        <div className="h-full bg-white dark:bg-[#111C38] rounded-2xl shadow-xl border border-gray-200 dark:border-[#1E305C] overflow-hidden">
 
           {activeTab === "config" && (
             <div className="h-full flex flex-col overflow-y-auto p-8 max-w-4xl mx-auto">
@@ -191,7 +192,7 @@ export default function RoofComponent({ isDark = false }) {
           )}
 
           {activeTab === "takeoff" && (
-            <div className="h-full p-6 overflow-auto bg-slate-50 dark:bg-slate-900">
+            <div className="h-full p-6 overflow-auto bg-slate-50 dark:bg-[#0B132B]">
               <EnglishMethodTakeoffSheet
                 initialItems={takeoffData}
                 onChange={setTakeoffData}
@@ -220,7 +221,7 @@ export default function RoofComponent({ isDark = false }) {
       </div>
 
       {/* Footer Info */}
-      <div className="bg-white dark:bg-slate-800 border-t border-gray-200 dark:border-slate-700 px-6 py-2 flex items-center justify-between text-[10px] text-gray-500 dark:text-slate-400 font-mono">
+      <div className="bg-white dark:bg-[#111C38] border-t border-gray-200 dark:border-[#1E305C] px-6 py-2 flex items-center justify-between text-[10px] text-gray-500 dark:text-slate-400 font-mono">
         <div className="flex gap-4">
           <span>TYPE: {roofConfig.roofType.toUpperCase()}</span>
           <span>SYSTEM: ARCHICAD-ENGINE-V3</span>

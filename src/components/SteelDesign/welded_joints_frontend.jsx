@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 import React, { useState } from "react";
 import { Calculator, Zap, AlertCircle, CheckCircle, Info } from "lucide-react";
 
@@ -51,7 +52,7 @@ const WeldedJointsModule = () => {
   const calculateFilletWeld = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8001/api/welded-joints/fillet-weld",
+        "${API_BASE}/api/welded-joints/fillet-weld",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -69,7 +70,7 @@ const WeldedJointsModule = () => {
   const calculateButtWeld = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8001/api/welded-joints/butt-weld",
+        "${API_BASE}/api/welded-joints/butt-weld",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -87,7 +88,7 @@ const WeldedJointsModule = () => {
   const calculateLapJoint = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8001/api/welded-joints/lap-joint",
+        "${API_BASE}/api/welded-joints/lap-joint",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -105,7 +106,7 @@ const WeldedJointsModule = () => {
   const calculateTeeJoint = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8001/api/welded-joints/tee-joint",
+        "${API_BASE}/api/welded-joints/tee-joint",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -137,7 +138,7 @@ const WeldedJointsModule = () => {
                 throat_size: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="0.5"
           />
         </div>
@@ -155,7 +156,7 @@ const WeldedJointsModule = () => {
                 weld_length: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="1"
           />
         </div>
@@ -205,7 +206,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setFilletWeld({ ...filletWeld, position: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="longitudinal">Longitudinal</option>
             <option value="transverse">Transverse</option>
@@ -222,7 +223,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setFilletWeld({ ...filletWeld, electrode_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="E35">E35 (350 N/mm²)</option>
             <option value="E42">E42 (420 N/mm²)</option>
@@ -242,7 +243,7 @@ const WeldedJointsModule = () => {
                 parent_steel_grade: e.target.value,
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="S275">S275</option>
             <option value="S355">S355</option>
@@ -274,7 +275,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setButtWeld({ ...buttWeld, weld_type: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="butt_full_penetration">Full Penetration</option>
             <option value="butt_partial_penetration">
@@ -296,7 +297,7 @@ const WeldedJointsModule = () => {
                 throat_size: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="0.5"
           />
         </div>
@@ -314,7 +315,7 @@ const WeldedJointsModule = () => {
                 weld_length: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="1"
           />
         </div>
@@ -346,7 +347,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setButtWeld({ ...buttWeld, stress_type: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="tension">Tension</option>
             <option value="compression">Compression</option>
@@ -363,7 +364,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setButtWeld({ ...buttWeld, electrode_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="E35">E35 (350 N/mm²)</option>
             <option value="E42">E42 (420 N/mm²)</option>
@@ -380,7 +381,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setButtWeld({ ...buttWeld, parent_steel_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="S275">S275</option>
             <option value="S355">S355</option>
@@ -415,7 +416,7 @@ const WeldedJointsModule = () => {
                 throat_size: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="0.5"
           />
         </div>
@@ -433,7 +434,7 @@ const WeldedJointsModule = () => {
                 weld_length: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="1"
           />
         </div>
@@ -483,7 +484,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setLapJoint({ ...lapJoint, electrode_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="E35">E35 (350 N/mm²)</option>
             <option value="E42">E42 (420 N/mm²)</option>
@@ -500,7 +501,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setLapJoint({ ...lapJoint, parent_steel_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="S275">S275</option>
             <option value="S355">S355</option>
@@ -535,7 +536,7 @@ const WeldedJointsModule = () => {
                 throat_size: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="0.5"
           />
         </div>
@@ -553,7 +554,7 @@ const WeldedJointsModule = () => {
                 weld_length: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             step="1"
           />
         </div>
@@ -618,7 +619,7 @@ const WeldedJointsModule = () => {
             onChange={(e) =>
               setTeeJoint({ ...teeJoint, electrode_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
           >
             <option value="E35">E35 (350 N/mm²)</option>
             <option value="E42">E42 (420 N/mm²)</option>
@@ -643,9 +644,9 @@ const WeldedJointsModule = () => {
     if (results.type === "fillet" || results.type === "butt") {
       const data = results.data;
       return (
-        <div className="mt-8 bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-slate-700">
+        <div className="mt-8 bg-white dark:bg-[#111C38] rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="text-blue-600" size={28} />
+            <Zap className="text-amber-500" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Design Results - {data.weld_type}
             </h3>
@@ -674,7 +675,7 @@ const WeldedJointsModule = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-blue-700 border-b-2 border-blue-200 pb-2">
+              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">
                 Weld Properties
               </h4>
               <div className="space-y-2">
@@ -722,7 +723,7 @@ const WeldedJointsModule = () => {
             </div>
 
             <div className="col-span-2">
-              <h4 className="font-bold text-lg text-gray-700 dark:text-slate-300 border-b-2 border-gray-200 dark:border-slate-700 pb-2 mb-3">
+              <h4 className="font-bold text-lg text-gray-700 dark:text-slate-300 border-b-2 border-gray-200 dark:border-[#1E305C] pb-2 mb-3">
                 Utilization Ratio
               </h4>
               <div className="w-full bg-gray-200 dark:bg-slate-600 rounded-full h-6">
@@ -741,7 +742,7 @@ const WeldedJointsModule = () => {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-300">
+          <div className="mt-6 p-4 bg-amber-500/10 rounded-lg border border-amber-500/30">
             <p className="text-sm text-blue-800">
               <strong>Reference:</strong> BS 5950-1:2000 Section 6.9 - Design of
               welded connections
@@ -754,9 +755,9 @@ const WeldedJointsModule = () => {
     if (results.type === "lap") {
       const data = results.data;
       return (
-        <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-slate-700">
+        <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="text-blue-600" size={28} />
+            <Zap className="text-amber-500" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Lap Joint Results
             </h3>
@@ -837,9 +838,9 @@ const WeldedJointsModule = () => {
     if (results.type === "tee") {
       const data = results.data;
       return (
-        <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-slate-700">
+        <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="text-blue-600" size={28} />
+            <Zap className="text-amber-500" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               T-Joint Results
             </h3>
@@ -919,15 +920,15 @@ const WeldedJointsModule = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Zap className="text-blue-600" size={32} />
+        <Zap className="text-amber-500" size={32} />
         <h2 className="text-3xl font-bold text-gray-800 dark:text-slate-100">
           Welded Joints Design
         </h2>
       </div>
 
-      <div className="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border-2 border-blue-200">
+      <div className="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border-2 border-amber-500/20">
         <div className="flex items-start gap-2">
-          <Info className="text-blue-600 mt-1" size={20} />
+          <Info className="text-amber-500 mt-1" size={20} />
           <p className="text-sm text-gray-700 dark:text-slate-300">
             <strong>BS 5950-1:2000 Section 6.9:</strong> Design of welded
             connections including fillet welds, butt welds, lap joints, and
@@ -947,7 +948,7 @@ const WeldedJointsModule = () => {
             }}
             className={`px-6 py-3 rounded-lg font-semibold transition-all ${activeWeldType === type
               ? "bg-gradient-to-r from-blue-600 to-green-600 text-white shadow-lg"
-              : "bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:bg-slate-600"
+              : "bg-gray-100 dark:bg-[#1E305C] text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:bg-slate-600"
               }`}
           >
             {type === "fillet" && "Fillet Weld"}
@@ -959,7 +960,7 @@ const WeldedJointsModule = () => {
       </div>
 
       {/* Forms */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 border-2 border-gray-200 dark:border-slate-700">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-lg p-6 border-2 border-gray-200 dark:border-[#1E305C]">
         {activeWeldType === "fillet" && renderFilletWeldForm()}
         {activeWeldType === "butt" && renderButtWeldForm()}
         {activeWeldType === "lap" && renderLapJointForm()}

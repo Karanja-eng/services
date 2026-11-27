@@ -1,0 +1,16 @@
+{
+  "appId": "com.fundistudio.app",
+  "appName": "Fundi Studio",
+  "webDir": "build",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "hostname": "app.fundistudio.com",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

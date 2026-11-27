@@ -27,13 +27,16 @@ import axios from 'axios';
 import { API_BASE } from '../../../config/runtime';
 import { useOptionalEngineeringModel } from '../../../state/engineeringModel/EngineeringModelContext';
 import {
+    BUILDER_MODEL_ID,
     BUILDER_RESULT_KIND,
     BUILDER_RESULT_SCHEMA,
     buildBuilderFingerprint,
     builderToCanonicalModel,
 } from './builderModelAdapter';
+import { builderToAnalysis3D } from './builderToAnalysis3D';
 
 const DxfStructureImportModal = React.lazy(() => import('./DxfStructureImportModal'));
+const Structure3DView = React.lazy(() => import('../../interop/Structure3DView'));
 
 // ============================================================================
 // MAIN APPLICATION
@@ -81,6 +84,8 @@ const InteractiveStructureBuilder = ({
     const [view, setView] = useState('2d'); // '2d', '3d', or 'cad'
     const [analysisMethod, setAnalysisMethod] = useState('moment_distribution'); // 'moment_distribution' or 'stiffness'
     const [analysisResults, setAnalysisResults] = useState(null);
+    const [openSees3dResults, setOpenSees3dResults] = useState(null);
+    const [openSeesCanonicalModel, setOpenSeesCanonicalModel] = useState(null);
     const [designResults, setDesignResults] = useState(null);
     const [isDesigning, setIsDesigning] = useState(false);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -299,6 +304,64 @@ const InteractiveStructureBuilder = ({
     const runAnalysis = useCallback(async () => {
         setIsAnalyzing(true);
         try {
+            if (analysisMethod === 'opensees_3d') {
+                const compiled = builderToAnalysis3D({
+                    elements,
+                    layers: Object.keys(layers),
+                    slabLoad: 5.0,
+                    floorHeight: 3.5,
+                    caseId: 'gravity',
+                });
+                if (!compiled.ok) {
+                    throw new Error(compiled.error || 'Failed to compile 3D analytical model.');
+                }
+                const openseesRes = await axios.post(`${API_BASE}/api/cad-ifc/analysis`, compiled.analyticalPayload);
+                const resultsDoc = openseesRes.data?.results || openseesRes.data;
+
+                setOpenSees3dResults(resultsDoc);
+                setOpenSeesCanonicalModel(compiled.canonicalModel);
+                setAnalysisResults(resultsDoc);
+
+                const membersMap = resultsDoc.cases?.[0]?.members || {};
+                const resultsCount = Object.keys(membersMap).length;
+
+                setElements(prev => prev.map(el => {
+                    const res = membersMap[el.id];
+                    if (!res) return el;
+                    const M_max = Math.max(
+                        Math.abs(res.My_i || 0), Math.abs(res.My_j || 0),
+                        Math.abs(res.Mz_i || 0), Math.abs(res.Mz_j || 0)
+                    ) / 1000;
+                    const V_max = Math.max(
+                        Math.abs(res.Vy_i || 0), Math.abs(res.Vy_j || 0),
+                        Math.abs(res.Vz_i || 0), Math.abs(res.Vz_j || 0)
+                    ) / 1000;
+                    const N_max = Math.max(Math.abs(res.N_i || 0), Math.abs(res.N_j || 0)) / 1000;
+                    return {
+                        ...el,
+                        analysisResults: {
+                            N_max,
+                            M_max,
+                            V_max,
+                            utilization: Math.min(Math.abs(M_max / 200), 1.2),
+                            openSeesForces: res,
+                        }
+                    };
+                }));
+
+                setShowDiagrams({ moment: true, shear: true });
+                setShowForces(true);
+                setAnalysisStamp({
+                    fingerprint: structureFingerprint,
+                    at: new Date().toISOString(),
+                    elementCount: resultsCount,
+                    method: 'opensees_3d',
+                });
+                publishToCanonicalModel(resultsDoc);
+                setView('analysis_3d');
+                return;
+            }
+
             const payload = preparePayload();
 
             // Use custom handler if provided (for steel), otherwise use RC endpoint
@@ -359,14 +422,20 @@ const InteractiveStructureBuilder = ({
             setIsAnalyzing(false);
         }
     }, [
+        analysisMethod,
+        elements,
+        layers,
         preparePayload,
         customAnalysisHandler,
         setAnalysisResults,
+        setOpenSees3dResults,
+        setOpenSeesCanonicalModel,
         setElements,
         setShowDiagrams,
         setShowForces,
         structureFingerprint,
         publishToCanonicalModel,
+        setView,
     ]);
 
     const handleRunDesign = useCallback(async () => {
@@ -1452,23 +1521,39 @@ const InteractiveStructureBuilder = ({
                             setGroundOpacity={setGroundOpacity}
                         />
                     ) : view === 'analysis_3d' ? (
-
-                        <StructuralVisualizationComponent
-                            componentType="tall_framed_wireframe"
-                            componentData={{
-                                elements: elements,
-                                showDiagrams: showDiagrams,
-                                showForces: showForces,
-                                floorHeight: 3.5,
-                                diagramScale: scale
-                            }}
-                            showGrid={showGrid}
-                            setShowGrid={setShowGrid}
-                            slabOpacity={slabOpacity}
-                            setSlabOpacity={setSlabOpacity}
-                            groundOpacity={groundOpacity}
-                            setGroundOpacity={setGroundOpacity}
-                        />
+                        openSees3dResults && openSeesCanonicalModel ? (
+                            <React.Suspense fallback={<div className="flex h-full w-full items-center justify-center bg-[#141414] text-white">Loading 3D Finite Element View...</div>}>
+                                <div className="relative h-full w-full">
+                                    <Structure3DView
+                                        model={openSeesCanonicalModel}
+                                        analysis={openSees3dResults}
+                                        analysisState={analysisStale ? 'stale' : 'current'}
+                                        selectedId={selectedElement?.id}
+                                        onSelect={(id) => {
+                                            const found = elements.find(el => el.id === id);
+                                            setSelectedElement(found || null);
+                                        }}
+                                    />
+                                </div>
+                            </React.Suspense>
+                        ) : (
+                            <StructuralVisualizationComponent
+                                componentType="tall_framed_wireframe"
+                                componentData={{
+                                    elements: elements,
+                                    showDiagrams: showDiagrams,
+                                    showForces: showForces,
+                                    floorHeight: 3.5,
+                                    diagramScale: scale
+                                }}
+                                showGrid={showGrid}
+                                setShowGrid={setShowGrid}
+                                slabOpacity={slabOpacity}
+                                setSlabOpacity={setSlabOpacity}
+                                groundOpacity={groundOpacity}
+                                setGroundOpacity={setGroundOpacity}
+                            />
+                        )
                     ) : view === 'steel_bim' ? (
                         <StructuralVisualizationComponent
                             componentType="steel_bim"
@@ -1609,7 +1694,7 @@ const InteractiveStructureBuilder = ({
                 }}>
                     <div style={{ position: 'relative', marginBottom: '40px' }}>
                         <Hammer
-                            className="animate-hit origin-top text-blue-600"
+                            className="animate-hit origin-top text-amber-500"
                             size={64}
                             style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
                         />
@@ -1624,7 +1709,7 @@ const InteractiveStructureBuilder = ({
                             boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
                             border: '1px solid #eef2f6'
                         }}>
-                            <Box size={20} className="text-blue-600" />
+                            <Box size={20} className="text-amber-500" />
                             <h2 style={{
                                 margin: 0,
                                 fontSize: '24px',

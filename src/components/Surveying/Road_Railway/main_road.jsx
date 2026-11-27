@@ -569,7 +569,7 @@ const RouteSurveyingModule = () => {
                                                 </ul>
                                             </div>
 
-                                            <div className="mt-4 pt-4 border-t bg-blue-50 p-3 rounded">
+                                            <div className="mt-4 pt-4 border-t bg-amber-500/10 p-3 rounded">
                                                 <h4 className="text-xs font-semibold text-blue-900 mb-1">Standard Reference:</h4>
                                                 <p className="text-xs text-blue-800">
                                                     Calculations follow AASHTO "A Policy on Geometric Design of Highways and Streets"

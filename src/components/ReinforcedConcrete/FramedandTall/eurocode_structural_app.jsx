@@ -519,11 +519,11 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
     setResults(calculationResults);
   };
 
-  const bgColor = theme === 'dark' ? 'bg-gray-900' : 'bg-white';
-  const textColor = theme === 'dark' ? 'text-gray-100' : 'text-gray-900';
-  const cardBg = theme === 'dark' ? 'bg-gray-800' : 'bg-gray-50';
-  const inputBg = theme === 'dark' ? 'bg-gray-700' : 'bg-white';
-  const borderColor = theme === 'dark' ? 'border-gray-700' : 'border-gray-200';
+  const bgColor = theme === 'dark' ? 'bg-[#070D1E]' : 'bg-[#F8FAFC]';
+  const textColor = theme === 'dark' ? 'text-[#F8FAFC]' : 'text-gray-900';
+  const cardBg = theme === 'dark' ? 'bg-[#111C38]' : 'bg-white';
+  const inputBg = theme === 'dark' ? 'bg-[#0D1730]' : 'bg-white';
+  const borderColor = theme === 'dark' ? 'border-[#1E305C]' : 'border-gray-200';
 
   const modules = [
     { id: 'actions', icon: Calculator, label: 'Actions & Combinations (EN 1990)' },
@@ -540,7 +540,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
       <header className={`${cardBg} border-b ${borderColor} px-3 py-2 sm:px-6 sm:py-3`}>
         <div className="flex items-center justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <Code2 size={24} className="shrink-0 text-blue-600" aria-hidden="true" />
+            <Code2 size={24} className="shrink-0 text-amber-500" aria-hidden="true" />
             <div className="min-w-0">
               <h1 className="text-base font-bold sm:text-xl">Eurocode Structural Design</h1>
               <p className="truncate text-[11px] opacity-70 sm:text-sm">
@@ -565,8 +565,8 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 key={module.id}
                 onClick={() => setActiveModule(module.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors text-sm ${activeModule === module.id
-                  ? 'bg-blue-600 text-white'
-                  : `${inputBg} hover:bg-blue-100 hover:text-blue-600`
+                  ? 'bg-amber-500 text-slate-950 font-semibold'
+                  : `${inputBg} hover:bg-amber-500/10 hover:text-amber-500 dark:hover:bg-[#1E305C]`
                   }`}
               >
                 <module.icon size={20} />
@@ -592,7 +592,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 id="eurocode-module"
                 value={activeModule}
                 onChange={(e) => setActiveModule(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-[#1E305C] dark:bg-[#0D1730] dark:text-[#F8FAFC]"
               >
                 {modules.map((module) => (
                   <option key={module.id} value={module.id}>
@@ -606,7 +606,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'actions' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Calculator size={24} className="text-blue-600" />
+                  <Calculator size={24} className="text-amber-500" />
                   Actions & Combinations (EN 1990)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -653,7 +653,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Calculate Action Combinations
                 </button>
@@ -664,7 +664,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'flexure' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Layers size={24} className="text-blue-600" />
+                  <Layers size={24} className="text-amber-500" />
                   Flexural Design (EN 1992-1-1)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -735,7 +735,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Design Flexural Reinforcement
                 </button>
@@ -746,7 +746,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'shear' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Frame size={24} className="text-blue-600" />
+                  <Frame size={24} className="text-amber-500" />
                   Shear Design (EN 1992-1-1 Section 6.2)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -783,7 +783,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Design Shear Reinforcement
                 </button>
@@ -794,7 +794,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'wind' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Wind size={24} className="text-blue-600" />
+                  <Wind size={24} className="text-amber-500" />
                   Wind Actions (EN 1991-1-4)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -844,7 +844,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Calculate Wind Actions
                 </button>
@@ -855,7 +855,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'seismic' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Building2 size={24} className="text-blue-600" />
+                  <Building2 size={24} className="text-amber-500" />
                   Seismic Design (EN 1998-1)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -918,7 +918,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Perform Seismic Analysis
                 </button>
@@ -929,7 +929,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'sls' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Ruler size={24} className="text-blue-600" />
+                  <Ruler size={24} className="text-amber-500" />
                   Serviceability Limit State Checks (EN 1992-1-1 Section 7)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -994,7 +994,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Perform SLS Check
                 </button>
@@ -1014,7 +1014,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                     <div key={key} className={`p-4 ${inputBg} rounded-lg`}>
                       {typeof value === 'object' && value !== null ? (
                         <>
-                          <p className="text-sm font-bold mb-2 text-blue-600">
+                          <p className="text-sm font-bold mb-2 text-amber-500">
                             {key.replace(/_/g, ' ').toUpperCase()}
                           </p>
                           <div className="grid md:grid-cols-2 gap-2">
@@ -1029,7 +1029,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                       ) : (
                         <div className="flex justify-between">
                           <span className="text-sm opacity-70">{key.replace(/_/g, ' ')}:</span>
-                          <span className="text-lg font-bold text-blue-600">{value}</span>
+                          <span className="text-lg font-bold text-amber-500">{value}</span>
                         </div>
                       )}
                     </div>

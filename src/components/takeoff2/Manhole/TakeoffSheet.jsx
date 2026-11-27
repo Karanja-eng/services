@@ -78,7 +78,7 @@ const TakeoffSheet = ({ calculationResults, projectData }) => {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-6 bg-white dark:bg-slate-800 rounded-lg shadow-lg">
+    <div className="w-full max-w-7xl mx-auto p-6 bg-white dark:bg-[#111C38] rounded-lg shadow-lg">
       {/* Header */}
       <div className="mb-6 pb-4 border-b-2 border-gray-800">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
@@ -115,7 +115,7 @@ const TakeoffSheet = ({ calculationResults, projectData }) => {
       <div className="mb-6 flex justify-end space-x-4 print:hidden">
         <button
           onClick={handlePrint}
-          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+          className="px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded hover:bg-amber-600 transition"
         >
           Print
         </button>
@@ -131,7 +131,7 @@ const TakeoffSheet = ({ calculationResults, projectData }) => {
       <div ref={tableRef} className="overflow-x-auto">
         <table className="w-full border-collapse border-2 border-gray-800 text-sm">
           <thead>
-            <tr className="bg-gray-200 dark:bg-slate-700">
+            <tr className="bg-gray-200 dark:bg-[#1E305C]">
               <th className="border border-gray-700 px-3 py-2 text-left w-20">
                 Item No.
               </th>
@@ -161,7 +161,7 @@ const TakeoffSheet = ({ calculationResults, projectData }) => {
                 return (
                   <React.Fragment key={sectionCode}>
                     {/* Section Header */}
-                    <tr className="bg-gray-100 dark:bg-slate-700">
+                    <tr className="bg-gray-100 dark:bg-[#1E305C]">
                       <td
                         colSpan="6"
                         className="border border-gray-700 px-3 py-2 font-bold"
@@ -201,7 +201,7 @@ const TakeoffSheet = ({ calculationResults, projectData }) => {
             )}
 
             {/* Summary Row */}
-            <tr className="bg-gray-200 dark:bg-slate-700 font-bold">
+            <tr className="bg-gray-200 dark:bg-[#1E305C] font-bold">
               <td
                 colSpan="3"
                 className="border border-gray-700 px-3 py-2 text-right"
@@ -264,14 +264,14 @@ const TakeoffSheet = ({ calculationResults, projectData }) => {
       </div>
 
       {/* Totals Summary */}
-      <div className="mt-8 p-6 bg-gray-50 dark:bg-slate-800 rounded-lg border border-gray-300 dark:border-slate-600 print:hidden">
+      <div className="mt-8 p-6 bg-gray-50 dark:bg-[#111C38] rounded-lg border border-gray-300 dark:border-[#1E305C] print:hidden">
         <h3 className="text-lg font-semibold text-gray-800 mb-4">
           Quantities Summary
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           {calculationResults.totals?.manholes && (
             <>
-              <div className="p-3 bg-white dark:bg-slate-800 rounded border border-gray-200 dark:border-slate-700">
+              <div className="p-3 bg-white dark:bg-[#111C38] rounded border border-gray-200 dark:border-[#1E305C]">
                 <p className="text-gray-600 text-xs">Excavation (Pits)</p>
                 <p className="text-lg font-bold text-gray-900">
                   {(

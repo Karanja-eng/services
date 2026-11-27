@@ -32,7 +32,7 @@ export const SectionView = ({ type, width, depth, reinforcement, cover = 25 }) =
     };
 
     return (
-        <div className="flex flex-col items-center p-4 bg-white dark:bg-gray-800 rounded-lg">
+        <div className="flex flex-col items-center p-4 bg-white dark:bg-[#111C38] rounded-lg">
             <h3 className="text-lg font-bold mb-2">Section Detail</h3>
             <svg width={w + 40} height={h + 40} viewBox={`-20 -20 ${w + 40} ${h + 40}`}>
                 {/* Concrete Section */}

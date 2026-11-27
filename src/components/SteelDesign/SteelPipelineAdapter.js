@@ -1,7 +1,8 @@
+import { API_BASE } from "../../config/runtime";
 import axios from 'axios';
 import { StructuralElement } from '../ReinforcedConcrete/FramedandTall/StructuralClasses';
 
-const STEEL_BACKEND_URL = 'http://localhost:8001'; // Standardized with main.py
+const STEEL_BACKEND_URL = '${API_BASE}'; // Standardized with main.py
 
 /**
  * Calls the unified Steel BIM Pipeline (Generation -> Analysis -> Design -> Drawing)

@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import { BookOpen, Euro, Download, FileText, CheckCircle, AlertTriangle, Eye, ArrowRight, Ruler } from "lucide-react";
 import { LoadingSpinner } from "../../components/LoadingSpinner";
@@ -38,7 +39,7 @@ const WallDesignCalculator = ({ isDark }) => {
     setResult(null);
 
     try {
-      const response = await fetch("http://localhost:8001/BS_walls/api/calculate", {
+      const response = await fetch("${API_BASE}/BS_walls/api/calculate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -103,7 +104,7 @@ const WallDesignCalculator = ({ isDark }) => {
     if (!result) return;
 
     try {
-      const response = await fetch("http://localhost:8001/api/export-wall-dxf", {
+      const response = await fetch("${API_BASE}/api/export-wall-dxf", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -423,14 +424,14 @@ const MainWallDesignApp = ({ isDark = false }) => {
                 : "bg-teal-50 border-teal-500"
               : isDark
                 ? "bg-blue-900/30 border-blue-700"
-                : "bg-blue-50 border-blue-500"
+                : "bg-amber-500/10 border-amber-500"
             } border-l-4 rounded-lg p-4 mb-6`}
         >
           <div className="flex items-start gap-3">
             {activeStandard === "bs" ? (
               <BookOpen className="w-5 h-5 text-teal-600 mt-0.5 flex-shrink-0" />
             ) : (
-              <Euro className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+              <Euro className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
             )}
             <div>
               <h3 className={`font-semibold ${textPrimary} mb-1`}>

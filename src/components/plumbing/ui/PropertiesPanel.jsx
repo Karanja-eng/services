@@ -18,7 +18,7 @@ function Field({ label, children }) {
 function Select({ value, onChange, options }) {
   return (
     <select
-      className="w-full border border-gray-200 dark:border-gray-700 rounded px-2 py-1.5 text-xs bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+      className="w-full border border-gray-200 dark:border-gray-700 rounded px-2 py-1.5 text-xs bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100"
       value={value}
       onChange={e => onChange(e.target.value)}
     >
@@ -31,7 +31,7 @@ function NumberInput({ value, onChange, step = 1, min, max }) {
   return (
     <input
       type="number"
-      className="w-full border border-gray-200 dark:border-gray-700 rounded px-2 py-1.5 text-xs bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+      className="w-full border border-gray-200 dark:border-gray-700 rounded px-2 py-1.5 text-xs bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100"
       value={value}
       step={step}
       min={min}
@@ -46,7 +46,7 @@ function Toggle({ value, onChange, label }) {
     <button
       onClick={() => onChange(!value)}
       className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
-        value ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
+        value ? 'bg-amber-500 text-white' : 'bg-gray-100 dark:bg-[#111C38] text-gray-600 dark:text-gray-400'
       }`}
     >
       {label}: {value ? 'ON' : 'OFF'}

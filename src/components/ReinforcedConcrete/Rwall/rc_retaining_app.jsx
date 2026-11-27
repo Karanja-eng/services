@@ -21,7 +21,7 @@ import RetainingWallVisualizer, { getRetainingCADPrimitives } from "./Retaining_
 import StructuralVisualizationComponent from "../../Drawings/visualise_component";
 
 // API Configuration
-const API_BASE_URL = "http://localhost:8001/retaining_bs";
+const API_BASE_URL = "${API_BASE}/retaining_bs";
 
 function Retaining({ isDark }) {
   const navigate = useNavigate();
@@ -203,11 +203,11 @@ function Retaining({ isDark }) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       {/* Header */}
-      <header className="bg-white shadow-md border-b-4 border-blue-600">
+      <header className="bg-white shadow-md border-b-4 border-amber-500">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Calculator className="w-10 h-10 text-blue-600" />
+              <Calculator className="w-10 h-10 text-amber-500" />
               <div>
                 <h1 className="text-3xl font-bold text-gray-800">
                   RC Retaining Structure Designer
@@ -259,7 +259,7 @@ function Retaining({ isDark }) {
             {/* Wall Type Selection */}
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <Box className="w-5 h-5 text-blue-600" />
+                <Box className="w-5 h-5 text-amber-500" />
                 Wall Type
               </h2>
               <div className="grid grid-cols-2 gap-2">
@@ -295,7 +295,7 @@ function Retaining({ isDark }) {
                       value={inputs.height}
                       onChange={handleInputChange}
                       step="0.1"
-                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                     />
                   </div>
                   <div>
@@ -308,7 +308,7 @@ function Retaining({ isDark }) {
                       value={inputs.length}
                       onChange={handleInputChange}
                       step="0.1"
-                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                     />
                   </div>
                 </div>
@@ -327,7 +327,7 @@ function Retaining({ isDark }) {
                           value={inputs.wall_thickness}
                           onChange={handleInputChange}
                           step="25"
-                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                         />
                       </div>
                       <div>
@@ -340,7 +340,7 @@ function Retaining({ isDark }) {
                           value={inputs.base_thickness}
                           onChange={handleInputChange}
                           step="25"
-                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                         />
                       </div>
                     </div>
@@ -355,7 +355,7 @@ function Retaining({ isDark }) {
                           value={inputs.base_width}
                           onChange={handleInputChange}
                           step="0.1"
-                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                         />
                       </div>
                       <div>
@@ -368,7 +368,7 @@ function Retaining({ isDark }) {
                           value={inputs.toe_width}
                           onChange={handleInputChange}
                           step="0.1"
-                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                         />
                       </div>
                     </div>
@@ -376,7 +376,7 @@ function Retaining({ isDark }) {
                 )}
 
                 {(wallType === "counterfort" || wallType === "buttress") && (
-                  <div className="grid grid-cols-2 gap-3 p-3 bg-blue-50 rounded-lg border border-blue-100">
+                  <div className="grid grid-cols-2 gap-3 p-3 bg-amber-500/10 rounded-lg border border-blue-100">
                     <div>
                       <label className="block text-sm font-medium text-blue-800 mb-1">
                         Cf. Spacing (m)
@@ -387,7 +387,7 @@ function Retaining({ isDark }) {
                         value={inputs.counterfort_spacing}
                         onChange={handleInputChange}
                         step="0.5"
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                     <div>
@@ -400,7 +400,7 @@ function Retaining({ isDark }) {
                         value={inputs.counterfort_thickness}
                         onChange={handleInputChange}
                         step="50"
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                   </div>
@@ -412,7 +412,7 @@ function Retaining({ isDark }) {
                     name="auto_size"
                     checked={inputs.auto_size}
                     onChange={handleInputChange}
-                    className="w-4 h-4 text-blue-600"
+                    className="w-4 h-4 text-amber-500"
                   />
                   <label className="text-sm font-medium text-gray-700">Auto-Size Dimensions</label>
                 </div>
@@ -427,7 +427,7 @@ function Retaining({ isDark }) {
                       name="surcharge"
                       value={inputs.surcharge}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                     />
                   </div>
                   <div>
@@ -439,7 +439,7 @@ function Retaining({ isDark }) {
                       name="safe_bearing_capacity"
                       value={inputs.safe_bearing_capacity}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                     />
                   </div>
                 </div>
@@ -454,7 +454,7 @@ function Retaining({ isDark }) {
                     value={inputs.water_table_depth}
                     onChange={handleInputChange}
                     step="0.1"
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -474,7 +474,7 @@ function Retaining({ isDark }) {
                     name="soil_type"
                     value={inputs.soil_type}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                   >
                     {constants?.soil_types?.map((soil) => (
                       <option key={soil} value={soil}>{soil}</option>
@@ -533,7 +533,7 @@ function Retaining({ isDark }) {
                     name="concrete_grade"
                     value={inputs.concrete_grade}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                   >
                     {constants?.concrete_grades?.map((grade) => (
                       <option key={grade} value={grade}>{grade}</option>
@@ -554,7 +554,7 @@ function Retaining({ isDark }) {
                     name="steel_grade"
                     value={inputs.steel_grade}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                   >
                     {constants?.steel_grades?.map((grade) => (
                       <option key={grade} value={grade}>{grade}</option>
@@ -569,7 +569,7 @@ function Retaining({ isDark }) {
                     name="exposure"
                     value={inputs.exposure}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500"
                   >
                     <option value="severe">Severe</option>
                     <option value="moderate">Moderate</option>
@@ -631,7 +631,7 @@ function Retaining({ isDark }) {
 
                 {/* Summary Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-600">
+                  <div className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-amber-500">
                     <h3 className="text-sm font-medium text-gray-600 mb-2">
                       Total Lateral Force
                     </h3>
@@ -678,7 +678,7 @@ function Retaining({ isDark }) {
                       window.CAD_PENDING_PRIMITIVES = primitives;
                       navigate("/drawing");
                     }}
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold shadow transition flex items-center justify-center gap-2"
+                    className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold py-3 rounded-lg font-bold shadow transition flex items-center justify-center gap-2"
                   >
                     <Maximize2 className="w-5 h-5" />
                     Universal 2D Viewer
@@ -767,7 +767,7 @@ function Retaining({ isDark }) {
                     className="w-full flex items-center justify-between text-left"
                   >
                     <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-                      <FileText className="w-5 h-5 text-blue-600" />
+                      <FileText className="w-5 h-5 text-amber-500" />
                       Detailed Design Output
                     </h2>
                     {showDetails ? (
@@ -815,7 +815,7 @@ function Retaining({ isDark }) {
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Main Steel</span>
-                            <span className="font-semibold text-blue-600">{results.wall_design.main_steel.notation}</span>
+                            <span className="font-semibold text-amber-500">{results.wall_design.main_steel.notation}</span>
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Provided Area</span>
@@ -842,7 +842,7 @@ function Retaining({ isDark }) {
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Main Steel</span>
-                            <span className="font-semibold text-blue-600">{results.base_design.main_steel.notation}</span>
+                            <span className="font-semibold text-amber-500">{results.base_design.main_steel.notation}</span>
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Provided Area</span>
@@ -864,22 +864,22 @@ function Retaining({ isDark }) {
                             Counterfort Design
                           </h3>
                           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                            <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-blue-500 text-xs font-semibold uppercase">Thickness</span>
+                            <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
+                              <span className="block text-amber-500 text-xs font-semibold uppercase">Thickness</span>
                               <span className="font-bold text-lg">{results.counterfort_design.thickness} mm</span>
                             </div>
-                            <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-blue-500 text-xs font-semibold uppercase">Spacing</span>
+                            <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
+                              <span className="block text-amber-500 text-xs font-semibold uppercase">Spacing</span>
                               <span className="font-bold text-lg">{results.counterfort_design.spacing} m</span>
                             </div>
-                            <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-blue-500 text-xs font-semibold uppercase">Main Steel (Base)</span>
-                              <span className="font-bold text-lg text-blue-600">
+                            <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
+                              <span className="block text-amber-500 text-xs font-semibold uppercase">Main Steel (Base)</span>
+                              <span className="font-bold text-lg text-amber-500">
                                 {results.counterfort_design.main_steel[0].notation}
                               </span>
                             </div>
-                            <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-blue-500 text-xs font-semibold uppercase">Design Moment</span>
+                            <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
+                              <span className="block text-amber-500 text-xs font-semibold uppercase">Design Moment</span>
                               <span className="font-bold text-lg">{results.counterfort_design.design_moments[0].toFixed(1)} kNm</span>
                             </div>
                           </div>

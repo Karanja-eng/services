@@ -379,7 +379,7 @@ const ApproximateQuantities = ({
 
   if (!takeoffData || takeoffData.length === 0) {
     return (
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border dark:border-slate-700 p-8">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-sm border dark:border-[#1E305C] p-8">
         <div className="text-center py-12">
           <Calculator className="mx-auto h-12 w-12 text-gray-400 mb-4" />
           <h3 className="text-lg font-medium text-gray-900 mb-2">
@@ -393,7 +393,7 @@ const ApproximateQuantities = ({
           <div className="flex justify-center gap-3">
             <button
               onClick={onGoToTakeoff}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+              className="px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 font-medium"
             >
               Go to Take-off
             </button>
@@ -434,7 +434,7 @@ const ApproximateQuantities = ({
             </button>
             <button
               onClick={onGoToTakeoff}
-              className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium flex items-center gap-1"
+              className="px-3 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 text-sm font-medium flex items-center gap-1"
             >
               <Calculator className="h-4 w-4" />
               Take-off
@@ -463,7 +463,7 @@ const ApproximateQuantities = ({
           return (
             <div
               key={item.id}
-              className="mb-8 p-4 border dark:border-slate-700 rounded-lg bg-gray-50 dark:bg-slate-800"
+              className="mb-8 p-4 border dark:border-[#1E305C] rounded-lg bg-gray-50 dark:bg-[#111C38]"
             >
               <div className="mb-4">
                 <h3 className="font-semibold text-gray-800">
@@ -500,7 +500,7 @@ const ApproximateQuantities = ({
                             onChange={(e) =>
                               handlePriceChange(inputKey, e.target.value)
                             }
-                            className="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                            className="w-full rounded-md border-gray-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm"
                             min="0"
                             step="0.01"
                           />
@@ -524,7 +524,7 @@ const ApproximateQuantities = ({
               </div>
 
               {calculatedCosts.find((cost) => cost.id === item.id) && (
-                <div className="mt-4 p-3 bg-blue-50 rounded-md">
+                <div className="mt-4 p-3 bg-amber-500/10 rounded-md">
                   <p className="text-blue-800 font-medium">
                     Total Item Cost: KES{" "}
                     {calculatedCosts

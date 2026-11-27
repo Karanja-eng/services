@@ -237,16 +237,16 @@ const ElectricalPlumbingTakeoff = () => {
                             description="Upload a floor plan or CAD export to detect fixtures and route conduits."
                             icon={<Upload size={18} aria-hidden="true" />}
                         >
-                            <div className="rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 p-4 text-center dark:border-slate-700 dark:bg-slate-800/60">
+                            <div className="rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 p-4 text-center dark:border-[#1E305C] dark:bg-[#111C38]/60">
                                 {processing ? (
                                     <div className="flex flex-col items-center py-4">
-                                        <Loader2 className="mb-3 h-10 w-10 animate-spin text-blue-600" aria-hidden="true" />
+                                        <Loader2 className="mb-3 h-10 w-10 animate-spin text-amber-500" aria-hidden="true" />
                                         <h3 className={`text-sm font-bold ${text.title}`}>Analysing building systems</h3>
                                         <p className={`text-xs ${text.subtitle}`}>Identifying fixtures and routing conduits…</p>
                                     </div>
                                 ) : (
                                     <div className="flex flex-col items-center py-2">
-                                        <Upload className="mb-3 h-10 w-10 text-blue-500" aria-hidden="true" />
+                                        <Upload className="mb-3 h-10 w-10 text-amber-500" aria-hidden="true" />
                                         <h3 className={`text-sm font-bold ${text.title}`}>Extract MEP data</h3>
                                         <p className={`mb-4 text-xs ${text.subtitle}`}>
                                             Upload a plan to calculate conduits and pipes.
@@ -264,14 +264,14 @@ const ElectricalPlumbingTakeoff = () => {
 
                             {buildingData?.metadata && (
                                 <div className="mt-4 grid grid-cols-2 gap-3">
-                                    <div className="rounded-lg border border-blue-100 bg-blue-50 p-3 dark:border-blue-900 dark:bg-blue-900/20">
+                                    <div className="rounded-lg border border-blue-100 bg-amber-500/10 p-3 dark:border-blue-900 dark:bg-blue-900/20">
                                         <span className={`block text-[10px] font-bold uppercase ${text.helper}`}>Electrical</span>
                                         <span className={`block text-xl font-black ${text.title}`}>
                                             {buildingData.metadata.electrical_count || 0}
                                         </span>
                                         <span className={`block text-[10px] ${text.helper}`}>points found</span>
                                     </div>
-                                    <div className="rounded-lg border border-blue-100 bg-blue-50 p-3 dark:border-blue-900 dark:bg-blue-900/20">
+                                    <div className="rounded-lg border border-blue-100 bg-amber-500/10 p-3 dark:border-blue-900 dark:bg-blue-900/20">
                                         <span className={`block text-[10px] font-bold uppercase ${text.helper}`}>Plumbing</span>
                                         <span className={`block text-xl font-black ${text.title}`}>
                                             {buildingData.metadata.plumbing_count || 0}
@@ -299,7 +299,7 @@ const ElectricalPlumbingTakeoff = () => {
                             {takeoffData.length > 0 ? (
                                 <TableScrollRegion label="MEP takeoff summary" minWidth="34rem" hint={false}>
                                     <table className="w-full text-left">
-                                        <thead className="bg-gray-100 dark:bg-slate-800">
+                                        <thead className="bg-gray-100 dark:bg-[#111C38]">
                                             <tr>
                                                 <th className="px-2 py-2 text-[10px] font-bold uppercase tracking-wider sm:px-3">Item no</th>
                                                 <th className="px-2 py-2 text-[10px] font-bold uppercase tracking-wider sm:px-3">Description</th>
@@ -309,7 +309,7 @@ const ElectricalPlumbingTakeoff = () => {
                                         </thead>
                                         <tbody>
                                             {takeoffData.map((item, i) => (
-                                                <tr key={i} className="border-b border-gray-100 hover:bg-gray-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+                                                <tr key={i} className="border-b border-gray-100 hover:bg-gray-50 dark:border-[#1E305C] dark:hover:bg-slate-800/50">
                                                     <td className="px-2 py-2 text-xs font-bold sm:px-3 sm:py-3">{item.item_no}</td>
                                                     <td className={`px-2 py-2 text-xs sm:px-3 sm:py-3 ${text.subtitle}`}>{item.description}</td>
                                                     <td className={`px-2 py-2 text-xs sm:py-3 ${text.subtitle}`}>{item.unit}</td>
@@ -332,7 +332,7 @@ const ElectricalPlumbingTakeoff = () => {
             )}
 
             {activeTab === 'takeoff' && (
-                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4">
+                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 dark:border-[#1E305C] dark:bg-[#0B132B] sm:p-4">
                     <EnglishMethodTakeoffSheet initialItems={takeoffData} onChange={setTakeoffData} />
                 </div>
             )}

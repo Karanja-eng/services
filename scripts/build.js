@@ -30,6 +30,10 @@ const path = require('path');
 
 const MAX_OLD_SPACE = process.env.FUNDI_BUILD_HEAP_MB || '4096';
 
+const buildArgs = process.argv.slice(2);
+const androidBuild = buildArgs.includes('--android');
+const craArgs = buildArgs.filter((arg) => arg !== '--android');
+
 const nodeOptions = [process.env.NODE_OPTIONS || '', `--max-old-space-size=${MAX_OLD_SPACE}`]
   .filter(Boolean)
   .join(' ')
@@ -41,10 +45,11 @@ const reactScripts = require.resolve('react-scripts/bin/react-scripts.js', {
 
 // `stdio: 'inherit'` keeps the compiler output streaming straight through, which is
 // also what the Windows sandbox allows (it forbids capturing a child's piped stdio).
-const result = spawnSync(process.execPath, [reactScripts, 'build', ...process.argv.slice(2)], {
+const result = spawnSync(process.execPath, [reactScripts, 'build', ...craArgs], {
   stdio: 'inherit',
   env: {
     ...process.env,
+    ...(androidBuild ? { PUBLIC_URL: '/' } : {}),
     GENERATE_SOURCEMAP: process.env.GENERATE_SOURCEMAP || 'false',
     NODE_OPTIONS: nodeOptions,
   },

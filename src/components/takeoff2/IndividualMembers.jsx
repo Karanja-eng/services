@@ -11,6 +11,7 @@ import {
   Calculator,
   Droplets
 } from "lucide-react";
+import { API_BASE } from "../../config/runtime";
 import EnglishMethodTakeoffSheet from "./ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from './universal_component';
 
@@ -23,7 +24,7 @@ const IndividualMembers = ({ onViewDiagram, onGoToBOQ, onGoToApproximate }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({});
 
-  const API_BASE_URL = "http://localhost:8000/api";
+  const API_BASE_URL = `${API_BASE}/api`;
 
   const memberCalculators = [
     {
@@ -287,7 +288,7 @@ const IndividualMembers = ({ onViewDiagram, onGoToBOQ, onGoToApproximate }) => {
               <ArrowLeft className="w-5 h-5" />
             </button>
           ) : (
-            <Calculator className="w-8 h-8 text-blue-700" />
+            <Calculator className="w-8 h-8 text-amber-500" />
           )}
           <div>
             <h1 className="text-2xl font-bold text-gray-900">
@@ -314,7 +315,7 @@ const IndividualMembers = ({ onViewDiagram, onGoToBOQ, onGoToApproximate }) => {
                   <div
                     key={calc.id}
                     onClick={() => handleCalculatorSelect(calc)}
-                    className="bg-white p-6 rounded-xl shadow-sm border hover:border-blue-500 hover:shadow-md cursor-pointer transition-all flex flex-col items-center text-center group"
+                    className="bg-white p-6 rounded-xl shadow-sm border hover:border-amber-500 hover:shadow-md cursor-pointer transition-all flex flex-col items-center text-center group"
                   >
                     <div className={`p-4 rounded-full bg-${calc.color}-50 text-${calc.color}-600 mb-4 group-hover:scale-110 transition-transform`}>
                       <calc.icon className="w-8 h-8" />
@@ -356,7 +357,7 @@ const IndividualMembers = ({ onViewDiagram, onGoToBOQ, onGoToApproximate }) => {
                   <button
                     onClick={calculate}
                     disabled={isLoading}
-                    className="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 flex items-center justify-center gap-2"
+                    className="w-full bg-amber-500 text-slate-950 font-semibold py-3 rounded-lg font-bold hover:bg-amber-600 flex items-center justify-center gap-2"
                   >
                     <Calculator className="w-5 h-5" /> {isLoading ? "Calculating..." : "Calculate"}
                   </button>

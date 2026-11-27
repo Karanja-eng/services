@@ -79,3 +79,60 @@
 - Verified worker and WASM assets in both `public/` and `build/`.
 - Executed `scripts/verify/verify-interop-engines.mjs`: all 4 interop engines confirmed ready and verified.
 - Production build (`npm run build`) succeeded with exit code 0.
+
+## 7. Product Integration & UX Refinement (2026-11-25)
+
+**Lead Engineer:** Antigravity  
+**Goal:** Comprehensive product integration, UX refinement, chat engineering content rendering, error hygiene, and branding overhaul across Fundi Studio without breaking existing routes or architecture.
+
+### 1. Home Page & Quick Actions
+- **Quick Action Fixes:**
+  - Replaced "Drawing Measurement" quick action card with "Templates" pointing to `/templates`, with dedicated `Layers` icon and badge styling. Preserved the underlying `/drawing/dimensions` route in `toolRegistry.js` and `engineering_appp.jsx`.
+  - Updated "Structural Design" quick action card path from `/structural/manual/beam` (Beam Design) to `/structural/workspace` (Structure Builder / Structural Workspace). Synchronized `Sidebar.jsx` destination to maintain architectural navigation consistency.
+- **Text & Hierarchy Cleanup:**
+  - Removed verbose instructional and explanatory paragraphs from `ChatPage.jsx`.
+  - Streamlined hero text and section headers ("Quick actions", "Tool categories") to let layout and visual affordances guide interaction.
+  - Reduced redundant project persistence disclaimer text to concise status messaging.
+
+### 2. Templates Feature Integration
+- **Root Cause Analysis:**
+  - The standalone `public/template-library.html` relies on CDN scripts (`react` and `react-dom` 18.3.1 UMD) and an API base URL (`window.FUNDI_API_BASE`).
+  - Previously, `TemplateLibrary.jsx` lacked `allow="fullscreen"` and `allowFullScreen` attributes on the `<iframe>`, preventing internal fullscreen controls from functioning.
+  - On mobile/Android WebView, `window.location.hostname` or hardcoded `localhost:8000` failed to route to the host machine's backend.
+- **Integration Fixes:**
+  - In `TemplateLibrary.jsx`: Wired dynamic `API_BASE` passing via `template-library.html?api_base=...` from runtime configuration.
+  - Enabled `allow="fullscreen"` and `allowFullScreen` on the iframe.
+  - Implemented dual-mode fullscreen handling: native HTML5 Fullscreen API with fallback to CSS-based full-viewport overlay for Android WebView environments.
+  - In `template-library.html`: Added resilient `API_BASE` resolution (query parameter -> parent window -> current hostname -> localhost) and runtime fallback UI when offline.
+
+### 3. Chat Engineering Content Rendering
+- **Created `EngineeringMessageRenderer.jsx`:**
+  - **Code & Engineering Snippets:** Desktop mini-IDE presentation with syntax accents, line numbers, filename labels, language tags, animated copy button, and expand/collapse toggles for snippets > 14 lines. Compact horizontal scrolling on mobile.
+  - **2D CAD Content:** Detected CAD (`dxf`, `cad`, `dwg`) and SVG markup. Rendered structured preview cards with entity count indicators, raw CAD inspector toggles, and direct one-click navigation to the `/interop/cad-bim` workbench.
+  - **BOQ & Engineering Tables:** Formatted Markdown tables into responsive grids with sticky headers, numeric column right-alignment, tabular-nums font formatting, zebra rows, total row emphasis, and "Copy CSV" clipboard export.
+  - **Calculations & Checks:** Added inline badges for engineering verification statuses (`PASS`, `FAIL`, `WARNING`, `CHECK`).
+
+### 4. Branding, Logos & Android Icons
+- **Icon Audit & Hammer Replacement:**
+  - Replaced generic hammer logo placeholder in main app header (`engineering_appp.jsx`) with `Building2` engineering mark.
+  - Replaced assistant chat header hammer icon with `MessageSquare`.
+  - Replaced suspense loading hammer with `Loader2` spinner.
+  - Retained physical hammer icon in `InteractiveStructureBuilder.jsx` where it genuinely represents physical modeling tools.
+- **Android Adaptive Icon Assets:**
+  - Updated `android/app/src/main/res/values/ic_launcher_background.xml` to brand navy `#0B132B`.
+  - Created vector drawables in `drawable/ic_launcher_foreground.xml` and `drawable-v24/ic_launcher_foreground.xml` featuring Fundi Studio's precision structural portal frame, truss geometry, and "F" monogram with `#38BDF8` sky-blue and white accents.
+  - Updated `mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml` to point to `@drawable/ic_launcher_foreground`.
+  - Updated `public/manifest.json`, `public/index.html` (title, description, theme-color `#1E3A5F`, SVG vector favicon).
+
+### 5. Visual Design & Button System
+- **Design Tokens Refinement (`src/components/shared/ui/tokens.js`):**
+  - Updated `action.primary` to blue (`bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white`).
+  - Added `action.tertiary` sky-blue button style.
+  - Reduced oversized button heights (`min-h-[38px] sm:min-h-[36px]`) and normalized padding.
+  - Changed focus rings from amber to `focus-visible:ring-blue-500`.
+
+### 6. BIM Workspace Error Hygiene (`InteropWorkbench.jsx`)
+- Implemented `friendlyError()` centralized error translation:
+  - Technical details, stack traces, and raw exceptions logged to developer console via `console.error('[BIM]', err)`.
+  - Replaced all user-facing `setError(err.message)` calls across analysis, model loading, septic generation, and reconciliation with user-actionable messages.
+  - Shielded users from raw backend exception payloads and python tracebacks while preserving legitimate engineering model validation messages.

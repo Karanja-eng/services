@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine, ResponsiveContainer } from 'recharts';
 import axios from 'axios';
 
+import { API_BASE as RUNTIME_API_BASE } from '../../../config/runtime';
+
 // API Configuration
-const API_BASE = 'http://localhost:8000/earthworks';
+const API_BASE = `${RUNTIME_API_BASE}/earthworks`;
 
 // ============================================================================
 // FRONTEND COMPONENTS
@@ -347,7 +349,7 @@ const EarthworksQSModule = () => {
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-gray-600">Total Fill:</span>
-                                            <span className="font-mono font-semibold text-blue-600">
+                                            <span className="font-mono font-semibold text-amber-500">
                                                 {cutFillResult.total_fill.toFixed(2)} m³
                                             </span>
                                         </div>

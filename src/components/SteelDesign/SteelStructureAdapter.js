@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 /**
  * Steel Structure Adapter
  * Transforms data between Structure Builder and steel design backend
@@ -5,7 +6,7 @@
 
 import axios from 'axios';
 
-const STEEL_BACKEND_URL = 'http://127.0.0.1:8001';
+const STEEL_BACKEND_URL = '${API_BASE}';
 
 /**
  * Transform Structure Builder elements for steel analysis

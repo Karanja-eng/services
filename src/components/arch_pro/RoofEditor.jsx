@@ -147,7 +147,7 @@ const RoofEditor = ({ roof, onRoofUpdate, onClose }) => {
                     <div className="mb-3">
                         <label className="block text-xs text-gray-300 mb-1.5">Type</label>
                         <select
-                            className="w-full px-2 py-1.5 bg-gray-900 border border-gray-600 rounded text-white text-xs outline-none focus:border-blue-500"
+                            className="w-full px-2 py-1.5 bg-gray-900 border border-gray-600 rounded text-white text-xs outline-none focus:border-amber-500"
                             value={params.type}
                             onChange={(e) => handleParamChange('type', e.target.value)}
                         >
@@ -254,7 +254,7 @@ const RoofEditor = ({ roof, onRoofUpdate, onClose }) => {
                                 key={key}
                                 onClick={() => handleComponentToggle(key)}
                                 className={`flex items-center px-2 py-2 rounded cursor-pointer transition-all ${value
-                                        ? 'bg-blue-900 border border-blue-600'
+                                        ? 'bg-blue-900 border border-amber-500'
                                         : 'bg-gray-900 border border-gray-600'
                                     }`}
                             >
@@ -437,7 +437,7 @@ const RoofEditor = ({ roof, onRoofUpdate, onClose }) => {
                     <div className="mb-3">
                         <label className="block text-xs text-gray-300 mb-1.5">Type</label>
                         <select
-                            className="w-full px-2 py-1.5 bg-gray-900 border border-gray-600 rounded text-white text-xs outline-none focus:border-blue-500"
+                            className="w-full px-2 py-1.5 bg-gray-900 border border-gray-600 rounded text-white text-xs outline-none focus:border-amber-500"
                             value={params.covering.type}
                             onChange={(e) => handleCoveringChange('type', e.target.value)}
                         >
@@ -460,7 +460,7 @@ const RoofEditor = ({ roof, onRoofUpdate, onClose }) => {
                     <div className="mb-3">
                         <label className="block text-xs text-gray-300 mb-1.5">Pattern</label>
                         <select
-                            className="w-full px-2 py-1.5 bg-gray-900 border border-gray-600 rounded text-white text-xs outline-none focus:border-blue-500"
+                            className="w-full px-2 py-1.5 bg-gray-900 border border-gray-600 rounded text-white text-xs outline-none focus:border-amber-500"
                             value={params.covering.pattern}
                             onChange={(e) => handleCoveringChange('pattern', e.target.value)}
                         >

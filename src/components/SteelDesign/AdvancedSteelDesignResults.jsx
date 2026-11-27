@@ -33,7 +33,7 @@ const BIMVisualizer = ({ data, type, onClose }) => {
                 </div>
                 <div className="bg-gray-100 p-4 border-b flex items-center justify-between">
                     <h3 className="text-xl font-bold flex items-center gap-2">
-                        {type === '2d' ? <Eye className="w-5 h-5 text-blue-600" /> : <Box className="w-5 h-5 text-orange-600" />}
+                        {type === '2d' ? <Eye className="w-5 h-5 text-amber-500" /> : <Box className="w-5 h-5 text-orange-600" />}
                         {type === '2d' ? '2D Elevation View' : '3D BIM Component View'}
                     </h3>
                 </div>
@@ -122,7 +122,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                 {/* Header */}
                 <div className="bg-gray-900 text-white p-4 flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                        <div className="bg-blue-600 p-2 rounded-lg">
+                        <div className="bg-amber-500 p-2 rounded-lg">
                             <Activity className="w-5 h-5" />
                         </div>
                         <div>
@@ -153,7 +153,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                             key={tab.id}
                             onClick={() => { setSelectedTab(tab.id); setSelectedId(null); }}
                             className={`flex items-center gap-2 px-6 py-3 text-sm font-medium transition-colors border-b-2 whitespace-nowrap ${selectedTab === tab.id
-                                ? 'bg-white border-blue-600 text-blue-600'
+                                ? 'bg-white border-amber-500 text-amber-500'
                                 : 'text-gray-600 border-transparent hover:bg-gray-200'
                                 }`}
                         >
@@ -176,7 +176,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
 
                                 <div className="grid grid-cols-2 gap-4 mb-8">
                                     <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                                        <div className="text-2xl font-black text-blue-600">{summary.passedMembers || 0}</div>
+                                        <div className="text-2xl font-black text-amber-500">{summary.passedMembers || 0}</div>
                                         <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">Passed</div>
                                     </div>
                                     <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
@@ -186,7 +186,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                 </div>
 
                                 <div className="space-y-4">
-                                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl">
+                                    <div className="p-4 bg-amber-500/10 border border-blue-100 rounded-xl">
                                         <h4 className="text-sm font-bold text-blue-800 mb-1">Design Code</h4>
                                         <p className="text-lg font-medium text-blue-900 italic">BS 5950-1:2000</p>
                                     </div>
@@ -218,7 +218,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                                                     }`}
                                                             >
                                                                 <div>
-                                                                    <div className="font-bold text-gray-900 text-sm group-hover:text-blue-600 transition-colors">
+                                                                    <div className="font-bold text-gray-900 text-sm group-hover:text-amber-500 transition-colors">
                                                                         {selectedTab === 'connections' ? `Node ${id}` : `${item.type?.toUpperCase() || ''} ${id}`}
                                                                     </div>
                                                                     <div className="text-xs text-gray-500 mt-1">
@@ -262,7 +262,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                     <div className="flex items-center gap-4">
                                         <div className="text-right border-r pr-4">
                                             <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Section</div>
-                                            <div className="text-xl font-bold text-blue-600">{selectedElement?.properties?.section || selectedElement?.section || 'N/A'}</div>
+                                            <div className="text-xl font-bold text-amber-500">{selectedElement?.properties?.section || selectedElement?.section || 'N/A'}</div>
                                         </div>
                                         <div className="flex gap-2">
                                             <button
@@ -286,14 +286,14 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                 {(selectedTab === 'beams' || selectedTab === 'columns' || selectedTab === 'truss') && selectedElement?.design_data && (
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                         <div className="space-y-6">
-                                            <h4 className="text-sm font-black text-gray-400 uppercase tracking-widest border-l-2 border-blue-600 pl-3">Member Capacities</h4>
+                                            <h4 className="text-sm font-black text-gray-400 uppercase tracking-widest border-l-2 border-amber-500 pl-3">Member Capacities</h4>
                                             <div className="space-y-4 bg-gray-50 p-6 rounded-2xl border border-gray-100">
                                                 {renderUtilizationBar(selectedElement.design_data.bending_ratio || selectedElement.design_data.axial_ratio || 0, "Primary Interaction")}
                                                 {renderUtilizationBar(selectedElement.design_data.shear_ratio || 0, "Shear Capacity (Pv)")}
                                                 {renderUtilizationBar(selectedElement.design_data.deflection_ratio || 0, "Deflection Limit")}
                                             </div>
 
-                                            <div className="p-5 bg-blue-50 rounded-2xl border border-blue-100">
+                                            <div className="p-5 bg-amber-500/10 rounded-2xl border border-blue-100">
                                                 <h5 className="font-bold text-blue-800 text-sm mb-2 flex items-center gap-2">
                                                     <Info className="w-4 h-4" /> BS 5950 Classification
                                                 </h5>
@@ -361,7 +361,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                         <div className="bg-gray-50 p-8 rounded-3xl border border-gray-100 flex items-center gap-8">
                                             <div className="w-32 h-32 bg-white rounded-2xl shadow-inner border border-gray-200 flex items-center justify-center">
                                                 <div className="grid grid-cols-2 gap-2">
-                                                    {[1, 2, 3, 4].map(i => <div key={i} className="w-4 h-4 rounded-full bg-blue-600" />)}
+                                                    {[1, 2, 3, 4].map(i => <div key={i} className="w-4 h-4 rounded-full bg-amber-500" />)}
                                                 </div>
                                             </div>
                                             <div>
@@ -382,9 +382,9 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                             <div className="bg-white p-6 rounded-2xl border">
                                                 {renderUtilizationBar(selectedId ? (Math.random() * 0.4 + 0.3) : 0, "Combined Shear/Tension Interaction")}
                                             </div>
-                                            <div className="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                                            <div className="bg-amber-500/10 p-6 rounded-2xl border border-blue-100">
                                                 <h5 className="text-sm font-bold text-blue-800 mb-2">Structural Reliability</h5>
-                                                <p className="text-xs text-blue-700 leading-relaxed italic">
+                                                <p className="text-xs text-amber-500 leading-relaxed italic">
                                                     Connection verification includes check for block shear, bolt bearing, and weld throat capacity according to BS 5950 Chapter 9.
                                                 </p>
                                             </div>
@@ -448,7 +448,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                         Close Results
                     </button>
                     <button
-                        className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors flex items-center gap-2"
+                        className="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg transition-colors flex items-center gap-2"
                         onClick={() => window.print()}
                     >
                         <FileText className="w-4 h-4" /> Export Report

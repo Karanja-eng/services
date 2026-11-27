@@ -74,14 +74,14 @@ function ColumnPage() {
                   required
                   className=" bg-ble-600 px-2 border border-gray-300
                             rounded-md shadow-sm *: focus:outline-none 
-                            focus:ring-2 focus:ring-blue-500"
+                            focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             ))}
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-2 rounded-lg
-                hover:bg-blue-700 transition "
+              className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded-lg
+                hover:bg-amber-600 transition "
             >
               Design Column
             </button>

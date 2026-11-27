@@ -16,3 +16,4 @@ export * from "./Status";
 export * from "./Feedback";
 export * from "./TableRegion";
 export { default as ViewerModal } from "./ViewerModal";
+export { default as ResponsiveViewport, ViewportErrorBoundary } from "./ResponsiveViewport";

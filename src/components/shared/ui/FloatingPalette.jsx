@@ -17,7 +17,7 @@ function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
  * Props:
  *  - title        {string}   Header title
  *  - icon         {string}   Short icon letter / emoji
- *  - accentColor  {string}   Tailwind bg class e.g. 'bg-blue-600'
+ *  - accentColor  {string}   Tailwind bg class e.g. 'bg-amber-500'
  *  - defaultSide  {'left'|'right'|null}  Initial dock state
  *  - width        {number}   Palette width in px (default 256)
  *  - children     {ReactNode} Palette body content
@@ -26,7 +26,7 @@ function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
 export default function FloatingPalette({
   title = 'Palette',
   icon = '☰',
-  accentColor = 'bg-blue-600',
+  accentColor = 'bg-amber-500',
   defaultSide = 'left',
   width = 258,
   children,

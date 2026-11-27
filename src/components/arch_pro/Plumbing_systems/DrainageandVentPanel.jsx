@@ -131,7 +131,7 @@ export default function DrainageAndVentPanel({ isOpen, onClose, onGenerate, sele
                         />
                         <button
                             onClick={handleAddFixture}
-                            className="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                            className="px-3 py-1 bg-amber-500 text-white text-sm rounded hover:bg-blue-700"
                         >
                             Add
                         </button>
@@ -217,7 +217,7 @@ export default function DrainageAndVentPanel({ isOpen, onClose, onGenerate, sele
             <div className="px-4 py-3 border-t border-gray-200">
                 <button
                     onClick={handleGenerate}
-                    className="w-full px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 transition-colors"
+                    className="w-full px-4 py-2 bg-amber-500 text-white text-sm font-medium rounded hover:bg-blue-700 transition-colors"
                 >
                     Configure Drainage System
                 </button>

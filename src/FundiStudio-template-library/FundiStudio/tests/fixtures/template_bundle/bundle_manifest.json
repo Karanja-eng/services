@@ -1,0 +1,10 @@
+{
+  "schema": "fundi-template-bundle/0.1",
+  "built_from_rev": "synth001",
+  "created": "2026-11-22T00:00:00Z",
+  "n_templates": 12,
+  "n_members": 20,
+  "n_archetypes": 3,
+  "n_dxf_files": 11,
+  "synthetic": true
+}

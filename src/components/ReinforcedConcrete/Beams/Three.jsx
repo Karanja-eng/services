@@ -29,8 +29,9 @@ import {
   FileText,
   Award,
 } from "lucide-react";
+import { API_BASE } from "../../../config/runtime";
 
-const API_BASE_URL = "http://localhost:8001/three_analysis";
+const API_BASE_URL = `${API_BASE}/three_analysis`;
 
 const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) => {
   const [spans, setSpans] = useState([
@@ -44,6 +45,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("input");
+  const [selectedSpanIdx, setSelectedSpanIdx] = useState("all"); // "all" | number for compact 10-beam phone editing
 
   // Update support positions when spans change
   useEffect(() => {
@@ -151,9 +153,9 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
     let currentPos = 0;
 
     return (
-      <div className="bg-white p-6 rounded-lg shadow-lg">
-        <h3 className="text-lg font-semibold mb-4">Beam Configuration</h3>
-        <svg width="900" height="200" viewBox="0 0 900 200">
+      <div className="bg-white dark:bg-[#111C38] border border-gray-200 dark:border-[#1E305C] p-3 sm:p-6 rounded-xl shadow-sm overflow-x-auto">
+        <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-3">Beam Configuration</h3>
+        <svg className="w-full h-auto min-w-[300px]" viewBox="0 0 900 200" preserveAspectRatio="xMidYMid meet">
           {/* Draw spans */}
           {spans.map((span, index) => {
             const spanWidth = span.length * scale;
@@ -377,13 +379,13 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
     return (
       <div className="space-y-6">
         {/* Shear Force Diagram */}
-        <div className="bg-white p-6 rounded-lg shadow-lg">
-          <h3 className="text-lg font-semibold mb-4 text-blue-600">
+        <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-6 rounded-xl shadow-sm">
+          <h3 className="text-lg font-semibold mb-4 text-emerald-600 dark:text-emerald-400">
             Shear Force Diagram (SFD)
           </h3>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={results.shear_force_data}>
-              <CartesianGrid strokeDasharray="3 3" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
               <XAxis
                 dataKey="x"
                 label={{
@@ -391,6 +393,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                   position: "insideBottom",
                   offset: -5,
                 }}
+                stroke="#94a3b8"
               />
               <YAxis
                 label={{
@@ -398,39 +401,41 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                   angle: -90,
                   position: "insideLeft",
                 }}
+                stroke="#94a3b8"
               />
               <Tooltip
+                contentStyle={{ backgroundColor: "#0B132B", borderColor: "#1E305C", color: "#F8FAFC" }}
                 formatter={(value) => [`${value.toFixed(2)} kN`, "Shear Force"]}
               />
-              <ReferenceLine y={0} stroke="black" strokeDasharray="2 2" />
+              <ReferenceLine y={0} stroke="#64748b" strokeDasharray="2 2" />
               <Area
                 type="monotone"
                 dataKey="y"
-                stroke="#3B82F6"
-                fill="#3B82F6"
-                fillOpacity={0.3}
+                stroke="#10B981"
+                fill="#10B981"
+                fillOpacity={0.25}
                 strokeWidth={2}
               />
             </AreaChart>
           </ResponsiveContainer>
-          <div className="mt-2 text-sm text-gray-600">
+          <div className="mt-2 text-sm text-gray-500 dark:text-slate-400 font-mono">
             Max: {results.critical_values.max_shear.toFixed(2)} kN | Min:{" "}
             {results.critical_values.min_shear.toFixed(2)} kN
           </div>
         </div>
 
         {/* Combined Bending Moment Diagram */}
-        <div className="bg-white p-6 rounded-lg shadow-lg">
-          <h3 className="text-lg font-semibold mb-4 text-red-600">
+        <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-6 rounded-xl shadow-sm">
+          <h3 className="text-lg font-semibold mb-4 text-amber-500 dark:text-amber-400">
             Bending Moment Diagram (BMD) - Combined View
           </h3>
-          <div className="mb-4 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
-            <h4 className="font-semibold text-yellow-800 mb-2">
+          <div className="mb-4 p-4 bg-amber-500/10 dark:bg-[#0D1730] rounded-lg border border-amber-500/30">
+            <h4 className="font-semibold text-amber-600 dark:text-amber-400 mb-2">
               Three-Moment Theorem Components:
             </h4>
-            <div className="text-sm text-yellow-700">
+            <div className="text-sm text-gray-700 dark:text-slate-300">
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-4 h-2 bg-green-500 opacity-70"></div>
+                <div className="w-4 h-2 bg-emerald-500 opacity-70"></div>
                 <span>Moments due to vertical loads (simple beam moments)</span>
               </div>
               <div className="flex items-center gap-2 mb-1">
@@ -438,7 +443,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                 <span>Moments due to support moments (continuity effect)</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-4 h-2 bg-red-500"></div>
+                <div className="w-4 h-2 bg-amber-500"></div>
                 <span>Total moments (superposition)</span>
               </div>
             </div>
@@ -573,18 +578,18 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#070D1E] text-gray-900 dark:text-slate-100 transition-colors">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b">
+      <div className="bg-white dark:bg-[#0B132B] shadow-sm border-b border-gray-200 dark:border-[#1E305C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <Settings className="h-8 w-8 text-blue-600" />
+              <Settings className="h-8 w-8 text-amber-500" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
                   Three-Moment Theorem Analysis
                 </h1>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-500 dark:text-slate-400">
                   Professional Continuous Beam Analysis
                 </p>
               </div>
@@ -592,16 +597,16 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => loadExample("Two-Span Continuous Beam")}
-                className="px-3 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 text-sm"
+                className="px-3 py-2 bg-gray-100 dark:bg-[#111C38] text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#162344] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm transition"
               >
-                <BookOpen className="h-4 w-4 inline mr-1" />
+                <BookOpen className="h-4 w-4 inline mr-1 text-amber-500" />
                 Example 1
               </button>
               <button
                 onClick={() => loadExample("UDL Three-Span Beam")}
-                className="px-3 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 text-sm"
+                className="px-3 py-2 bg-gray-100 dark:bg-[#111C38] text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#162344] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm transition"
               >
-                <BookOpen className="h-4 w-4 inline mr-1" />
+                <BookOpen className="h-4 w-4 inline mr-1 text-amber-500" />
                 Example 2
               </button>
             </div>
@@ -612,12 +617,12 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Navigation Tabs */}
         <div className="mb-6">
-          <div className="flex space-x-1 bg-gray-200 rounded-lg p-1">
+          <div className="flex space-x-1 bg-gray-100 dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] rounded-xl p-1">
             <button
               onClick={() => setActiveTab("input")}
-              className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "input"
-                ? "bg-white text-blue-600 shadow-sm"
-                : "text-gray-600 hover:text-gray-800"
+              className={`flex-1 px-4 py-2.5 rounded-lg font-semibold transition-all ${activeTab === "input"
+                ? "bg-amber-500 text-slate-950 shadow-sm"
+                : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white"
                 }`}
             >
               <Settings className="h-4 w-4 inline mr-2" />
@@ -625,9 +630,9 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
             </button>
             <button
               onClick={() => setActiveTab("results")}
-              className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "results"
-                ? "bg-white text-blue-600 shadow-sm"
-                : "text-gray-600 hover:text-gray-800"
+              className={`flex-1 px-4 py-2.5 rounded-lg font-semibold transition-all ${activeTab === "results"
+                ? "bg-amber-500 text-slate-950 shadow-sm"
+                : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white"
                 }`}
               disabled={!results}
             >
@@ -639,9 +644,9 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
 
         {/* Error Display */}
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center">
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl flex items-center">
             <AlertTriangle className="h-5 w-5 text-red-500 mr-3" />
-            <span className="text-red-700">{error}</span>
+            <span className="text-red-700 dark:text-red-300">{error}</span>
           </div>
         )}
 
@@ -649,26 +654,59 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
         {activeTab === "input" && (
           <div className="space-y-6">
             {/* Span Configuration */}
-            <div className="bg-white p-6 rounded-lg shadow-lg">
+            <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-6 rounded-xl shadow-sm">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">Span Configuration</h2>
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Span Configuration</h2>
                 <button
                   onClick={addSpan}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center"
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors flex items-center text-xs sm:text-sm shadow-sm"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Add Span
                 </button>
               </div>
 
+              {/* Scrollable span selector for multi-span / 10-beam continuous editing on phones */}
+              {spans.length > 1 && (
+                <div className="mb-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSpanIdx("all")}
+                    className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      selectedSpanIdx === "all"
+                        ? "bg-blue-600 text-white"
+                        : "bg-gray-100 text-gray-700 dark:bg-[#162344] dark:text-slate-300"
+                    }`}
+                  >
+                    All ({spans.length})
+                  </button>
+                  {spans.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSelectedSpanIdx(idx)}
+                      className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                        selectedSpanIdx === idx
+                          ? "bg-blue-600 text-white"
+                          : "bg-gray-100 text-gray-700 dark:bg-[#162344] dark:text-slate-300"
+                      }`}
+                    >
+                      Span {idx + 1}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               <div className="space-y-4">
-                {spans.map((span, spanIndex) => (
+                {spans.map((span, spanIndex) => {
+                  if (selectedSpanIdx !== "all" && selectedSpanIdx !== spanIndex) return null;
+                  return (
                   <div
                     key={spanIndex}
-                    className="border border-gray-200 rounded-lg p-4"
+                    className="border border-gray-200 dark:border-[#1E305C] bg-gray-50 dark:bg-[#0D1730] rounded-xl p-4"
                   >
                     <div className="flex justify-between items-center mb-3">
-                      <h3 className="text-lg font-medium">
+                      <h3 className="text-lg font-medium text-gray-900 dark:text-white">
                         Span {spanIndex + 1}
                       </h3>
                       {spans.length > 1 && (
@@ -684,7 +722,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                     {/* Span Properties */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
                           Length (m)
                         </label>
                         <input
@@ -693,12 +731,12 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                           onChange={(e) =>
                             updateSpan(spanIndex, "length", e.target.value)
                           }
-                          className="w-full border border-gray-300 rounded-md px-3 py-2"
+                          className="w-full border border-gray-300 dark:border-[#1E305C] rounded-md px-3 py-2 bg-white dark:bg-[#111C38] text-gray-900 dark:text-white"
                           step="0.1"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
                           E (Pa)
                         </label>
                         <input
@@ -707,12 +745,12 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                           onChange={(e) =>
                             updateSpan(spanIndex, "E", e.target.value)
                           }
-                          className="w-full border border-gray-300 rounded-md px-3 py-2"
+                          className="w-full border border-gray-300 dark:border-[#1E305C] rounded-md px-3 py-2 bg-white dark:bg-[#111C38] text-gray-900 dark:text-white"
                           step="1e9"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
                           I (m⁴)
                         </label>
                         <input
@@ -721,7 +759,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                           onChange={(e) =>
                             updateSpan(spanIndex, "I", e.target.value)
                           }
-                          className="w-full border border-gray-300 rounded-md px-3 py-2"
+                          className="w-full border border-gray-300 dark:border-[#1E305C] rounded-md px-3 py-2 bg-white dark:bg-[#111C38] text-gray-900 dark:text-white"
                           step="1e-6"
                         />
                       </div>
@@ -730,10 +768,10 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                     {/* Loads */}
                     <div>
                       <div className="flex justify-between items-center mb-3">
-                        <h4 className="font-medium text-gray-700">Loads</h4>
+                        <h4 className="font-medium text-gray-700 dark:text-slate-300">Loads</h4>
                         <button
                           onClick={() => addLoad(spanIndex)}
-                          className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-sm"
+                          className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 text-sm font-semibold"
                         >
                           <Plus className="h-4 w-4 inline mr-1" />
                           Add Load
@@ -743,15 +781,15 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                       {span.loads.map((load, loadIndex) => (
                         <div
                           key={loadIndex}
-                          className="bg-gray-50 p-3 rounded mb-2"
+                          className="bg-white dark:bg-[#111C38] border border-gray-200 dark:border-[#1E305C] p-3 rounded-lg mb-2"
                         >
                           <div className="flex justify-between items-start mb-3">
-                            <h5 className="text-sm font-medium text-gray-600">
+                            <h5 className="text-sm font-medium text-gray-600 dark:text-slate-400">
                               Load {loadIndex + 1}
                             </h5>
                             <button
                               onClick={() => removeLoad(spanIndex, loadIndex)}
-                              className="text-red-600 hover:text-red-800"
+                              className="text-red-500 hover:text-red-700"
                             >
                               <Minus className="h-4 w-4" />
                             </button>
@@ -759,7 +797,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
 
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                             <div>
-                              <label className="block text-xs font-medium text-gray-700 mb-1">
+                              <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">
                                 Load Type
                               </label>
                               <select
@@ -772,7 +810,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                                     e.target.value
                                   )
                                 }
-                                className="w-full border border-gray-300 rounded px-2 py-1 text-sm"
+                                className="w-full border border-gray-300 dark:border-[#1E305C] bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white rounded px-2 py-1.5 text-sm"
                               >
                                 <option value="Point Load">Point Load</option>
                                 <option value="Uniformly Distributed Load">
@@ -781,7 +819,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                               </select>
                             </div>
                             <div>
-                              <label className="block text-xs font-medium text-gray-700 mb-1">
+                              <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">
                                 Magnitude{" "}
                                 {load.load_type === "Point Load"
                                   ? "(kN)"
@@ -798,13 +836,13 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                                     e.target.value
                                   )
                                 }
-                                className="w-full border border-gray-300 rounded px-2 py-1 text-sm"
+                                className="w-full border border-gray-300 dark:border-[#1E305C] bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white rounded px-2 py-1.5 text-sm"
                                 step="0.1"
                               />
                             </div>
                             {load.load_type === "Point Load" && (
                               <div>
-                                <label className="block text-xs font-medium text-gray-700 mb-1">
+                                <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">
                                   Position (m)
                                 </label>
                                 <input
@@ -818,7 +856,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                                       e.target.value
                                     )
                                   }
-                                  className="w-full border border-gray-300 rounded px-2 py-1 text-sm"
+                                  className="w-full border border-gray-300 dark:border-[#1E305C] bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white rounded px-2 py-1.5 text-sm"
                                   step="0.1"
                                   max={span.length}
                                 />
@@ -829,13 +867,14 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                       ))}
 
                       {span.loads.length === 0 && (
-                        <div className="text-gray-500 text-sm text-center py-4">
+                        <div className="text-gray-400 dark:text-slate-500 text-sm text-center py-4">
                           No loads defined for this span
                         </div>
                       )}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -846,10 +885,10 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
               <button
                 onClick={analyzeBeam}
                 disabled={loading}
-                className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center text-lg font-semibold"
+                className="px-8 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center text-lg"
               >
                 {loading ? (
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-slate-950 mr-3"></div>
                 ) : (
                   <Play className="h-5 w-5 mr-3" />
                 )}

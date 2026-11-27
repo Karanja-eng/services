@@ -3,7 +3,9 @@ import axios from 'axios';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { Wrench, Award, CheckCircle, AlertTriangle, Shield, FileText, DollarSign } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost:8000';
+import { API_BASE } from '../../config/runtime';
+
+const API_BASE_URL = API_BASE;
 
 const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
   const [designParams, setDesignParams] = useState({

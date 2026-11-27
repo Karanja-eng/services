@@ -10,7 +10,7 @@ export default function Vector3Field({ label, value, onChange, disabled }) {
                     onChange={(e) => onChange([parseFloat(e.target.value), value[1], value[2]])}
                     disabled={disabled}
                     placeholder="X"
-                    className="bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500 disabled:opacity-50"
+                    className="bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500 disabled:opacity-50"
                 />
                 <input
                     type="number"
@@ -18,7 +18,7 @@ export default function Vector3Field({ label, value, onChange, disabled }) {
                     onChange={(e) => onChange([value[0], parseFloat(e.target.value), value[2]])}
                     disabled={disabled}
                     placeholder="Y"
-                    className="bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500 disabled:opacity-50"
+                    className="bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500 disabled:opacity-50"
                 />
                 <input
                     type="number"
@@ -26,7 +26,7 @@ export default function Vector3Field({ label, value, onChange, disabled }) {
                     onChange={(e) => onChange([value[0], value[1], parseFloat(e.target.value)])}
                     disabled={disabled}
                     placeholder="Z"
-                    className="bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500 disabled:opacity-50"
+                    className="bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500 disabled:opacity-50"
                 />
             </div>
         </div>

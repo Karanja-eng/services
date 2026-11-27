@@ -389,14 +389,14 @@ const SuperstructureTakeoffApp = () => {
         {activeTab === "calculator" && (
           <div className="flex flex-col h-full bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
             {/* Calculator Sub-Nav — scrolls sideways on phones. */}
-            <div className="flex overflow-x-auto border-b border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex overflow-x-auto border-b border-gray-200 bg-gray-50 dark:border-[#1E305C] dark:bg-[#111C38]/60">
               {["automation", "walls", "columns", "beams", "slabs", "settings"].map(tab => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setCalcSubTab(tab)}
                   aria-current={calcSubTab === tab ? 'page' : undefined}
-                  className={`min-h-[44px] shrink-0 px-4 py-3 text-xs font-bold transition-colors sm:px-6 sm:text-sm ${calcSubTab === tab ? 'border-b-2 border-blue-600 bg-white text-blue-600 dark:bg-slate-900 dark:text-blue-300' : 'text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700'}`}
+                  className={`min-h-[44px] shrink-0 px-4 py-3 text-xs font-bold transition-colors sm:px-6 sm:text-sm ${calcSubTab === tab ? 'border-b-2 border-amber-500 bg-white text-amber-500 dark:bg-[#0B132B] dark:text-blue-300' : 'text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700'}`}
                 >
                   {tab === "automation" ? "Auto-takeoff" : tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </button>
@@ -409,20 +409,20 @@ const SuperstructureTakeoffApp = () => {
                 <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-gray-200 rounded-xl space-y-4">
                   {processing ? (
                     <div className="flex flex-col items-center space-y-3">
-                      <Loader2 className="w-12 h-12 text-blue-600 animate-spin" />
+                      <Loader2 className="w-12 h-12 text-amber-500 animate-spin" />
                       <p className="font-medium text-gray-700">Analyzing Architecture with AI...</p>
                     </div>
                   ) : (
                     <>
-                      <div className="p-4 bg-blue-50 rounded-full">
-                        <Upload className="w-12 h-12 text-blue-600" />
+                      <div className="p-4 bg-amber-500/10 rounded-full">
+                        <Upload className="w-12 h-12 text-amber-500" />
                       </div>
                       <div className="text-center">
                         <h3 className="text-lg font-bold text-gray-900">AI Floorplan Extraction</h3>
                         <p className="text-sm text-gray-500 max-w-sm">Upload your floor plan (Images, DXF, IFC, DWG, ArchiCAD) to automatically extract project data.</p>
                       </div>
                       <input type="file" id="takeoff-upload" className="hidden" accept="image/*,.dxf,.ifc,.dwg,.dwf,.pln,.bpn,.bat" onChange={handleUpload} />
-                      <label htmlFor="takeoff-upload" className="cursor-pointer bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200">
+                      <label htmlFor="takeoff-upload" className="cursor-pointer bg-amber-500 text-slate-950 font-semibold px-8 py-3 rounded-xl font-bold hover:bg-amber-600 transition-all shadow-lg hover:shadow-blue-200">
                         Select Plan (Image/CAD)
                       </label>
                       {buildingData && (
@@ -453,7 +453,7 @@ const SuperstructureTakeoffApp = () => {
                               setShowPlanModal(true);
                             }
                           }}
-                          className={`px-3 py-1 text-[10px] font-bold rounded uppercase border transition-all ${activeSegment === 'walls' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-200 hover:border-blue-400'}`}>
+                          className={`px-3 py-1 text-[10px] font-bold rounded uppercase border transition-all ${activeSegment === 'walls' ? 'bg-amber-500 text-slate-950 font-semibold border-amber-500' : 'bg-white text-gray-600 border-gray-200 hover:border-blue-400'}`}>
                           {activeSegment === 'walls' ? 'Hide Walls' : 'Show Walls'}
                         </button>
                         <button
@@ -609,7 +609,7 @@ const SuperstructureTakeoffApp = () => {
             </div>
 
             {/* Calculate Footer */}
-            <div className="border-t bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="border-t bg-gray-50 p-4 dark:border-[#1E305C] dark:bg-[#111C38]/60">
               <button
                 type="button"
                 onClick={calculateQuantities}
@@ -678,7 +678,7 @@ const SuperstructureTakeoffApp = () => {
                 <>
                   <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                     <div className="bg-slate-800/80 backdrop-blur px-3 py-2 rounded-lg border border-slate-700 flex items-center gap-2 shadow-lg">
-                      <Box className="w-4 h-4 text-blue-400" />
+                      <Box className="w-4 h-4 text-amber-400" />
                       <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">Superstructure Model</span>
                     </div>
                     <div className="bg-slate-800/80 backdrop-blur px-3 py-2 rounded-lg border border-slate-700 flex items-center gap-2 shadow-lg">
@@ -690,7 +690,7 @@ const SuperstructureTakeoffApp = () => {
                   <div className="absolute bottom-4 right-4 z-10">
                     <button
                       onClick={() => setActiveTab('calculator')}
-                      className="p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg transition-all active:scale-95 flex items-center gap-2 font-bold text-sm"
+                      className="p-3 bg-amber-500 hover:bg-amber-500 text-white rounded-xl shadow-lg transition-all active:scale-95 flex items-center gap-2 font-bold text-sm"
                     >
                       <Calculator size={18} />
                       Edit Dimensions
@@ -747,7 +747,7 @@ const SuperstructureTakeoffApp = () => {
                 <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                   {uploadedImageUrl === "cad_placeholder" ? (
                     <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                      <Box size={64} className="text-blue-400" />
+                      <Box size={64} className="text-amber-400" />
                       <h3 className="text-xl font-bold">CAD File Render</h3>
                       <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                     </div>

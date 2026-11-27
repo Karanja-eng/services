@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, Suspense, lazy } from "react";
 import {
   Calculator,
   FileText,
@@ -11,10 +11,13 @@ import {
   CheckCircle,
 } from "lucide-react";
 import Foundation3DVisualization from "../../components/foundation_3d_helper";
-import CadDrawer from "../../Drawings/cad_drawing";
-import StructuralVisualizationComponent from "../../Drawings/visualise_component";
 import axios from "axios";
 import { control } from "../../shared/ui/tokens";
+import { API_BASE } from "../../../config/runtime";
+
+// Lazy-load heavy CAD and 3D visualization only when modal opens
+const CadDrawer = lazy(() => import("../../Drawings/cad_drawing"));
+const StructuralVisualizationComponent = lazy(() => import("../../Drawings/visualise_component"));
 
 const BSCodesFoundation = ({ isDark = false }) => {
   const [foundationType, setFoundationType] = useState("pad");
@@ -114,7 +117,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
 
       const endpoint = endpointMap[foundationType] || 'pad-foundation';
 
-      const response = await fetch(`http://localhost:8001/foundation_bakend/design/${endpoint}`, {
+      const response = await fetch(`${API_BASE}/foundation_bakend/design/${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(apiInputs),
@@ -168,7 +171,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
 
   const downloadFoundationDXF = async () => {
     try {
-      const response = await axios.post("http://localhost:8001/api/export-foundation-dxf", {
+      const response = await axios.post(`${API_BASE}/api/export-foundation-dxf`, {
         foundation_type: foundationType,
         params: {
           ...inputs,
@@ -201,22 +204,22 @@ const BSCodesFoundation = ({ isDark = false }) => {
     return (
       <div className="space-y-6">
         {/* Foundation Type Selection */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#0B132B] p-5 sm:p-6 rounded-xl border border-gray-200 dark:border-[#1E305C] shadow-sm">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
             Foundation Type
           </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             {["pad", "strip", "pile", "pilecap", "combined", "raft"].map((type) => (
               <button
                 key={type}
                 onClick={() => setFoundationType(type)}
-                className={`p-3 rounded border-2 transition-all ${foundationType === type
-                  ? "border-blue-500 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
-                  : "border-gray-200 dark:border-slate-600 hover:border-gray-300 dark:hover:border-slate-500 dark:text-slate-300"
+                className={`min-h-[44px] p-3 rounded-lg border-2 transition-all font-medium text-sm flex items-center justify-center text-center ${foundationType === type
+                  ? "border-amber-500 bg-amber-500/10 text-amber-500 dark:text-amber-400 font-semibold shadow-sm"
+                  : "border-gray-200 dark:border-[#1E305C] hover:border-amber-400/50 dark:hover:border-amber-500/50 dark:bg-[#0D1730] text-gray-700 dark:text-slate-300"
                   }`}
               >
                 {type.charAt(0).toUpperCase() + type.slice(1)}{" "}
-                {type === "pilecap" ? "Cap" : type === "raft" ? "" : "Foundation"}
+                {type === "pilecap" ? "Cap" : type === "raft" ? "" : "Footing"}
               </button>
             ))}
           </div>
@@ -224,7 +227,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
 
         {/* Column Configuration */}
         {foundationType === "pad" && (
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+          <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
             <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
               Column Configuration
             </h3>
@@ -263,7 +266,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
 
         {/* Combined Footing Configuration */}
         {foundationType === "combined" && (
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+          <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
             <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
               Combined Footing Details
             </h3>
@@ -280,7 +283,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
         )}
 
         {/* Loads Input */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
             Design Loads (kN, kNm)
           </h3>
@@ -331,7 +334,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* Column Dimensions */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
             Column Dimensions (mm)
           </h3>
@@ -366,7 +369,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* Material Properties */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
             Material Properties (BS EN 1992-1-1)
           </h3>
@@ -403,7 +406,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* Foundation Dimensions */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
             Foundation Dimensions (mm)
           </h3>
@@ -434,7 +437,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
 
         {/* Pile Foundation Inputs */}
         {(foundationType === "pile" || foundationType === "pilecap") && (
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+          <div className="bg-white dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
             <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-4">
               Pile Configuration (BS 8004)
             </h3>
@@ -478,7 +481,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
           <button
             onClick={calculateFoundation}
             disabled={loading}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 disabled:bg-gray-400"
+            className="px-6 py-3 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 transition-colors flex items-center gap-2 disabled:bg-gray-400"
           >
             <Calculator className="w-5 h-5" />
             {loading ? "Calculating..." : "Design Foundation"}
@@ -528,14 +531,14 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* Load Analysis Table */}
-        <div className="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
-          <div className="bg-gray-50 dark:bg-slate-900 px-6 py-3 border-b border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] rounded-lg border border-gray-200 dark:border-[#1E305C] overflow-hidden">
+          <div className="bg-gray-50 dark:bg-[#0B132B] px-6 py-3 border-b border-gray-200 dark:border-[#1E305C]">
             <h3 className="text-lg font-semibold text-gray-800">
               Load Analysis (BS EN 1990)
             </h3>
           </div>
           <table className="w-full">
-            <thead className="bg-gray-100 dark:bg-slate-700">
+            <thead className="bg-gray-100 dark:bg-[#1E305C]">
               <tr>
                 <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700 dark:text-slate-200">
                   Parameter
@@ -558,7 +561,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
                 </td>
                 <td className="px-6 py-3 text-right text-gray-600">kN</td>
               </tr>
-              <tr className="bg-gray-50 dark:bg-slate-800">
+              <tr className="bg-gray-50 dark:bg-[#111C38]">
                 <td className="px-6 py-3 text-gray-700">
                   Design Load (ULS: 1.35Gk + 1.5Qk)
                 </td>
@@ -590,14 +593,14 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* Design Checks Table */}
-        <div className="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
-          <div className="bg-gray-50 dark:bg-slate-900 px-6 py-3 border-b border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] rounded-lg border border-gray-200 dark:border-[#1E305C] overflow-hidden">
+          <div className="bg-gray-50 dark:bg-[#0B132B] px-6 py-3 border-b border-gray-200 dark:border-[#1E305C]">
             <h3 className="text-lg font-semibold text-gray-800">
               Design Checks (BS EN 1992-1-1)
             </h3>
           </div>
           <table className="w-full">
-            <thead className="bg-gray-100 dark:bg-slate-700">
+            <thead className="bg-gray-100 dark:bg-[#1E305C]">
               <tr>
                 <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">
                   Check Description
@@ -660,8 +663,8 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* Reinforcement Details */}
-        <div className="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
-          <div className="bg-gray-50 dark:bg-slate-900 px-6 py-3 border-b border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-[#111C38] rounded-lg border border-gray-200 dark:border-[#1E305C] overflow-hidden">
+          <div className="bg-gray-50 dark:bg-[#0B132B] px-6 py-3 border-b border-gray-200 dark:border-[#1E305C]">
             <h3 className="text-lg font-semibold text-gray-800">
               Reinforcement Details (BS 8666)
             </h3>
@@ -701,7 +704,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
         </div>
 
         {/* BS References */}
-        <div className="bg-gray-50 dark:bg-slate-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700">
+        <div className="bg-gray-50 dark:bg-[#111C38] p-6 rounded-lg border border-gray-200 dark:border-[#1E305C]">
           <h4 className="font-semibold text-gray-800 mb-3">
             Design Standards Referenced
           </h4>
@@ -711,7 +714,7 @@ const BSCodesFoundation = ({ isDark = false }) => {
                 key={idx}
                 className="text-sm text-gray-700 flex items-start gap-2"
               >
-                <span className="text-blue-600 mt-1">•</span>
+                <span className="text-amber-500 mt-1">•</span>
                 <span>{ref}</span>
               </li>
             ))}
@@ -758,26 +761,28 @@ const BSCodesFoundation = ({ isDark = false }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-slate-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#070D1E] text-gray-900 dark:text-slate-100 transition-colors">
       {/* Header */}
-      <header className="bg-gray-800 dark:bg-slate-800 text-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 py-6">
+      <header className="bg-white dark:bg-[#0B132B] border-b border-gray-200 dark:border-[#1E305C] shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-5">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold">Foundation Design System</h1>
-              <p className="text-gray-300 mt-1">
-                Professional BS Standard Compliant Tool
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                Foundation Design System
+              </h1>
+              <p className="text-gray-500 dark:text-slate-400 text-sm mt-0.5">
+                Professional BS Standard Compliant Tool (BS 8110 / BS 8004)
               </p>
             </div>
-            <Settings className="w-8 h-8 text-gray-300 hover:text-white cursor-pointer" />
+            <Settings className="w-6 h-6 text-gray-400 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer transition-colors" />
           </div>
         </div>
       </header>
 
       {/* Navigation Tabs */}
-      <div className="bg-white border-b border-gray-200 shadow-sm">
+      <div className="bg-white dark:bg-[#0B132B] border-b border-gray-200 dark:border-[#1E305C] shadow-sm">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex gap-1">
+          <div className="flex gap-1 overflow-x-auto">
             <TabButton
               active={activeTab === "input"}
               onClick={() => setActiveTab("input")}
@@ -806,8 +811,8 @@ const BSCodesFoundation = ({ isDark = false }) => {
       {/* 2D Drawing Modal */}
       {isDrawingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-slate-900 w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
-            <div className="p-4 bg-gray-800 text-white flex justify-between items-center">
+          <div className="bg-white dark:bg-[#0B132B] w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
+            <div className="p-4 bg-[#0B132B] text-[#F8FAFC] border-b border-[#1E305C] flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <FileText className="text-blue-400" />
                 <h3 className="text-lg font-bold">Foundation Detailing (2D CAD)</h3>
@@ -821,20 +826,22 @@ const BSCodesFoundation = ({ isDark = false }) => {
               </button>
             </div>
             <div className="flex-1 relative bg-slate-950">
-              <CadDrawer
-                isDark={true}
-                initialObjects={[{
-                  id: 'foundation-1',
-                  type: 'member',
-                  memberType: 'foundation',
-                  foundationType: foundationType,
-                  config: { ...inputs, ...results?.reinforcement },
-                  x: 200,
-                  y: 200,
-                  scale: 0.2,
-                  layerId: 'structural'
-                }]}
-              />
+              <Suspense fallback={<div className="flex h-full items-center justify-center text-slate-400">Loading CAD Workspace...</div>}>
+                <CadDrawer
+                  isDark={true}
+                  initialObjects={[{
+                    id: 'foundation-1',
+                    type: 'member',
+                    memberType: 'foundation',
+                    foundationType: foundationType,
+                    config: { ...inputs, ...results?.reinforcement },
+                    x: 200,
+                    y: 200,
+                    scale: 0.2,
+                    layerId: 'structural'
+                  }]}
+                />
+              </Suspense>
             </div>
           </div>
         </div>
@@ -843,8 +850,8 @@ const BSCodesFoundation = ({ isDark = false }) => {
       {/* 3D Visualizer Modal */}
       {isVisualizerModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-slate-900 w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
-            <div className="p-4 bg-gray-800 text-white flex justify-between items-center">
+          <div className="bg-white dark:bg-[#0B132B] w-full h-full rounded-xl overflow-hidden flex flex-col shadow-2xl border border-gray-700">
+            <div className="p-4 bg-[#0B132B] text-[#F8FAFC] border-b border-[#1E305C] flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <Box className="text-purple-400" />
                 <h3 className="text-lg font-bold">Foundation Structural Analysis (3D)</h3>
@@ -858,11 +865,13 @@ const BSCodesFoundation = ({ isDark = false }) => {
               </button>
             </div>
             <div className="flex-1 relative bg-slate-900">
-              <StructuralVisualizationComponent
-                visible={true}
-                componentType={foundationType === 'pile' || foundationType === 'pilecap' ? 'foundation_MF2' : 'foundation_MF1'}
-                componentData={{ ...inputs, ...results?.reinforcement }}
-              />
+              <Suspense fallback={<div className="flex h-full items-center justify-center text-slate-400">Loading 3D Visualizer...</div>}>
+                <StructuralVisualizationComponent
+                  visible={true}
+                  componentType={foundationType === 'pile' || foundationType === 'pilecap' ? 'foundation_MF2' : 'foundation_MF1'}
+                  componentData={{ ...inputs, ...results?.reinforcement }}
+                />
+              </Suspense>
             </div>
           </div>
         </div>
@@ -905,10 +914,11 @@ const TabButton = ({ active, onClick, children, icon, disabled }) => (
   <button
     onClick={onClick}
     disabled={disabled}
-    className={`px-6 py-4 font-medium transition-all flex items-center gap-2 ${active
-      ? "text-blue-600 border-b-2 border-blue-600 bg-blue-50"
-      : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
-      } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
+    className={`min-h-[44px] px-4 sm:px-6 py-3 font-medium transition-all flex items-center gap-2 ${
+      active
+        ? "text-amber-500 border-b-2 border-amber-500 bg-amber-500/10 dark:text-amber-400"
+        : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#162344]"
+    } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
   >
     {icon}
     {children}

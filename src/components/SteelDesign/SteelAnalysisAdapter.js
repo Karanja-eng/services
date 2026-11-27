@@ -6,7 +6,7 @@
 
 import axios from 'axios';
 
-const API_BASE_URL = "http://localhost:8001/steel_backend";
+const API_BASE_URL = "${API_BASE}/steel_backend";
 
 /**
  * Extract maximum moment and shear for a member from analysis results

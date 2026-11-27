@@ -508,8 +508,43 @@ from calculations.drawings.drawing_api import router as cad_drawer
 
 app.include_router(cad_drawer)
 
-
 ###################   Drawers ########################
+
+################### Project & Model Persistence ########################
+try:
+    from Databases.project_router import router as project_router
+    app.include_router(project_router, prefix="/api/projects", tags=["projects"])
+    print("[projects] router mounted at /api/projects")
+except Exception as _proj_err:
+    print(f"[projects] router NOT mounted: {_proj_err}")
+################### Project & Model Persistence ########################
+
+################### Template Library ########################
+try:
+    import sys
+    _template_backend = str(BASE_DIR.parent / "FundiStudio-template-library" / "FundiStudio" / "src" / "Backend")
+    if _template_backend not in sys.path:
+        sys.path.insert(0, _template_backend)
+    from api.templates import router as templates_router
+    app.include_router(templates_router, prefix="/api/templates", tags=["templates"])
+    print("[templates] router mounted at /api/templates")
+except Exception as _tmpl_err:
+    print(f"[templates] router NOT mounted: {_tmpl_err}")
+################### Drawing & Electrical Intelligence ########################
+try:
+    from drawing_intelligence.router import router as drawing_intel_router
+    app.include_router(drawing_intel_router)
+    print("[drawing_intelligence] router mounted at /api/drawing")
+except Exception as _di_err:
+    print(f"[drawing_intelligence] router NOT mounted: {_di_err}")
+
+try:
+    from electrical_intelligence.router import router as electrical_intel_router
+    app.include_router(electrical_intel_router)
+    print("[electrical_intelligence] router mounted at /api/electrical")
+except Exception as _ei_err:
+    print(f"[electrical_intelligence] router NOT mounted: {_ei_err}")
+################### Drawing & Electrical Intelligence ########################
 
 
 if __name__ == "__main__":

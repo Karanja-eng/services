@@ -46,7 +46,7 @@ export default function Plumbing2DView() {
   return (
     <div className="w-full h-full bg-gray-50 dark:bg-[#121212] relative">
       {/* Legend overlay */}
-      <div className="absolute top-3 right-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-3 z-10 text-[10px] space-y-1 shadow-md">
+      <div className="absolute top-3 right-3 bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-gray-700 rounded-lg p-3 z-10 text-[10px] space-y-1 shadow-md">
         {[
           { sys: 'CWS', color: '#0000CC', label: 'Cold Water Supply' },
           { sys: 'HWS', color: '#CC0000', label: 'Hot Water Supply' },

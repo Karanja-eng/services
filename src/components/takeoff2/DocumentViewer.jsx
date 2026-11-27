@@ -65,41 +65,41 @@ const DocumentViewer = ({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border dark:border-slate-700 p-6">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-sm border dark:border-[#1E305C] p-6">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
           <div>
-            <h2 className="text-xl font-bold text-gray-800">Document Viewer</h2>
-            <p className="text-sm text-gray-600">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Document Viewer</h2>
+            <p className="text-sm text-gray-600 dark:text-slate-400">
               View and manage your project documents
             </p>
           </div>
 
-          {/* Navigation buttons */}
+          {/* Navigation buttons — consistent Fundi Blue & secondary surface treatment */}
           <div className="flex flex-wrap gap-2">
             <button
               onClick={onViewDiagram}
-              className="px-3 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm font-medium flex items-center gap-1"
+              className="px-3 py-2 bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-[#162344] dark:text-slate-100 dark:hover:bg-[#1E305C] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors"
             >
               <Eye className="h-4 w-4" />
               View Plans
             </button>
             <button
               onClick={onGoToTakeoff}
-              className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium flex items-center gap-1"
+              className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
             >
               <Calculator className="h-4 w-4" />
               Take-off
             </button>
             <button
               onClick={onGoToApproximate}
-              className="px-3 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium flex items-center gap-1"
+              className="px-3 py-2 bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-[#162344] dark:text-slate-100 dark:hover:bg-[#1E305C] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors"
             >
               <Calculator className="h-4 w-4" />
               Approximate
             </button>
             <button
               onClick={onGoToBOQ}
-              className="px-3 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-sm font-medium flex items-center gap-1"
+              className="px-3 py-2 bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-[#162344] dark:text-slate-100 dark:hover:bg-[#1E305C] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors"
             >
               <FileText className="h-4 w-4" />
               BOQ
@@ -109,15 +109,15 @@ const DocumentViewer = ({
 
         {loading ? (
           <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading documents...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600 dark:text-slate-400">Loading documents...</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {documents.length === 0 ? (
               <div className="col-span-full text-center py-12">
-                <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">
+                <FileText className="mx-auto h-12 w-12 text-gray-400 dark:text-slate-500 mb-4" />
+                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
                   No Documents Available
                 </h3>
                 <p className="text-gray-600 mb-6">
@@ -154,8 +154,8 @@ const DocumentViewer = ({
         {/* Document Preview Modal */}
         {activeDocument && (
           <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-auto">
-              <div className="p-4 border-b dark:border-slate-700  top-0 bg-white dark:bg-slate-800">
+            <div className="bg-white dark:bg-[#111C38] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-auto">
+              <div className="p-4 border-b dark:border-[#1E305C]  top-0 bg-white dark:bg-[#111C38]">
                 <div className="flex justify-between items-center">
                   <div>
                     <div

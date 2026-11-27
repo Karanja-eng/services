@@ -270,7 +270,7 @@ export const Bathymetry3D: React.FC<Bathymetry3DProps> = ({
                 </div>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 p-3 text-sm text-blue-900">
+            <div className="bg-amber-500/10 border border-amber-500/20 p-3 text-sm text-blue-900">
                 <strong>Controls:</strong> Left-click and drag to rotate • Right-click and drag to pan • Scroll to zoom
             </div>
         </div>

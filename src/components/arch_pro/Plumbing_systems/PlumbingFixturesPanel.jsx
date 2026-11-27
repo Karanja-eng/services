@@ -197,7 +197,7 @@ export default function PlumbingFixturesPanel({ isOpen, onClose, onGenerate, sel
             <div className="px-4 py-3 border-t border-gray-200">
                 <button
                     onClick={handleGenerate}
-                    className="w-full px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 transition-colors"
+                    className="w-full px-4 py-2 bg-amber-500 text-white text-sm font-medium rounded hover:bg-blue-700 transition-colors"
                 >
                     Generate Fixture
                 </button>

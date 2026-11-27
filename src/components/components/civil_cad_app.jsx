@@ -1328,7 +1328,7 @@ const CivilCADApp = () => {
       onClick={onClick}
       className={`relative flex flex-col items-center justify-center p-2 rounded-lg transition-all ${
         active
-          ? "bg-blue-600 text-white"
+          ? "bg-amber-500 text-slate-950 font-semibold"
           : "bg-gray-100 text-gray-700 hover:bg-gray-200"
       }`}
       title={label}
@@ -1445,7 +1445,7 @@ const CivilCADApp = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => handleExport("json")}
-              className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm flex items-center gap-1"
+              className="px-3 py-1.5 bg-amber-500 text-slate-950 font-semibold rounded hover:bg-amber-600 text-sm flex items-center gap-1"
             >
               <Save size={16} />
               Save
@@ -1615,7 +1615,7 @@ const CivilCADApp = () => {
               onClick={() => setShowTitleBlock(!showTitleBlock)}
               className={`px-3 py-1.5 rounded text-sm ${
                 showTitleBlock
-                  ? "bg-blue-600 text-white"
+                  ? "bg-amber-500 text-slate-950 font-semibold"
                   : "bg-gray-200 text-gray-700"
               }`}
             >
@@ -1624,7 +1624,7 @@ const CivilCADApp = () => {
             <button
               onClick={() => setShowBOQ(!showBOQ)}
               className={`px-3 py-1.5 rounded text-sm ${
-                showBOQ ? "bg-blue-600 text-white" : "bg-gray-200 text-gray-700"
+                showBOQ ? "bg-amber-500 text-slate-950 font-semibold" : "bg-gray-200 text-gray-700"
               }`}
             >
               BOQ
@@ -1673,7 +1673,7 @@ const CivilCADApp = () => {
           {tool === "curve" && curvePoints.length > 1 && (
             <button
               onClick={finishCurve}
-              className="absolute top-8 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700"
+              className="absolute top-8 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg shadow-lg hover:bg-amber-600"
             >
               Finish Curve ({curvePoints.length} points)
             </button>
@@ -1776,25 +1776,25 @@ const CivilCADApp = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => addStructuralComponent("beam")}
-                    className="p-2 bg-blue-50 hover:bg-blue-100 rounded text-xs"
+                    className="p-2 bg-amber-500/10 hover:bg-blue-100 rounded text-xs"
                   >
                     Beam
                   </button>
                   <button
                     onClick={() => addStructuralComponent("column")}
-                    className="p-2 bg-blue-50 hover:bg-blue-100 rounded text-xs"
+                    className="p-2 bg-amber-500/10 hover:bg-blue-100 rounded text-xs"
                   >
                     Column
                   </button>
                   <button
                     onClick={() => addStructuralComponent("slab")}
-                    className="p-2 bg-blue-50 hover:bg-blue-100 rounded text-xs"
+                    className="p-2 bg-amber-500/10 hover:bg-blue-100 rounded text-xs"
                   >
                     Slab
                   </button>
                   <button
                     onClick={() => addStructuralComponent("footing")}
-                    className="p-2 bg-blue-50 hover:bg-blue-100 rounded text-xs"
+                    className="p-2 bg-amber-500/10 hover:bg-blue-100 rounded text-xs"
                   >
                     Footing
                   </button>
@@ -1878,7 +1878,7 @@ const CivilCADApp = () => {
                   "boq.csv"
                 );
               }}
-              className="w-full mt-3 px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-xs"
+              className="w-full mt-3 px-3 py-2 bg-amber-500 text-slate-950 font-semibold rounded hover:bg-amber-600 text-xs"
             >
               Export BOQ to CSV
             </button>
@@ -1896,7 +1896,7 @@ const CivilCADApp = () => {
                     key={layer.id}
                     className={`flex items-center gap-2 p-2 rounded cursor-pointer ${
                       activeLayer === layer.id
-                        ? "bg-blue-50 border border-blue-200"
+                        ? "bg-amber-500/10 border border-amber-500/20"
                         : "hover:bg-gray-50"
                     }`}
                     onClick={() => setActiveLayer(layer.id)}
@@ -2009,7 +2009,7 @@ const CivilCADApp = () => {
                   <button
                     onClick={groupElements}
                     disabled={selectedElements.length < 2}
-                    className="w-full px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-30"
+                    className="w-full px-3 py-1.5 bg-amber-500 text-slate-950 font-semibold rounded hover:bg-amber-600 disabled:opacity-30"
                   >
                     Group Selected
                   </button>

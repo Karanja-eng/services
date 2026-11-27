@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import { Calculator, Ruler, Layers, Box, CheckCircle2, ExternalLink } from "lucide-react";
 import axios from "axios";
@@ -5,7 +6,7 @@ import { Link } from "react-router-dom";
 import { SepticSystem2DDrawings } from "./TwoD";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
 import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffSheet";
-import StructuralVisualizationComponent from "../../Drawings/visualise_component";
+import UnifiedCadBimPanel from "../../interop/UnifiedCadBimPanel";
 import { useTakeoffBridge } from "../../../state/TakeoffBridgeContext";
 import { TAKEOFF_SOURCE } from "../../../state/takeoffBridge";
 import {
@@ -84,7 +85,7 @@ export default function EnhancedSepticTakeoffApp({ isDark = false }) {
         soakpit_shape: formData.soakpitShape, soakpit_diameter: formData.soakpitDiameter, soakpit_depth: formData.soakpitDepth, soakpit_wall_thick: formData.soakpitWallThick
       };
 
-      const response = await axios.post("http://localhost:8001/septicRouter/api/calculate", payload);
+      const response = await axios.post(`${API_BASE}/septicRouter/api/calculate`, payload);
       const data = response.data;
 
       if (data.boq) {
@@ -160,12 +161,12 @@ export default function EnhancedSepticTakeoffApp({ isDark = false }) {
   const numBaffles = Number(formData.numBaffles) || 0;
 
   return (
-    <div className="flex min-h-full flex-col bg-gray-50 dark:bg-slate-900">
+    <div className="flex min-h-full flex-col bg-gray-50 dark:bg-[#0B132B]">
       {/* Tool header + document tabs. Tabs are the existing component; only the
           container is responsive so it scrolls instead of overflowing. */}
-      <header className="sticky top-0 z-20 shrink-0 border-b border-gray-200 bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-800 sm:px-5 sm:py-3">
+      <header className="sticky top-0 z-20 shrink-0 border-b border-gray-200 bg-white px-3 py-2 shadow-sm dark:border-[#1E305C] dark:bg-[#111C38] sm:px-5 sm:py-3">
         <div className="flex items-center gap-2">
-          <Calculator className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
+          <Calculator className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
           <div className="min-w-0">
             <h1 className="truncate text-base font-bold text-gray-900 dark:text-slate-100 sm:text-lg">
               Septic System Takeoff
@@ -359,7 +360,7 @@ export default function EnhancedSepticTakeoffApp({ isDark = false }) {
         )}
 
         {activeTab === "takeoff" && (
-          <div className="rounded-lg bg-white shadow dark:bg-slate-800">
+          <div className="rounded-lg bg-white shadow dark:bg-[#111C38]">
             <EnglishMethodTakeoffSheet
               key={editorKey}
               initialItems={takeoffData}
@@ -369,26 +370,33 @@ export default function EnhancedSepticTakeoffApp({ isDark = false }) {
         )}
 
         {activeTab === "sheet" && (
-          <div className="rounded-lg bg-white shadow dark:bg-slate-800">
+          <div className="rounded-lg bg-white shadow dark:bg-[#111C38]">
             <UniversalSheet items={takeoffData} />
           </div>
         )}
 
         {activeTab === "boq" && (
-          <div className="rounded-lg bg-white shadow dark:bg-slate-800">
+          <div className="rounded-lg bg-white shadow dark:bg-[#111C38]">
             <UniversalBOQ items={takeoffData} />
           </div>
         )}
 
         {activeTab === "2d" && (
-          <div className="h-[60vh] min-h-[360px] overflow-hidden rounded-lg bg-white shadow dark:bg-slate-800">
+          <div className="h-[60vh] min-h-[360px] overflow-hidden rounded-lg bg-white shadow dark:bg-[#111C38]">
             <SepticSystem2DDrawings config={visualConfig} darkMode={isDark} />
           </div>
         )}
 
         {activeTab === "3d" && (
-          <div className="relative h-[60vh] min-h-[360px] overflow-hidden rounded-lg bg-white shadow dark:bg-slate-800">
-            <StructuralVisualizationComponent componentType="septic" buildingData={visualConfig} />
+          <div className="relative h-[65vh] min-h-[420px] overflow-hidden rounded-lg bg-white shadow dark:bg-[#111C38]">
+            <UnifiedCadBimPanel
+              modelId="septic-system"
+              dxfUrl="/cad/septic-system.dxf"
+              ifcUrl="/ifc/septic-system.ifc"
+              defaultView="bim"
+              title="Septic Tank System — 2D CAD (MLightCAD) & 3D BIM (Open)"
+              className="h-full"
+            />
           </div>
         )}
       </div>

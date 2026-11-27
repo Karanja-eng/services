@@ -297,7 +297,7 @@ export default function Structure3DView({
   const diagramMax = viewModel?.diagramScale?.maxAbs ?? null;
 
   return (
-    <div className="relative h-full min-h-0 w-full bg-[#141414]">
+    <div data-canvas-interactive="true" className="relative h-full min-h-[300px] w-full bg-[#141414]">
       <Suspense
         fallback={
           <div className="flex h-full items-center justify-center gap-2 text-[12px] text-[#909399]">

@@ -1,6 +1,7 @@
+import { API_BASE } from "../../config/runtime";
 import axios from 'axios';
 
-const STEEL_BACKEND_URL = 'http://localhost:8001'; // Standard port for this project
+const STEEL_BACKEND_URL = '${API_BASE}'; // Standard port for this project
 
 /**
  * Calls the unified Steel BIM Pipeline V2

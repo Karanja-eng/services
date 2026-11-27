@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#1E3A5F" />
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <!-- Background Shield/Tile with rounded corners -->
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
+  
+  <!-- Subtle Blueprint Grid -->
+  <path d="M28,28 L100,28 M28,64 L100,64 M28,100 L100,100 M28,28 L28,100 M64,28 L64,100 M100,28 L100,100" 
+        stroke="#1E305C" stroke-width="1" />
+  
+  <!-- Structural Portal Frame -->
+  <path d="M36,96 L36,36 L92,36 L92,96" 
+        fill="none" stroke="url(#skyGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Internal Cross Truss Brace -->
+  <path d="M36,96 L92,36" 
+        fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3,3" />
+  
+  <!-- Precision Engineering 'F' Monogram -->
+  <path d="M48,46 L80,46 L80,54 L58,54 L58,62 L74,62 L74,70 L58,70 L58,86 L48,86 Z" 
+        fill="#FFFFFF" />
+  
+  <!-- Corner Engineering Dimension Nodes -->
+  <circle cx="36" cy="36" r="3.5" fill="#38BDF8" />
+  <circle cx="92" cy="36" r="3.5" fill="#38BDF8" />
+  <circle cx="36" cy="96" r="3.5" fill="#38BDF8" />
+  <circle cx="92" cy="96" r="3.5" fill="#38BDF8" />
+</svg>

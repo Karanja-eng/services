@@ -5,8 +5,10 @@ import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { Upload, Download, Settings, Mountain, Map, Ruler, Printer, Plus, Trash2 } from 'lucide-react';
 
+import { API_BASE } from '../../../config/runtime';
+
 // Configuration
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const API_URL = process.env.REACT_APP_API_URL || API_BASE;
 
 const PAPER_SIZES = {
     A4: { width: 210, height: 297, name: 'A4' },
@@ -273,7 +275,7 @@ const TerrainModeler = ({ isDark }) => {
             <div className="max-w-7xl mx-auto">
                 <header className="mb-8">
                     <h1 className="text-4xl font-bold mb-2 flex items-center gap-3">
-                        <Mountain className={`w-10 h-10 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+                        <Mountain className={`w-10 h-10 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
                         Automated Terrain Modeler
                     </h1>
                     <p className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Generate contours and visualize terrain from survey data</p>
@@ -290,7 +292,7 @@ const TerrainModeler = ({ isDark }) => {
                     {/* Data Input */}
                     <div className={`${isDark ? 'bg-gray-800' : 'bg-white shadow-sm border border-gray-200'} rounded-lg p-6`}>
                         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                            <Upload className={`w-5 h-5 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+                            <Upload className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
                             Data Input
                         </h2>
 
@@ -306,13 +308,13 @@ const TerrainModeler = ({ isDark }) => {
                             type="file"
                             accept=".csv"
                             onChange={handleFileUpload}
-                            className={`mb-6 w-full text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'} file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer`}
+                            className={`mb-6 w-full text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'} file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-amber-500 file:text-white hover:file:bg-blue-700 cursor-pointer`}
                         />
 
                         {/* Manual Entry Form */}
                         <div className={`border-t ${isDark ? 'border-gray-700' : 'border-gray-100'} pt-4 mb-6`}>
                             <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-                                <Plus className={`w-4 h-4 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+                                <Plus className={`w-4 h-4 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
                                 Manual Point Entry
                             </h3>
                             <div className="grid grid-cols-3 gap-2 mb-3">
@@ -349,7 +351,7 @@ const TerrainModeler = ({ isDark }) => {
                             </div>
                             <button
                                 onClick={handleAddPoint}
-                                className={`w-full ${isDark ? 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-400' : 'bg-blue-50 hover:bg-blue-100 text-blue-600'} text-xs py-2 rounded border ${isDark ? 'border-blue-600/30' : 'border-blue-200'} transition-all flex items-center justify-center gap-1 font-medium`}
+                                className={`w-full ${isDark ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-400' : 'bg-amber-500/10 hover:bg-blue-100 text-amber-500'} text-xs py-2 rounded border ${isDark ? 'border-amber-500/30' : 'border-amber-500/20'} transition-all flex items-center justify-center gap-1 font-medium`}
                             >
                                 <Plus className="w-3 h-3" />
                                 Add Point
@@ -437,7 +439,7 @@ const TerrainModeler = ({ isDark }) => {
                                         </tbody>
                                     </table>
                                 </div>
-                                <div className={`mt-2 p-2 ${isDark ? 'bg-blue-900/20 border-blue-900/30 text-blue-300' : 'bg-blue-50 border-blue-100 text-blue-700'} border rounded text-[11px] font-medium`}>
+                                <div className={`mt-2 p-2 ${isDark ? 'bg-blue-900/20 border-blue-900/30 text-blue-300' : 'bg-amber-500/10 border-blue-100 text-amber-500'} border rounded text-[11px] font-medium`}>
                                     Elev: {minRl?.toFixed(2)}m to {maxRl?.toFixed(2)}m (Range: {(maxRl - minRl)?.toFixed(2)}m)
                                 </div>
                             </div>
@@ -446,7 +448,7 @@ const TerrainModeler = ({ isDark }) => {
                         <button
                             onClick={generateTerrain}
                             disabled={loading || rlData.length === 0}
-                            className="w-full mt-4 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white py-3 rounded font-semibold transition shadow-md"
+                            className="w-full mt-4 bg-amber-500 hover:bg-amber-600 disabled:bg-gray-600 text-white py-3 rounded font-semibold transition shadow-md"
                         >
                             {loading ? 'Generating Terrain...' : 'Generate Terrain'}
                         </button>
@@ -455,7 +457,7 @@ const TerrainModeler = ({ isDark }) => {
                     {/* Print Settings */}
                     <div className={`${isDark ? 'bg-gray-800' : 'bg-white shadow-sm border border-gray-200'} rounded-lg p-6`}>
                         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                            <Printer className={`w-5 h-5 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+                            <Printer className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
                             Print Settings
                         </h2>
 
@@ -511,7 +513,7 @@ const TerrainModeler = ({ isDark }) => {
                     {/* Slope Analysis */}
                     <div className={`${isDark ? 'bg-gray-800' : 'bg-white shadow-sm border border-gray-200'} rounded-lg p-6`}>
                         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                            <Ruler className={`w-5 h-5 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
+                            <Ruler className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
                             Slope Analysis
                         </h2>
 
@@ -541,8 +543,8 @@ const TerrainModeler = ({ isDark }) => {
                         {slopeResult && (
                             <div className={`p-3 ${isDark ? 'bg-gray-700' : 'bg-gray-50 border border-gray-200'} rounded space-y-2 text-sm shadow-inner`}>
                                 <p className="font-semibold mb-2">Results:</p>
-                                <p>Slope: <span className={`${isDark ? 'text-yellow-400' : 'text-blue-600'} font-bold`}>{slopeResult.slope_percent}%</span></p>
-                                <p>Angle: <span className={`${isDark ? 'text-yellow-400' : 'text-blue-600'} font-bold`}>{slopeResult.slope_degrees}°</span></p>
+                                <p>Slope: <span className={`${isDark ? 'text-yellow-400' : 'text-amber-500'} font-bold`}>{slopeResult.slope_percent}%</span></p>
+                                <p>Angle: <span className={`${isDark ? 'text-yellow-400' : 'text-amber-500'} font-bold`}>{slopeResult.slope_degrees}°</span></p>
                                 <p>Ratio: <span className="font-medium text-gray-500 dark:text-gray-300">{slopeResult.slope_ratio}</span></p>
                                 <p>H. Distance: <span className="font-medium text-gray-500 dark:text-gray-300">{slopeResult.horizontal_distance}m</span></p>
                                 <p>V. Distance: <span className="font-medium text-gray-500 dark:text-gray-300">{slopeResult.vertical_distance}m</span></p>
@@ -565,14 +567,14 @@ const TerrainModeler = ({ isDark }) => {
                 <div className="flex gap-4 mb-4">
                     <button
                         onClick={() => setActiveView('2d')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded transition-all shadow-sm font-semibold ${activeView === '2d' ? 'bg-blue-600 text-white shadow-blue-500/20' : (isDark ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-white hover:bg-gray-50 text-gray-600 border border-gray-200')}`}
+                        className={`flex items-center gap-2 px-6 py-3 rounded transition-all shadow-sm font-semibold ${activeView === '2d' ? 'bg-amber-500 text-slate-950 font-semibold shadow-blue-500/20' : (isDark ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-white hover:bg-gray-50 text-gray-600 border border-gray-200')}`}
                     >
                         <Map className="w-5 h-5" />
                         2D Contour Map
                     </button>
                     <button
                         onClick={() => setActiveView('3d')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded transition-all shadow-sm font-semibold ${activeView === '3d' ? 'bg-blue-600 text-white shadow-blue-500/20' : (isDark ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-white hover:bg-gray-50 text-gray-600 border border-gray-200')}`}
+                        className={`flex items-center gap-2 px-6 py-3 rounded transition-all shadow-sm font-semibold ${activeView === '3d' ? 'bg-amber-500 text-slate-950 font-semibold shadow-blue-500/20' : (isDark ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-white hover:bg-gray-50 text-gray-600 border border-gray-200')}`}
                     >
                         <Mountain className="w-5 h-5" />
                         3D Terrain
@@ -592,7 +594,7 @@ const TerrainModeler = ({ isDark }) => {
                             </div>
                         </div>
                     ) : activeView === '2d' ? (
-                        <Stage width={800} height={550} ref={canvasRef} className="mx-auto border border-gray-100 dark:border-gray-700 rounded bg-white dark:bg-gray-900 shadow-inner">
+                        <Stage width={800} height={550} ref={canvasRef} className="mx-auto border border-gray-100 dark:border-[#1E305C] rounded bg-white dark:bg-[#0B132B] shadow-inner">
                             <Layer>
                                 {/* Contour Lines */}
                                 {contourLines.map((contour, i) => (

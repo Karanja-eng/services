@@ -211,7 +211,7 @@ const SubstructureTakeoffApp = () => {
         backfill_reuse_factor: parseFloat(formData.backfill_reuse_factor) || 0,
       };
 
-      const response = await axios.post("http://localhost:8001/rc_substructure_router/api/calculate", payload);
+      const response = await axios.post("${API_BASE}/rc_substructure_router/api/calculate", payload);
       const data = response.data;
 
       if (data && data.takeoff_items) {
@@ -338,7 +338,7 @@ const SubstructureTakeoffApp = () => {
                     <button
                       key={tab}
                       onClick={() => setCalcSubTab(tab)}
-                      className={`px-6 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'border-b-2 border-blue-600 text-blue-600 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                      className={`px-6 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'border-b-2 border-amber-500 text-amber-500 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
                     >
                       {tab === "automation" ? "AI Substructure" : "Manual Params"}
                     </button>
@@ -349,7 +349,7 @@ const SubstructureTakeoffApp = () => {
                   <div className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-gray-200 rounded-xl space-y-4 mb-6">
                     {processing ? (
                       <div className="flex flex-col items-center space-y-3">
-                        <Loader2 className="w-12 h-12 text-blue-600 animate-spin" />
+                        <Loader2 className="w-12 h-12 text-amber-500 animate-spin" />
                         <p className="text-sm font-medium text-gray-700">Analyzing Substructure Geometry...</p>
                       </div>
                     ) : (
@@ -366,7 +366,7 @@ const SubstructureTakeoffApp = () => {
                         {buildingData && (
                           <button
                             onClick={() => setShowPlanModal(true)}
-                            className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-colors shadow-md mt-2"
+                            className="flex items-center gap-2 px-6 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg font-bold hover:bg-amber-600 transition-colors shadow-md mt-2"
                           >
                             <Eye size={16} />
                             View Detection Plan
@@ -522,7 +522,7 @@ const SubstructureTakeoffApp = () => {
           <div className="bg-white w-full max-w-6xl h-full max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-200">
             <div className="p-4 border-b flex items-center justify-between bg-white">
               <div className="flex items-center gap-3">
-                <div className="bg-blue-600 p-2 rounded-lg">
+                <div className="bg-amber-500 p-2 rounded-lg">
                   <Layers className="text-white w-5 h-5" />
                 </div>
                 <div>
@@ -538,7 +538,7 @@ const SubstructureTakeoffApp = () => {
               <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                 {planImageUrl === "cad_placeholder" ? (
                   <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                    <Box size={64} className="text-blue-400" />
+                    <Box size={64} className="text-amber-400" />
                     <h3 className="text-xl font-bold">CAD File Render</h3>
                     <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                   </div>

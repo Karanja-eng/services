@@ -88,7 +88,7 @@ export default function DesignCodeToggle({
                 className={`flex items-center justify-center gap-3 px-5 py-3.5 rounded-lg font-semibold transition-all duration-150 border text-left ${
                   disabled
                     ? "opacity-50 cursor-not-allowed"
-                    : "cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    : "cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                 } ${isSelected ? activeBg : unselectedBg}`}
               >
                 {opt.icon && (
@@ -130,7 +130,7 @@ export default function DesignCodeToggle({
 
         const activeClass = isDark
           ? "bg-slate-600 text-blue-300 shadow-sm"
-          : "bg-white text-blue-600 shadow-sm";
+          : "bg-white text-amber-500 shadow-sm";
 
         const inactiveClass = isDark
           ? "text-slate-400 hover:text-slate-200"
@@ -151,7 +151,7 @@ export default function DesignCodeToggle({
             } ${
               disabled
                 ? "cursor-not-allowed"
-                : "cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                : "cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/40"
             } ${isSelected ? activeClass : inactiveClass}`}
           >
             {opt.icon && (

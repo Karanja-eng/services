@@ -54,7 +54,7 @@ const SteelDesignResultsViewer = ({ designResults, onClose }) => {
             <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-4 bg-gray-50 border-b">
                 <div className="bg-white rounded-lg p-4 shadow">
                     <div className="text-sm text-gray-600 mb-1">Total Members</div>
-                    <div className="text-3xl font-bold text-blue-600">{summary.totalMembers || 0}</div>
+                    <div className="text-3xl font-bold text-amber-500">{summary.totalMembers || 0}</div>
                 </div>
 
                 <div className="bg-white rounded-lg p-4 shadow">
@@ -94,7 +94,7 @@ const SteelDesignResultsViewer = ({ designResults, onClose }) => {
                 <button
                     onClick={() => setViewMode('summary')}
                     className={`px-4 py-2 rounded-lg font-semibold transition-all ${viewMode === 'summary'
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
                             : 'bg-white text-gray-700 hover:bg-gray-100'
                         }`}
                 >
@@ -103,7 +103,7 @@ const SteelDesignResultsViewer = ({ designResults, onClose }) => {
                 <button
                     onClick={() => setViewMode('detailed')}
                     className={`px-4 py-2 rounded-lg font-semibold transition-all ${viewMode === 'detailed'
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
                             : 'bg-white text-gray-700 hover:bg-gray-100'
                         }`}
                 >
@@ -194,7 +194,7 @@ const SummaryTable = ({ members, onSelectMember }) => {
                                 <td className="px-4 py-3 text-center">
                                     <button
                                         onClick={() => onSelectMember(member)}
-                                        className="px-3 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 text-xs font-semibold"
+                                        className="px-3 py-1 bg-blue-100 text-amber-500 rounded hover:bg-blue-200 text-xs font-semibold"
                                     >
                                         Details
                                     </button>

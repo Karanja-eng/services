@@ -161,7 +161,7 @@ export const UtilizationGauge = ({
         aria-valuenow={percent == null ? undefined : Math.round(percent)}
         aria-valuetext={percent == null ? "not calculated" : `${percent.toFixed(0)} percent of capacity`}
         aria-label={label}
-        className="h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-slate-700"
+        className="h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-[#1E305C]"
       >
         <div
           className={`h-full rounded-full transition-all duration-500 ${token.bar}`}
@@ -179,7 +179,7 @@ export const UtilizationGauge = ({
  */
 export const TechnicalDetails = ({ summary = "Technical details", children, open = false, className = "" }) => (
   <details
-    className={`group rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-slate-800 dark:bg-slate-900/60 ${className}`}
+    className={`group rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-[#1E305C] dark:bg-[#0B132B]/60 ${className}`}
     open={open}
   >
     <summary className="flex min-h-[36px] cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200">
@@ -207,7 +207,7 @@ export const KeyValueGrid = ({ items = [], columns = 2, className = "" }) => (
     {items.map((item, i) => (
       <div
         key={`${item.label}-${i}`}
-        className="min-w-0 rounded-lg border border-gray-200 bg-white px-2.5 py-2 dark:border-slate-800 dark:bg-slate-900"
+        className="min-w-0 rounded-lg border border-gray-200 bg-white px-2.5 py-2 dark:border-[#1E305C] dark:bg-[#0B132B]"
       >
         <dt className={`truncate text-[10px] font-semibold uppercase tracking-wide ${text.helper}`}>
           {item.label}

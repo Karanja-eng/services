@@ -470,7 +470,7 @@ const Staircase3DViewer = ({ staircaseData }) => {
                     className="p-2 bg-white rounded-lg shadow-lg hover:bg-gray-50 transition-colors"
                     title={isRotating ? "Stop rotation" : "Start rotation"}
                 >
-                    <RotateCw className={`w-5 h-5 ${isRotating ? 'text-blue-600' : 'text-gray-600'}`} />
+                    <RotateCw className={`w-5 h-5 ${isRotating ? 'text-amber-500' : 'text-gray-600'}`} />
                 </button>
                 <button
                     onClick={handleZoomIn}

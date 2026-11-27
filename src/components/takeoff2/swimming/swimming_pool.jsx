@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import { Waves, Calculator, Ruler, Layers, Sparkles } from "lucide-react";
 import Pool2DDrawing from "./Pool2_D";
@@ -123,7 +124,7 @@ export default function SwimmingPoolTakeoffApp() {
         coping_width: formData.copingWidth,
       };
 
-      const response = await fetch("http://localhost:8001/swimming_pool_router/api/calculate-pool", {
+      const response = await fetch(`${API_BASE}/swimming_pool_router/api/calculate-pool`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -318,7 +319,7 @@ export default function SwimmingPoolTakeoffApp() {
       )}
 
       {activeTab === "2d-drawing" && (
-        <div className="h-[70vh] min-h-[360px] overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="h-[70vh] min-h-[360px] overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]">
           <Pool2DDrawing poolData={{
             int_l: formData.intL,
             int_w: formData.intW,
@@ -352,7 +353,7 @@ export default function SwimmingPoolTakeoffApp() {
       )}
 
       {activeTab === "takeoff" && (
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]">
           <EnglishMethodTakeoffSheet
             key={editorKey}
             initialItems={takeoffData}

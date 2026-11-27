@@ -7,7 +7,7 @@ export default function ToggleField({ label, value, onChange, readonly = false }
             <button
                 onClick={() => !readonly && onChange(!value)}
                 disabled={readonly}
-                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 ${value ? 'bg-blue-600' : 'bg-gray-300'
+                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 ${value ? 'bg-amber-500' : 'bg-gray-300'
                     }`}
             >
                 <span

@@ -85,7 +85,7 @@ export const EngineeringField = ({
         </label>
         {unit && (
           <span
-            className={`text-[11px] font-mono px-1.5 py-0.5 rounded bg-gray-100 dark:bg-slate-800 ${text.unit} whitespace-nowrap`}
+            className={`text-[11px] font-mono px-1.5 py-0.5 rounded bg-gray-100 dark:bg-[#111C38] ${text.unit} whitespace-nowrap`}
           >
             {unit}
           </span>
@@ -373,7 +373,7 @@ export const CheckboxField = ({
           checked={Boolean(checked)}
           disabled={disabled}
           onChange={(e) => onChange?.(e.target.checked, e)}
-          className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-300 dark:border-slate-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-300 dark:border-[#1E305C] text-amber-500 focus:ring-2 focus:ring-amber-500"
         />
         <span className={`text-sm ${text.label}`}>
           {label}
@@ -398,7 +398,7 @@ export const SegmentedField = ({ label, value, onChange, options = [], className
     <div
       role="group"
       aria-label={label}
-      className="flex flex-wrap gap-1.5 p-1 rounded-lg bg-gray-100 dark:bg-slate-800"
+      className="flex flex-wrap gap-1.5 p-1 rounded-lg bg-gray-100 dark:bg-[#111C38]"
     >
       {options.map((opt) => {
         const isActive = value === opt.value;
@@ -410,7 +410,7 @@ export const SegmentedField = ({ label, value, onChange, options = [], className
             onClick={() => onChange?.(opt.value)}
             className={`flex-1 min-w-[80px] min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
               isActive
-                ? "bg-white text-blue-700 shadow-sm dark:bg-slate-700 dark:text-blue-300"
+                ? "bg-white text-amber-500 shadow-sm dark:bg-[#1E305C] dark:text-blue-300"
                 : "text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200"
             }`}
           >

@@ -25,7 +25,7 @@ export const EmptyState = ({
   compact = false,
 }) => (
   <div
-    className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 text-center dark:border-slate-700 dark:bg-slate-900/40 ${
+    className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 text-center dark:border-[#1E305C] dark:bg-[#0B132B]/40 ${
       compact ? "px-4 py-6" : "px-4 py-10 sm:py-14"
     } ${className}`}
   >
@@ -92,7 +92,7 @@ export const LoadingState = ({ label = "Calculating…", detail, className = "" 
     aria-live="polite"
     className={`flex flex-col items-center justify-center gap-3 px-4 py-10 text-center ${className}`}
   >
-    <Loader2 size={28} className="animate-spin text-blue-600 dark:text-blue-400" aria-hidden="true" />
+    <Loader2 size={28} className="animate-spin text-amber-500" aria-hidden="true" />
     <p className={`text-sm font-semibold ${text.title}`}>{label}</p>
     {detail && <p className={`max-w-sm text-xs ${text.subtitle}`}>{detail}</p>}
   </div>
@@ -111,7 +111,7 @@ export const InlineSpinner = ({ size = 14, className = "" }) => (
 export const SkeletonBlock = ({ className = "h-32 w-full" }) => (
   <div
     aria-hidden="true"
-    className={`animate-pulse rounded-xl bg-gray-200 dark:bg-slate-800 ${className}`}
+    className={`animate-pulse rounded-xl bg-gray-200 dark:bg-[#111C38] ${className}`}
   />
 );
 

@@ -68,7 +68,7 @@ const QuantityTakeoff = ({
     if (!descriptions.length && !loading) return null;
 
     return (
-      <div className="absolute top-full left-0 right-0 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-md shadow-lg z-20 max-h-48 overflow-y-auto">
+      <div className="absolute top-full left-0 right-0 bg-white dark:bg-[#111C38] border border-gray-300 dark:border-[#1E305C] rounded-md shadow-lg z-20 max-h-48 overflow-y-auto">
         {loading && (
           <div className="p-3 text-gray-500 text-sm">
             Searching descriptions...
@@ -116,7 +116,7 @@ const QuantityTakeoff = ({
               value={dim}
               onChange={(e) => handleDimensionChange(index, e.target.value)}
               onFocus={onFocus}
-              className="w-16 p-1 text-center border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 text-sm"
+              className="w-16 p-1 text-center border border-gray-300 rounded focus:ring-2 focus:ring-amber-500 text-sm"
               placeholder="0"
               step="0.01"
             />
@@ -133,7 +133,7 @@ const QuantityTakeoff = ({
         ))}
         <button
           onClick={addDimension}
-          className="text-blue-500 hover:text-blue-700 text-sm font-bold px-2 py-1 rounded hover:bg-blue-50"
+          className="text-amber-500 hover:text-amber-500 text-sm font-bold px-2 py-1 rounded hover:bg-amber-500/10"
           type="button"
         >
           +
@@ -200,7 +200,7 @@ const QuantityTakeoff = ({
 
     return (
       <tr
-        className={`${isActive ? "bg-blue-50" : ""
+        className={`${isActive ? "bg-amber-500/10" : ""
           } hover:bg-gray-50 transition-colors`}
       >
         <td className="p-2 border-r border-gray-200">
@@ -209,7 +209,7 @@ const QuantityTakeoff = ({
             value={localRow.timesing}
             onChange={(e) => handleFieldChange("timesing", e.target.value)}
             onFocus={onActivate}
-            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 text-center"
+            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500 text-center"
             placeholder="1"
             step="0.01"
           />
@@ -224,7 +224,7 @@ const QuantityTakeoff = ({
         </td>
 
         <td className="p-2 border-r border-gray-200">
-          <div className="p-2 bg-gray-100 dark:bg-slate-700 rounded text-center font-semibold text-sm">
+          <div className="p-2 bg-gray-100 dark:bg-[#1E305C] rounded text-center font-semibold text-sm">
             {localRow.quantity.toFixed(2)}
           </div>
         </td>
@@ -233,7 +233,7 @@ const QuantityTakeoff = ({
           <select
             value={localRow.unit}
             onChange={(e) => handleFieldChange("unit", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 text-sm"
+            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500 text-sm"
           >
             <option value="m">m</option>
             <option value="m²">m²</option>
@@ -260,7 +260,7 @@ const QuantityTakeoff = ({
                 }
               }}
               onBlur={() => setTimeout(() => setShowDescriptions(false), 200)}
-              className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 text-sm"
+              className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-amber-500 text-sm"
               placeholder="Enter description..."
             />
             {showDescriptions && (
@@ -371,7 +371,7 @@ const QuantityTakeoff = ({
   return (
     <div className="space-y-6">
       {/* Control Panel */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border dark:border-slate-700 p-6">
+      <div className="bg-white dark:bg-[#111C38] rounded-lg shadow-sm border dark:border-[#1E305C] p-6">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-4">
           <div>
             <h2 className="text-xl font-bold text-gray-800">
@@ -388,7 +388,7 @@ const QuantityTakeoff = ({
             {/* Original buttons */}
             <button
               onClick={addNewRow}
-              className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium"
+              className="px-3 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-600 text-sm font-medium"
             >
               Add Row
             </button>
@@ -443,7 +443,7 @@ const QuantityTakeoff = ({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="bg-gray-50 dark:bg-slate-700">
+              <tr className="bg-gray-50 dark:bg-[#1E305C]">
                 <th className="border border-gray-300 p-3 text-left font-semibold w-20">
                   T
                 </th>

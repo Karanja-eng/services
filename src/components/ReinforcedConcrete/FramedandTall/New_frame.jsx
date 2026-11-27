@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Frame3D from './Frame3D';
 import BM_SF_Chart from './BM_SF_Chart';
@@ -594,7 +595,7 @@ const FrameViewer = () => {
 
     const handleAnalyze = async () => {
         try {
-            const res = await fetch('http://localhost:8001/api/framed/api/analyze', {
+            const res = await fetch(`${API_BASE}/api/framed/api/analyze`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

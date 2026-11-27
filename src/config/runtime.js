@@ -38,6 +38,47 @@ export const CAD_IFC_PREFIX = '/api/cad-ifc';
 
 const trimTrailingSlash = (value) => value.replace(/\/+$/, '');
 
+export const API_OVERRIDE_STORAGE_KEY = 'fundi_api_base_override';
+
+function readStoredOverride() {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return (window.localStorage.getItem(API_OVERRIDE_STORAGE_KEY) || '').trim();
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+  return '';
+}
+
+export function setRuntimeApiBase(url) {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const cleaned = trimTrailingSlash((url || '').trim());
+      if (cleaned) {
+        window.localStorage.setItem(API_OVERRIDE_STORAGE_KEY, cleaned);
+      } else {
+        window.localStorage.removeItem(API_OVERRIDE_STORAGE_KEY);
+      }
+    }
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+export function isCapacitorNative(location = {}) {
+  if (typeof window !== 'undefined' && window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function') {
+    if (window.Capacitor.isNativePlatform()) return true;
+  }
+  const hostname = typeof location.hostname === 'string' ? location.hostname : '';
+  const protocol = typeof location.protocol === 'string' ? location.protocol : '';
+  return (
+    hostname === 'app.fundistudio.com' ||
+    protocol === 'capacitor:' ||
+    protocol === 'file:'
+  );
+}
+
 /**
  * Resolve the backend origin.
  *
@@ -60,18 +101,32 @@ export function resolveApiOrigin(options = {}) {
     typeof process !== 'undefined' && process.env
       ? process.env.REACT_APP_API_BASE
       : undefined;
+  const storedOverride = options.explicit === undefined ? readStoredOverride() : '';
   const explicit =
     typeof options.explicit === 'string'
       ? options.explicit.trim()
-      : typeof envOverride === 'string'
-        ? envOverride.trim()
-        : '';
+      : storedOverride ||
+        (typeof envOverride === 'string' ? envOverride.trim() : '');
 
   if (explicit) {
     return {
       origin: trimTrailingSlash(explicit),
-      source: 'env',
-      detail: 'REACT_APP_API_BASE',
+      source: storedOverride && options.explicit === undefined ? 'storage' : 'env',
+      detail: storedOverride && options.explicit === undefined ? 'Saved Settings override' : 'REACT_APP_API_BASE',
+      sameOrigin: false,
+    };
+  }
+
+  // Capacitor Android/iOS bundled WebView uses a virtual hostname (e.g. app.fundistudio.com)
+  // that does not host the Python backend. Default to 10.0.2.2 (Android emulator host)
+  // or 127.0.0.1 (adb reverse) rather than https://app.fundistudio.com:8001.
+  if (isCapacitorNative(location)) {
+    return {
+      origin: `http://10.0.2.2:${port}`,
+      source: 'capacitor-default',
+      detail:
+        `Android app detected — using http://10.0.2.2:${port} (emulator host). ` +
+        'For a physical phone on Wi-Fi, set your PC LAN IP in Settings -> Backend Server.',
       sameOrigin: false,
     };
   }

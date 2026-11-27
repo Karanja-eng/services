@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState, createContext } from "react";
 import { Calculator, BookOpen, Layers } from "lucide-react";
 import Stair3DVisualization from "../../components/visualisation_helper";
@@ -117,7 +118,7 @@ function EurocodeCalculator({ theme, isDark }) {
       };
 
       const response = await fetch(
-        "http://localhost:8001/stair_euro_backend/api/v1/eurocode/design",
+        "${API_BASE}/stair_euro_backend/api/v1/eurocode/design",
         {
           method: "POST",
           headers: {
@@ -501,7 +502,7 @@ function BS8110Calculator({ theme, isDark }) {
       };
 
       const response = await fetch(
-        "http://localhost:8001/stair_euro_backend/api/v1/bs8110/design",
+        "${API_BASE}/stair_euro_backend/api/v1/bs8110/design",
         {
           method: "POST",
           headers: {
@@ -549,7 +550,7 @@ function BS8110Calculator({ theme, isDark }) {
             <button
               onClick={() => setStairType("supported")}
               className={`p-3 rounded-lg font-medium transition-all ${stairType === "supported"
-                  ? "bg-blue-500 text-white"
+                  ? "bg-amber-500/100 text-white"
                   : isDark
                     ? "bg-slate-700 text-slate-300"
                     : "bg-slate-200 text-slate-700"
@@ -560,7 +561,7 @@ function BS8110Calculator({ theme, isDark }) {
             <button
               onClick={() => setStairType("cantilever")}
               className={`p-3 rounded-lg font-medium transition-all ${stairType === "cantilever"
-                  ? "bg-blue-500 text-white"
+                  ? "bg-amber-500/100 text-white"
                   : isDark
                     ? "bg-slate-700 text-slate-300"
                     : "bg-slate-200 text-slate-700"
@@ -778,7 +779,7 @@ function BS8110Calculator({ theme, isDark }) {
           disabled={loading}
           className={`w-full py-3 rounded-xl font-semibold transition-all ${loading
               ? "bg-gray-400 cursor-not-allowed"
-              : "bg-blue-500 hover:bg-blue-600 text-white shadow-lg"
+              : "bg-amber-500/100 hover:bg-amber-500 text-slate-950 font-semibold shadow-lg"
             }`}
         >
           {loading ? "Calculating..." : "Calculate Design"}

@@ -496,7 +496,7 @@ const ExternalWorksDesigner = () => {
                         </button>
                         <button
                             onClick={generateReport}
-                            className="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                            className="px-4 py-2 bg-amber-500 hover:bg-amber-500 rounded-lg font-medium flex items-center gap-2 transition-colors"
                         >
                             <Download className="w-4 h-4" />
                             Export Report
@@ -563,7 +563,7 @@ const ExternalWorksDesigner = () => {
                                 }}
                                 disabled={drawMode !== null}
                                 className={`w-full px-4 py-3 rounded-lg font-medium flex items-center gap-3 transition-colors ${drawMode === 'drainage'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-amber-500 text-slate-950 font-semibold'
                                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                     } disabled:opacity-50`}
                             >
@@ -578,7 +578,7 @@ const ExternalWorksDesigner = () => {
                                 }}
                                 disabled={drawMode !== null}
                                 className={`w-full px-4 py-3 rounded-lg font-medium flex items-center gap-3 transition-colors ${drawMode === 'road'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-amber-500 text-slate-950 font-semibold'
                                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                     } disabled:opacity-50`}
                             >
@@ -593,7 +593,7 @@ const ExternalWorksDesigner = () => {
                                 }}
                                 disabled={drawMode !== null}
                                 className={`w-full px-4 py-3 rounded-lg font-medium flex items-center gap-3 transition-colors ${drawMode === 'grass'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-amber-500 text-slate-950 font-semibold'
                                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                     } disabled:opacity-50`}
                             >
@@ -650,9 +650,9 @@ const ExternalWorksDesigner = () => {
                     <div className="p-4 flex-1 overflow-y-auto">
                         <h2 className="font-bold text-lg mb-3">Infrastructure Summary</h2>
                         <div className="space-y-2 text-sm">
-                            <div className="flex justify-between p-2 bg-blue-50 rounded">
+                            <div className="flex justify-between p-2 bg-amber-500/10 rounded">
                                 <span className="text-slate-600">Drainage Elements</span>
-                                <span className="font-bold text-blue-700">{infrastructure.drainage.length}</span>
+                                <span className="font-bold text-amber-500">{infrastructure.drainage.length}</span>
                             </div>
                             <div className="flex justify-between p-2 bg-slate-50 rounded">
                                 <span className="text-slate-600">Roads</span>
@@ -759,7 +759,7 @@ const ExternalWorksDesigner = () => {
                     <div className="p-4 border-b border-slate-200">
                         <h2 className="font-bold text-lg mb-3">Engineering Rules</h2>
                         <div className="space-y-2 text-xs">
-                            <div className="p-2 bg-blue-50 border border-blue-200 rounded">
+                            <div className="p-2 bg-amber-500/10 border border-amber-500/20 rounded">
                                 <strong className="text-blue-900">Drainage:</strong>
                                 <div className="text-slate-700 mt-1">Min 0.5% slope, gravity flow required</div>
                             </div>
@@ -786,7 +786,7 @@ const ExternalWorksDesigner = () => {
                                 <span>Building</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <div className="w-4 h-1 bg-blue-600"></div>
+                                <div className="w-4 h-1 bg-amber-500"></div>
                                 <span>Drainage Channel</span>
                             </div>
                             <div className="flex items-center gap-2">

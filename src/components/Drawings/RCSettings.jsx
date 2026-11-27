@@ -113,7 +113,7 @@ export function RCSettings({
                         />
                     </label>
 
-                    <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
+                    <div className="pt-2 border-t border-gray-200 dark:border-[#1E305C]">
                         <div className="flex justify-between text-[10px] mb-1 opacity-70 uppercase tracking-tighter">
                             <span>Slab Opacity</span>
                             <span>{(slabOpacity * 100).toFixed(0)}%</span>
@@ -125,7 +125,7 @@ export function RCSettings({
                             step="0.05"
                             value={slabOpacity}
                             onChange={(e) => setSlabOpacity(Number(e.target.value))}
-                            className="w-full accent-blue-600"
+                            className="w-full accent-amber-500"
                         />
                     </div>
 
@@ -149,8 +149,8 @@ export function RCSettings({
 
             {/* Structural Analysis Controls */}
             {analysisResults && (
-                <section className={`p-3 rounded ${bgSection} border border-blue-500/20`}>
-                    <h3 className="text-sm font-semibold mb-3 flex items-center text-blue-600">
+                <section className={`p-3 rounded ${bgSection} border border-amber-500/20`}>
+                    <h3 className="text-sm font-semibold mb-3 flex items-center text-amber-500">
                         <Code className="w-4 h-4 mr-2" />
                         Structural Analysis
                     </h3>
@@ -176,11 +176,11 @@ export function RCSettings({
                                 max="500"
                                 value={deformationScale}
                                 onChange={(e) => setDeformationScale(Number(e.target.value))}
-                                className="w-full accent-blue-600"
+                                className="w-full accent-amber-500"
                             />
                         </div>
 
-                        <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
+                        <div className="pt-2 border-t border-gray-200 dark:border-[#1E305C]">
                             <p className="text-[10px] font-bold mb-2 opacity-50 uppercase">Internal Diagrams</p>
                             <div className="grid grid-cols-1 gap-2">
                                 <label className="flex items-center justify-between cursor-pointer">
@@ -315,7 +315,7 @@ export function RCSettings({
             </section>
 
             {/* Color Legend */}
-            <section className={`p-3 rounded ${isDark ? 'bg-blue-900 bg-opacity-20' : 'bg-blue-50'}`}>
+            <section className={`p-3 rounded ${isDark ? 'bg-blue-900 bg-opacity-20' : 'bg-amber-500/10'}`}>
                 <h3 className="text-sm font-semibold mb-2">Color Legend</h3>
                 <div className="space-y-1.5 text-xs">
                     <div className="flex items-center">

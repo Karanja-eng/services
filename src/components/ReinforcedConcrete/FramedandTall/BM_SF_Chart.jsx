@@ -136,7 +136,7 @@ const BendingMomentChart = ({
                 </button>
             </div>
 
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" minHeight={260}>
                 {showFill ? (
                     <AreaChart
                         data={data}
@@ -333,7 +333,7 @@ const ShearForceChart = ({
                 </button>
             </div>
 
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" minHeight={260}>
                 {showFill ? (
                     <AreaChart
                         data={data}
@@ -471,7 +471,7 @@ const AxialForceChart = ({ data, memberLength }) => {
     const yDomain = [-maxVal * 1.1, maxVal * 1.1];
 
     return (
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" minHeight={260}>
             <LineChart
                 data={data}
                 margin={{ top: 20, right: 30, left: 60, bottom: 40 }}
@@ -518,7 +518,7 @@ const DeflectionChart = ({ data, memberLength }) => {
     const yDomain = [-maxVal * 1.1, maxVal * 1.1];
 
     return (
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" minHeight={260}>
             <LineChart
                 data={data}
                 margin={{ top: 20, right: 30, left: 60, bottom: 40 }}

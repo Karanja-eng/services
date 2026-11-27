@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import RetainingWall3DVisualization from "../../components/retaining_wall_3d_helper";
 
-const API_BASE_URL = "http://localhost:8001/retaining_eurocode";
+const API_BASE_URL = "${API_BASE}/retaining_eurocode";
 
 const EurocodeDesigner = ({ isDark }) => {
   const [structureType, setStructureType] = useState("tank");
@@ -117,7 +117,7 @@ const EurocodeDesigner = ({ isDark }) => {
   const bgPrimary = isDark
     ? "bg-gray-900"
     : "bg-gradient-to-br from-gray-50 to-gray-100";
-  const bgCard = isDark ? "bg-gray-800" : "bg-white";
+  const bgCard = isDark ? "bg-[#111C38]" : "bg-white";
   const textPrimary = isDark ? "text-gray-100" : "text-gray-800";
   const textSecondary = isDark ? "text-gray-400" : "text-gray-600";
   const borderColor = isDark ? "border-gray-700" : "border-gray-200";
@@ -129,11 +129,11 @@ const EurocodeDesigner = ({ isDark }) => {
   return (
     <div className={`min-h-screen ${bgPrimary}`}>
       {/* Header */}
-      <header className={`${bgCard} shadow-md border-b-4 border-blue-600`}>
+      <header className={`${bgCard} shadow-md border-b-4 border-amber-500`}>
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Calculator className="w-10 h-10 text-blue-600" />
+              <Calculator className="w-10 h-10 text-amber-500" />
               <div>
                 <h1 className={`text-3xl font-bold ${textPrimary}`}>
                   RC Structure Designer - EUROCODES
@@ -186,7 +186,7 @@ const EurocodeDesigner = ({ isDark }) => {
               <h2
                 className={`text-xl font-bold ${textPrimary} mb-4 flex items-center gap-2`}
               >
-                <Box className="w-5 h-5 text-blue-600" />
+                <Box className="w-5 h-5 text-amber-500" />
                 Structure Type
               </h2>
               <div className="grid grid-cols-3 gap-2">
@@ -230,7 +230,7 @@ const EurocodeDesigner = ({ isDark }) => {
                       value={inputs[field]}
                       onChange={handleInputChange}
                       step="0.1"
-                      className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
+                      className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent`}
                     />
                   </div>
                 ))}
@@ -247,7 +247,7 @@ const EurocodeDesigner = ({ isDark }) => {
                       value={inputs.waterDepth}
                       onChange={handleInputChange}
                       step="0.1"
-                      className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                      className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                     />
                   </div>
                 )}
@@ -272,7 +272,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     value={inputs.wallThickness}
                     onChange={handleInputChange}
                     step="25"
-                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                   />
                 </div>
                 <div>
@@ -287,7 +287,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     value={inputs.baseThickness}
                     onChange={handleInputChange}
                     step="25"
-                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                   />
                 </div>
               </div>
@@ -310,7 +310,7 @@ const EurocodeDesigner = ({ isDark }) => {
                       name="soilType"
                       value={inputs.soilType}
                       onChange={handleInputChange}
-                      className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                      className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                     >
                       {constants?.soil_types?.map((soil) => (
                         <option key={soil} value={soil}>
@@ -341,7 +341,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     name="concreteClass"
                     value={inputs.concreteClass}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                   >
                     {constants?.concrete_classes?.map((cls) => (
                       <option key={cls} value={cls}>
@@ -368,7 +368,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     name="steelClass"
                     value={inputs.steelClass}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                   >
                     <option value="B500A">B500A</option>
                     <option value="B500B">B500B</option>
@@ -385,7 +385,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     name="exposureClass"
                     value={inputs.exposureClass}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 border ${inputBg} ${inputText} rounded-lg focus:ring-2 focus:ring-amber-500`}
                   >
                     <option value="XC1">XC1 - Dry/Permanently Wet</option>
                     <option value="XC2">XC2 - Wet, Rarely Dry</option>
@@ -436,7 +436,7 @@ const EurocodeDesigner = ({ isDark }) => {
                 {/* Summary Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div
-                    className={`${bgCard} rounded-lg shadow-lg p-6 border-l-4 border-blue-600`}
+                    className={`${bgCard} rounded-lg shadow-lg p-6 border-l-4 border-amber-500`}
                   >
                     <h3 className={`text-sm font-medium ${textSecondary} mb-2`}>
                       Design Pressure
@@ -445,7 +445,7 @@ const EurocodeDesigner = ({ isDark }) => {
                       {results.pressures.design_pressure}
                     </p>
                     <p className={`text-xs ${textSecondary} mt-1`}>kN/m²</p>
-                    <p className="text-xs text-blue-600 mt-2 capitalize">
+                    <p className="text-xs text-amber-500 mt-2 capitalize">
                       {results.pressures.pressure_type.replace("_", " ")}
                     </p>
                   </div>
@@ -487,7 +487,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     <h2
                       className={`text-xl font-bold ${textPrimary} flex items-center gap-2`}
                     >
-                      <FileText className="w-5 h-5 text-blue-600" />
+                      <FileText className="w-5 h-5 text-amber-500" />
                       Detailed Eurocode Analysis
                     </h2>
                     {showDetails ? (
@@ -628,13 +628,13 @@ const EurocodeDesigner = ({ isDark }) => {
                           </div>
                           <div
                             className={`${
-                              isDark ? "bg-blue-900" : "bg-blue-50"
+                              isDark ? "bg-blue-900" : "bg-amber-500/10"
                             } p-3 rounded border-2 border-blue-300`}
                           >
                             <p className={`text-sm ${textSecondary}`}>
                               Bar Configuration
                             </p>
-                            <p className="font-bold text-blue-600 text-lg">
+                            <p className="font-bold text-amber-500 text-lg">
                               {results.steel.notation}
                             </p>
                           </div>
@@ -688,7 +688,7 @@ const EurocodeDesigner = ({ isDark }) => {
                                 <p className="text-sm mt-1 ml-8 text-gray-600">
                                   Value: {check.value} | Limit: {check.limit}
                                 </p>
-                                <p className="text-xs mt-1 ml-8 text-blue-600 font-medium">
+                                <p className="text-xs mt-1 ml-8 text-amber-500 font-medium">
                                   {check.eurocode_reference}
                                 </p>
                               </div>
@@ -700,8 +700,8 @@ const EurocodeDesigner = ({ isDark }) => {
                       {/* Eurocode References */}
                       <div
                         className={`${
-                          isDark ? "bg-blue-900" : "bg-blue-50"
-                        } p-4 rounded-lg border-2 border-blue-200`}
+                          isDark ? "bg-blue-900" : "bg-amber-500/10"
+                        } p-4 rounded-lg border-2 border-amber-500/20`}
                       >
                         <h3 className={`font-bold ${textPrimary} mb-2`}>
                           Applied Eurocodes

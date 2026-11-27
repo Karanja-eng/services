@@ -401,9 +401,9 @@ const StructuralEngineeringSuite = ({ isDark = false }) => {
             key={type.id}
             type="button"
             onClick={() => handleTypeSelect(type.id)}
-            className="group flex min-h-[44px] flex-col items-start rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-800 dark:bg-slate-900 sm:p-6"
+            className="group flex min-h-[44px] flex-col items-start rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B] sm:p-6"
           >
-            <span className="mb-3 rounded-xl bg-blue-50 p-2.5 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300">
+            <span className="mb-3 rounded-xl bg-amber-500/10 p-2.5 text-amber-500 dark:bg-amber-500/20 dark:text-amber-400">
               {type.icon}
             </span>
             <span className={`text-lg font-bold ${text.title}`}>{type.name}</span>
@@ -433,9 +433,9 @@ const StructuralEngineeringSuite = ({ isDark = false }) => {
             key={method.id}
             type="button"
             onClick={() => handleMethodSelect(method.id)}
-            className="group rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+            className="group rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B] sm:p-5"
           >
-            <span className="mb-3 block text-blue-600 dark:text-blue-300">{method.icon}</span>
+            <span className="mb-3 block text-amber-500 dark:text-amber-400">{method.icon}</span>
             <span className={`block text-base font-bold ${text.title}`}>{method.name}</span>
             <span className={`mt-1 block text-xs leading-relaxed ${text.subtitle}`}>
               {method.description}
@@ -451,7 +451,7 @@ const StructuralEngineeringSuite = ({ isDark = false }) => {
     EnhancedThreeMomentCalculator;
 
   return (
-    <div className={`min-h-full ${isDark ? "bg-slate-900" : "bg-gray-50"}`}>
+    <div className={`min-h-full ${isDark ? "bg-[#070D1E]" : "bg-gray-50"}`}>
       {step === "calculator" && (
         <div
           className={`sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 ${surface.stickyBar} sm:px-5`}
@@ -500,7 +500,7 @@ const StructuralEngineeringSuite = ({ isDark = false }) => {
 
             {analysisResults && (
               <div className="mx-auto max-w-4xl px-3 sm:px-4">
-                <div className="flex flex-col gap-3 rounded-2xl border-l-4 border-green-500 bg-white p-4 shadow-sm dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-2xl border-l-4 border-green-500 bg-white p-4 shadow-sm dark:bg-[#0B132B] sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <h3 className="text-sm font-bold text-green-700 dark:text-green-400">
                       Analysis successful

@@ -5,36 +5,38 @@
 /* Define CSS custom properties for theming */
 :root {
   /* Light theme variables */
-  --bg-primary: #f3f4f6; /* Equivalent to Tailwind's bg-gray-100 */
-  --bg-secondary: #ffffff; /* Equivalent to bg-white */
-  --text-primary: #1f2937; /* Equivalent to text-gray-800 */
-  --text-secondary: #4b5563; /* Equivalent to text-gray-600 */
-  --border-primary: #e5e7eb; /* Equivalent to border-gray-200 */
-  --accent-primary: #2563eb; /* Equivalent to blue-600 */
-  --accent-secondary: #0d9488; /* Equivalent to teal-600 */
-  --error-bg: #fef2f2; /* Equivalent to bg-red-50 */
-  --error-text: #b91c1c; /* Equivalent to text-red-700 */
-  --success-bg: #ecfdf5; /* Equivalent to bg-green-50 */
-  --success-text: #047857; /* Equivalent to text-green-600 */
+  --bg-primary: #f8fafc; /* Clean technical slate-50 */
+  --bg-secondary: #ffffff; /* Pure white card */
+  --text-primary: #0f172a; /* Deep slate-900 */
+  --text-secondary: #475569; /* Slate-600 */
+  --border-primary: #e2e8f0; /* Slate-200 */
+  --accent-primary: #2563eb; /* Fundi Blue */
+  --accent-secondary: #0284c7; /* Engineering Sky-600 */
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
 
   /* Base transitions for theme switching */
-  transition: background-color 0.3s ease, color 0.3s ease,
-    border-color 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .dark {
-  /* Dark theme variables */
-  --bg-primary: #1f2937; /* Equivalent to bg-gray-800 */
-  --bg-secondary: #111827; /* Equivalent to bg-gray-900 */
-  --text-primary: #d1d5db; /* Equivalent to text-gray-300 */
-  --text-secondary: #9ca3af; /* Equivalent to text-gray-400 */
-  --border-primary: #374151; /* Equivalent to border-gray-700 */
-  --accent-primary: #3b82f6; /* Equivalent to blue-500 */
-  --accent-secondary: #2dd4bf; /* Equivalent to teal-500 */
-  --error-bg: #7f1d1d; /* Darker red for errors */
-  --error-text: #fecaca; /* Equivalent to text-red-300 */
-  --success-bg: #064e3b; /* Darker green for success */
-  --success-text: #6ee7b7; /* Equivalent to text-green-300 */
+  /* Dark theme variables — Fundi Studio Deep Navy & Engineering Yellow */
+  --bg-primary: #070D1E; /* Fundi Deep Navy */
+  --bg-secondary: #0B132B; /* Fundi Surface Navy */
+  --bg-card: #111C38; /* Fundi Card Navy */
+  --bg-panel: #162344; /* Fundi Panel Navy */
+  --text-primary: #f8fafc; /* Slate-50 */
+  --text-secondary: #94a3b8; /* Slate-400 */
+  --border-primary: #1E305C; /* Fundi Border Navy */
+  --accent-primary: #3b82f6; /* Fundi Blue */
+  --accent-secondary: #38bdf8; /* Cyan accent */
+  --error-bg: #450a0a;
+  --error-text: #fca5a5;
+  --success-bg: #064e3b;
+  --success-text: #6ee7b7;
 }
 
 /* Apply variables to global elements */

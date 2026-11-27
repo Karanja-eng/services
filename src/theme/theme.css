@@ -1,0 +1,29 @@
+/* Fundi Studio Theme Styles */
+:root {
+  --fundi-navy-deep: #070D1E;
+  --fundi-navy-surface: #0B132B;
+  --fundi-navy-card: #111C38;
+  --fundi-navy-panel: #162344;
+  --fundi-navy-border: #1E305C;
+  --fundi-yellow: #F59E0B;
+  --fundi-yellow-hover: #D97706;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #070D1E;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1E305C;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}

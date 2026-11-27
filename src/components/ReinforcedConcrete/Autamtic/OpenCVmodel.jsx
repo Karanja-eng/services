@@ -57,8 +57,8 @@ export default function OpenCVApp() {
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Box className="text-blue-600 w-8 h-8" />
-              OPENCV <span className="text-blue-600 italic underline decoration-2">ANALYTICS</span>
+              <Box className="text-amber-500 w-8 h-8" />
+              OPENCV <span className="text-amber-500 italic underline decoration-2">ANALYTICS</span>
             </h1>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Computer Vision Floorplan Analysis</p>
           </div>
@@ -94,14 +94,14 @@ export default function OpenCVApp() {
           <aside className="lg:col-span-1 space-y-4">
             <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
               <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                <Layers size={14} className="text-blue-500" /> Analysis Layers
+                <Layers size={14} className="text-amber-500" /> Analysis Layers
               </h3>
 
               <div className="grid grid-cols-1 gap-2">
                 {[
                   { id: 'contours', label: 'Outer Contours', color: 'bg-indigo-600' },
                   { id: 'rooms', label: 'Room Detection', color: 'bg-emerald-600' },
-                  { id: 'walls', label: 'Wall Extraction', color: 'bg-blue-600' },
+                  { id: 'walls', label: 'Wall Extraction', color: 'bg-amber-500' },
                   { id: 'slabs', label: 'Slab Zoning', color: 'bg-amber-500' },
                   { id: 'beams', label: 'Beam Centerlines', color: 'bg-orange-600' },
                   { id: 'ocr', label: 'Text Processing', color: 'bg-slate-700' },
@@ -113,7 +113,7 @@ export default function OpenCVApp() {
                     disabled={busy || !file}
                     className={`w-full text-left px-4 py-3 rounded-xl font-bold text-xs uppercase transition-all flex items-center justify-between border ${activeEndpoint === btn.id
                         ? `${btn.color} text-white border-transparent shadow-md scale-[1.02]`
-                        : 'bg-white text-slate-600 border-slate-100 hover:border-blue-200 hover:bg-blue-50/30'
+                        : 'bg-white text-slate-600 border-slate-100 hover:border-amber-500/20 hover:bg-amber-500/10/30'
                       } ${(!file || busy) && 'opacity-50 cursor-not-allowed'}`}
                   >
                     {btn.label}
@@ -176,7 +176,7 @@ export default function OpenCVApp() {
 
                   <div className="absolute bottom-6 inset-x-0 flex justify-center translate-y-8 group-hover:translate-y-0 transition-all opacity-0 group-hover:opacity-100 px-6">
                     <div className="bg-white/90 backdrop-blur-md p-3 rounded-2xl shadow-2xl border border-slate-200 flex items-center gap-4 max-w-md w-full">
-                      <div className="bg-blue-600 p-2 rounded-lg"><MousePointer2 size={16} className="text-white" /></div>
+                      <div className="bg-amber-500 text-slate-950 p-2 rounded-lg"><MousePointer2 size={16} className="text-white" /></div>
                       <div className="flex-1">
                         <p className="text-[10px] font-black text-slate-800 uppercase tracking-tight">Active Visualization</p>
                         <p className="text-[9px] text-slate-500 font-bold uppercase truncate">{activeEndpoint ? `Showing detected ${activeEndpoint} patterns` : 'Hover to see details'}</p>

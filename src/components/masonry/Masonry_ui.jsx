@@ -1,9 +1,10 @@
+import { API_BASE } from "../../config/runtime";
 import { useState, useCallback } from "react";
 import { Layout, Eye, Maximize2, Grid, RefreshCw, Play } from "lucide-react";
 import axios from "axios";
 import MasonryVisualisation from "./masonry_visualiser";
 
-const API = "http://localhost:8001";
+const API = API_BASE;
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -58,7 +59,7 @@ function Input({ label, unit, isDark, ...props }) {
                 className={`w-full bg-transparent border rounded px-3 py-1.5 text-xs font-mono transition-colors outline-none
           ${isDark
                         ? "border-slate-800 text-slate-100 focus:border-amber-500"
-                        : "border-gray-200 text-gray-900 focus:border-blue-500 bg-white"}`}
+                        : "border-gray-200 text-gray-900 focus:border-amber-500 bg-white"}`}
             />
         </div>
     );
@@ -72,7 +73,7 @@ function Select({ label, options, isDark, ...props }) {
                 className={`border rounded px-2.5 py-1.5 text-sm font-mono transition-colors focus:outline-none
           ${isDark
                         ? "bg-slate-900 border-slate-700 text-slate-100 focus:border-amber-500"
-                        : "bg-white border-gray-200 text-gray-900 focus:border-blue-500"}`}
+                        : "bg-white border-gray-200 text-gray-900 focus:border-amber-500"}`}
                 {...props}
             >
                 {options.map(o => (
@@ -89,17 +90,17 @@ function Toggle({ label, checked, onChange, isDark }) {
             <div onClick={onChange}
                 className={`w-8 h-4 rounded-full relative transition-colors border
           ${checked
-                        ? (isDark ? "bg-amber-500/20 border-amber-500" : "bg-blue-500/20 border-blue-500")
+                        ? (isDark ? "bg-amber-500/20 border-amber-500" : "bg-amber-500/20 border-amber-500")
                         : (isDark ? "bg-slate-900 border-slate-800" : "bg-gray-100 border-gray-200")}`}>
                 <div className={`absolute top-0.5 w-2.5 h-2.5 rounded-full transition-all
           ${checked
-                        ? `left-4.5 ${isDark ? "bg-amber-500" : "bg-blue-500"}`
+                        ? `left-4.5 ${isDark ? "bg-amber-500" : "bg-amber-500"}`
                         : `left-0.5 ${isDark ? "bg-slate-700" : "bg-gray-400"}`}
         `} style={{ left: checked ? '1.1rem' : '0.125rem' }} />
             </div>
             <span className={`text-[10px] font-mono uppercase tracking-wider transition-colors
         ${checked
-                    ? (isDark ? "text-amber-500" : "text-blue-600")
+                    ? (isDark ? "text-amber-500" : "text-amber-500")
                     : "text-slate-600 group-hover:text-slate-400"}`}>
                 {label}
             </span>
@@ -152,7 +153,7 @@ function KV({ label, value, unit, accent, isDark }) {
         <div className={`flex justify-between py-1 border-b last:border-0 ${isDark ? "border-slate-800/50" : "border-gray-100"}`}>
             <span className={`text-[10px] font-mono ${isDark ? "text-slate-500" : "text-gray-400"}`}>{label}</span>
             <span className={`text-[11px] font-mono
-        ${accent ? (isDark ? "text-amber-400 font-bold" : "text-blue-600 font-bold") : (isDark ? "text-slate-300" : "text-gray-700")}`}>
+        ${accent ? (isDark ? "text-amber-400 font-bold" : "text-amber-500 font-bold") : (isDark ? "text-slate-300" : "text-gray-700")}`}>
                 {value}<span className={`ml-0.5 opacity-50 ${isDark ? "text-slate-500" : "text-gray-400"}`}>{unit}</span>
             </span>
         </div>
@@ -182,7 +183,7 @@ function RunButton({ onClick, loading, label, isDark }) {
             className={`w-full py-3 rounded text-xs font-mono font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-2
         ${loading
                     ? (isDark ? "bg-slate-800 text-slate-500" : "bg-gray-200 text-gray-400 cursor-not-allowed")
-                    : (isDark ? "bg-amber-500 text-black hover:bg-amber-400 shadow-lg shadow-amber-500/5" : "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/10")}`}
+                    : (isDark ? "bg-amber-500 text-black hover:bg-amber-400 shadow-lg shadow-amber-500/5" : "bg-amber-500 text-slate-950 font-semibold hover:bg-amber-600 shadow-lg shadow-blue-500/10")}`}
         >
             {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
             {loading ? "Computing..." : label}
@@ -358,7 +359,7 @@ function VerticalResult({ result, isDark }) {
                     <PassBadge pass={result.SR_pass} size="lg" isDark={isDark} />
                 </div>
                 <div>
-                    <span className={`text-4xl font-mono font-bold ${isDark ? "text-amber-400" : "text-blue-600"}`}>
+                    <span className={`text-4xl font-mono font-bold ${isDark ? "text-amber-400" : "text-amber-500"}`}>
                         fk ≥ {result.required_fk_basic_N_per_mm2?.toFixed(3)}
                     </span>
                     <span className={`text-lg ml-2 font-mono ${isDark ? "text-slate-500" : "text-gray-400"}`}>N/mm²</span>
@@ -440,7 +441,7 @@ function PanelForm({ onResult, isDark }) {
                             <button key={v} onClick={() => setMode(v)}
                                 className={`flex-1 py-1.5 text-xs font-mono rounded transition-all
                   ${mode === v
-                                        ? (isDark ? "bg-amber-500 text-slate-950 font-bold" : "bg-blue-600 text-white font-bold")
+                                        ? (isDark ? "bg-amber-500 text-slate-950 font-bold" : "bg-amber-500 text-slate-950 font-semibold font-bold")
                                         : (isDark ? "text-slate-500 hover:text-slate-300" : "text-gray-500 hover:text-gray-700")}`}>
                                 {l}
                             </button>
@@ -514,7 +515,7 @@ function PanelResult({ result, isDark }) {
             {!isDesign ? (
                 /* ── Max Wind Results ── */
                 <div className="flex flex-col gap-6">
-                    <div className={`rounded-xl border p-8 ${isDark ? "border-amber-500/30 bg-amber-500/5 text-amber-50" : "border-blue-500/30 bg-blue-50"}`}>
+                    <div className={`rounded-xl border p-8 ${isDark ? "border-amber-500/30 bg-amber-500/5 text-amber-50" : "border-amber-500/30 bg-amber-500/10"}`}>
                         <p className="text-[10px] font-mono tracking-widest uppercase mb-4 opacity-70">
                             BS 5628 §5.6 — Maximum Sustainable Pressure
                         </p>
@@ -616,8 +617,8 @@ export default function MasonryUI({ isDark }) {
             <header className={`border-b ${isDark ? "border-slate-800 bg-slate-950/50" : "border-gray-200 bg-white/50"} backdrop-blur-md sticky top-0 z-10`}>
                 <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6">
                     <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-                        <div className={`hidden p-2 rounded-lg sm:block ${isDark ? "bg-blue-500/10" : "bg-blue-50"}`}>
-                            <Layout className={`w-5 h-5 ${isDark ? "text-blue-400" : "text-blue-600"}`} />
+                        <div className={`hidden p-2 rounded-lg sm:block ${isDark ? "bg-amber-500/10" : "bg-amber-500/10"}`}>
+                            <Layout className={`w-5 h-5 ${isDark ? "text-amber-400" : "text-amber-500"}`} />
                         </div>
                         <div className="min-w-0">
                             <h1 className="truncate font-bold text-base tracking-tight sm:text-lg">Masonry Design</h1>
@@ -629,7 +630,7 @@ export default function MasonryUI({ isDark }) {
                         <button
                             onClick={() => setShowVisualizer(!showVisualizer)}
                             className={`flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all sm:px-4 sm:text-sm ${showVisualizer
-                                ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20"
+                                ? "bg-amber-500 text-slate-950 font-semibold shadow-lg shadow-blue-500/20"
                                 : (isDark ? "bg-slate-900 text-slate-300 hover:bg-slate-800" : "bg-white text-gray-700 hover:bg-gray-50 border border-gray-200")
                                 }`}
                         >
@@ -656,7 +657,7 @@ export default function MasonryUI({ isDark }) {
                             key={t.id}
                             onClick={() => { setTab(t.id); setShowVisualizer(false); }}
                             className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium transition-all ${tab === t.id
-                                ? (isDark ? "bg-slate-800 text-blue-400 shadow-sm" : "bg-white text-blue-600 shadow-sm")
+                                ? (isDark ? "bg-slate-800 text-amber-400 shadow-sm" : "bg-white text-amber-500 shadow-sm")
                                 : (isDark ? "text-slate-400 hover:text-slate-200" : "text-gray-500 hover:text-gray-700")
                                 }`}
                         >

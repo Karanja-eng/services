@@ -104,7 +104,7 @@ export const ViewerModal = ({
         role="dialog"
         aria-modal="true"
         aria-label={title || "Viewer"}
-        className={`flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-[92vh] sm:max-w-6xl sm:rounded-2xl ${className}`}
+        className={`flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-[#0B132B] sm:h-[92vh] sm:max-w-6xl sm:rounded-2xl ${className}`}
       >
         {/* Header: compact on phones, one row on desktop. */}
         <div

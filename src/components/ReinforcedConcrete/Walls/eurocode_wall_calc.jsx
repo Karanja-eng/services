@@ -12,7 +12,7 @@ import {
 import Wall3DVisualization from "../../components/wall_3d_helper";
 import WallDetailedDrawing from "./Wall_visualiser";
 
-const API_BASE_URL = "http://localhost:8001/eurocode_walls/";
+const API_BASE_URL = "${API_BASE}/eurocode_walls/";
 
 const EurocodeWallCalculator = ({ isDark = false }) => {
   const [wallType, setWallType] = useState("shear");
@@ -96,7 +96,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
     if (!result) return;
 
     try {
-      const response = await fetch("http://localhost:8001/api/export-wall-dxf", {
+      const response = await fetch("${API_BASE}/api/export-wall-dxf", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -137,12 +137,12 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
   };
 
   const bgMain = isDark ? "bg-gray-900" : "bg-gray-50";
-  const bgCard = isDark ? "bg-gray-800" : "bg-white";
+  const bgCard = isDark ? "bg-[#111C38]" : "bg-white";
   const textPrimary = isDark ? "text-gray-100" : "text-gray-800";
   const textSecondary = isDark ? "text-gray-300" : "text-gray-600";
   const textTertiary = isDark ? "text-gray-400" : "text-gray-500";
   const border = isDark ? "border-gray-700" : "border-gray-300";
-  const bgInput = isDark ? "bg-gray-700" : "bg-white";
+  const bgInput = isDark ? "bg-[#0D1730]" : "bg-white";
   const bgAccent = isDark ? "bg-gray-700" : "bg-gray-50";
 
   return (
@@ -153,7 +153,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
         {/* Header */}
         <div className={`${bgCard} rounded-lg shadow-md p-6 mb-6`}>
           <div className="flex items-center gap-3 mb-2">
-            <Euro className="w-8 h-8 text-blue-600" />
+            <Euro className="w-8 h-8 text-amber-500" />
             <h1 className={`text-3xl font-bold ${textPrimary}`}>
               Eurocode RC Wall Design
             </h1>
@@ -217,7 +217,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                       value={inputs[field.name]}
                       onChange={handleInputChange}
                       step={field.step}
-                      className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
+                      className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500 focus:border-transparent`}
                     />
                   </div>
                 ))}
@@ -246,7 +246,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                       name={field.name}
                       value={inputs[field.name]}
                       onChange={handleInputChange}
-                      className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500 focus:border-transparent`}
+                      className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500 focus:border-transparent`}
                     />
                   </div>
                 ))}
@@ -269,7 +269,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                     name="concreteClass"
                     value={inputs.concreteClass}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500`}
                   >
                     <option>C25/30</option>
                     <option>C30/37</option>
@@ -289,7 +289,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                     name="steelClass"
                     value={inputs.steelClass}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500`}
                   >
                     <option>B500A</option>
                     <option>B500B</option>
@@ -307,7 +307,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                     name="coverDepth"
                     value={inputs.coverDepth}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500`}
                   />
                 </div>
                 <div>
@@ -320,7 +320,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                     name="exposureClass"
                     value={inputs.exposureClass}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500`}
                   >
                     <option value="XC1">XC1 - Dry</option>
                     <option value="XC3">XC3 - Moderate Humidity</option>
@@ -339,7 +339,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                     name="fireResistance"
                     value={inputs.fireResistance}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-blue-500`}
+                    className={`w-full px-3 py-2 ${bgInput} border ${border} rounded-md ${textPrimary} focus:ring-2 focus:ring-amber-500`}
                   >
                     <option value="R30">R30</option>
                     <option value="R60">R60</option>
@@ -415,7 +415,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                       <button
                         onClick={() => setActiveView(activeView === "3d" ? "2d" : "3d")}
                         className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${activeView === "2d"
-                            ? "bg-blue-600 text-white"
+                            ? "bg-amber-500 text-slate-950 font-semibold"
                             : isDark
                               ? "bg-gray-700 text-gray-200"
                               : "bg-gray-100 text-gray-700"
@@ -698,11 +698,11 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                 <div
                   className={`${isDark
                       ? "bg-blue-900/30 border-blue-700"
-                      : "bg-blue-50 border-blue-500"
+                      : "bg-amber-500/10 border-amber-500"
                     } rounded-lg p-6 border-l-4`}
                 >
                   <div className="flex items-start gap-3">
-                    <FileText className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
+                    <FileText className="w-5 h-5 text-amber-500 mt-1 flex-shrink-0" />
                     <div>
                       <h3 className={`font-semibold ${textPrimary} mb-2`}>
                         Applied Standards

@@ -1,3 +1,4 @@
+import { API_BASE } from "../../../config/runtime";
 import React, { useState } from "react";
 import { Save, Upload, Calculator, Ruler } from "lucide-react";
 import axios from "axios";
@@ -200,7 +201,7 @@ export default function ExternalWorksComponent({ isDark = false }) {
         }
       };
 
-      const response = await axios.post("http://localhost:8001/external_works/calculate", payload);
+      const response = await axios.post("${API_BASE}/external_works/calculate", payload);
       const data = response.data;
 
       if (data && data.items) {
@@ -337,7 +338,7 @@ export default function ExternalWorksComponent({ isDark = false }) {
       )}
 
       {activeTab === "takeoff" && (
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B]">
           <EnglishMethodTakeoffSheet
             key={editorKey}
             initialItems={takeoffData}

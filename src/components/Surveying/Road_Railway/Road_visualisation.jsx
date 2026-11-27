@@ -335,9 +335,9 @@ const SightDistanceEnvelope = ({ data, designSpeed, roadCondition }) => {
             </ResponsiveContainer>
 
             <div className="mt-4 grid grid-cols-3 gap-4 text-xs">
-                <div className="p-2 bg-blue-50 rounded">
+                <div className="p-2 bg-amber-500/10 rounded">
                     <div className="font-semibold text-blue-900">Design Speed</div>
-                    <div className="text-blue-700">{designSpeed} km/h</div>
+                    <div className="text-amber-500">{designSpeed} km/h</div>
                 </div>
                 <div className="p-2 bg-yellow-50 rounded">
                     <div className="font-semibold text-yellow-900">Road Condition</div>

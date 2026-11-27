@@ -79,7 +79,7 @@ const CodeToggleApp = () => {
         {/* Standard Information Banner */}
         <div className={`${bgSecondary} rounded-lg p-6 mb-6 border-2 ${borderColor} shadow-lg`}>
           <div className="flex items-start gap-4">
-            <FileText className={`${isDark ? 'text-blue-400' : 'text-blue-600'} mt-1`} size={28} />
+            <FileText className={`${isDark ? 'text-amber-400' : 'text-amber-500'} mt-1`} size={28} />
             <div>
               <h2 className={`text-xl font-bold ${textPrimary} mb-2`}>
                 {codeStandard === 'bs' ? 'BS 5950:2000 - British Standard' : 'EN 1993-1-1:2005 - Eurocode 3'}
@@ -108,7 +108,7 @@ const CodeToggleApp = () => {
               onClick={() => setActiveModule('beam')}
               className={`px-6 py-3 rounded-lg font-semibold transition-all ${activeModule === 'beam'
                   ? isDark
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-amber-500 text-slate-950 font-semibold shadow-lg'
                     : 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg'
                   : isDark
                     ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
@@ -121,7 +121,7 @@ const CodeToggleApp = () => {
               onClick={() => setActiveModule('column')}
               className={`px-6 py-3 rounded-lg font-semibold transition-all ${activeModule === 'column'
                   ? isDark
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-amber-500 text-slate-950 font-semibold shadow-lg'
                     : 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg'
                   : isDark
                     ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'

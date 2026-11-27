@@ -59,7 +59,7 @@ export default function SwitchingAndZoningPanel({ isOpen, onClose, onGenerate, s
                             value={controlledLights}
                             onChange={(e) => setControlledLights(e.target.value)}
                             placeholder="light_1, light_2"
-                            className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500"
+                            className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500"
                         />
                         <span className="text-xs text-gray-500">Comma-separated fixture IDs</span>
                     </div>
@@ -82,7 +82,7 @@ export default function SwitchingAndZoningPanel({ isOpen, onClose, onGenerate, s
                             value={room}
                             onChange={(e) => setRoom(e.target.value)}
                             placeholder="bedroom_1"
-                            className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500"
+                            className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500"
                         />
                     </div>
 
@@ -130,7 +130,7 @@ export default function SwitchingAndZoningPanel({ isOpen, onClose, onGenerate, s
             <div className="px-4 py-3 border-t border-gray-700">
                 <button
                     onClick={handleGenerate}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded transition-colors"
+                    className="w-full bg-amber-500 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded transition-colors"
                 >
                     Apply Configuration
                 </button>

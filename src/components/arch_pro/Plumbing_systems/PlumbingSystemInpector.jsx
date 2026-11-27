@@ -131,7 +131,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                         key={tab}
                         onClick={() => setActiveTab(tab)}
                         className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${activeTab === tab
-                            ? 'text-blue-600 border-b-2 border-blue-600'
+                            ? 'text-amber-500 border-b-2 border-amber-500'
                             : 'text-gray-600 hover:text-gray-900'
                             }`}
                     >
@@ -242,7 +242,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                                         {stack.floors.map((floor) => (
                                             <div
                                                 key={floor}
-                                                className="h-full bg-blue-600 rounded"
+                                                className="h-full bg-amber-500 rounded"
                                                 style={{ width: `${100 / stack.floors.length}%` }}
                                             />
                                         ))}

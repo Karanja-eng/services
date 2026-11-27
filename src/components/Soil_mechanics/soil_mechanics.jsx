@@ -5,13 +5,10 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { NumberField, ErrorNotice } from '../shared/ui';
 
-// API Configuration.
-// PRE-EXISTING CONFIGURATION, NOT CHANGED BY THE UI CLEANUP:
-// this module has always targeted port 8000 while the main FastAPI app runs on
-// 8001. The default is preserved so behaviour is identical, but it can now be
-// overridden without editing source (set REACT_APP_SOIL_API_URL at build time).
+import { API_BASE } from '../../config/runtime';
+
 const API_BASE_URL =
-    process.env.REACT_APP_SOIL_API_URL || 'http://localhost:8000/soil';
+    process.env.REACT_APP_SOIL_API_URL || `${API_BASE}/soil`;
 
 // Main Application
 export default function SoilMechanicsModule() {
@@ -40,16 +37,16 @@ export default function SoilMechanicsModule() {
     ];
 
     return (
-        <div className="min-h-full bg-gray-50">
+        <div className="min-h-full bg-gray-50 dark:bg-[#070D1E] text-gray-900 dark:text-slate-100">
             {/* Header */}
-            <header className="sticky top-0 z-20 border-b border-gray-200 bg-white shadow-sm">
+            <header className="sticky top-0 z-20 border-b border-gray-200 dark:border-[#1E305C] bg-white dark:bg-[#0B132B] shadow-sm">
                 <div className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                            <Calculator className="h-6 w-6 shrink-0 text-gray-700 sm:h-8 sm:w-8" aria-hidden="true" />
+                            <Calculator className="h-6 w-6 shrink-0 text-blue-600 dark:text-blue-400 sm:h-8 sm:w-8" aria-hidden="true" />
                             <div className="min-w-0">
-                                <h1 className="truncate text-base font-bold text-gray-900 sm:text-2xl">Soil Mechanics Module</h1>
-                                <p className="hidden text-xs text-gray-600 sm:block sm:text-sm">Professional Geotechnical Engineering Platform v2.0</p>
+                                <h1 className="truncate text-base font-bold text-gray-900 dark:text-white sm:text-2xl">Soil Mechanics Module</h1>
+                                <p className="hidden text-xs text-gray-600 dark:text-slate-400 sm:block sm:text-sm">Professional Geotechnical Engineering Platform v2.0</p>
                             </div>
                         </div>
 
@@ -77,18 +74,18 @@ export default function SoilMechanicsModule() {
             </header>
 
             {/* Navigation */}
-            <nav className="border-b border-gray-200 bg-white">
+            <nav className="border-b border-gray-200 dark:border-[#1E305C] bg-white dark:bg-[#0B132B]">
                 <div className="mx-auto max-w-7xl px-2 sm:px-6">
-                    <div className="flex gap-1 overflow-x-auto py-2">
+                    <div className="flex gap-1 overflow-x-auto no-scrollbar py-2">
                         {modules.map((mod) => {
                             const Icon = mod.icon;
                             return (
                                 <button
                                     key={mod.id}
                                     onClick={() => setActiveModule(mod.id)}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors whitespace-nowrap ${activeModule === mod.id
-                                        ? 'bg-gray-900 text-white'
-                                        : 'text-gray-700 hover:bg-gray-100'
+                                    className={`flex items-center gap-2 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${activeModule === mod.id
+                                        ? 'bg-blue-600 text-white shadow-sm'
+                                        : 'text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-[#162344]'
                                         }`}
                                 >
                                     <Icon className="w-4 h-4" />
@@ -648,7 +645,7 @@ function SlopeStabilityModule() {
                                         <p className="text-xs text-gray-600 mt-2">{results.spencer.status}</p>
                                     </div>
                                 </div>
-                                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                                <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-4">
                                     <p className="text-sm"><strong>Average FoS:</strong> {results.average_FoS}</p>
                                     <p className="text-sm mt-2">{results.recommendation}</p>
                                 </div>
@@ -806,7 +803,7 @@ function DatabaseModule() {
                     <InputField label="Location" value={newProject.location} onChange={(v) => setNewProject({ ...newProject, location: v })} />
                 </div>
 
-                <button onClick={createProject} disabled={loading} className="bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700 disabled:bg-gray-400">
+                <button onClick={createProject} disabled={loading} className="bg-amber-500 text-slate-950 font-semibold py-2 px-6 rounded-lg hover:bg-amber-600 disabled:bg-gray-400">
                     {loading ? 'Creating...' : 'Create Project'}
                 </button>
             </div>

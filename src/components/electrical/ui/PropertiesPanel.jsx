@@ -28,27 +28,27 @@ export default function PropertiesPanel() {
         
         <div>
           <label className="block text-gray-400 mb-1">Circuit Reference</label>
-          <input type="text" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100" defaultValue={selectedElement.circuitRef || 'None'} />
+          <input type="text" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100" defaultValue={selectedElement.circuitRef || 'None'} />
         </div>
 
         {selectedElement.config?.gang && (
           <div>
             <label className="block text-gray-400 mb-1">Gangs</label>
-            <input type="number" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100" defaultValue={selectedElement.config.gang} />
+            <input type="number" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100" defaultValue={selectedElement.config.gang} />
           </div>
         )}
 
         {selectedElement.config?.wattage && (
           <div>
             <label className="block text-gray-400 mb-1">Wattage (W)</label>
-            <input type="number" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100" defaultValue={selectedElement.config.wattage} />
+            <input type="number" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100" defaultValue={selectedElement.config.wattage} />
           </div>
         )}
 
         {selectedElement.config?.cct && (
           <div>
             <label className="block text-gray-400 mb-1">CCT (Kelvin)</label>
-            <select className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100" defaultValue={selectedElement.config.cct}>
+            <select className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100" defaultValue={selectedElement.config.cct}>
               <option value={2700}>2700K Warm</option>
               <option value={3000}>3000K Warm White</option>
               <option value={4000}>4000K Cool White</option>
@@ -60,7 +60,7 @@ export default function PropertiesPanel() {
         {selectedElement.position && (
           <div>
             <label className="block text-gray-400 mb-1">Height (AFF m)</label>
-            <input type="number" step="0.1" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100" defaultValue={selectedElement.position.y} />
+            <input type="number" step="0.1" className="w-full border border-gray-300 dark:border-gray-700 rounded p-1.5 bg-gray-50 dark:bg-[#111C38] text-gray-900 dark:text-gray-100" defaultValue={selectedElement.position.y} />
           </div>
         )}
       </div>

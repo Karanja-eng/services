@@ -1,3 +1,4 @@
+import { API_BASE as RUNTIME_API_BASE } from "../../../config/runtime";
 import React, { useState, useRef, useEffect } from 'react';
 import { Building2, Calculator, Layers, Frame, Wind, Box, Ruler, FileText, Moon, Sun, Menu, X, ChevronDown, ChevronRight, Columns, TrendingUp, ArrowLeft } from 'lucide-react';
 import * as THREE from 'three';
@@ -311,7 +312,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
 
   const handleCalculate = async () => {
     let calculationResults = {};
-    const API_BASE = 'http://localhost:8001/api/framed/api';
+    const API_BASE = `${RUNTIME_API_BASE}/api/framed/api`;
 
     try {
       switch (activeModule) {
@@ -450,11 +451,12 @@ const RCStructuralDesign = ({ isDark = false }) => {
 
   // 3D Visualization Effect removed - replaced by StructuralVisualizationComponent
 
-  const bgColor = isDark ? 'bg-gray-900' : 'bg-white';
-  const textColor = isDark ? 'text-gray-100' : 'text-gray-900';
-  const cardBg = isDark ? 'bg-gray-800' : 'bg-gray-50';
-  const inputBg = isDark ? 'bg-gray-700' : 'bg-white';
-  const borderColor = isDark ? 'border-gray-700' : 'border-gray-200';
+  // Fundi Studio Theme
+  const bgColor = isDark ? 'bg-[#070D1E]' : 'bg-[#F8FAFC]';
+  const textColor = isDark ? 'text-[#F8FAFC]' : 'text-gray-900';
+  const cardBg = isDark ? 'bg-[#111C38]' : 'bg-white';
+  const inputBg = isDark ? 'bg-[#0D1730]' : 'bg-white';
+  const borderColor = isDark ? 'border-[#1E305C]' : 'border-gray-200';
 
   const modules = [
     { id: 'builder', icon: Building2, label: 'Structure Builder', section: 'modeling' },
@@ -508,7 +510,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             <div className="sticky top-0 max-h-[calc(100dvh-7rem)] space-y-5 overflow-y-auto p-3">
               {sections.map(section => (
                 <div key={section.id}>
-                  <h3 className="mb-2 px-2 text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  <h3 className="mb-2 px-2 text-[10px] font-bold uppercase tracking-wider text-amber-500">
                     {section.label}
                   </h3>
                   <nav className="space-y-1">
@@ -523,8 +525,8 @@ const RCStructuralDesign = ({ isDark = false }) => {
                           aria-pressed={isActive}
                           className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                             isActive
-                              ? 'bg-blue-600 text-white shadow-md'
-                              : `${inputBg} hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-slate-800 dark:hover:text-blue-300`
+                              ? 'bg-amber-500 text-slate-950 font-semibold shadow-md'
+                              : `${inputBg} hover:bg-amber-500/10 hover:text-amber-500 dark:hover:bg-[#1E305C] dark:hover:text-amber-400`
                           }`}
                         >
                           <module.icon size={16} className="shrink-0" aria-hidden="true" />
@@ -536,7 +538,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                               className={`shrink-0 rounded px-1 py-0.5 text-[8px] font-bold uppercase ${
                                 isActive
                                   ? 'bg-white/20 text-white'
-                                  : 'bg-gray-200 text-gray-600 dark:bg-slate-700 dark:text-slate-300'
+                                  : 'bg-gray-200 text-gray-600 dark:bg-[#1E305C] dark:text-slate-300'
                               }`}
                             >
                               {module.scopeTag}
@@ -606,7 +608,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'loads' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Calculator size={24} className="text-blue-600" />
+                  <Calculator size={24} className="text-amber-500" />
                   Load Combinations (BS 8110)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -643,7 +645,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Calculate Combinations
                 </button>
@@ -654,7 +656,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'ties' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Layers size={24} className="text-blue-600" />
+                  <Layers size={24} className="text-amber-500" />
                   Tie Design (BS 8110)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -695,7 +697,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Design Ties
                 </button>
@@ -706,7 +708,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'frame' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Frame size={24} className="text-blue-600" />
+                  <Frame size={24} className="text-amber-500" />
                   Frame Analysis
                 </h2>
                 <div className="mb-6 space-y-4">
@@ -731,7 +733,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Analyze Frame
                 </button>
@@ -742,7 +744,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'systems' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Building2 size={24} className="text-blue-600" />
+                  <Building2 size={24} className="text-amber-500" />
                   Structural Systems
                 </h2>
                 <div className="mb-6 space-y-4">
@@ -802,7 +804,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Check Suitability
                 </button>
@@ -814,7 +816,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'modeling' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Box size={24} className="text-blue-600" />
+                  <Box size={24} className="text-amber-500" />
                   Computer Modeling Categories
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -864,7 +866,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                 </div>
                 <button
                   onClick={handleCalculate}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
                 >
                   Analyze Model
                 </button>
@@ -875,7 +877,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'beam' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Box size={24} className="text-blue-600" />
+                  <Box size={24} className="text-amber-500" />
                   RC Beam Design (BS 8110)
                 </h2>
                 <div className="grid md:grid-cols-3 gap-4 mb-6">
@@ -904,7 +906,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                     <input type="number" value={beamData.cover} onChange={(e) => setBeamData({ ...beamData, cover: e.target.value })} className={`w-full px-4 py-2 rounded-lg ${inputBg} border ${borderColor}`} />
                   </div>
                 </div>
-                <button onClick={handleCalculate} className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                <button onClick={handleCalculate} className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors">
                   Design Beam
                 </button>
               </div>
@@ -914,7 +916,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
             {activeModule === 'column' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Columns size={24} className="text-blue-600" />
+                  <Columns size={24} className="text-amber-500" />
                   RC Column Design (BS 8110)
                 </h2>
                 <div className="grid md:grid-cols-3 gap-4 mb-6">
@@ -939,7 +941,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                     <input type="number" value={columnData.moment} onChange={(e) => setColumnData({ ...columnData, moment: e.target.value })} className={`w-full px-4 py-2 rounded-lg ${inputBg} border ${borderColor}`} />
                   </div>
                 </div>
-                <button onClick={handleCalculate} className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                <button onClick={handleCalculate} className="w-full bg-amber-500 text-slate-950 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors">
                   Design Column
                 </button>
               </div>
@@ -981,19 +983,19 @@ const RCStructuralDesign = ({ isDark = false }) => {
                       <div className="grid md:grid-cols-2 gap-4">
                         <div className={`p-4 ${inputBg} rounded-lg`}>
                           <p className="text-sm opacity-70">Combination 1: 1.4Gk + 1.6Qk</p>
-                          <p className="text-2xl font-bold text-blue-600">{results.uls?.combo1?.toFixed(2)} kN/m²</p>
+                          <p className="text-2xl font-bold text-amber-500">{results.uls?.combo1?.toFixed(2)} kN/m²</p>
                         </div>
                         <div className={`p-4 ${inputBg} rounded-lg`}>
                           <p className="text-sm opacity-70">Combination 2: 1.4Gk + 1.6Qk + 1.2Wk</p>
-                          <p className="text-2xl font-bold text-blue-600">{results.uls?.combo2?.toFixed(2)} kN/m²</p>
+                          <p className="text-2xl font-bold text-amber-500">{results.uls?.combo2?.toFixed(2)} kN/m²</p>
                         </div>
                         <div className={`p-4 ${inputBg} rounded-lg`}>
                           <p className="text-sm opacity-70">Combination 3: 1.0Gk + 1.4Wk</p>
-                          <p className="text-2xl font-bold text-blue-600">{results.uls?.combo3?.toFixed(2)} kN/m²</p>
+                          <p className="text-2xl font-bold text-amber-500">{results.uls?.combo3?.toFixed(2)} kN/m²</p>
                         </div>
                         <div className={`p-4 ${inputBg} rounded-lg`}>
                           <p className="text-sm opacity-70">Combination 4: 1.2Gk + 1.2Qk + 1.2Wk</p>
-                          <p className="text-2xl font-bold text-blue-600">{results.uls?.combo4?.toFixed(2)} kN/m²</p>
+                          <p className="text-2xl font-bold text-amber-500">{results.uls?.combo4?.toFixed(2)} kN/m²</p>
                         </div>
                       </div>
                     </div>
@@ -1022,11 +1024,11 @@ const RCStructuralDesign = ({ isDark = false }) => {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Required Tie Force</p>
-                        <p className="text-2xl font-bold text-blue-600">{results.tieForce} kN</p>
+                        <p className="text-2xl font-bold text-amber-500">{results.tieForce} kN</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Required Steel Area</p>
-                        <p className="text-2xl font-bold text-blue-600">{results.requiredArea} mm²</p>
+                        <p className="text-2xl font-bold text-amber-500">{results.requiredArea} mm²</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Recommended Bar Size</p>
@@ -1045,15 +1047,15 @@ const RCStructuralDesign = ({ isDark = false }) => {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Shear per Column</p>
-                        <p className="text-2xl font-bold text-blue-600">{results.shearPerColumn} kN</p>
+                        <p className="text-2xl font-bold text-amber-500">{results.shearPerColumn} kN</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Maximum Moment</p>
-                        <p className="text-2xl font-bold text-blue-600">{results.moment} kNm</p>
+                        <p className="text-2xl font-bold text-amber-500">{results.moment} kNm</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Axial Force</p>
-                        <p className="text-2xl font-bold text-blue-600">{results.axialForce} kN</p>
+                        <p className="text-2xl font-bold text-amber-500">{results.axialForce} kN</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Inflection Point</p>
@@ -1068,15 +1070,15 @@ const RCStructuralDesign = ({ isDark = false }) => {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">System Suitability</p>
-                        <p className="text-xl font-bold text-blue-600">{results.suitability}</p>
+                        <p className="text-xl font-bold text-amber-500">{results.suitability}</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Drift Limit (H/X)</p>
-                        <p className="text-xl font-bold text-blue-600">{results.driftLimit} m</p>
+                        <p className="text-xl font-bold text-amber-500">{results.driftLimit} m</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Aspect Ratio</p>
-                        <p className="text-xl font-bold text-blue-600">{results.aspectRatio}</p>
+                        <p className="text-xl font-bold text-amber-500">{results.aspectRatio}</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Slenderness</p>
@@ -1099,11 +1101,11 @@ const RCStructuralDesign = ({ isDark = false }) => {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Load per Bent</p>
-                        <p className="text-2xl font-bold text-blue-600">{results.loadPerBent} kN</p>
+                        <p className="text-2xl font-bold text-amber-500">{results.loadPerBent} kN</p>
                       </div>
                       <div className={`p-4 ${inputBg} rounded-lg`}>
                         <p className="text-sm opacity-70">Analysis Method</p>
-                        <p className="text-xl font-bold text-blue-600">{results.method}</p>
+                        <p className="text-xl font-bold text-amber-500">{results.method}</p>
                       </div>
                     </div>
                     <div className={`p-4 ${inputBg} rounded-lg`}>
@@ -1183,8 +1185,8 @@ const RCStructuralDesign = ({ isDark = false }) => {
                       ))}
                     </div>
 
-                    <div className="bg-blue-600/10 p-4 rounded-xl border border-blue-600/20">
-                      <h3 className="font-bold text-blue-600 mb-2 flex items-center gap-2">
+                    <div className="bg-amber-500/10 p-4 rounded-xl border border-amber-500/20">
+                      <h3 className="font-bold text-amber-500 mb-2 flex items-center gap-2">
                         <Calculator size={18} />
                         Engineering Utilization Summary
                       </h3>
@@ -1230,7 +1232,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                         </div>
                         <div className="grid md:grid-cols-2 gap-4 text-sm">
                           <div className="space-y-1">
-                            <p className="opacity-70">Main Tension Steel: <span className="font-bold text-blue-600">{beam.details.span_designs[0]?.sagging_bars_count}H{beam.details.span_designs[0]?.sagging_bars_diameter}</span></p>
+                            <p className="opacity-70">Main Tension Steel: <span className="font-bold text-amber-500">{beam.details.span_designs[0]?.sagging_bars_count}H{beam.details.span_designs[0]?.sagging_bars_diameter}</span></p>
                             <p className="opacity-70">Shear Links: <span className="font-bold">H{beam.details.span_designs[0]?.shear_links_diameter}@{beam.details.span_designs[0]?.shear_links_spacing}mm</span></p>
                           </div>
                           <div className="space-y-1 text-right">
@@ -1249,7 +1251,7 @@ const RCStructuralDesign = ({ isDark = false }) => {
                       <div key={col.member_id} className={`${inputBg} p-4 rounded-xl border ${borderColor}`}>
                         <div className="flex justify-between items-center mb-4">
                           <h4 className="font-bold">Column ID: {col.member_id}</h4>
-                          <span className={`bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase`}>
+                          <span className={`bg-amber-500 text-slate-950 px-3 py-1 rounded-full text-xs font-bold uppercase`}>
                             {col.classification} - {col.mode}
                           </span>
                         </div>
@@ -1301,13 +1303,13 @@ const RCStructuralDesign = ({ isDark = false }) => {
                       <div key={idx} className={`${inputBg} p-4 rounded-xl border ${borderColor}`}>
                         <div className="flex justify-between items-center mb-4">
                           <h4 className="font-bold">{slab.slabType}</h4>
-                          <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">
+                          <span className="bg-amber-500 text-slate-950 px-3 py-1 rounded-full text-xs font-bold">
                             BS 8110 DESIGN
                           </span>
                         </div>
                         <div className="grid md:grid-cols-2 gap-4 text-sm">
                           <div className="space-y-1">
-                            <p className="opacity-70">Main Reinf: <span className="font-bold text-blue-600">{slab.reinforcementX || slab.mainReinforcement}</span></p>
+                            <p className="opacity-70">Main Reinf: <span className="font-bold text-amber-500">{slab.reinforcementX || slab.mainReinforcement}</span></p>
                             <p className="opacity-70">Distribution: <span className="font-bold">{slab.reinforcementY || slab.distributionSteel}</span></p>
                           </div>
                           <div className="space-y-1 text-right">

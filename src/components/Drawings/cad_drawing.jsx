@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import * as THREE from "three";
 import {
@@ -447,7 +448,7 @@ export default function CadDrawer({
   useEffect(() => {
     const checkBackend = async () => {
       try {
-        const response = await fetch("http://localhost:8001/drawings/health");
+        const response = await fetch("${API_BASE}/drawings/health");
         if (response.ok) setApiConnected(true);
       } catch (e) {
         setApiConnected(false);
@@ -458,7 +459,7 @@ export default function CadDrawer({
 
   const saveToBackend = async (newObjects) => {
     try {
-      await fetch(`http://localhost:8001/drawings/projects/default/objects/batch`, {
+      await fetch(`${API_BASE}/drawings/projects/default/objects/batch`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ objects: newObjects })
@@ -1550,7 +1551,7 @@ export default function CadDrawer({
               <Layers size={18} />
             </button>
             <div className="font-bold flex items-center gap-2 text-sm md:text-base">
-              <Maximize size={18} className="text-blue-500" />
+              <Maximize size={18} className="text-amber-500" />
               <span className="hidden sm:inline">Universal CAD</span>
             </div>
           </div>
@@ -1569,7 +1570,7 @@ export default function CadDrawer({
                 key={tab.id}
                 onClick={() => setActiveToolbarTab(activeToolbarTab === tab.id ? null : tab.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-t-md transition-colors ${activeToolbarTab === tab.id
-                  ? (isDark ? "bg-gray-900 text-blue-400 border-b-2 border-blue-500" : "bg-gray-50 text-blue-600 border-b-2 border-blue-500")
+                  ? (isDark ? "bg-gray-900 text-amber-400 border-b-2 border-amber-500" : "bg-gray-50 text-amber-500 border-b-2 border-amber-500")
                   : (isDark ? "text-gray-400 hover:text-gray-200 hover:bg-gray-700" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100")
                   }`}
               >
@@ -1592,7 +1593,7 @@ export default function CadDrawer({
             <button
               onClick={() => setCopilotOpen(!copilotOpen)}
               className={`p-1.5 rounded flex items-center gap-2 ${copilotOpen
-                ? "bg-blue-600 text-white"
+                ? "bg-amber-500 text-slate-950 font-semibold"
                 : (isDark ? "bg-gray-700 hover:bg-gray-600 text-gray-200" : "bg-gray-100 hover:bg-gray-200 text-gray-700")}`}
               title={copilotOpen ? "Hide Copilot" : "Show Copilot"}
             >
@@ -1624,29 +1625,29 @@ export default function CadDrawer({
             {/* === DRAW TAB === */}
             {activeToolbarTab === "draw" && (
               <>
-                <button onClick={() => { setActiveTool("line"); engine.executeCommand(new LineCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "line" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => { setActiveTool("line"); engine.executeCommand(new LineCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "line" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Line
                 </button>
-                <button onClick={() => { setActiveTool("polyline"); engine.executeCommand(new PolylineCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "polyline" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => { setActiveTool("polyline"); engine.executeCommand(new PolylineCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "polyline" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Polyline
                 </button>
-                <button onClick={() => { setActiveTool("circle"); engine.executeCommand(new CircleCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "circle" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => { setActiveTool("circle"); engine.executeCommand(new CircleCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "circle" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   <Circle size={14} /> Circle
                 </button>
-                <button onClick={() => { setActiveTool("arc"); engine.executeCommand(new ArcCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "arc" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => { setActiveTool("arc"); engine.executeCommand(new ArcCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "arc" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Arc
                 </button>
-                <button onClick={() => { setActiveTool("rectangle"); engine.executeCommand(new RectangleCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "rectangle" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => { setActiveTool("rectangle"); engine.executeCommand(new RectangleCommand(engine)); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "rectangle" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Rectangle
                 </button>
-                <button onClick={() => setActiveTool("ellipse")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "ellipse" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setActiveTool("ellipse")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "ellipse" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Ellipse
                 </button>
-                <button onClick={() => { setActiveTool("spline"); setPolylinePoints([]); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "spline" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => { setActiveTool("spline"); setPolylinePoints([]); }} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "spline" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Spline
                 </button>
                 <div className="w-px h-4 bg-gray-600 mx-1"></div>
-                <button onClick={() => setShowHatchMenu(!showHatchMenu)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "hatch" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setShowHatchMenu(!showHatchMenu)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "hatch" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   Hatch
                 </button>
               </>
@@ -1680,10 +1681,10 @@ export default function CadDrawer({
             {/* === ANNOTATE TAB === */}
             {activeToolbarTab === "annotate" && (
               <>
-                <button onClick={() => setActiveTool("dimension")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "dimension" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setActiveTool("dimension")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "dimension" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   <Ruler size={14} /> Dimension
                 </button>
-                <button onClick={() => setActiveTool("text")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "text" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setActiveTool("text")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "text" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                   <Type size={14} /> Text
                 </button>
               </>
@@ -1697,7 +1698,7 @@ export default function CadDrawer({
                 </button>
                 <div className="w-px h-4 bg-gray-600 mx-1"></div>
                 {mode === "3D" && (
-                  <button onClick={() => setActiveTool("box")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "box" ? "bg-blue-600 text-white" : "hover:bg-gray-700/50"}`}>
+                  <button onClick={() => setActiveTool("box")} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${activeTool === "box" ? "bg-amber-500 text-slate-950 font-semibold" : "hover:bg-gray-700/50"}`}>
                     Box
                   </button>
                 )}
@@ -1713,20 +1714,20 @@ export default function CadDrawer({
             {/* === VIEW TAB === */}
             {activeToolbarTab === "view" && (
               <>
-                <button onClick={() => setGridVisible(!gridVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${gridVisible ? "bg-blue-600/20 text-blue-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setGridVisible(!gridVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${gridVisible ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
                   <Grid3X3 size={14} /> Grid
                 </button>
-                <button onClick={() => setOrthoMode(!orthoMode)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${orthoMode ? "bg-blue-600/20 text-blue-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setOrthoMode(!orthoMode)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${orthoMode ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
                   <Zap size={14} /> Ortho
                 </button>
-                <button onClick={() => setShowDimensions(!showDimensions)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${showDimensions ? "bg-blue-600/20 text-blue-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setShowDimensions(!showDimensions)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${showDimensions ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
                   <Ruler size={14} /> Show Dimensions
                 </button>
                 <div className="w-px h-4 bg-gray-600 mx-1"></div>
-                <button onClick={() => setLeftPanelVisible(!leftPanelVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${leftPanelVisible ? "bg-blue-600/20 text-blue-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setLeftPanelVisible(!leftPanelVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${leftPanelVisible ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
                   Layers Panel
                 </button>
-                <button onClick={() => setCopilotOpen(!copilotOpen)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${copilotOpen ? "bg-blue-600/20 text-blue-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setCopilotOpen(!copilotOpen)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${copilotOpen ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
                   Copilot Panel
                 </button>
               </>
@@ -1752,7 +1753,7 @@ export default function CadDrawer({
                   setShowHatchMenu(false);
                 }}
                 className={`p-2 rounded border-2 ${selectedHatch === p.id
-                  ? "border-blue-500 bg-gray-700"
+                  ? "border-amber-500 bg-gray-700"
                   : "border-gray-600 hover:border-gray-500"
                   }`}
               >
@@ -1785,7 +1786,7 @@ export default function CadDrawer({
                   key={layer.id}
                   onClick={() => !layer.locked && setActiveLayerId(layer.id)}
                   className={`p-3 border-b ${isDark ? "border-gray-700" : "border-gray-200"} cursor-pointer ${activeLayerId === layer.id
-                    ? (isDark ? "bg-blue-900" : "bg-blue-50")
+                    ? (isDark ? "bg-blue-900" : "bg-amber-500/10")
                     : (isDark ? "hover:bg-gray-700" : "hover:bg-gray-50")
                     } ${layer.locked ? "opacity-60" : ""}`}
                 >
@@ -2061,9 +2062,9 @@ export default function CadDrawer({
             <div className="bg-gray-800 border-t border-gray-700 p-2">
               <div className="flex items-center gap-2">
                 <Command size={16} className="text-gray-400" />
-                <div className="flex-1 flex items-center bg-gray-900 rounded border border-gray-700 focus-within:border-blue-500 overflow-hidden">
+                <div className="flex-1 flex items-center bg-gray-900 rounded border border-gray-700 focus-within:border-amber-500 overflow-hidden">
                   {engine.commandController.activeCommand && (
-                    <span className="px-3 py-2 text-blue-400 font-mono text-sm whitespace-nowrap bg-gray-850 border-r border-gray-700">
+                    <span className="px-3 py-2 text-amber-400 font-mono text-sm whitespace-nowrap bg-gray-850 border-r border-gray-700">
                       {engine.commandController.activeCommand.prompt}
                     </span>
                   )}
@@ -2092,7 +2093,7 @@ export default function CadDrawer({
                     .slice(0, 5)
                     .map(([key, cmd]) => (
                       <div key={key} className="inline-block mr-3">
-                        <span className="font-bold text-blue-400">{key}</span> -{" "}
+                        <span className="font-bold text-amber-400">{key}</span> -{" "}
                         {cmd.name}
                       </div>
                     ))}
@@ -2135,7 +2136,7 @@ export default function CadDrawer({
                   key={tab.id}
                   onClick={() => setCopilotTab(tab.id)}
                   className={`flex-1 p-2 text-xs flex items-center justify-center gap-1 ${copilotTab === tab.id
-                    ? "text-blue-500 border-b-2 border-blue-500"
+                    ? "text-amber-500 border-b-2 border-amber-500"
                     : (isDark ? "text-gray-400 hover:text-gray-300" : "text-gray-500 hover:text-gray-700")
                     }`}
                 >
@@ -2154,7 +2155,7 @@ export default function CadDrawer({
                       <div
                         key={idx}
                         className={`text-sm p-2 rounded ${msg.type === "user"
-                          ? "bg-blue-600 text-white ml-4"
+                          ? "bg-amber-500 text-slate-950 font-semibold ml-4"
                           : (isDark ? "bg-gray-700 text-gray-200 mr-4" : "bg-white border border-gray-200 text-gray-800 mr-4")
                           }`}
                       >
@@ -2174,13 +2175,13 @@ export default function CadDrawer({
                       onChange={(e) => setAiPrompt(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleAISend()}
                       placeholder="Describe what to draw..."
-                      className={`flex-1 ${isDark ? "bg-gray-900 text-gray-100 border-gray-700" : "bg-white text-gray-900 border-gray-300"} px-3 py-2 rounded text-sm border focus:outline-none focus:border-blue-500`}
+                      className={`flex-1 ${isDark ? "bg-gray-900 text-gray-100 border-gray-700" : "bg-white text-gray-900 border-gray-300"} px-3 py-2 rounded text-sm border focus:outline-none focus:border-amber-500`}
                       disabled={aiProcessing}
                     />
                     <button
                       onClick={handleAISend}
                       disabled={aiProcessing}
-                      className="p-2 bg-blue-600 hover:bg-blue-700 text-white rounded disabled:opacity-50"
+                      className="p-2 bg-amber-500 hover:bg-amber-600 text-white rounded disabled:opacity-50"
                     >
                       <Send size={16} />
                     </button>
@@ -2206,7 +2207,7 @@ export default function CadDrawer({
                         <button onClick={() => engine.executeCommand(new RotateCommand(engine, selectedIds))} className={`px-2 py-1.5 rounded text-xs font-medium border ${isDark ? "bg-gray-700 border-gray-600 hover:bg-gray-600" : "bg-white border-gray-300 hover:bg-gray-50"}`}>Rotate</button>
                         <button onClick={() => engine.executeCommand(new ScaleCommand(engine, selectedIds))} className={`px-2 py-1.5 rounded text-xs font-medium border ${isDark ? "bg-gray-700 border-gray-600 hover:bg-gray-600" : "bg-white border-gray-300 hover:bg-gray-50"}`}>Scale</button>
                         <button onClick={() => engine.executeCommand(new MirrorCommand(engine, selectedIds))} className={`px-2 py-1.5 rounded text-xs font-medium border ${isDark ? "bg-gray-700 border-gray-600 hover:bg-gray-600" : "bg-white border-gray-300 hover:bg-gray-50"}`}>Mirror</button>
-                        <button onClick={handleExtrude} className="px-2 py-1.5 rounded text-xs font-medium bg-blue-600 text-white hover:bg-blue-700">Extrude 3D</button>
+                        <button onClick={handleExtrude} className="px-2 py-1.5 rounded text-xs font-medium bg-amber-500 text-slate-950 font-semibold hover:bg-amber-600">Extrude 3D</button>
                         <button onClick={handleExplode} className="px-2 py-1.5 rounded text-xs font-medium bg-amber-600 text-white hover:bg-amber-700">Explode</button>
                         <button onClick={handleDelete} className="px-2 py-1.5 rounded text-xs font-medium bg-red-600 text-white hover:bg-red-700">Delete</button>
                       </div>
@@ -2263,7 +2264,7 @@ export default function CadDrawer({
                           setObjects(JSON.parse(JSON.stringify(state)));
                         }}
                         className={`p-2 rounded text-xs cursor-pointer ${idx === historyIndex
-                          ? "bg-blue-600 text-white"
+                          ? "bg-amber-500 text-slate-950 font-semibold"
                           : (isDark ? "bg-gray-700 text-gray-300 hover:bg-gray-600" : "bg-gray-100 text-gray-600 hover:bg-gray-200")
                           }`}
                       >
@@ -2286,7 +2287,7 @@ export default function CadDrawer({
                         key={key}
                         className={`${isDark ? "bg-gray-700" : "bg-gray-100"} p-2 rounded flex justify-between`}
                       >
-                        <span className="font-bold text-blue-500">{key}</span>
+                        <span className="font-bold text-amber-500">{key}</span>
                         <span className={isDark ? "text-gray-400" : "text-gray-600"}>{cmd.name}</span>
                       </div>
                     ))}
@@ -2300,7 +2301,7 @@ export default function CadDrawer({
         {!copilotOpen && (
           <button
             onClick={() => setCopilotOpen(true)}
-            className={`absolute right-4 top-20 p-2 ${isDark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} rounded-l border border-r-0 hover:bg-blue-500 hover:text-white transition-all z-20`}
+            className={`absolute right-4 top-20 p-2 ${isDark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} rounded-l border border-r-0 hover:bg-amber-500 hover:text-white transition-all z-20`}
           >
             <ChevronLeft size={18} />
           </button>
@@ -2359,7 +2360,7 @@ export default function CadDrawer({
           {isSteelBIM && (
             <button
               onClick={() => onViewChange('perspective')}
-              className="ml-4 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-bold uppercase flex items-center gap-1"
+              className="ml-4 px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded text-[10px] font-bold uppercase flex items-center gap-1"
               title="Switch to 3D Dashboard"
             >
               <Box size={12} />
@@ -2370,8 +2371,8 @@ export default function CadDrawer({
         </div>
 
         <div className="ml-auto flex gap-4 text-gray-500 italic">
-          <div>Objects: <span className="font-bold text-blue-500">{objects.length}</span></div>
-          <div>Selection: <span className="font-bold text-blue-500">{selectedIds.length}</span></div>
+          <div>Objects: <span className="font-bold text-amber-500">{objects.length}</span></div>
+          <div>Selection: <span className="font-bold text-amber-500">{selectedIds.length}</span></div>
           <div className={apiConnected ? "text-green-500" : "text-red-500"}>● Backend: {apiConnected ? "Live" : "Down"}</div>
         </div>
       </div>

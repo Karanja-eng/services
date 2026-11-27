@@ -69,13 +69,13 @@ export const PageHeader = ({
   sticky = false,
 }) => (
   <header
-    className={`mb-4 sm:mb-6 ${sticky ? "sticky top-0 z-20 -mx-3 sm:-mx-5 lg:-mx-8 px-3 sm:px-5 lg:px-8 py-2 bg-gray-50/95 dark:bg-slate-950/95 backdrop-blur border-b border-gray-200 dark:border-slate-800" : ""} ${className}`}
+    className={`mb-4 sm:mb-6 ${sticky ? "sticky top-0 z-20 -mx-3 sm:-mx-5 lg:-mx-8 px-3 sm:px-5 lg:px-8 py-2 bg-gray-50/95 dark:bg-[#070D1E]/95 backdrop-blur border-b border-gray-200 dark:border-[#1E305C]" : ""} ${className}`}
   >
     {onBack && (
       <button
         type="button"
         onClick={onBack}
-        className="mb-2 -ml-1 inline-flex items-center gap-1 min-h-[36px] px-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-blue-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:text-blue-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="mb-2 -ml-1 inline-flex items-center gap-1 min-h-[36px] px-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-amber-500 hover:bg-gray-100 dark:text-slate-300 dark:hover:text-blue-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <ChevronLeft size={16} aria-hidden="true" />
         {backLabel}
@@ -85,7 +85,7 @@ export const PageHeader = ({
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex min-w-0 items-start gap-3">
         {icon && (
-          <div className="mt-0.5 shrink-0 rounded-xl bg-blue-50 p-2 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300">
+          <div className="mt-0.5 shrink-0 rounded-xl bg-amber-500/10 p-2 text-amber-500 dark:bg-blue-900/30 dark:text-blue-300">
             {icon}
           </div>
         )}
@@ -131,7 +131,7 @@ export const Section = ({
     {(title || actions) && (
       <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-2">
-          {icon && <span className="shrink-0 text-blue-600 dark:text-blue-400">{icon}</span>}
+          {icon && <span className="shrink-0 text-amber-500">{icon}</span>}
           <div className="min-w-0">
             <h2 className={`text-sm font-bold leading-tight sm:text-base ${text.title}`}>
               {title}
@@ -221,8 +221,8 @@ export const PageBody = ({ children, className = "" }) => (
 export const MetaChip = ({ children, tone = "neutral", className = "" }) => {
   const tones = {
     neutral:
-      "bg-gray-100 text-gray-700 dark:bg-slate-800 dark:text-slate-300 border-transparent",
-    info: "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-200 border-blue-100 dark:border-blue-900",
+      "bg-gray-100 text-gray-700 dark:bg-[#111C38] dark:text-slate-300 border-transparent",
+    info: "bg-amber-500/10 text-amber-500 dark:bg-blue-900/30 dark:text-blue-200 border-blue-100 dark:border-blue-900",
     success:
       "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-200 border-green-100 dark:border-green-900",
     warn: "bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200 border-amber-100 dark:border-amber-900",

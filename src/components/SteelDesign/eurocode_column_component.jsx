@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 import React, { useState } from 'react';
 import { Calculator, AlertCircle, CheckCircle, Info } from 'lucide-react';
 
@@ -22,11 +23,11 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
   const textColor = isDark ? 'text-gray-100' : 'text-gray-800';
   const borderColor = isDark ? 'border-gray-600' : 'border-gray-200';
   const inputBg = isDark ? 'bg-gray-700' : 'bg-white';
-  const inputBorder = isDark ? 'border-gray-600' : 'border-blue-200';
+  const inputBorder = isDark ? 'border-gray-600' : 'border-amber-500/20';
 
   const calculateColumn = async () => {
     try {
-      const response = await fetch('http://localhost:8001/api/eurocode/columns/design', {
+      const response = await fetch('${API_BASE}/api/eurocode/columns/design', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(columnData)
@@ -42,7 +43,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Calculator className="text-blue-600" size={32} />
+        <Calculator className="text-amber-500" size={32} />
         <div>
           <h2 className={`text-2xl font-bold ${textColor}`}>Eurocode 3 - Column Design</h2>
           <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>EN 1993-1-1:2005 Section 6.3</p>
@@ -58,7 +59,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
             <select
               value={columnData.section_type}
               onChange={(e) => setColumnData({ ...columnData, section_type: e.target.value, section: e.target.value === 'HEA' ? 'HEA 300' : e.target.value === 'HEB' ? 'HEB 300' : 'HEM 300' })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
             >
               <option value="HEA">HEA (Wide Flange Light)</option>
               <option value="HEB">HEB (Wide Flange Medium)</option>
@@ -73,7 +74,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
             <select
               value={columnData.section}
               onChange={(e) => setColumnData({ ...columnData, section: e.target.value })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
             >
               {columnData.section_type === 'HEA' && (
                 <>
@@ -139,7 +140,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
             <select
               value={columnData.grade}
               onChange={(e) => setColumnData({ ...columnData, grade: e.target.value })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
             >
               <option value="S235">S235 (fy=235 N/mm²)</option>
               <option value="S275">S275 (fy=275 N/mm²)</option>
@@ -157,7 +158,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
               type="number"
               value={columnData.height}
               onChange={(e) => setColumnData({ ...columnData, height: parseFloat(e.target.value) })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
               step="0.1"
             />
           </div>
@@ -209,7 +210,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
               type="number"
               value={columnData.buckling_length_y}
               onChange={(e) => setColumnData({ ...columnData, buckling_length_y: parseFloat(e.target.value) })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
               step="0.1"
             />
           </div>
@@ -222,7 +223,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
               type="number"
               value={columnData.buckling_length_z}
               onChange={(e) => setColumnData({ ...columnData, buckling_length_z: parseFloat(e.target.value) })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
               step="0.1"
             />
           </div>
@@ -234,7 +235,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
             <select
               value={columnData.buckling_curve_y}
               onChange={(e) => setColumnData({ ...columnData, buckling_curve_y: e.target.value })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
             >
               <option value="a0">Curve a0 (α=0.13)</option>
               <option value="a">Curve a (α=0.21)</option>
@@ -251,7 +252,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
             <select
               value={columnData.buckling_curve_z}
               onChange={(e) => setColumnData({ ...columnData, buckling_curve_z: e.target.value })}
-              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-blue-500 ${inputBg} ${textColor}`}
+              className={`w-full px-4 py-2 border-2 ${inputBorder} rounded-lg focus:outline-none focus:border-amber-500 ${inputBg} ${textColor}`}
             >
               <option value="a0">Curve a0 (α=0.13)</option>
               <option value="a">Curve a (α=0.21)</option>
@@ -262,7 +263,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
           </div>
         </div>
 
-        <div className={`mt-4 p-4 ${isDark ? 'bg-gray-700' : 'bg-blue-50'} rounded-lg border ${isDark ? 'border-gray-600' : 'border-blue-300'}`}>
+        <div className={`mt-4 p-4 ${isDark ? 'bg-gray-700' : 'bg-amber-500/10'} rounded-lg border ${isDark ? 'border-gray-600' : 'border-amber-500/30'}`}>
           <p className={`text-sm ${isDark ? 'text-gray-300' : 'text-blue-800'}`}>
             <strong>Buckling Curves (EN 1993-1-1 Table 6.2):</strong><br />
             For rolled I/H sections:<br />
@@ -283,7 +284,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
       {results && (
         <div className={`${bgColor} rounded-lg shadow-xl p-6 border-2 ${borderColor}`}>
           <div className="flex items-center gap-3 mb-6">
-            <Info className="text-blue-600" size={28} />
+            <Info className="text-amber-500" size={28} />
             <h3 className={`text-2xl font-bold ${textColor}`}>Design Results - EN 1993-1-1</h3>
           </div>
 
@@ -302,7 +303,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className={`font-bold text-lg text-blue-700 border-b-2 ${isDark ? 'border-blue-500' : 'border-blue-200'} pb-2`}>
+              <h4 className={`font-bold text-lg text-amber-500 border-b-2 ${isDark ? 'border-amber-500' : 'border-amber-500/20'} pb-2`}>
                 Section & Loading
               </h4>
               <div className="space-y-2">
@@ -326,7 +327,7 @@ const EurocodeColumnDesign = ({ theme = 'light' }) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className={`font-bold text-lg text-blue-700 border-b-2 ${isDark ? 'border-blue-500' : 'border-blue-200'} pb-2`}>
+              <h4 className={`font-bold text-lg text-amber-500 border-b-2 ${isDark ? 'border-amber-500' : 'border-amber-500/20'} pb-2`}>
                 Buckling Resistance
               </h4>
               <div className="space-y-2">

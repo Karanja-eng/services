@@ -82,6 +82,13 @@ export const TOOLS = [
     standard: "BS 8002 · EN 1997",
   },
   {
+    path: "/structural/workspace",
+    title: "Fundi Studio — Structural Workspace",
+    group: "structural",
+    parent: "/",
+    standard: "BS 8110 · BS 6399 · EN 1990–1998",
+  },
+  {
     path: "/structural/manual/eurocode_structural_app",
     title: "Framed & Tall Buildings",
     group: "structural",
@@ -188,6 +195,13 @@ export const TOOLS = [
   { path: "/drawing/materials", title: "Materials & Hatching", group: "cad", parent: "/drawing" },
   { path: "/drawing/electrical", title: "Electrical Schematics", group: "cad", parent: "/drawing" },
   { path: "/drawing/plumbing", title: "Plumbing Schematics", group: "cad", parent: "/drawing" },
+  {
+    path: "/templates",
+    title: "Template Library",
+    group: "cad",
+    parent: "/",
+    standard: "Civil & Building Engineering Archetypes",
+  },
 ];
 
 const TOOL_MAP = new Map(TOOLS.map((tool) => [tool.path, tool]));

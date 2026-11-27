@@ -104,6 +104,49 @@ const InteractiveStructureBuilder = lazy(() =>
 
 /* ------------------------------------------------------------------- constants */
 
+/**
+ * Convert a raw backend error into a user-friendly one-liner.
+ * Technical details are always sent to the console so developers can still
+ * diagnose problems without exposing internals in the UI.
+ */
+function friendlyError(err, context = 'operation') {
+  // Always log the full technical detail to the developer console.
+  console.error(`[BIM] ${context}:`, err);
+
+  if (!err) return 'An unexpected error occurred. See the developer console for details.';
+
+  const code = err.code;
+  const status = err.status;
+
+  if (code === 'unreachable') {
+    return 'The engineering backend is not reachable. Start it with: uvicorn src.Backend.main:app --reload';
+  }
+  if (code === 'timeout') {
+    return 'The backend did not respond in time. The operation may still be running — try again in a moment.';
+  }
+  if (status === 503) {
+    return 'The service is temporarily unavailable. Try again shortly.';
+  }
+  if (status === 422) {
+    return 'Input validation failed. Check your parameters and try again.';
+  }
+  if (status === 404) {
+    return 'The requested resource was not found. The backend may need to be restarted.';
+  }
+  if (status >= 500) {
+    return 'The backend encountered an internal error. See the developer console for details.';
+  }
+  if (status >= 400 && status < 500) {
+    return `The request was rejected by the backend (HTTP ${status}). Check your inputs.`;
+  }
+  // For engineering-model validation errors (from editElement), pass them through —
+  // they are already user-facing and meaningful (e.g. "length must be positive").
+  if (code === 'validation' || code === 'edit-rejected') {
+    return err.message;
+  }
+  return 'An error occurred. See the developer console for details.';
+}
+
 const VIEWS = [
   { id: 'cad', label: '2D CAD', title: '2D CAD editor (MLightCAD)', icon: PencilRuler },
   { id: 'bim', label: 'BIM / IFC', title: 'BIM viewer (That Open)', icon: Box },
@@ -120,7 +163,7 @@ const STATUS_TONE = {
   ok: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',
   stale: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100',
   error: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200',
-  idle: 'bg-gray-100 text-gray-700 dark:bg-slate-800 dark:text-slate-300',
+  idle: 'bg-gray-100 text-gray-700 dark:bg-[#111C38] dark:text-slate-300',
 };
 
 function Badge({ tone = 'idle', children, title }) {
@@ -198,7 +241,7 @@ function SplitHandle({ orientation, onDelta, label }) {
       onPointerCancel={end}
       onKeyDown={onKeyDown}
       onDoubleClick={() => onDelta(0, true)}
-      className={`hidden shrink-0 touch-none bg-transparent transition-colors hover:bg-blue-500/40 focus-visible:bg-blue-500/60 focus-visible:outline-none lg:block ${
+      className={`hidden shrink-0 touch-none bg-transparent transition-colors hover:bg-amber-500/40 focus-visible:bg-amber-500/60 focus-visible:outline-none lg:block ${
         orientation === 'vertical' ? 'w-1.5 cursor-col-resize' : 'h-1.5 w-full cursor-row-resize'
       }`}
     />
@@ -218,11 +261,11 @@ function Drawer({ open, onClose, side = 'left', title, children }) {
         className="absolute inset-0 bg-black/50"
       />
       <div
-        className={`absolute top-0 flex h-full w-[86vw] max-w-sm flex-col border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 ${
+        className={`absolute top-0 flex h-full w-[86vw] max-w-sm flex-col border-gray-200 bg-white shadow-2xl dark:border-[#1E305C] dark:bg-[#0B132B] ${
           side === 'left' ? 'left-0 border-r' : 'right-0 border-l'
         }`}
       >
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2 dark:border-slate-800">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2 dark:border-[#1E305C]">
           <h2 className="truncate text-sm font-bold text-gray-900 dark:text-white">{title}</h2>
           <button
             type="button"
@@ -250,7 +293,7 @@ function ParamInput({ item, value, onChange }) {
           type="checkbox"
           checked={Boolean(value)}
           onChange={(event) => onChange(item.name, event.target.checked)}
-          className="h-4 w-4 accent-blue-600"
+          className="h-4 w-4 accent-amber-500"
         />
         <span className={`text-xs ${text.label}`}>{item.label}</span>
       </label>
@@ -373,11 +416,11 @@ function ElementGeometryEditor({ element }) {
 
   const inputClass =
     'mt-0.5 w-full min-h-[32px] rounded border border-gray-300 bg-white px-1.5 py-0.5 text-[11px] ' +
-    'text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ' +
-    'dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+    'text-gray-900 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 ' +
+    'dark:border-[#1E305C] dark:bg-[#111C38] dark:text-slate-100';
 
   return (
-    <div className="mt-2 border-t border-gray-200 pt-1.5 dark:border-slate-800">
+    <div className="mt-2 border-t border-gray-200 pt-1.5 dark:border-[#1E305C]">
       <div className="font-bold uppercase tracking-wider">Edit geometry (m)</div>
 
       {dimensionKeys.length > 0 && (
@@ -528,8 +571,8 @@ function AnalysisPanel({ model, element, onResult, onStatus, analysisStatus }) {
         });
       }
     } catch (runError) {
-      setError(runError.message);
-      if (onStatus) onStatus({ message: `Analysis failed: ${runError.message}` });
+      setError(friendlyError(runError, 'OpenSees analysis'));
+      if (onStatus) onStatus({ message: 'Analysis failed — see the developer console for details.' });
     } finally {
       setBusy(false);
     }
@@ -628,7 +671,7 @@ function AnalysisPanel({ model, element, onResult, onStatus, analysisStatus }) {
 
 /* ------------------------------------------------------------------- workbench */
 
-function Workbench({ isDark = false }) {
+function Workbench({ isDark = false, initialView = 'cad' }) {
   const {
     model,
     selection,
@@ -650,8 +693,8 @@ function Workbench({ isDark = false }) {
 
   const isPhone = useIsPhone();
 
-  const [view, setView] = useState('cad');
-  const [visited, setVisited] = useState(() => new Set(['cad']));
+  const [view, setView] = useState(initialView);
+  const [visited, setVisited] = useState(() => new Set([initialView]));
   const [health, setHealth] = useState(null);
   const [healthError, setHealthError] = useState(null);
   const [generators, setGenerators] = useState([]);
@@ -859,9 +902,7 @@ function Workbench({ isDark = false }) {
           setArtefactModelId(outcome.model?.modelId ?? null);
         }
       } catch (modelError) {
-        setError(
-          `The generator ran, but the canonical model could not be loaded: ${modelError.message}`
-        );
+        setError(friendlyError(modelError, 'load canonical model'));
       }
 
       try {
@@ -887,7 +928,7 @@ function Workbench({ isDark = false }) {
         if (firstId) select(firstId, { source: 'generate' });
       }
     } catch (err) {
-      setError(err.message);
+      setError(friendlyError(err, 'generate'));
       setMessage(null);
     } finally {
       setBusy(false);
@@ -915,7 +956,7 @@ function Workbench({ isDark = false }) {
       });
       setMessage(`Septic pipeline regenerated: ${report.model.element_count} elements.`);
     } catch (err) {
-      setError(err.message);
+      setError(friendlyError(err, 'septic export'));
     } finally {
       setBusy(false);
     }
@@ -939,7 +980,7 @@ function Workbench({ isDark = false }) {
             : 'The drawing matches the mapping: no drift detected.'
         );
       } catch (err) {
-        setError(err.message);
+        setError(friendlyError(err, 'reconcile'));
       } finally {
         setBusy(false);
       }
@@ -1031,7 +1072,7 @@ function Workbench({ isDark = false }) {
         });
         showView('structure');
       } catch (attachError) {
-        setError(`Analysis ran but its results could not be attached: ${attachError.message}`);
+        setError(friendlyError(attachError, 'attach analysis results'));
       }
     },
     [recordAnalysis, showView]
@@ -1062,7 +1103,7 @@ function Workbench({ isDark = false }) {
 
   const generatorPanel = (
     <div className="flex min-h-0 flex-col">
-      <div className="border-b border-gray-200 px-3 py-2 dark:border-slate-800">
+      <div className="border-b border-gray-200 px-3 py-2 dark:border-[#1E305C]">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
             Engineering generator
@@ -1098,7 +1139,7 @@ function Workbench({ isDark = false }) {
       </div>
 
       {spec && (
-        <div className="border-b border-gray-200 px-3 py-2 dark:border-slate-800">
+        <div className="border-b border-gray-200 px-3 py-2 dark:border-[#1E305C]">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
               Parameters ({spec.parameters.filter((p) => p.editable !== false).length})
@@ -1106,7 +1147,7 @@ function Workbench({ isDark = false }) {
             <button
               type="button"
               onClick={resetParams}
-              className="text-[10px] font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              className="text-[10px] font-semibold text-amber-500 hover:underline dark:text-amber-400"
             >
               reset
             </button>
@@ -1157,7 +1198,7 @@ function Workbench({ isDark = false }) {
       </div>
 
       {result && (
-        <div className={`space-y-1 border-t border-gray-200 px-3 py-2 text-[10px] ${text.helper} dark:border-slate-800`}>
+        <div className={`space-y-1 border-t border-gray-200 px-3 py-2 text-[10px] ${text.helper} dark:border-[#1E305C]`}>
           <div className="font-bold uppercase tracking-wider">Current artefacts</div>
           <div className="break-all">drawing: {result.drawing?.drawing_id}</div>
           <div className="break-all">model: {result.model?.model_id}</div>
@@ -1190,8 +1231,8 @@ function Workbench({ isDark = false }) {
 
   const elementsPanel = (
     <div className="flex min-h-0 flex-col">
-      <div className="flex items-center gap-1.5 border-b border-gray-200 px-3 py-2 dark:border-slate-800">
-        <Link2 size={13} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+      <div className="flex items-center gap-1.5 border-b border-gray-200 px-3 py-2 dark:border-[#1E305C]">
+        <Link2 size={13} className="text-amber-500" aria-hidden="true" />
         <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
           Canonical elements
         </span>
@@ -1211,8 +1252,8 @@ function Workbench({ isDark = false }) {
           return (
             <li key={row.id}>
               <div
-                className={`flex items-start gap-1 border-b border-gray-100 px-2 py-1.5 dark:border-slate-800 ${
-                  isSelected ? 'bg-blue-50 dark:bg-blue-900/20' : ''
+                className={`flex items-start gap-1 border-b border-gray-100 px-2 py-1.5 dark:border-[#1E305C] ${
+                  isSelected ? 'bg-amber-500/10 dark:bg-amber-900/40/20' : ''
                 }`}
               >
                 <button
@@ -1254,7 +1295,7 @@ function Workbench({ isDark = false }) {
         })}
       </ul>
 
-      <div className="border-t border-gray-200 px-3 py-2 dark:border-slate-800">
+      <div className="border-t border-gray-200 px-3 py-2 dark:border-[#1E305C]">
         <div className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
           Reconcile CAD edits
         </div>
@@ -1303,27 +1344,27 @@ function Workbench({ isDark = false }) {
         {/* The two legacy entry points stay first-class routes; they are linked, not
             replaced, so a user can step out to the original Konva page or the full
             R3F visualiser without losing this workspace's session model. */}
-        <div className="mt-1 border-t border-gray-200 pt-1 dark:border-slate-800">
+        <div className="mt-1 border-t border-gray-200 pt-1 dark:border-[#1E305C]">
           <div className="font-bold uppercase tracking-wider">Other entry points</div>
           <div className="flex flex-wrap gap-1 pt-0.5">
-            <a href="/visualise" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+            <a href="/visualise" className="font-semibold text-amber-500 hover:underline dark:text-amber-400">
               /visualise
             </a>
             <span aria-hidden="true">·</span>
-            <a href="/drawing" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+            <a href="/drawing" className="font-semibold text-amber-500 hover:underline dark:text-amber-400">
               /drawing
             </a>
             <span aria-hidden="true">·</span>
             <a
               href="/structural/manual/eurocode_structural_app"
-              className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              className="font-semibold text-amber-500 hover:underline dark:text-amber-400"
             >
               Framed &amp; Tall
             </a>
           </div>
         </div>
         {selectedRow && (
-          <div className="mt-1 border-t border-gray-200 pt-1 dark:border-slate-800">
+          <div className="mt-1 border-t border-gray-200 pt-1 dark:border-[#1E305C]">
             <div className="font-bold uppercase tracking-wider">Selected</div>
             <div className="break-all">{selectedRow.id}</div>
             <div>{selectedRow.name}</div>
@@ -1462,7 +1503,7 @@ function Workbench({ isDark = false }) {
           {/* Every result set the model carries, with its own revision + schema.
               A pipeline's results are never presented under another pipeline's name. */}
           {model?.analyses && Object.keys(model.analyses).length > 0 && (
-            <div className="mt-1 border-t border-gray-200 pt-1 dark:border-slate-800">
+            <div className="mt-1 border-t border-gray-200 pt-1 dark:border-[#1E305C]">
               <div className="font-semibold">Result sets</div>
               {Object.entries(model.analyses).map(([kind, entry]) => {
                 const status = computeAnalysisStatus(model, kind);
@@ -1582,10 +1623,10 @@ function Workbench({ isDark = false }) {
       data-workbench-view={view}
     >
       {/* ------------------------------------------------------------- header */}
-      <header className="shrink-0 border-b border-gray-200 bg-white/95 px-2 py-1.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+      <header className="shrink-0 border-b border-gray-200 bg-white/95 px-2 py-1.5 backdrop-blur dark:border-[#1E305C] dark:bg-[#0B132B]/95">
         <div className="flex flex-wrap items-center gap-1.5">
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
-            <Layers size={15} className="shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <Layers size={15} className="shrink-0 text-amber-500" aria-hidden="true" />
             <h1 className={`truncate text-sm font-bold ${text.title}`}>CAD · BIM · IFC</h1>
             {model && (
               <Badge tone={dirty ? 'stale' : 'ok'} title={dirty ? 'unsaved changes' : 'saved revision'}>
@@ -1664,8 +1705,8 @@ function Workbench({ isDark = false }) {
                   onClick={() => showView(entry.id)}
                   className={`inline-flex min-h-[32px] items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold transition-colors ${
                     active
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                      ? 'bg-amber-500 text-slate-950 font-semibold'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-[#111C38] dark:text-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
                   <Icon size={13} aria-hidden="true" />
@@ -1715,7 +1756,7 @@ function Workbench({ isDark = false }) {
         {/* desktop: generator panel */}
         {leftOpen && (
           <aside
-            className="hidden min-h-0 shrink-0 overflow-y-auto border-r border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:block"
+            className="hidden min-h-0 shrink-0 overflow-y-auto border-r border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B] lg:block"
             style={{ width: leftWidth }}
             aria-label="Generator and model panel"
           >
@@ -1811,7 +1852,7 @@ function Workbench({ isDark = false }) {
             )}
 
             {view === 'builder' && (
-              <div className="absolute inset-0 overflow-auto bg-gray-50 dark:bg-slate-950">
+              <div className="absolute inset-0 overflow-auto bg-gray-50 dark:bg-[#070D1E]">
                 <Suspense fallback={<ViewerFallback label="Framed & Tall builder" />}>
                   <InteractiveStructureBuilder publishToWorkspace />
                 </Suspense>
@@ -1839,7 +1880,7 @@ function Workbench({ isDark = false }) {
         )}
         {rightOpen && (
           <aside
-            className="hidden min-h-0 shrink-0 overflow-y-auto border-l border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:block"
+            className="hidden min-h-0 shrink-0 overflow-y-auto border-l border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B] lg:block"
             style={{ width: rightWidth }}
             aria-label="Canonical elements and properties"
           >
@@ -1862,7 +1903,7 @@ function Workbench({ isDark = false }) {
       )}
       {diagnosticsOpen && !isPhone && (
         <section
-          className="flex shrink-0 flex-col overflow-hidden border-t border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-950"
+          className="flex shrink-0 flex-col overflow-hidden border-t border-gray-200 bg-gray-50 dark:border-[#1E305C] dark:bg-[#070D1E]"
           style={{ height: diagnosticsHeight }}
           aria-label="Diagnostics"
         >
@@ -1885,7 +1926,7 @@ function Workbench({ isDark = false }) {
       )}
 
       {/* --------------------------------------------------------------- footer */}
-      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white/95 px-2 py-1 text-[10px] dark:border-slate-800 dark:bg-slate-900/95">
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white/95 px-2 py-1 text-[10px] dark:border-[#1E305C] dark:bg-[#0B132B]/95">
         {error ? (
           <span className="flex min-w-0 items-start gap-1 text-rose-600 dark:text-rose-400">
             <XCircle size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -1910,7 +1951,7 @@ function Workbench({ isDark = false }) {
       {drawer === 'diagnostics' && (
         <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label="Diagnostics">
           <button type="button" aria-label="Close diagnostics" onClick={() => setDrawer(null)} className="absolute inset-0 bg-black/50" />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[80dvh] flex-col rounded-t-2xl border-t border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[80dvh] flex-col rounded-t-2xl border-t border-gray-200 bg-white shadow-2xl dark:border-[#1E305C] dark:bg-[#0B132B]">
             <div className="flex shrink-0 items-center justify-between gap-2 px-3 py-2">
               <h2 className="text-sm font-bold text-gray-900 dark:text-white">Diagnostics</h2>
               <button
@@ -1931,10 +1972,10 @@ function Workbench({ isDark = false }) {
 }
 
 /* Route entry point: provides the shared canonical model to every view. */
-export default function InteropWorkbench({ isDark = false }) {
+export default function InteropWorkbench({ isDark = false, initialView = 'cad' }) {
   return (
     <EngineeringModelProvider>
-      <Workbench isDark={isDark} />
+      <Workbench isDark={isDark} initialView={initialView} />
     </EngineeringModelProvider>
   );
 }

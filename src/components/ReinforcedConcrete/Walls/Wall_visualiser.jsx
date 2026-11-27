@@ -45,7 +45,7 @@ const WallDetailedDrawing = ({ design, inputs }) => {
                             key={view}
                             onClick={() => setActiveView(view)}
                             className={`px-4 py-2 rounded-lg font-medium transition ${activeView === view
-                                ? 'bg-blue-600 text-white'
+                                ? 'bg-amber-500 text-slate-950 font-semibold'
                                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                 }`}
                         >
@@ -94,7 +94,7 @@ const WallDetailedDrawing = ({ design, inputs }) => {
             )}
 
             {/* Legend and Notes */}
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-amber-500/10 rounded-lg border border-amber-500/20">
                 <div>
                     <h4 className="font-semibold text-sm mb-2 text-blue-900">Material Specifications</h4>
                     <ul className="text-xs space-y-1 text-gray-700">

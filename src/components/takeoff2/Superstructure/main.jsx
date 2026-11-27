@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Upload, Home, Layers, Settings, Download, Eye, Palette, Loader2, AlertCircle, CheckCircle, FileImage, FileCode, Menu, X, Sun, Moon, EyeOff } from 'lucide-react';
 
 // Backend API Configuration
-const API_BASE_URL = 'http://localhost:8001/api';
+const API_BASE_URL = '${API_BASE}/api';
 
 // ============================================================================
 // MATERIAL COMPONENTS WITH ACTUAL TEXTURES
@@ -563,7 +563,7 @@ export default function ArchitecturalCAD() {
                         >
                             {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                         </button>
-                        <div className="bg-blue-500 p-2 rounded-lg shadow-lg">
+                        <div className="bg-amber-500 p-2 rounded-lg shadow-lg">
                             <Home className="w-8 h-8 text-white" />
                         </div>
                         <div>
@@ -653,7 +653,7 @@ export default function ArchitecturalCAD() {
                             {/* Upload Tab */}
                             {activeTab === 'upload' && (
                                 <div className="space-y-4">
-                                    <h3 className="text-lg font-bold flex items-center space-x-2 text-blue-400">
+                                    <h3 className="text-lg font-bold flex items-center space-x-2 text-amber-400">
                                         <Upload className="w-5 h-5" />
                                         <span>Upload Floor Plan</span>
                                     </h3>
@@ -683,7 +683,7 @@ export default function ArchitecturalCAD() {
                                         <p className="text-xs text-gray-400 mt-2">OpenCV wall detection always active</p>
                                     </div>
 
-                                    <div className={`border-2 border-dashed ${darkMode ? 'border-gray-600 hover:border-blue-500' : 'border-gray-400 hover:border-blue-600'} rounded-xl p-8 text-center ${darkMode ? 'bg-gray-750' : 'bg-gray-50'} transition-all`}>
+                                    <div className={`border-2 border-dashed ${darkMode ? 'border-gray-600 hover:border-amber-500' : 'border-gray-400 hover:border-amber-500'} rounded-xl p-8 text-center ${darkMode ? 'bg-gray-750' : 'bg-gray-50'} transition-all`}>
                                         <input
                                             ref={fileInputRef}
                                             type="file"
@@ -693,7 +693,7 @@ export default function ArchitecturalCAD() {
                                             disabled={processing}
                                         />
                                         {processing ? (
-                                            <Loader2 className="w-12 h-12 mx-auto mb-4 text-blue-500 animate-spin" />
+                                            <Loader2 className="w-12 h-12 mx-auto mb-4 text-amber-500 animate-spin" />
                                         ) : (
                                             <Upload className={`w-12 h-12 mx-auto mb-4 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`} />
                                         )}
@@ -719,7 +719,7 @@ export default function ArchitecturalCAD() {
                                     </button>
 
                                     <div className={`${darkMode ? 'bg-gradient-to-br from-gray-700 to-gray-800' : 'bg-gradient-to-br from-blue-50 to-purple-50'} rounded-lg p-4 shadow-lg`}>
-                                        <h4 className="font-semibold mb-3 text-blue-400">Building Parameters</h4>
+                                        <h4 className="font-semibold mb-3 text-amber-400">Building Parameters</h4>
                                         <div className="space-y-3">
                                             <div>
                                                 <label className="block text-sm mb-1">Floors</label>
@@ -729,7 +729,7 @@ export default function ArchitecturalCAD() {
                                                     max="20"
                                                     value={numFloors}
                                                     onChange={(e) => setNumFloors(parseInt(e.target.value))}
-                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-blue-500 outline-none`}
+                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-amber-500 outline-none`}
                                                 />
                                             </div>
                                             <div>
@@ -741,7 +741,7 @@ export default function ArchitecturalCAD() {
                                                     max="5.0"
                                                     value={wallHeight}
                                                     onChange={(e) => setWallHeight(parseFloat(e.target.value))}
-                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-blue-500 outline-none`}
+                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-amber-500 outline-none`}
                                                 />
                                             </div>
                                             <div>
@@ -753,7 +753,7 @@ export default function ArchitecturalCAD() {
                                                     max="0.6"
                                                     value={wallThickness}
                                                     onChange={(e) => setWallThickness(parseFloat(e.target.value))}
-                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-blue-500 outline-none`}
+                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-amber-500 outline-none`}
                                                 />
                                             </div>
                                         </div>
@@ -770,7 +770,7 @@ export default function ArchitecturalCAD() {
                                     </h3>
 
                                     <div className={`${darkMode ? 'bg-gradient-to-br from-gray-700 to-gray-800' : 'bg-gradient-to-br from-blue-50 to-purple-50'} rounded-lg p-4 shadow-lg`}>
-                                        <h4 className="font-semibold mb-3 text-blue-400">Wall Style</h4>
+                                        <h4 className="font-semibold mb-3 text-amber-400">Wall Style</h4>
                                         <div className="space-y-3">
                                             <div>
                                                 <label className="block text-sm mb-2">Color</label>
@@ -785,7 +785,7 @@ export default function ArchitecturalCAD() {
                                                         type="text"
                                                         value={wallColor}
                                                         onChange={(e) => setWallColor(e.target.value)}
-                                                        className={`flex-1 px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-blue-500 outline-none`}
+                                                        className={`flex-1 px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-amber-500 outline-none`}
                                                     />
                                                 </div>
                                             </div>
@@ -795,7 +795,7 @@ export default function ArchitecturalCAD() {
                                                 <select
                                                     value={wallTexture}
                                                     onChange={(e) => setWallTexture(e.target.value)}
-                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-blue-500 outline-none`}
+                                                    className={`w-full px-3 py-2 ${darkMode ? 'bg-gray-600' : 'bg-white'} rounded-lg focus:ring-2 focus:ring-amber-500 outline-none`}
                                                 >
                                                     <option value="solid">Solid Color</option>
                                                     <option value="brick">Brick Pattern</option>
@@ -818,7 +818,7 @@ export default function ArchitecturalCAD() {
                                                     <button
                                                         key={preset.color}
                                                         onClick={() => setWallColor(preset.color)}
-                                                        className="h-12 rounded-lg border-2 border-gray-600 hover:border-blue-500 transition-all"
+                                                        className="h-12 rounded-lg border-2 border-gray-600 hover:border-amber-500 transition-all"
                                                         style={{ backgroundColor: preset.color }}
                                                         title={preset.name}
                                                     />
@@ -828,13 +828,13 @@ export default function ArchitecturalCAD() {
                                     </div>
 
                                     <div className={`${darkMode ? 'bg-gradient-to-br from-gray-700 to-gray-800' : 'bg-gradient-to-br from-blue-50 to-purple-50'} rounded-lg p-4 shadow-lg`}>
-                                        <h4 className="font-semibold mb-3 text-blue-400">Visibility Controls</h4>
+                                        <h4 className="font-semibold mb-3 text-amber-400">Visibility Controls</h4>
                                         <div className="space-y-3">
                                             <label className="flex items-center justify-between">
                                                 <span className="text-sm">Show Floor Slabs</span>
                                                 <button
                                                     onClick={() => setShowFloor(!showFloor)}
-                                                    className={`p-2 rounded-lg transition-all ${showFloor ? 'bg-blue-600 text-white' : `${darkMode ? 'bg-gray-600' : 'bg-gray-300'}`}`}
+                                                    className={`p-2 rounded-lg transition-all ${showFloor ? 'bg-amber-500 text-slate-950 font-semibold' : `${darkMode ? 'bg-gray-600' : 'bg-gray-300'}`}`}
                                                 >
                                                     {showFloor ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                                                 </button>
@@ -843,7 +843,7 @@ export default function ArchitecturalCAD() {
                                                 <span className="text-sm">Show Roof Slabs</span>
                                                 <button
                                                     onClick={() => setShowRoof(!showRoof)}
-                                                    className={`p-2 rounded-lg transition-all ${showRoof ? 'bg-blue-600 text-white' : `${darkMode ? 'bg-gray-600' : 'bg-gray-300'}`}`}
+                                                    className={`p-2 rounded-lg transition-all ${showRoof ? 'bg-amber-500 text-slate-950 font-semibold' : `${darkMode ? 'bg-gray-600' : 'bg-gray-300'}`}`}
                                                 >
                                                     {showRoof ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                                                 </button>
@@ -875,43 +875,43 @@ export default function ArchitecturalCAD() {
                                     </h3>
 
                                     <div className={`${darkMode ? 'bg-gradient-to-br from-gray-700 to-gray-800' : 'bg-gradient-to-br from-blue-50 to-purple-50'} rounded-lg p-4 shadow-lg`}>
-                                        <h4 className="font-semibold mb-3 text-blue-400">Statistics</h4>
+                                        <h4 className="font-semibold mb-3 text-amber-400">Statistics</h4>
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Total Floors</span>
-                                                <span className="font-semibold text-blue-400">{buildingData.floors.length}</span>
+                                                <span className="font-semibold text-amber-400">{buildingData.floors.length}</span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Floor Height</span>
-                                                <span className="font-semibold text-blue-400">{buildingData.wallHeight}m</span>
+                                                <span className="font-semibold text-amber-400">{buildingData.wallHeight}m</span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Total Height</span>
-                                                <span className="font-semibold text-blue-400">
+                                                <span className="font-semibold text-amber-400">
                                                     {(buildingData.wallHeight * buildingData.floors.length + 0.25).toFixed(2)}m
                                                 </span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Total Walls</span>
-                                                <span className="font-semibold text-blue-400">
+                                                <span className="font-semibold text-amber-400">
                                                     {buildingData.floors.reduce((sum, f) => sum + f.walls.length, 0)}
                                                 </span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Doors</span>
-                                                <span className="font-semibold text-blue-400">
+                                                <span className="font-semibold text-amber-400">
                                                     {buildingData.floors.reduce((sum, f) => sum + f.doors.length, 0)}
                                                 </span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Windows</span>
-                                                <span className="font-semibold text-blue-400">
+                                                <span className="font-semibold text-amber-400">
                                                     {buildingData.floors.reduce((sum, f) => sum + f.windows.length, 0)}
                                                 </span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-sm text-gray-400">Rooms</span>
-                                                <span className="font-semibold text-blue-400">
+                                                <span className="font-semibold text-amber-400">
                                                     {buildingData.floors.reduce((sum, f) => sum + f.rooms.length, 0)}
                                                 </span>
                                             </div>
@@ -936,7 +936,7 @@ export default function ArchitecturalCAD() {
 
                                     {buildingData.floors[0].rooms.length > 0 && (
                                         <div className={`${darkMode ? 'bg-gradient-to-br from-gray-700 to-gray-800' : 'bg-gradient-to-br from-blue-50 to-purple-50'} rounded-lg p-4 shadow-lg`}>
-                                            <h4 className="font-semibold mb-3 text-blue-400">Rooms (Floor 1)</h4>
+                                            <h4 className="font-semibold mb-3 text-amber-400">Rooms (Floor 1)</h4>
                                             <div className="space-y-2 max-h-40 overflow-y-auto">
                                                 {buildingData.floors[0].rooms.map((room, i) => (
                                                     <div key={i} className={`flex justify-between items-center py-2 border-b ${darkMode ? 'border-gray-600' : 'border-gray-300'} last:border-0`}>
@@ -1020,7 +1020,7 @@ export default function ArchitecturalCAD() {
                                     </button>
                                 </div>
                                 <div className={`mt-8 ${darkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg p-6 max-w-md mx-auto text-left shadow-lg`}>
-                                    <h3 className="font-semibold text-blue-400 mb-3">🚀 Hybrid AI System</h3>
+                                    <h3 className="font-semibold text-amber-400 mb-3">🚀 Hybrid AI System</h3>
                                     <ul className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'} space-y-1`}>
                                         <li>✓ OpenCV: Clean wall detection</li>
                                         <li>✓ YOLO: Doors, windows, rooms, stairs, columns</li>

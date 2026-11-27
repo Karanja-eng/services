@@ -385,14 +385,14 @@ export default function Pool2DDrawing({ poolData = {} }) {
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setShowGrid(!showGrid)}
-                        className={`px-3 py-2 rounded text-sm font-medium transition-colors ${showGrid ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'
+                        className={`px-3 py-2 rounded text-sm font-medium transition-colors ${showGrid ? 'bg-blue-100 text-amber-500' : 'bg-gray-100 text-gray-700'
                             }`}
                     >
                         <Grid3x3 className="w-4 h-4" />
                     </button>
                     <button
                         onClick={() => setShowDimensions(!showDimensions)}
-                        className={`px-3 py-2 rounded text-sm font-medium transition-colors ${showDimensions ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'
+                        className={`px-3 py-2 rounded text-sm font-medium transition-colors ${showDimensions ? 'bg-blue-100 text-amber-500' : 'bg-gray-100 text-gray-700'
                             }`}
                     >
                         Dims

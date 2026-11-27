@@ -431,7 +431,7 @@ const DeflectionTableCalculator = () => {
                                 <tr key={i} className="hover:bg-gray-200/50 transition-colors">
                                     <td className="px-4 py-2 font-mono">{row.chainage}</td>
                                     <td className="px-4 py-2 text-right font-mono">{row.distance}</td>
-                                    <td className="px-4 py-2 text-right font-mono text-blue-600">{row.deflection}</td>
+                                    <td className="px-4 py-2 text-right font-mono text-amber-500">{row.deflection}</td>
                                     <td className="px-4 py-2 text-right font-mono">{row.chord}</td>
                                 </tr>
                             ))}
@@ -547,7 +547,7 @@ const OffsetCalculator = () => {
                     </div>
                     <div className="text-sm">
                         <span className="text-gray-600 block">Bearing:</span>
-                        <span className="font-mono font-semibold text-blue-600">{result.bearing}°</span>
+                        <span className="font-mono font-semibold text-amber-500">{result.bearing}°</span>
                     </div>
                 </div>
             )}
@@ -636,7 +636,7 @@ export default function SurveyingDashboard() {
 
             <div className="mt-12 p-5 bg-gray-50 rounded-xl text-xs text-gray-600 border border-gray-200">
                 <div className="flex items-center gap-2 mb-3 text-gray-900 font-bold uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                     Engineering Field Notes
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">

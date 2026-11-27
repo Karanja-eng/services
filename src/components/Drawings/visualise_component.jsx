@@ -1,3 +1,4 @@
+import { API_BASE } from "../../config/runtime";
 import React, { Suspense, useState, useRef, useEffect } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, PerspectiveCamera, useGLTF } from "@react-three/drei";
@@ -528,7 +529,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
 
   // Classes for UI elements
   const bgClass = isDark ? "bg-gray-900" : "bg-gray-100";
-  const cardBg = isDark ? "bg-gray-800" : "bg-white";
+  const cardBg = isDark ? "bg-[#111C38]" : "bg-white";
   const textPrimary = isDark ? "text-white" : "text-gray-900";
   const textSecondary = isDark ? "text-gray-300" : "text-gray-600";
   const borderColor = isDark ? "border-gray-700" : "border-gray-300";
@@ -709,7 +710,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
       formData.append("category", payload.category);
 
       // Note: In a real app, use a proper API client and env vars
-      const response = await fetch("http://localhost:8001/api/generate-bim-component", {
+      const response = await fetch("${API_BASE}/api/generate-bim-component", {
         method: "POST",
         body: formData,
       });
@@ -720,7 +721,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
       if (result.glb_url) {
         setGeneratedModels(prev => [...prev, {
           id: `${id}_${Date.now()}`,
-          url: `http://localhost:8001${result.glb_url}`,
+          url: `${API_BASE}${result.glb_url}`,
           metadata: result.metadata
         }]);
       }
@@ -763,7 +764,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
 
   // ========== RENDER ==========
   return (
-    <div className={`flex h-full min-h-0 w-full ${bgClass} ${textPrimary} relative `}>
+    <div className={`flex h-full min-h-[360px] min-w-0 w-full ${bgClass} ${textPrimary} relative `}>
       {/* ==================== LEFT SIDEBAR ==================== */}
       {/* Sidebar toggle button — only visible when sidebar is closed */}
       {!sidebarOpen && (
@@ -790,7 +791,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
               className={`p-4 border-b ${borderColor} flex items-center justify-between`}
             >
               <div className="flex items-center space-x-2">
-                <Box className="w-6 h-6 text-blue-500" />
+                <Box className="w-6 h-6 text-amber-500" />
                 <h2 className="text-lg font-bold">Visualization</h2>
               </div>
               <button
@@ -805,13 +806,13 @@ const StructuralVisualizationComponent = React.memo((props) => {
             <div className={`flex p-2 border-b ${borderColor} gap-2`}>
               <button
                 onClick={() => setSidebarTab('general')}
-                className={`flex-1 py-1.5 text-xs font-bold rounded transition-all ${sidebarTab === 'general' ? 'bg-blue-600 text-white shadow-md' : hoverBg}`}
+                className={`flex-1 py-1.5 text-xs font-bold rounded transition-all ${sidebarTab === 'general' ? 'bg-amber-500 text-slate-950 font-semibold shadow-md' : hoverBg}`}
               >
                 General
               </button>
               <button
                 onClick={() => setSidebarTab('steel')}
-                className={`flex-1 py-1.5 text-xs font-bold rounded transition-all ${sidebarTab === 'steel' ? 'bg-blue-600 text-white shadow-md' : hoverBg}`}
+                className={`flex-1 py-1.5 text-xs font-bold rounded transition-all ${sidebarTab === 'steel' ? 'bg-amber-500 text-slate-950 font-semibold shadow-md' : hoverBg}`}
               >
                 Steel BIM
               </button>
@@ -821,8 +822,8 @@ const StructuralVisualizationComponent = React.memo((props) => {
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {/* Component Info Banner */}
               {componentConfig && (
-                <div className={`p-3 rounded ${isDark ? 'bg-blue-900 bg-opacity-20' : 'bg-blue-50'} border ${isDark ? 'border-blue-800' : 'border-blue-200'}`}>
-                  <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
+                <div className={`p-3 rounded ${isDark ? 'bg-blue-900 bg-opacity-20' : 'bg-amber-500/10'} border ${isDark ? 'border-blue-800' : 'border-amber-500/20'}`}>
+                  <div className="text-xs font-semibold text-amber-500 mb-1">
                     {componentConfig.category}
                   </div>
                   <div className="text-sm font-bold">
@@ -857,7 +858,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                   <section className={`border-b ${borderColor} pb-2`}>
                     <button
                       onClick={() => toggleSection('display')}
-                      className={`w-full flex items-center justify-between py-2 text-sm font-bold uppercase tracking-wider ${isDark ? 'text-blue-400' : 'text-blue-600'}`}
+                      className={`w-full flex items-center justify-between py-2 text-sm font-bold uppercase tracking-wider ${isDark ? 'text-amber-400' : 'text-amber-500'}`}
                     >
                       <div className="flex items-center gap-2">
                         <Eye size={14} />
@@ -1050,7 +1051,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
             {/* BIM Layers Toggle */}
             <button
               onClick={() => taskbarController.toggleComponents()}
-              className={`p-2 rounded transition-colors flex items-center space-x-1 ${componentsOpen ? "bg-blue-600 text-white" : hoverBg
+              className={`p-2 rounded transition-colors flex items-center space-x-1 ${componentsOpen ? "bg-amber-500 text-slate-950 font-semibold" : hoverBg
                 }`}
               title="Components & Layers"
             >
@@ -1072,7 +1073,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                 onClick={() => setViewMode(viewMode === 'perspective' ? 'top' : 'perspective')}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${viewMode === 'perspective'
                   ? 'bg-orange-500/10 text-orange-600 border border-orange-500/20'
-                  : 'bg-blue-500/10 text-blue-600 border border-blue-500/20'
+                  : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
                   } hover:scale-105 active:scale-95`}
               >
                 {viewMode === 'perspective' ? <Box size={12} /> : <LayoutGrid size={12} />}
@@ -1114,7 +1115,11 @@ const StructuralVisualizationComponent = React.memo((props) => {
         </div>
 
         {/* Canvas Container */}
-        <div className="flex-1 relative" style={{ backgroundColor }}>
+        <div
+          data-canvas-interactive="true"
+          className="flex-1 min-h-[320px] min-w-0 relative"
+          style={{ backgroundColor, minHeight: "320px" }}
+        >
           <Canvas
             camera={{ position: [5, 3, 5], fov: 50 }}
             gl={{ antialias: antialiasing, preserveDrawingBuffer: true }}
@@ -1239,7 +1244,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                   <button
                     onClick={() => setViewMode("top")}
                     className={`px-3 py-1.5 rounded text-xs font-medium ${viewMode === "top"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-amber-500 text-slate-950 font-semibold"
                       : `${hoverBg} ${textSecondary}`
                       }`}
                     title="Top View (Plan)"
@@ -1252,7 +1257,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                 <button
                   onClick={() => setViewMode("left")}
                   className={`px-3 py-1.5 rounded text-xs font-medium ${viewMode === "left"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-amber-500 text-slate-950 font-semibold"
                     : `${hoverBg} ${textSecondary}`
                     }`}
                   title="Left Elevation"
@@ -1263,7 +1268,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                 <button
                   onClick={() => setViewMode("front")}
                   className={`px-3 py-1.5 rounded text-xs font-medium ${viewMode === "front"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-amber-500 text-slate-950 font-semibold"
                     : `${hoverBg} ${textSecondary}`
                     }`}
                   title="Front Elevation"
@@ -1274,7 +1279,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                 <button
                   onClick={() => setViewMode("right")}
                   className={`px-3 py-1.5 rounded text-xs font-medium ${viewMode === "right"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-amber-500 text-slate-950 font-semibold"
                     : `${hoverBg} ${textSecondary}`
                     }`}
                   title="Right Elevation"
@@ -1287,7 +1292,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                   <button
                     onClick={() => setViewMode("back")}
                     className={`px-3 py-1.5 rounded text-xs font-medium ${viewMode === "back"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-amber-500 text-slate-950 font-semibold"
                       : `${hoverBg} ${textSecondary}`
                       }`}
                     title="Back Elevation"
@@ -1301,7 +1306,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
                   <button
                     onClick={() => setViewMode("perspective")}
                     className={`w-full px-3 py-1.5 rounded text-xs font-medium flex items-center justify-center space-x-1 ${viewMode === "perspective"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-amber-500 text-slate-950 font-semibold"
                       : `${hoverBg} ${textSecondary}`
                       }`}
                     title="3D Perspective"
@@ -1316,7 +1321,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
               <div className="mt-3 pt-2 border-t border-gray-600 flex justify-center">
                 <div className="relative w-12 h-12">
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <Compass className="w-10 h-10 text-blue-500 opacity-30" />
+                    <Compass className="w-10 h-10 text-amber-500 opacity-30" />
                   </div>
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 text-xs font-bold text-red-500">
                     N
@@ -1416,7 +1421,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
               className={`absolute top-20 left-1/2 -translate-x-1/2 ${cardBg} border ${borderColor} rounded-lg shadow-lg p-4`}
             >
               <div className="flex items-center space-x-3 mb-3">
-                <Ruler className="w-5 h-5 text-blue-500" />
+                <Ruler className="w-5 h-5 text-amber-500" />
                 <h3 className="font-semibold">Measurement Tools</h3>
                 <button
                   onClick={() => setMeasurementMode(false)}
@@ -1479,7 +1484,7 @@ const StructuralVisualizationComponent = React.memo((props) => {
               className={`p-4 border-b ${borderColor} flex items-center justify-between`}
             >
               <div className="flex items-center space-x-2">
-                <Settings className="w-5 h-5 text-blue-500" />
+                <Settings className="w-5 h-5 text-amber-500" />
                 <h2 className="text-lg font-bold">Properties</h2>
               </div>
               <button

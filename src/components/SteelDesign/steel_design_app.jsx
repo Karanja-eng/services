@@ -4,8 +4,9 @@ import { Calculator, FileText, AlertCircle, CheckCircle, Menu, X, Loader2, Zap, 
 import MomentDistributionCalculator from '../ReinforcedConcrete/Beams/distribution';
 import SteelStructureBuilderWrapper from './SteelStructureBuilderWrapper';
 import { PageHeader, MetaChip, action, text } from '../shared/ui';
+import { API_BASE } from '../../config/runtime';
 
-const API_BASE_URL = "http://localhost:8001/steel_backend";
+const API_BASE_URL = `${API_BASE}/steel_backend`;
 
 // Steel Section Database (BS 5950 Universal Beams & Columns)
 const steelSections = {
@@ -289,7 +290,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             <select
               value={beamData.sectionType}
               onChange={(e) => setBeamData({ ...beamData, sectionType: e.target.value, section: steelSections[e.target.value][0].designation })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             >
               <option value="UB">Universal Beam (UB)</option>
             </select>
@@ -300,7 +301,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             <select
               value={beamData.section}
               onChange={(e) => setBeamData({ ...beamData, section: e.target.value })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             >
               {steelSections[beamData.sectionType].map(s => (
                 <option key={s.designation} value={s.designation}>{s.designation}</option>
@@ -313,7 +314,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             <select
               value={beamData.grade}
               onChange={(e) => setBeamData({ ...beamData, grade: e.target.value })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             >
               <option value="S275">S275 (fy=275 N/mm²)</option>
               <option value="S355">S355 (fy=355 N/mm²)</option>
@@ -327,7 +328,7 @@ const SteelDesignApp = ({ isDark = false }) => {
               type="number"
               value={beamData.span}
               onChange={(e) => setBeamData({ ...beamData, span: parseFloat(e.target.value) })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
               step="0.1"
             />
           </div>
@@ -391,7 +392,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             <select
               value={columnData.sectionType}
               onChange={(e) => setColumnData({ ...columnData, sectionType: e.target.value, section: steelSections[e.target.value][0].designation })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             >
               <option value="UC">Universal Column (UC)</option>
               <option value="UB">Universal Beam (UB)</option>
@@ -403,7 +404,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             <select
               value={columnData.section}
               onChange={(e) => setColumnData({ ...columnData, section: e.target.value })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             >
               {steelSections[columnData.sectionType].map(s => (
                 <option key={s.designation} value={s.designation}>{s.designation}</option>
@@ -416,7 +417,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             <select
               value={columnData.grade}
               onChange={(e) => setColumnData({ ...columnData, grade: e.target.value })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
             >
               <option value="S275">S275 (fy=275 N/mm²)</option>
               <option value="S355">S355 (fy=355 N/mm²)</option>
@@ -430,7 +431,7 @@ const SteelDesignApp = ({ isDark = false }) => {
               type="number"
               value={columnData.height}
               onChange={(e) => setColumnData({ ...columnData, height: parseFloat(e.target.value) })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
               step="0.1"
             />
           </div>
@@ -441,7 +442,7 @@ const SteelDesignApp = ({ isDark = false }) => {
               type="number"
               value={columnData.effectiveLengthMajor}
               onChange={(e) => setColumnData({ ...columnData, effectiveLengthMajor: parseFloat(e.target.value) })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
               step="0.1"
             />
           </div>
@@ -452,7 +453,7 @@ const SteelDesignApp = ({ isDark = false }) => {
               type="number"
               value={columnData.effectiveLengthMinor}
               onChange={(e) => setColumnData({ ...columnData, effectiveLengthMinor: parseFloat(e.target.value) })}
-              className="w-full px-4 py-2 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
               step="0.1"
             />
           </div>
@@ -500,7 +501,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             Calculate Design
           </button>
 
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+          <div className="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-sm text-blue-800">
               <strong>Effective Length Factors:</strong><br />
               • Fixed-Fixed: 0.5<br />
@@ -547,9 +548,9 @@ const SteelDesignApp = ({ isDark = false }) => {
 
     if (results.type === 'beam') {
       return (
-        <div className="mt-8 bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-slate-700">
+        <div className="mt-8 bg-white dark:bg-[#111C38] rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-blue-600" size={28} />
+            <FileText className="text-amber-500" size={28} />
             <h3 className="text-2xl font-bold text-gray-800">Design Results - Beam</h3>
           </div>
 
@@ -564,7 +565,7 @@ const SteelDesignApp = ({ isDark = false }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-blue-700 border-b-2 border-blue-200 pb-2">Section Properties</h4>
+              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Section Properties</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Section:</span> {results.section}</p>
                 <p><span className="font-semibold">Classification:</span> {results.classification}</p>
@@ -583,7 +584,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-blue-700 border-b-2 border-blue-200 pb-2">Capacities</h4>
+              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Capacities</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Moment Capacity (Mc):</span> {results.Mc} kNm</p>
                 <p><span className="font-semibold">Buckling Moment (Mb):</span> {results.Mb} kNm</p>
@@ -627,7 +628,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-gray-50 dark:bg-slate-800 rounded-lg border border-gray-300 dark:border-slate-600">
+          <div className="mt-6 p-4 bg-gray-50 dark:bg-[#111C38] rounded-lg border border-gray-300 dark:border-[#1E305C]">
             <p className="text-sm text-gray-700 dark:text-slate-300">
               <strong>Reference:</strong> Design to BS 5950-1:2000 - Structural use of steelwork in building - Code of practice for design - Rolled and welded sections
             </p>
@@ -640,7 +641,7 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-blue-600" size={28} />
+            <FileText className="text-amber-500" size={28} />
             <h3 className="text-2xl font-bold text-gray-800">Design Results - Column</h3>
           </div>
 
@@ -655,7 +656,7 @@ const SteelDesignApp = ({ isDark = false }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-blue-700 border-b-2 border-blue-200 pb-2">Section & Loading</h4>
+              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Section & Loading</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Section:</span> {results.section}</p>
                 <p><span className="font-semibold">Axial Load (P):</span> {results.P} kN</p>
@@ -675,7 +676,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-blue-700 border-b-2 border-blue-200 pb-2">Capacities</h4>
+              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Capacities</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Axial Capacity (Pc):</span> {results.Pc} kN</p>
                 <p><span className="font-semibold">Major Moment Cap. (Mcx):</span> {results.Mcx} kNm</p>
@@ -789,13 +790,13 @@ const SteelDesignApp = ({ isDark = false }) => {
             <h4 className="text-lg font-bold text-gray-800 mb-4">Distribution Factors (DF)</h4>
             <div className="space-y-3">
               {Object.entries(results.distribution_factors).map(([jointId, factors]) => (
-                <div key={jointId} className="p-3 bg-blue-50 rounded-lg">
+                <div key={jointId} className="p-3 bg-amber-500/10 rounded-lg">
                   <div className="text-sm font-bold text-blue-800 mb-2">Joint {jointId}</div>
                   <div className="grid grid-cols-2 gap-2">
                     {Object.entries(factors).map(([memberId, df]) => (
                       <div key={memberId} className="flex justify-between text-xs">
                         <span className="text-gray-600">{memberId}:</span>
-                        <span className="font-bold text-blue-700">{df.toFixed(3)}</span>
+                        <span className="font-bold text-amber-500">{df.toFixed(3)}</span>
                       </div>
                     ))}
                   </div>
@@ -845,7 +846,7 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-slate-50 border-2 border-slate-200 p-6 rounded-xl overflow-hidden">
           <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <GitBranch className="text-blue-600" size={20} /> Frame Configuration
+            <GitBranch className="text-amber-500" size={20} /> Frame Configuration
           </h4>
           <div className="overflow-x-auto">
             <svg width={width} height={height} className="mx-auto">
@@ -913,14 +914,14 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-blue-600" size={28} />
+            <FileText className="text-amber-500" size={28} />
             <h3 className="text-2xl font-bold text-gray-800">Frame Analysis Results</h3>
           </div>
 
           <div className="grid grid-cols-2 gap-4 mb-6">
-            <div className="p-4 bg-blue-50 rounded-lg border-2 border-blue-300">
+            <div className="p-4 bg-amber-500/10 rounded-lg border-2 border-amber-500/30">
               <p className="text-sm text-gray-600 dark:text-slate-400">Maximum Moment</p>
-              <p className="text-2xl font-bold text-blue-700">{results.maxMoment} kNm</p>
+              <p className="text-2xl font-bold text-amber-500">{results.maxMoment} kNm</p>
             </div>
             <div className="p-4 bg-green-50 rounded-lg border-2 border-green-300">
               <p className="text-sm text-gray-600 dark:text-slate-400">Maximum Shear</p>
@@ -934,7 +935,7 @@ const SteelDesignApp = ({ isDark = false }) => {
 
               <div className="mb-6">
                 <h5 className="font-semibold text-gray-700 dark:text-slate-300 mb-2">Bending Moment Diagram (BMD)</h5>
-                <div className="h-48 bg-gradient-to-b from-blue-50 to-white border-2 border-blue-200 rounded-lg p-4 relative">
+                <div className="h-48 bg-gradient-to-b from-blue-50 to-white border-2 border-amber-500/20 rounded-lg p-4 relative">
                   <svg className="w-full h-full">
                     {diagram.points.map((p, idx) => {
                       if (idx === 0) return null;
@@ -1012,7 +1013,7 @@ const SteelDesignApp = ({ isDark = false }) => {
   };
 
   return (
-    <div className="min-h-full bg-gray-50 dark:bg-slate-950">
+    <div className="min-h-full bg-gray-50 dark:bg-[#070D1E]">
       <div className="mx-auto w-full max-w-[1600px] px-3 pt-4 sm:px-5">
         <PageHeader
           title="Steel design suite"
@@ -1150,9 +1151,9 @@ const SteelDesignApp = ({ isDark = false }) => {
               )}
 
               <div className="pt-4 mt-4">
-                <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                <div className="bg-amber-500/10 border-2 border-amber-500/20 rounded-lg p-4">
                   <h3 className="font-bold text-sm text-blue-800 mb-2">Quick Reference</h3>
-                  <div className="text-xs text-blue-700 space-y-1">
+                  <div className="text-xs text-amber-500 space-y-1">
                     <p><strong>UB:</strong> Universal Beam</p>
                     <p><strong>UC:</strong> Universal Column</p>
                     <p><strong>S275:</strong> fy=275 N/mm²</p>
@@ -1186,7 +1187,7 @@ const SteelDesignApp = ({ isDark = false }) => {
                     setResults(null);
                     if (next === 'structure-builder') setIsBuilderFullScreen(true);
                   }}
-                  className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                  className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-[#1E305C] dark:bg-[#111C38] dark:text-slate-100"
                 >
                   <option value="beam">Beam design</option>
                   <option value="column">Column design</option>

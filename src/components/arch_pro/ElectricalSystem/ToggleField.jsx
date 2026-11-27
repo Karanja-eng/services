@@ -6,7 +6,7 @@ export default function ToggleField({ label, value, onChange, disabled }) {
             <button
                 onClick={() => onChange(!value)}
                 disabled={disabled}
-                className={`relative w-11 h-6 rounded-full transition-colors ${value ? 'bg-blue-600' : 'bg-gray-700'
+                className={`relative w-11 h-6 rounded-full transition-colors ${value ? 'bg-amber-500' : 'bg-gray-700'
                     } disabled:opacity-50 disabled:cursor-not-allowed`}
             >
                 <span

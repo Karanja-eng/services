@@ -30,9 +30,10 @@ import {
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stage } from "@react-three/drei";
 import { MultiSpanBeam3D } from "./Beam_THree";
+import { API_BASE } from "../../../config/runtime";
 
 // API Configuration
-const API_BASE_URL = "http://127.0.0.1:8001/eurocode_beam";
+const API_BASE_URL = `${API_BASE}/eurocode_beam`;
 
 const EurocodeBeamDesign = () => {
     const [activeTab, setActiveTab] = useState("input"); // input, results, 3d, 2d
@@ -140,7 +141,7 @@ const EurocodeBeamDesign = () => {
                 standard: "Eurocode 2"
             };
 
-            const response = await fetch("http://127.0.0.1:8001/api/export-dxf", {
+            const response = await fetch(`${API_BASE}/api/export-dxf`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(dxfPayload),
@@ -220,30 +221,30 @@ const EurocodeBeamDesign = () => {
         }));
 
         return (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                <div className="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md">
-                    <h3 className="text-lg font-bold mb-4 text-center">Bending Moment (kNm)</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-4 rounded-xl shadow-sm">
+                    <h3 className="text-lg font-bold mb-4 text-center text-gray-800 dark:text-slate-100">Bending Moment (kNm)</h3>
                     <ResponsiveContainer width="100%" height={300}>
                         <AreaChart data={chartData}>
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="x" label={{ value: 'Distance (m)', position: 'insideBottom', offset: -5 }} />
-                            <YAxis />
-                            <Tooltip />
-                            <ReferenceLine y={0} stroke="#000" />
-                            <Area type="monotone" dataKey="moment" stroke="#8884d8" fill="#8884d8" fillOpacity={0.3} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
+                            <XAxis dataKey="x" label={{ value: 'Distance (m)', position: 'insideBottom', offset: -5 }} stroke="#94a3b8" />
+                            <YAxis stroke="#94a3b8" />
+                            <Tooltip contentStyle={{ backgroundColor: "#0B132B", borderColor: "#1E305C", color: "#F8FAFC" }} />
+                            <ReferenceLine y={0} stroke="#64748b" />
+                            <Area type="monotone" dataKey="moment" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.25} />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
-                <div className="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md">
-                    <h3 className="text-lg font-bold mb-4 text-center">Shear Force (kN)</h3>
+                <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-4 rounded-xl shadow-sm">
+                    <h3 className="text-lg font-bold mb-4 text-center text-gray-800 dark:text-slate-100">Shear Force (kN)</h3>
                     <ResponsiveContainer width="100%" height={300}>
                         <AreaChart data={chartData}>
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="x" label={{ value: 'Distance (m)', position: 'insideBottom', offset: -5 }} />
-                            <YAxis />
-                            <Tooltip />
-                            <ReferenceLine y={0} stroke="#000" />
-                            <Area type="monotone" dataKey="shear" stroke="#82ca9d" fill="#82ca9d" fillOpacity={0.3} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
+                            <XAxis dataKey="x" label={{ value: 'Distance (m)', position: 'insideBottom', offset: -5 }} stroke="#94a3b8" />
+                            <YAxis stroke="#94a3b8" />
+                            <Tooltip contentStyle={{ backgroundColor: "#0B132B", borderColor: "#1E305C", color: "#F8FAFC" }} />
+                            <ReferenceLine y={0} stroke="#64748b" />
+                            <Area type="monotone" dataKey="shear" stroke="#10B981" fill="#10B981" fillOpacity={0.25} />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -252,15 +253,15 @@ const EurocodeBeamDesign = () => {
     };
 
     return (
-        <div className="max-w-6xl mx-auto p-4 space-y-6">
-            <div className="flex bg-white dark:bg-slate-800 p-1 rounded-xl shadow-sm mb-6">
+        <div className="max-w-6xl mx-auto p-4 space-y-6 text-gray-900 dark:text-slate-100">
+            <div className="flex bg-gray-100 dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-1 rounded-xl shadow-sm mb-6">
                 {["input", "results", "3d"].map((tab) => (
                     <button
                         key={tab}
                         onClick={() => setActiveTab(tab)}
-                        className={`flex-1 py-3 rounded-lg font-bold transition-all ${activeTab === tab
-                            ? "bg-blue-600 text-white shadow-md"
-                            : "text-gray-500 hover:bg-gray-100 dark:hover:bg-slate-700"
+                        className={`flex-1 py-2.5 rounded-lg font-bold transition-all ${activeTab === tab
+                            ? "bg-amber-500 text-slate-950 shadow-md font-semibold"
+                            : "text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#162344]"
                             }`}
                     >
                         {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -271,32 +272,32 @@ const EurocodeBeamDesign = () => {
             {activeTab === "input" && (
                 <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-slate-700">
-                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Ruler className="text-blue-500" /> Geometry</h3>
+                        <div className="bg-white dark:bg-[#0B132B] p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-[#1E305C]">
+                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Ruler className="text-amber-500" /> Geometry</h3>
                             <div className="space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-xs font-bold text-gray-500">Span (m)</label>
-                                        <input type="number" value={beamData.span} onChange={(e) => handleInputChange("span", parseFloat(e.target.value))} className="w-full p-2 border rounded-lg dark:bg-slate-700" />
+                                        <label className="text-xs font-bold text-gray-500 dark:text-slate-400">Span (m)</label>
+                                        <input type="number" value={beamData.span} onChange={(e) => handleInputChange("span", parseFloat(e.target.value))} className="w-full p-2 border border-gray-300 dark:border-[#1E305C] rounded-lg bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white" />
                                     </div>
                                     <div>
-                                        <label className="text-xs font-bold text-gray-500">Cover (mm)</label>
-                                        <input type="number" value={beamData.cover} onChange={(e) => handleInputChange("cover", parseFloat(e.target.value))} className="w-full p-2 border rounded-lg dark:bg-slate-700" />
+                                        <label className="text-xs font-bold text-gray-500 dark:text-slate-400">Cover (mm)</label>
+                                        <input type="number" value={beamData.cover} onChange={(e) => handleInputChange("cover", parseFloat(e.target.value))} className="w-full p-2 border border-gray-300 dark:border-[#1E305C] rounded-lg bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white" />
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-xs font-bold text-gray-500">Width (mm)</label>
-                                        <input type="number" value={beamData.width} onChange={(e) => handleInputChange("width", parseFloat(e.target.value))} className="w-full p-2 border rounded-lg dark:bg-slate-700" />
+                                        <label className="text-xs font-bold text-gray-500 dark:text-slate-400">Width (mm)</label>
+                                        <input type="number" value={beamData.width} onChange={(e) => handleInputChange("width", parseFloat(e.target.value))} className="w-full p-2 border border-gray-300 dark:border-[#1E305C] rounded-lg bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white" />
                                     </div>
                                     <div>
-                                        <label className="text-xs font-bold text-gray-500">Depth (mm)</label>
-                                        <input type="number" value={beamData.depth} onChange={(e) => handleInputChange("depth", parseFloat(e.target.value))} className="w-full p-2 border rounded-lg dark:bg-slate-700" />
+                                        <label className="text-xs font-bold text-gray-500 dark:text-slate-400">Depth (mm)</label>
+                                        <input type="number" value={beamData.depth} onChange={(e) => handleInputChange("depth", parseFloat(e.target.value))} className="w-full p-2 border border-gray-300 dark:border-[#1E305C] rounded-lg bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white" />
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-xs font-bold text-gray-500">Concrete Strength (MPa)</label>
-                                    <select value={beamData.fck} onChange={(e) => handleInputChange("fck", parseFloat(e.target.value))} className="w-full p-2 border rounded-lg dark:bg-slate-700">
+                                    <label className="text-xs font-bold text-gray-500 dark:text-slate-400">Concrete Strength (MPa)</label>
+                                    <select value={beamData.fck} onChange={(e) => handleInputChange("fck", parseFloat(e.target.value))} className="w-full p-2 border border-gray-300 dark:border-[#1E305C] rounded-lg bg-white dark:bg-[#0D1730] text-gray-900 dark:text-white">
                                         <option value="20">C20/25</option>
                                         <option value="25">C25/30</option>
                                         <option value="30">C30/37</option>
@@ -309,33 +310,33 @@ const EurocodeBeamDesign = () => {
                             </div>
                         </div>
 
-                        <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-slate-700">
-                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Layers className="text-green-500" /> Loads</h3>
+                        <div className="bg-white dark:bg-[#0B132B] p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-[#1E305C]">
+                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Layers className="text-amber-500" /> Loads</h3>
                             {loads.map((load, index) => (
-                                <div key={load.id} className="mb-4 p-4 bg-gray-50 dark:bg-slate-700/50 rounded-xl relative">
+                                <div key={load.id} className="mb-4 p-4 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded-xl relative">
                                     <button onClick={() => removeLoad(load.id)} className="absolute top-2 right-2 text-red-500 hover:text-red-700 text-xs font-bold">Remove</button>
                                     <div className="grid grid-cols-2 gap-2 mb-2">
-                                        <select value={load.type} onChange={(e) => handleLoadChange(load.id, "type", e.target.value)} className="p-1 rounded text-sm">
+                                        <select value={load.type} onChange={(e) => handleLoadChange(load.id, "type", e.target.value)} className="p-1 rounded text-sm bg-white dark:bg-[#111C38] border border-gray-300 dark:border-[#1E305C]">
                                             <option value="udl">UDL (kN/m)</option>
                                             <option value="point">Point (kN)</option>
                                         </select>
-                                        <input type="number" placeholder="Magnitude" value={load.magnitude} onChange={(e) => handleLoadChange(load.id, "magnitude", parseFloat(e.target.value))} className="p-1 rounded text-sm w-full" />
+                                        <input type="number" placeholder="Magnitude" value={load.magnitude} onChange={(e) => handleLoadChange(load.id, "magnitude", parseFloat(e.target.value))} className="p-1 rounded text-sm w-full bg-white dark:bg-[#111C38] border border-gray-300 dark:border-[#1E305C]" />
                                     </div>
                                     {load.type === "point" && (
-                                        <input type="number" placeholder="Position (m)" value={load.position} onChange={(e) => handleLoadChange(load.id, "position", parseFloat(e.target.value))} className="p-1 rounded text-sm w-full" />
+                                        <input type="number" placeholder="Position (m)" value={load.position} onChange={(e) => handleLoadChange(load.id, "position", parseFloat(e.target.value))} className="p-1 rounded text-sm w-full bg-white dark:bg-[#111C38] border border-gray-300 dark:border-[#1E305C]" />
                                     )}
                                 </div>
                             ))}
-                            <button onClick={addLoad} className="w-full py-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 font-bold text-sm">+ Add Load</button>
+                            <button onClick={addLoad} className="w-full py-2 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 font-bold text-sm">+ Add Load</button>
                         </div>
                     </div>
 
-                    <button onClick={performDesign} disabled={loading} className="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-2xl shadow-xl hover:shadow-2xl transition hover:scale-[1.01] text-lg flex items-center justify-center gap-2">
+                    <button onClick={performDesign} disabled={loading} className="w-full py-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-2xl shadow-lg transition text-lg flex items-center justify-center gap-2">
                         {loading ? <RefreshCw className="animate-spin" /> : <Calculator />} Perform Eurocode Design
                     </button>
 
                     {error && (
-                        <div className="p-4 bg-red-100 text-red-700 rounded-xl flex items-center gap-2">
+                        <div className="p-4 bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300 border border-red-300 dark:border-red-900 rounded-xl flex items-center gap-2">
                             <AlertTriangle /> {error}
                         </div>
                     )}
@@ -345,36 +346,36 @@ const EurocodeBeamDesign = () => {
             {activeTab === "results" && results && (
                 <div className="space-y-8 animate-fade-in">
                     <div className="flex justify-end gap-2">
-                        <button onClick={generateDXF} className="px-4 py-2 bg-purple-600 text-white rounded-lg flex items-center gap-2 hover:bg-purple-700"><Download size={18} /> Export AutoCAD DXF</button>
-                        <button className="px-4 py-2 bg-green-600 text-white rounded-lg flex items-center gap-2 hover:bg-green-700"><CheckCircle size={18} /> Save Report</button>
+                        <button onClick={generateDXF} className="px-4 py-2 bg-amber-500 text-slate-950 font-semibold rounded-lg flex items-center gap-2 hover:bg-amber-600"><Download size={18} /> Export AutoCAD DXF</button>
+                        <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg flex items-center gap-2 hover:bg-emerald-700"><CheckCircle size={18} /> Save Report</button>
                     </div>
 
                     {renderCharts()}
 
-                    <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg">
-                        <h2 className="text-2xl font-bold mb-6 border-b pb-2">Design Summary</h2>
+                    <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-6 rounded-2xl shadow-sm">
+                        <h2 className="text-2xl font-bold mb-6 border-b border-gray-200 dark:border-[#1E305C] pb-2 text-gray-900 dark:text-white">Design Summary</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div>
-                                <h3 className="font-bold text-gray-500 uppercase text-xs mb-3">Flexural Design</h3>
+                                <h3 className="font-bold text-gray-500 dark:text-slate-400 uppercase text-xs mb-3">Flexural Design</h3>
                                 <div className="space-y-2">
-                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-slate-700 rounded">
+                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Bottom Steel</span>
-                                        <span className="font-bold">{results.detailing.main_steel.bottom_bars.count} H{results.detailing.main_steel.bottom_bars.size}</span>
+                                        <span className="font-bold text-amber-500">{results.detailing.main_steel.bottom_bars.count} H{results.detailing.main_steel.bottom_bars.size}</span>
                                     </div>
-                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-slate-700 rounded">
+                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Method</span>
                                         <span className="font-bold">{results.flexural_design.type}</span>
                                     </div>
                                 </div>
                             </div>
                             <div>
-                                <h3 className="font-bold text-gray-500 uppercase text-xs mb-3">Shear Design</h3>
+                                <h3 className="font-bold text-gray-500 dark:text-slate-400 uppercase text-xs mb-3">Shear Design</h3>
                                 <div className="space-y-2">
-                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-slate-700 rounded">
+                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Links</span>
-                                        <span className="font-bold">H{results.detailing.shear_links.size} @ {results.detailing.shear_links.spacing}mm</span>
+                                        <span className="font-bold text-amber-500">H{results.detailing.shear_links.size} @ {results.detailing.shear_links.spacing}mm</span>
                                     </div>
-                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-slate-700 rounded">
+                                    <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Legs</span>
                                         <span className="font-bold">{results.detailing.shear_links.legs}</span>
                                     </div>
@@ -383,12 +384,12 @@ const EurocodeBeamDesign = () => {
                         </div>
 
                         <div className="mt-8">
-                            <h3 className="font-bold text-gray-500 uppercase text-xs mb-3">Checks</h3>
+                            <h3 className="font-bold text-gray-500 dark:text-slate-400 uppercase text-xs mb-3">Checks</h3>
                             <div className="grid grid-cols-2 gap-4">
-                                <div className={`p-3 rounded-lg border ${results.deflection.status === "OK" ? "bg-green-50 border-green-200 text-green-700" : "bg-red-50 border-red-200 text-red-700"}`}>
+                                <div className={`p-3 rounded-lg border ${results.deflection.status === "OK" ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300" : "bg-red-50 dark:bg-red-950/30 border-red-300 dark:border-red-800 text-red-700 dark:text-red-300"}`}>
                                     <strong>Deflection:</strong> {results.deflection.status} (L/d = {results.deflection.actual_span_depth_ratio.toFixed(2)})
                                 </div>
-                                <div className={`p-3 rounded-lg border ${results.cracking.status === "OK" ? "bg-green-50 border-green-200 text-green-700" : "bg-red-50 border-red-200 text-red-700"}`}>
+                                <div className={`p-3 rounded-lg border ${results.cracking.status === "OK" ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300" : "bg-red-50 dark:bg-red-950/30 border-red-300 dark:border-red-800 text-red-700 dark:text-red-300"}`}>
                                     <strong>Cracking:</strong> {results.cracking.status}
                                 </div>
                             </div>
@@ -398,15 +399,15 @@ const EurocodeBeamDesign = () => {
             )}
 
             {activeTab === "3d" && results && (
-                <div className="h-[600px] w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl relative">
+                <div className="h-[600px] w-full bg-[#070D1E] rounded-2xl overflow-hidden shadow-2xl border border-[#1E305C] relative">
                     <Canvas shadows camera={{ position: [5, 5, 5], fov: 50 }}>
-                        <color attach="background" args={["#0f172a"]} />
+                        <color attach="background" args={["#070D1E"]} />
                         <Stage environment="city" intensity={0.6}>
                             <MultiSpanBeam3D beamData={get3DData()} isDark={true} />
                         </Stage>
                         <OrbitControls makeDefault />
                     </Canvas>
-                    <div className="absolute top-4 left-4 bg-black/50 text-white p-2 rounded backdrop-blur-sm">
+                    <div className="absolute top-4 left-4 bg-black/60 text-amber-400 p-2 rounded backdrop-blur-sm border border-[#1E305C]">
                         <p className="text-xs font-mono">Use mouse to rotate/zoom</p>
                     </div>
                 </div>

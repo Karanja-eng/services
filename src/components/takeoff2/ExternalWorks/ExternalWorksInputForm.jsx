@@ -731,7 +731,7 @@ export default function ExternalWorksInputForm({ formData, setFormData, theme, h
 
       {/* Section navigation — scrolls sideways on phones. */}
       <div className="-mx-1 mb-4 overflow-x-auto">
-        <div className="flex w-max min-w-full gap-1 rounded-xl border border-gray-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800">
+        <div className="flex w-max min-w-full gap-1 rounded-xl border border-gray-200 bg-white p-1 dark:border-[#1E305C] dark:bg-[#111C38]">
           {Object.entries(sections).map(([key, label]) => (
             <button
               key={key}
@@ -740,7 +740,7 @@ export default function ExternalWorksInputForm({ formData, setFormData, theme, h
               aria-current={activeSection === key ? 'page' : undefined}
               className={`min-h-[44px] shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 activeSection === key
-                  ? 'bg-blue-600 text-white shadow'
+                  ? 'bg-amber-500 text-slate-950 font-semibold shadow'
                   : 'text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200'
               }`}
             >

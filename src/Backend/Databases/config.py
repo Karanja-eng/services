@@ -21,21 +21,22 @@ def check_db_connection():
     except Exception as e:
         return False, f"Database connection failed: {str(e)}"
 
-# Database connection settings
+# Database connection settings (defaults to local SQLite if DATABASE_URL is unset
+# so project/model persistence works out of the box without an external Postgres server)
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://postgres:newpassword@localhost:5432/fundi_database_mvp"
+    "sqlite:///./fundi_studio.db"
 )
 
+_engine_kwargs = {"pool_pre_ping": True, "echo": False}
+if DATABASE_URL.startswith("sqlite"):
+    _engine_kwargs["connect_args"] = {"check_same_thread": False}
+else:
+    _engine_kwargs["pool_size"] = 10
+    _engine_kwargs["max_overflow"] = 20
 
 # Create SQLAlchemy engine
-engine = create_engine(
-    DATABASE_URL,
-    pool_size=10,
-    max_overflow=20,
-    pool_pre_ping=True,  # Verify connections before using
-    echo=False  # Set to True for SQL query logging
-)
+engine = create_engine(DATABASE_URL, **_engine_kwargs)
 
 # Create SessionLocal class
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -84,7 +85,9 @@ def init_db():
     Initialize database - create all tables
     Call this on application startup
     """
-    from Databases.models import Base
+    from Databases import project_models  # noqa: F401 - register project/revision tables
+    if not DATABASE_URL.startswith("sqlite"):
+        from Databases.models import Base as _legacy_base  # noqa: F401
     Base.metadata.create_all(bind=engine)
     print("DB: Database tables created successfully")
 

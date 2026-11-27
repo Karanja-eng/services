@@ -6,7 +6,9 @@ import { AlertTriangle, TrendingDown, TrendingUp, Activity, Maximize2 } from 'lu
 // DEFORMATION & MONITORING SURVEY MODULE - FRONTEND COMPONENTS
 // ==============================================================================
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+import { API_BASE } from '../../../config/runtime';
+
+const API_URL = process.env.REACT_APP_API_URL || API_BASE;
 
 // Real API client
 const monitoringAPI = {
@@ -117,7 +119,7 @@ const EpochSelector = ({ epochs, onSelect, isDark }) => {
             <button
                 onClick={handleApply}
                 disabled={!reference || !current || reference === current}
-                className={`w-full ${isDark ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-900 hover:bg-gray-800'} text-white px-4 py-2 rounded disabled:bg-gray-300 dark:disabled:bg-gray-700 disabled:cursor-not-allowed transition-all font-medium shadow-sm`}
+                className={`w-full ${isDark ? 'bg-amber-500 hover:bg-amber-600' : 'bg-gray-900 hover:bg-gray-800'} text-white px-4 py-2 rounded disabled:bg-gray-300 dark:disabled:bg-gray-700 disabled:cursor-not-allowed transition-all font-medium shadow-sm`}
             >
                 Compare Epochs
             </button>
@@ -190,19 +192,19 @@ const SettlementChart = ({ data, pointId, warningThreshold = -10, criticalThresh
             <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
                 <div className={`${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} p-2 rounded transition-colors`}>
                     <div className={isDark ? 'text-gray-400' : 'text-gray-600'}>Latest</div>
-                    <div className={`font-mono font-semibold ${isDark ? 'text-blue-400' : 'text-gray-900'}`}>
+                    <div className={`font-mono font-semibold ${isDark ? 'text-amber-400' : 'text-gray-900'}`}>
                         {data[data.length - 1]?.settlement_mm.toFixed(2)} mm
                     </div>
                 </div>
                 <div className={`${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} p-2 rounded transition-colors`}>
                     <div className={isDark ? 'text-gray-400' : 'text-gray-600'}>Total Change</div>
-                    <div className={`font-mono font-semibold ${isDark ? 'text-blue-400' : 'text-gray-900'}`}>
+                    <div className={`font-mono font-semibold ${isDark ? 'text-amber-400' : 'text-gray-900'}`}>
                         {(data[data.length - 1]?.settlement_mm - data[0]?.settlement_mm).toFixed(2)} mm
                     </div>
                 </div>
                 <div className={`${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} p-2 rounded transition-colors`}>
                     <div className={isDark ? 'text-gray-400' : 'text-gray-600'}>Rate (last 30d)</div>
-                    <div className={`font-mono font-semibold ${isDark ? 'text-blue-400' : 'text-gray-900'}`}>
+                    <div className={`font-mono font-semibold ${isDark ? 'text-amber-400' : 'text-gray-900'}`}>
                         -0.84 mm/day
                     </div>
                 </div>
@@ -357,7 +359,7 @@ const DisplacementVectors2D = ({ points, scale, isDark }) => {
                         max="500"
                         value={exaggeration}
                         onChange={(e) => setExaggeration(Number(e.target.value))}
-                        className={`w-32 accent-blue-600 h-1.5 rounded-lg appearance-none cursor-pointer ${isDark ? 'bg-gray-700' : 'bg-gray-200'}`}
+                        className={`w-32 accent-amber-500 h-1.5 rounded-lg appearance-none cursor-pointer ${isDark ? 'bg-gray-700' : 'bg-gray-200'}`}
                     />
                 </div>
             </div>
@@ -521,7 +523,7 @@ const MonitoringDashboard = ({ isDark }) => {
                             key={view}
                             onClick={() => setActiveView(view)}
                             className={`px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all duration-200 outline-none ${activeView === view
-                                ? (isDark ? 'bg-blue-600 text-white shadow-lg' : 'bg-gray-900 text-white')
+                                ? (isDark ? 'bg-amber-500 text-slate-950 font-semibold shadow-lg' : 'bg-gray-900 text-white')
                                 : (isDark ? 'bg-gray-700 text-gray-400 hover:bg-gray-600 hover:text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200')
                                 }`}
                         >
@@ -577,15 +579,15 @@ const MonitoringDashboard = ({ isDark }) => {
                     <div className="grid grid-cols-3 gap-4">
                         <div className="flex items-center gap-2">
                             <span className="font-bold uppercase opacity-50">Confidence:</span>
-                            <span className={isDark ? 'text-blue-400' : 'text-gray-900'}>95% (k=1.96)</span>
+                            <span className={isDark ? 'text-amber-400' : 'text-gray-900'}>95% (k=1.96)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="font-bold uppercase opacity-50">MDM:</span>
-                            <span className={isDark ? 'text-blue-400' : 'text-gray-900'}>5.54 mm</span>
+                            <span className={isDark ? 'text-amber-400' : 'text-gray-900'}>5.54 mm</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="font-bold uppercase opacity-50">Units:</span>
-                            <span className={isDark ? 'text-blue-400' : 'text-gray-900'}>Millimeters (mm)</span>
+                            <span className={isDark ? 'text-amber-400' : 'text-gray-900'}>Millimeters (mm)</span>
                         </div>
                     </div>
                 </div>

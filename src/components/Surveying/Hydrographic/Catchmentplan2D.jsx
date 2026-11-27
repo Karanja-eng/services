@@ -220,7 +220,7 @@ export const CatchmentPlan2D: React.FC<CatchmentPlan2DProps> = ({
             <div className="bg-gray-50 p-3 border border-gray-200">
                 <div className="flex gap-6 text-sm">
                     <div className="flex items-center gap-2">
-                        <div className="w-6 h-3 bg-blue-500 border border-blue-700"></div>
+                        <div className="w-6 h-3 bg-amber-500 border border-blue-700"></div>
                         <span className="text-gray-700">Main Catchment</span>
                     </div>
                     {subCatchments.length > 0 && (
@@ -230,7 +230,7 @@ export const CatchmentPlan2D: React.FC<CatchmentPlan2DProps> = ({
                         </div>
                     )}
                     <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                        <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
                         <span className="text-gray-700">Boundary Points</span>
                     </div>
                 </div>

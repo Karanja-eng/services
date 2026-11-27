@@ -195,7 +195,7 @@ const EnhancedStaircaseApp = () => {
 
             {/* Tool tabs */}
             <div className="-mx-1 mb-4 overflow-x-auto">
-                <div className="flex w-max min-w-full gap-1 rounded-xl border border-gray-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex w-max min-w-full gap-1 rounded-xl border border-gray-200 bg-white p-1 dark:border-[#1E305C] dark:bg-[#0B132B]">
                     {tabs.map((tab) => {
                         const Icon = tab.icon;
                         const isActive = activeTab === tab.id;
@@ -207,7 +207,7 @@ const EnhancedStaircaseApp = () => {
                                 aria-current={isActive ? 'page' : undefined}
                                 className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:px-4 sm:text-sm ${
                                     isActive
-                                        ? 'bg-blue-600 text-white shadow'
+                                        ? 'bg-amber-500 text-slate-950 font-semibold shadow'
                                         : 'text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
                                 }`}
                             >
@@ -239,8 +239,8 @@ const EnhancedStaircaseApp = () => {
                                                 onClick={() => setStaircaseType(type)}
                                                 className={`min-h-[44px] rounded-lg border px-2 py-2 text-[11px] font-bold uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                                     isActive
-                                                        ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-900/30 dark:text-blue-200'
-                                                        : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                                                        ? 'border-amber-500 bg-amber-500/10 text-amber-500 dark:border-amber-500 dark:bg-blue-900/30 dark:text-blue-200'
+                                                        : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 dark:border-[#1E305C] dark:bg-[#0B132B] dark:text-slate-300'
                                                 }`}
                                             >
                                                 {type.replace(/_/g, ' ')}
@@ -328,8 +328,8 @@ const EnhancedStaircaseApp = () => {
                                     </div>
                                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                         {Array.from({ length: inputs.num_flights }).map((_, idx) => (
-                                            <div key={idx} className="rounded-xl border border-gray-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-                                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-blue-600 dark:text-blue-300">
+                                            <div key={idx} className="rounded-xl border border-gray-200 bg-white p-3 dark:border-[#1E305C] dark:bg-[#0B132B]">
+                                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-amber-500 dark:text-blue-300">
                                                     Flight {idx + 1}
                                                 </p>
                                                 <div className="space-y-2">
@@ -455,7 +455,7 @@ const EnhancedStaircaseApp = () => {
             )}
 
             {activeTab === "2d" && (
-                <div className="h-[70vh] min-h-[360px] overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                <div className="h-[70vh] min-h-[360px] overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B]">
                     <Staircase2DViewer staircaseData={{ staircase_type: staircaseType, ...inputs }} />
                 </div>
             )}
@@ -470,7 +470,7 @@ const EnhancedStaircaseApp = () => {
             )}
 
             {activeTab === "takeoff" && (
-                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B]">
                     <EnglishMethodTakeoffSheet
                         initialItems={boqData}
                         onChange={setBoqData}

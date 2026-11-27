@@ -1,8 +1,9 @@
+import { API_BASE as API } from "../../config/runtime";
 import { useState, useCallback } from "react";
 import axios from "axios";
 import TimberVisualisation from "./Timber_visualisation";
 
-const API = "http://localhost:8001";
+// API URL loaded from runtime
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 // Aesthetic direction: Modern clean UI (like Columnmain)

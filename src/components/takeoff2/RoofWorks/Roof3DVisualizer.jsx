@@ -636,12 +636,12 @@ export default function Roof3DVisualizer({ config }) {
                 <div className="space-y-2">
                     {Object.entries(visibility).map(([key, value]) => (
                         <label key={key} className="flex items-center justify-between cursor-pointer group">
-                            <span className="text-xs font-medium text-slate-700 capitalize group-hover:text-blue-600 transition-colors">
+                            <span className="text-xs font-medium text-slate-700 capitalize group-hover:text-amber-500 transition-colors">
                                 {key.replace(/([A-Z])/g, ' $1')}
                             </span>
                             <div
                                 onClick={() => toggleVisibility(key)}
-                                className={`w-10 h-5 rounded-full transition-colors relative ${value ? 'bg-blue-500' : 'bg-slate-300'}`}
+                                className={`w-10 h-5 rounded-full transition-colors relative ${value ? 'bg-amber-500' : 'bg-slate-300'}`}
                             >
                                 <div className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-transform ${value ? 'translate-x-6' : 'translate-x-1'}`} />
                             </div>

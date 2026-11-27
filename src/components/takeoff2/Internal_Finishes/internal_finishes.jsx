@@ -198,7 +198,7 @@ const InternalFinishesTakeoff = () => {
         }
       };
 
-      const response = await axios.post("http://localhost:8001/internal_finishes_router/api/calculate", payload);
+      const response = await axios.post("${API_BASE}/internal_finishes_router/api/calculate", payload);
       const data = response.data;
 
       if (data && data.items) {
@@ -265,7 +265,7 @@ const InternalFinishesTakeoff = () => {
                     <button
                       key={tab}
                       onClick={() => setCalcSubTab(tab)}
-                      className={`flex-1 px-4 py-3 text-sm font-bold transition-colors ${calcSubTab === tab ? 'border-b-2 border-blue-600 text-blue-600 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                      className={`flex-1 px-4 py-3 text-sm font-bold transition-colors ${calcSubTab === tab ? 'border-b-2 border-amber-500 text-amber-500 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
                     >
                       {tab === "automation" ? "AI AUTOMATION" : "MANUAL LIST"}
                     </button>
@@ -278,18 +278,18 @@ const InternalFinishesTakeoff = () => {
                       <div className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-gray-200 rounded-xl space-y-4">
                         {processing ? (
                           <div className="flex flex-col items-center space-y-3">
-                            <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+                            <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
                             <p className="text-sm font-bold text-gray-700">Detecting Finishes...</p>
                           </div>
                         ) : (
                           <>
-                            <Upload className="w-10 h-10 text-blue-400" />
+                            <Upload className="w-10 h-10 text-amber-400" />
                             <div className="text-center">
                               <h3 className="font-bold text-gray-900 uppercase">Room Extractor</h3>
                               <p className="text-xs text-gray-500">Scan plan for automated finishes.</p>
                             </div>
                             <input type="file" id="finishes-upload" className="hidden" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
-                            <label htmlFor="finishes-upload" className="cursor-pointer bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition-all text-sm">
+                            <label htmlFor="finishes-upload" className="cursor-pointer bg-amber-500 text-slate-950 font-semibold px-6 py-2 rounded-lg font-bold hover:bg-amber-600 transition-all text-sm">
                               Upload Plan (Img/CAD)
                             </label>
                           </>
@@ -304,13 +304,13 @@ const InternalFinishesTakeoff = () => {
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <button onClick={addRoom} className="w-full flex items-center justify-center gap-2 text-sm bg-blue-50 text-blue-700 border border-blue-200 px-3 py-3 rounded-lg hover:bg-blue-100 font-bold transition-colors">
+                      <button onClick={addRoom} className="w-full flex items-center justify-center gap-2 text-sm bg-amber-500/10 text-amber-500 border border-amber-500/20 px-3 py-3 rounded-lg hover:bg-blue-100 font-bold transition-colors">
                         <Plus className="w-4 h-4" /> Add Room Manually
                       </button>
                     </div>
                   )}
 
-                  <div className="mt-6 border-t border-gray-200 pt-5 dark:border-slate-800">
+                  <div className="mt-6 border-t border-gray-200 pt-5 dark:border-[#1E305C]">
                     <Section
                       title="Finish specifications"
                       description="Thicknesses are in millimetres; they feed the quantity calculation directly."
@@ -412,7 +412,7 @@ const InternalFinishesTakeoff = () => {
                   <div className="absolute inset-0 bg-white">
                     {planImageUrl === "cad_placeholder" ? (
                       <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                        <Box size={64} className="text-blue-400" />
+                        <Box size={64} className="text-amber-400" />
                         <h3 className="text-xl font-bold">CAD File Render</h3>
                         <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                       </div>
@@ -445,7 +445,7 @@ const InternalFinishesTakeoff = () => {
 
                     <div className="absolute bottom-4 left-4 z-20 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
                       <p className="text-[10px] font-black text-white uppercase tracking-widest flex items-center gap-2">
-                        <Building className="w-3 h-3 text-blue-400" /> {activeSegment === 'all' ? 'Original Plan' : `${activeSegment} Detections`}
+                        <Building className="w-3 h-3 text-amber-400" /> {activeSegment === 'all' ? 'Original Plan' : `${activeSegment} Detections`}
                       </p>
                     </div>
                   </div>
@@ -466,7 +466,7 @@ const InternalFinishesTakeoff = () => {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 overflow-y-auto h-72">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-bold text-gray-800 flex items-center gap-2">
-                    <Box className="w-5 h-5 text-blue-600" /> Detected Rooms & Elements
+                    <Box className="w-5 h-5 text-amber-500" /> Detected Rooms & Elements
                   </h3>
                   <div className="flex items-center gap-2">
                     {buildingData && (
@@ -485,7 +485,7 @@ const InternalFinishesTakeoff = () => {
                               setActiveSegment(activeSegment === 'walls' ? 'all' : 'walls');
                               if (activeSegment !== 'walls') setShowPlanModal(true);
                             }}
-                            className={`px-3 py-1 text-[10px] font-bold rounded uppercase border transition-all ${activeSegment === 'walls' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-200 hover:border-blue-400 font-black'}`}>
+                            className={`px-3 py-1 text-[10px] font-bold rounded uppercase border transition-all ${activeSegment === 'walls' ? 'bg-amber-500 text-slate-950 font-semibold border-amber-500' : 'bg-white text-gray-600 border-gray-200 hover:border-blue-400 font-black'}`}>
                             {activeSegment === 'walls' ? 'Hide Walls' : 'Show Walls'}
                           </button>
                         </div>
@@ -497,9 +497,9 @@ const InternalFinishesTakeoff = () => {
 
                 <div className="space-y-3">
                   {rooms.map((room, idx) => (
-                    <div key={room.id} className="group border border-gray-100 hover:border-blue-200 rounded-xl p-4 transition-all hover:bg-blue-50/30">
+                    <div key={room.id} className="group border border-gray-100 hover:border-amber-500/20 rounded-xl p-4 transition-all hover:bg-amber-500/10/30">
                       <div className="flex items-center gap-4">
-                        <div className="w-8 h-8 rounded-lg bg-gray-100 group-hover:bg-blue-600 text-gray-400 group-hover:text-white flex items-center justify-center text-xs font-black transition-all">
+                        <div className="w-8 h-8 rounded-lg bg-gray-100 group-hover:bg-amber-500 text-gray-400 group-hover:text-white flex items-center justify-center text-xs font-black transition-all">
                           {idx + 1}
                         </div>
                         <div className="flex-1 grid grid-cols-1 gap-2 sm:grid-cols-4 sm:items-center sm:gap-4">
@@ -507,7 +507,7 @@ const InternalFinishesTakeoff = () => {
                             type="text"
                             value={room.name}
                             onChange={(e) => updateRoom(room.id, "name", e.target.value)}
-                            className="font-bold text-sm text-gray-900 bg-transparent border-b border-transparent focus:border-blue-500 outline-none"
+                            className="font-bold text-sm text-gray-900 bg-transparent border-b border-transparent focus:border-amber-500 outline-none"
                           />
                           <div className="col-span-1 flex items-center gap-2">
                             <span className="text-[10px] font-bold text-gray-400 uppercase">Size:</span>
@@ -599,7 +599,7 @@ const InternalFinishesTakeoff = () => {
               <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                 {planImageUrl === "cad_placeholder" ? (
                   <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                    <Box size={64} className="text-blue-400" />
+                    <Box size={64} className="text-amber-400" />
                     <h3 className="text-xl font-bold">CAD File Render</h3>
                     <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                   </div>

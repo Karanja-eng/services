@@ -88,7 +88,7 @@ export default function ElectricalFixturesPanel({ isOpen, onClose, onGenerate, s
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
                                 className={`px-3 py-2 text-xs uppercase tracking-wide rounded transition-colors ${activeCategory === cat
-                                    ? 'bg-blue-600 text-white'
+                                    ? 'bg-amber-500 text-white'
                                     : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                                     }`}
                             >
@@ -161,7 +161,7 @@ export default function ElectricalFixturesPanel({ isOpen, onClose, onGenerate, s
                                 value={switchGroup}
                                 onChange={(e) => setSwitchGroup(e.target.value)}
                                 placeholder="switch_1"
-                                className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500"
+                                className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500"
                             />
                         </div>
                     )}
@@ -171,7 +171,7 @@ export default function ElectricalFixturesPanel({ isOpen, onClose, onGenerate, s
             <div className="px-4 py-3 border-t border-gray-700">
                 <button
                     onClick={handleGenerate}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded transition-colors"
+                    className="w-full bg-amber-500 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded transition-colors"
                 >
                     Place Fixture
                 </button>

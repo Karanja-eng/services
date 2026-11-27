@@ -735,7 +735,7 @@ const Stair2D = ({ isOpen, onClose, data, codeType, stairType, cantileverType, t
                             <span className={textColor}>Distribution: {distributionSteel}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <div className="w-8 h-0 border-t-2 border-blue-500"></div>
+                            <div className="w-8 h-0 border-t-2 border-amber-500"></div>
                             <span className={textColor}>Dimensions</span>
                         </div>
                     </div>

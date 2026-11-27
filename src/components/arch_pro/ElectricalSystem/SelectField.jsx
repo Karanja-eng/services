@@ -7,7 +7,7 @@ export default function SelectField({ label, value, onChange, options, disabled 
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 disabled={disabled}
-                className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-white rounded focus:outline-none focus:border-amber-500 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {options.map((opt) => (
                     <option key={opt.value} value={opt.value}>

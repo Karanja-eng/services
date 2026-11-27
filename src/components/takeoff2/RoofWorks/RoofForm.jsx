@@ -102,7 +102,7 @@ export default function RoofForm({ config, onChange, onCalculate }) {
               >
                 Lower pitch angle
               </label>
-              <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-slate-800 dark:text-slate-300">
+              <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-[#111C38] dark:text-slate-300">
                 {config.pitchAngle}°
               </span>
             </div>
@@ -113,7 +113,7 @@ export default function RoofForm({ config, onChange, onCalculate }) {
               max="80"
               value={config.pitchAngle}
               onChange={(e) => updateConfig("pitchAngle", parseInt(e.target.value, 10))}
-              className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent accent-blue-600"
+              className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent accent-amber-500"
               aria-valuetext={`${config.pitchAngle} degrees`}
             />
           </div>
@@ -128,7 +128,7 @@ export default function RoofForm({ config, onChange, onCalculate }) {
                   >
                     Upper pitch angle
                   </label>
-                  <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-[#111C38] dark:text-slate-300">
                     {config.pitchAngle2}°
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export default function RoofForm({ config, onChange, onCalculate }) {
                   max="45"
                   value={config.pitchAngle2}
                   onChange={(e) => updateConfig("pitchAngle2", parseInt(e.target.value, 10))}
-                  className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent accent-blue-600"
+                  className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent accent-amber-500"
                   aria-valuetext={`${config.pitchAngle2} degrees`}
                 />
               </div>
@@ -151,7 +151,7 @@ export default function RoofForm({ config, onChange, onCalculate }) {
                   >
                     Break ratio
                   </label>
-                  <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-[#111C38] dark:text-slate-300">
                     {config.breakRatio}
                   </span>
                 </div>
@@ -163,7 +163,7 @@ export default function RoofForm({ config, onChange, onCalculate }) {
                   step="0.05"
                   value={config.breakRatio}
                   onChange={(e) => updateConfig("breakRatio", parseFloat(e.target.value))}
-                  className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent accent-blue-600"
+                  className="h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent accent-amber-500"
                   aria-valuetext={`${config.breakRatio}`}
                 />
               </div>
