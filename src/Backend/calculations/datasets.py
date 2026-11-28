@@ -150,8 +150,8 @@ for panel in panel_types:
 df = pd.DataFrame(data)
 
 # Fill NaN values with the last valid observation forward where applicable
-df["Shear Coefficient, β_sx"] = df["Shear Coefficient, β_sx"].fillna(method='ffill')
-df["Shear Coefficient, β_sy"] = df["Shear Coefficient, β_sy"].fillna(method='ffill')
+df["Shear Coefficient, β_sx"] = df["Shear Coefficient, β_sx"].ffill()
+df["Shear Coefficient, β_sy"] = df["Shear Coefficient, β_sy"].ffill()
 
 # Display the DataFrame
 
