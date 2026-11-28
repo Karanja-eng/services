@@ -226,6 +226,7 @@ export function builderToCanonicalModel({
         placement: { x, y, z: z + h / 2 },
         rotationZdeg: 0,
         material: element.properties?.material || null,
+        section: element.properties?.section || null,
         levelId: storeyId,
         warnings: [],
       });
@@ -299,6 +300,7 @@ export function builderToCanonicalModel({
         },
         rotationZdeg: 0,
         material: element.properties?.material || null,
+        section: element.properties?.section || null,
         levelId: storeyId,
         warnings: [],
       });
@@ -326,6 +328,7 @@ export function builderToCanonicalModel({
         placement: { x, y, z },
         rotationZdeg: 0,
         material: element.properties?.material || null,
+        section: element.properties?.section || null,
         levelId: storeyId,
         warnings: [],
       });

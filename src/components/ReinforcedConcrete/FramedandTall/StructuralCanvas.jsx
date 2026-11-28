@@ -522,28 +522,60 @@ const SlabComponent = ({ element, scale, onClick, opacity = 0.3 }) => {
 // MAIN CANVAS COMPONENT
 // ============================================================================
 
+const DEFAULT_LAYER_VISIBILITY = {
+    gridLines: true,
+    columns: true,
+    beams: true,
+    slabs: true,
+    walls: true,
+    voids: true,
+};
+
 export const StructuralCanvas = ({
-    elements,
+    elements = [],
     onElementClick,
     onElementDragEnd,
     onElementsAdd,
     tool,
     showGrid,
-    showDiagrams,
+    showDiagrams = { moment: false, shear: false, deflection: false },
     showForces,
-    scale,
+    scale = 25,
     activeLayer,
-    layerVisibility,
+    stories = [],
+    layerVisibility: layerVisibilityProp,
     grid, // Passed from parent
     connections = [], // NEW: BIM Connections
     onGridUpdate, // Callback to update grid in parent
     beamOpacity, // Added opacity for beams
     sectionDisplayType = 'rectangle' // NEW: 'rectangle', 'I-section', 'circle'
 }) => {
+    const layerVisibility = { ...DEFAULT_LAYER_VISIBILITY, ...(layerVisibilityProp || {}) };
     const stageRef = useRef();
+    const wrapperRef = useRef();
+    const [stageSize, setStageSize] = useState({ width: 800, height: 500 });
     const [drawing, setDrawing] = useState(null);
     const [tempLine, setTempLine] = useState(null);
+    const [snapIndicator, setSnapIndicator] = useState(null);
     const [viewTransform, setViewTransform] = useState({ x: 0, y: 0, scale: 1 });
+
+    useEffect(() => {
+        const el = wrapperRef.current;
+        if (!el) return;
+        const measure = () => {
+            const w = Math.max(200, Math.floor(el.clientWidth || 800));
+            const h = Math.max(200, Math.floor(el.clientHeight || 500));
+            setStageSize({ width: w, height: h });
+        };
+        measure();
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(measure);
+            ro.observe(el);
+            return () => ro.disconnect();
+        }
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, []);
 
     const handleGridDragEnd = (id, newVal, axis) => {
         if (grid && onGridUpdate) {
@@ -584,24 +616,68 @@ export const StructuralCanvas = ({
         }
     };
 
-    // Helper to get logical position considering zoom/pan
+    // Helper to get logical position considering zoom/pan + grid/node snapping
+    const snapPoint = (rawX, rawY) => {
+        let sx = rawX;
+        let sy = rawY;
+        let snapped = false;
+
+        // 1. Snap to existing structural nodes (column centres, beam/wall endpoints)
+        let bestDist = 0.55;
+        elements.forEach((el) => {
+            if (!el.position) return;
+            const pts = el.position.start
+                ? [el.position.start, el.position.end]
+                : [el.position];
+            pts.forEach((p) => {
+                if (!p) return;
+                const d = Math.hypot(rawX - p.x, rawY - p.y);
+                if (d < bestDist) {
+                    bestDist = d;
+                    sx = p.x;
+                    sy = p.y;
+                    snapped = true;
+                }
+            });
+        });
+
+        // 2. Snap to grid lines / intersections if not already snapped to a node
+        if (!snapped && grid) {
+            const tol = 0.45;
+            let bestX = tol;
+            let bestY = tol;
+            (grid.xLines || []).forEach((l) => {
+                const dx = Math.abs(rawX - l.val);
+                if (dx < bestX) { bestX = dx; sx = l.val; snapped = true; }
+            });
+            (grid.yLines || []).forEach((l) => {
+                const dy = Math.abs(rawY - l.val);
+                if (dy < bestY) { bestY = dy; sy = l.val; snapped = true; }
+            });
+        }
+
+        return { x: +sx.toFixed(3), y: +sy.toFixed(3), snapped };
+    };
+
     const getLogicalPos = (stage) => {
         const transform = stage.getAbsoluteTransform().copy();
         transform.invert();
         const pos = stage.getPointerPosition();
         const logicalPos = transform.point(pos);
-        return { x: logicalPos.x / scale, y: logicalPos.y / scale };
+        return snapPoint(logicalPos.x / scale, logicalPos.y / scale);
+    };
+
+    const getZ = (layerName) => {
+        const found = (stories || []).find((s) => s.name === layerName);
+        if (found && Number.isFinite(Number(found.elevation))) return Number(found.elevation);
+        const level = parseInt((layerName || 'Floor 1').replace('Floor ', ''), 10) || 1;
+        return (level - 1) * 3.5;
     };
 
     const handleStageMouseDown = (e) => {
         if (tool === 'select' || tool === null) return;
 
         const { x, y } = getLogicalPos(e.target.getStage());
-
-        const getZ = (layerName) => {
-            const level = parseInt((layerName || 'Floor 1').replace('Floor ', '')) || 1;
-            return (level - 1) * 3.5;
-        };
         const z = getZ(activeLayer);
 
         if (tool === 'column') {
@@ -611,22 +687,19 @@ export const StructuralCanvas = ({
                 { x, y, z },
                 { layer: activeLayer || 'Floor 1' }
             );
-            onElementsAdd([newColumn]);
-        } else if (tool === 'beam') {
-            setDrawing({ start: { x, y } });
-        } else if (tool === 'slab') {
-            setDrawing({ start: { x, y } });
-        } else if (tool === 'void') {
+            onElementsAdd && onElementsAdd([newColumn]);
+        } else if (tool === 'beam' || tool === 'wall' || tool === 'slab' || tool === 'void') {
             setDrawing({ start: { x, y } });
         }
     };
 
     const handleStageMouseMove = (e) => {
+        const pt = getLogicalPos(e.target.getStage());
+        setSnapIndicator(pt.snapped ? { x: pt.x, y: pt.y } : null);
         if (!drawing) return;
 
-        const { x, y } = getLogicalPos(e.target.getStage());
-
-        if (tool === 'beam') {
+        const { x, y } = pt;
+        if (tool === 'beam' || tool === 'wall') {
             setTempLine({ start: drawing.start, end: { x, y } });
         } else if (tool === 'slab' || tool === 'void') {
             setTempLine({
@@ -642,43 +715,49 @@ export const StructuralCanvas = ({
         if (!drawing) return;
 
         const { x, y } = getLogicalPos(e.target.getStage());
-
-        const getZ = (layerName) => {
-            const level = parseInt((layerName || 'Floor 1').replace('Floor ', '')) || 1;
-            return (level - 1) * 3.5;
-        };
         const z = getZ(activeLayer);
 
-        if (tool === 'beam') {
-            const newBeam = new StructuralElement('beam', `B${elements.length + 1}`, {
-                start: { ...drawing.start, z },
-                end: { x, y, z }
-            }, {
-                layer: activeLayer
-            });
-            onElementsAdd([newBeam]);
+        if (tool === 'beam' || tool === 'wall') {
+            if (Math.hypot(x - drawing.start.x, y - drawing.start.y) > 0.05) {
+                const prefix = tool === 'wall' ? 'W' : 'B';
+                const newMember = new StructuralElement(tool, `${prefix}${elements.length + 1}`, {
+                    start: { ...drawing.start, z },
+                    end: { x, y, z }
+                }, {
+                    layer: activeLayer || 'Floor 1'
+                });
+                onElementsAdd && onElementsAdd([newMember]);
+            }
         } else if (tool === 'slab') {
-            const newSlab = new StructuralElement('slab', `S${elements.length + 1}`, {
-                x: Math.min(drawing.start.x, x),
-                y: Math.min(drawing.start.y, y),
-                z
-            }, {
-                width: Math.abs(x - drawing.start.x),
-                depth: Math.abs(y - drawing.start.y),
-                layer: activeLayer
-            });
-            onElementsAdd([newSlab]);
+            const w = Math.abs(x - drawing.start.x);
+            const d = Math.abs(y - drawing.start.y);
+            if (w > 0.1 && d > 0.1) {
+                const newSlab = new StructuralElement('slab', `S${elements.length + 1}`, {
+                    x: Math.min(drawing.start.x, x),
+                    y: Math.min(drawing.start.y, y),
+                    z
+                }, {
+                    width: w,
+                    depth: d,
+                    layer: activeLayer || 'Floor 1'
+                });
+                onElementsAdd && onElementsAdd([newSlab]);
+            }
         } else if (tool === 'void') {
-            const newVoid = new StructuralElement('void', `V${elements.length + 1}`, {
-                x: Math.min(drawing.start.x, x),
-                y: Math.min(drawing.start.y, y),
-                z
-            }, {
-                width: Math.abs(x - drawing.start.x),
-                depth: Math.abs(y - drawing.start.y),
-                layer: activeLayer
-            });
-            onElementsAdd([newVoid]);
+            const w = Math.abs(x - drawing.start.x);
+            const d = Math.abs(y - drawing.start.y);
+            if (w > 0.1 && d > 0.1) {
+                const newVoid = new StructuralElement('void', `V${elements.length + 1}`, {
+                    x: Math.min(drawing.start.x, x),
+                    y: Math.min(drawing.start.y, y),
+                    z
+                }, {
+                    width: w,
+                    depth: d,
+                    layer: activeLayer || 'Floor 1'
+                });
+                onElementsAdd && onElementsAdd([newVoid]);
+            }
         }
 
         setDrawing(null);
@@ -686,10 +765,11 @@ export const StructuralCanvas = ({
     };
 
     return (
+        <div ref={wrapperRef} className="w-full h-full min-h-[300px] overflow-hidden bg-[#f5f5f5]">
         <Stage
             ref={stageRef}
-            width={window.innerWidth - 400}
-            height={window.innerHeight - 60}
+            width={stageSize.width}
+            height={stageSize.height}
             onClick={handleStageClick}
             onMouseDown={handleStageMouseDown}
             onMouseMove={handleStageMouseMove}
@@ -710,7 +790,7 @@ export const StructuralCanvas = ({
                 )}
 
                 {/* Slabs (render first, behind everything but grid) */}
-                {layerVisibility.slabs && elements.filter(el => el.type === 'slab' && el.visible && (!activeLayer || el.layer === activeLayer)).map(element => (
+                {layerVisibility.slabs && elements.filter(el => el.type === 'slab' && el.visible !== false && (!activeLayer || el.layer === activeLayer)).map(element => (
                     <SlabComponent
                         key={element.id}
                         element={element}
@@ -721,7 +801,7 @@ export const StructuralCanvas = ({
                 ))}
 
                 {/* Voids */}
-                {layerVisibility.voids && elements.filter(el => el.type === 'void' && el.visible && (!activeLayer || el.layer === activeLayer)).map(element => (
+                {layerVisibility.voids && elements.filter(el => el.type === 'void' && el.visible !== false && (!activeLayer || el.layer === activeLayer)).map(element => (
                     <VoidComponent
                         key={element.id}
                         element={element}
@@ -731,8 +811,8 @@ export const StructuralCanvas = ({
                     />
                 ))}
 
-                {/* Beams - NOW HAVE WHITE FILL TO MASK GRID */}
-                {layerVisibility.beams && elements.filter(el => el.type === 'beam' && el.visible && (!activeLayer || el.layer === activeLayer)).map(element => (
+                {/* Beams & Walls */}
+                {layerVisibility.beams && elements.filter(el => (el.type === 'beam' || el.type === 'wall') && el.visible !== false && (!activeLayer || el.layer === activeLayer)).map(element => (
                     <BeamComponent
                         key={element.id}
                         element={element}
@@ -747,7 +827,7 @@ export const StructuralCanvas = ({
                 ))}
 
                 {/* Columns */}
-                {layerVisibility.columns && elements.filter(el => el.type === 'column' && el.visible && (!activeLayer || el.layer === activeLayer)).map(element => (
+                {layerVisibility.columns && elements.filter(el => el.type === 'column' && el.visible !== false && (!activeLayer || el.layer === activeLayer)).map(element => (
                     <ColumnComponent
                         key={element.id}
                         element={element}
@@ -771,7 +851,7 @@ export const StructuralCanvas = ({
                 ))}
 
                 {/* Temporary drawing */}
-                {tempLine && tool === 'beam' && (
+                {tempLine && (tool === 'beam' || tool === 'wall') && (
                     <Line
                         points={[
                             tempLine.start.x * scale,
@@ -779,7 +859,7 @@ export const StructuralCanvas = ({
                             tempLine.end.x * scale,
                             tempLine.end.y * scale
                         ]}
-                        stroke="#2196F3"
+                        stroke="#2563eb"
                         strokeWidth={3}
                         dash={[5, 5]}
                     />
@@ -791,13 +871,27 @@ export const StructuralCanvas = ({
                         y={tempLine.y * scale}
                         width={tempLine.width * scale}
                         height={tempLine.height * scale}
-                        stroke={tool === 'void' ? '#f44336' : '#2196F3'}
+                        stroke={tool === 'void' ? '#f44336' : '#2563eb'}
                         strokeWidth={2}
                         dash={[5, 5]}
-                        fill={tool === 'void' ? '#f4433633' : '#2196F333'}
+                        fill={tool === 'void' ? '#f4433633' : '#2563eb33'}
+                    />
+                )}
+
+                {/* Snap indicator */}
+                {snapIndicator && tool && tool !== 'select' && (
+                    <Circle
+                        x={snapIndicator.x * scale}
+                        y={snapIndicator.y * scale}
+                        radius={6}
+                        stroke="#2563eb"
+                        strokeWidth={2}
+                        fill="#ffffffaa"
+                        listening={false}
                     />
                 )}
             </Layer>
         </Stage>
+        </div>
     );
 };

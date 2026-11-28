@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calculator, Map, Grid3x3, Layers, TrendingUp, Wrench, Plus, Trash2, Download, Upload } from 'lucide-react';
 import { NumberField, SelectField } from '../shared/ui';
+import { API_BASE } from '../../config/runtime';
 
 // Main App Component
 export default function SurveyingApp({ isDark = false }) {
@@ -850,7 +851,7 @@ function ControlSurveyModule({ isDark = false }) {
         method: intersection.method
       };
 
-      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}${endpoint}`, {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -874,7 +875,7 @@ function ControlSurveyModule({ isDark = false }) {
         method: '3-point'
       };
 
-      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}/surveying_router/api/control/resection/3point`, {
+      const res = await fetch(`${API_BASE}/surveying_router/api/control/resection/3point`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -1019,7 +1020,7 @@ function CorrectionsModule({ isDark = false }) {
     setLoading(true);
     try {
       const activeCorrs = corrections.filter(c => c.active);
-      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}/surveying_router/api/corrections/chained?distance=${distance}`, {
+      const res = await fetch(`${API_BASE}/surveying_router/api/corrections/chained?distance=${distance}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(activeCorrs)

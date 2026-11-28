@@ -31,17 +31,16 @@ export default function ViewportHost({
   elements,
   selectedId,
   onSelectElement,
+  onElementsAdd,
+  onElementDragEnd,
   showGrid,
   scale,
   activeLayer,
+  stories,
   layerVisibility,
   analysisResults,
   showDiagrams,
   resultMode,
-  slabOpacity,
-  onSlabOpacityChange,
-  groundOpacity,
-  onGroundOpacityChange,
   tool,
   grid,
   onGridUpdate,
@@ -73,12 +72,15 @@ export default function ViewportHost({
           <StructuralCanvas
             elements={elements}
             connections={connections || []}
-            onElementClick={(el) => onSelectElement(el?.id)}
+            onElementClick={(el) => onSelectElement(el ? el.id : null)}
+            onElementsAdd={onElementsAdd}
+            onElementDragEnd={onElementDragEnd}
             tool={tool || 'select'}
             showGrid={showGrid}
             showDiagrams={showDiagrams || { moment: false, shear: false, deflection: false }}
             scale={scale || 25}
             activeLayer={activeLayer}
+            stories={stories}
             layerVisibility={layerVisibility}
             grid={grid}
             onGridUpdate={onGridUpdate}

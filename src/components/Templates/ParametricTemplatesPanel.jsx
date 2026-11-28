@@ -4,6 +4,61 @@ import { fetchGenerators } from '../interop/cadIfcApi';
 import UnifiedCadBimPanel from '../interop/UnifiedCadBimPanel';
 
 const STORAGE_KEY = 'fundi_template_instances_v1';
+const CATALOGUE_CACHE_KEY = 'fundi_template_catalogue_v1';
+
+const LOCAL_FALLBACK_TEMPLATES = [
+  {
+    key: 'beam',
+    label: 'RC Rectangular Beam',
+    description: 'Simply supported or continuous reinforced concrete beam with shear links.',
+    parameters: [
+      { name: 'span_m', label: 'Span (m)', type: 'float', default: 6.0, required: true },
+      { name: 'width_mm', label: 'Width (mm)', type: 'int', default: 300, required: true },
+      { name: 'depth_mm', label: 'Depth (mm)', type: 'int', default: 500, required: true },
+    ],
+  },
+  {
+    key: 'column',
+    label: 'RC Square Column',
+    description: 'Braced reinforced concrete column with starter bars and base plate.',
+    parameters: [
+      { name: 'height_m', label: 'Height (m)', type: 'float', default: 3.5, required: true },
+      { name: 'width_mm', label: 'Width (mm)', type: 'int', default: 350, required: true },
+      { name: 'depth_mm', label: 'Depth (mm)', type: 'int', default: 350, required: true },
+    ],
+  },
+  {
+    key: 'slab',
+    label: 'RC Two-Way Slab Panel',
+    description: 'Parametric reinforced concrete floor slab with top & bottom mesh.',
+    parameters: [
+      { name: 'lx_m', label: 'Lx (m)', type: 'float', default: 5.0, required: true },
+      { name: 'ly_m', label: 'Ly (m)', type: 'float', default: 4.5, required: true },
+      { name: 'thickness_mm', label: 'Thickness (mm)', type: 'int', default: 175, required: true },
+    ],
+  },
+  {
+    key: 'pad_footing',
+    label: 'Isolated Pad Footing',
+    description: 'Square/rectangular RC pad foundation with pedestal.',
+    parameters: [
+      { name: 'length_m', label: 'Length (m)', type: 'float', default: 2.0, required: true },
+      { name: 'width_m', label: 'Width (m)', type: 'float', default: 2.0, required: true },
+      { name: 'depth_mm', label: 'Depth (mm)', type: 'int', default: 450, required: true },
+    ],
+  },
+];
+
+function loadCachedCatalogue() {
+  try {
+    const raw = localStorage.getItem(CATALOGUE_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  } catch {
+    /* ignore */
+  }
+  return LOCAL_FALLBACK_TEMPLATES;
+}
 
 const CATEGORY_MAP = {
   beam: 'RC Beams',
@@ -26,8 +81,8 @@ function loadSavedInstances() {
 }
 
 export default function ParametricTemplatesPanel() {
-  const [generators, setGenerators] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [generators, setGenerators] = useState(loadCachedCatalogue);
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(null);
   const [selectedKey, setSelectedKey] = useState('beam');
   const [params, setParams] = useState({});
@@ -43,12 +98,15 @@ export default function ParametricTemplatesPanel() {
     try {
       const data = await fetchGenerators();
       const list = data?.generators || [];
-      setGenerators(list);
+      if (list.length > 0) {
+        setGenerators(list);
+        try { localStorage.setItem(CATALOGUE_CACHE_KEY, JSON.stringify(list)); } catch { /* ignore */ }
+      }
       if (list.length > 0 && !list.some((g) => g.key === selectedKey)) {
         setSelectedKey(list[0].key);
       }
     } catch (err) {
-      setLoadError(err?.message || 'Unable to load parametric templates from backend.');
+      setLoadError(err?.message || 'Offline: showing locally cached structural templates.');
     } finally {
       setLoading(false);
     }

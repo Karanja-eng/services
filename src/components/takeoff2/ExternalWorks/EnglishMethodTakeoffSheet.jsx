@@ -232,6 +232,7 @@ export default function EnglishMethodTakeoffSheet({
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [editorSubTab, setEditorSubTab] = useState("editor"); // "editor" | "sheet" | "boq"
   const [infoExpanded, setInfoExpanded] = useState(false);
+  const [editingInfo, setEditingInfo] = useState(false);
   const [viewMode, setViewMode] = useState("auto"); // "auto" (cards on mobile, table on desktop), "cards", "table"
   const [expandedCards, setExpandedCards] = useState({});
 
@@ -253,15 +254,34 @@ export default function EnglishMethodTakeoffSheet({
   const toggleCardExpanded = (id) => {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
   };
-  const [projectInfo, setProjectInfo] = useState({
-    projectName: "PROPOSED EXTERNAL WORKS",
-    location: "Sample Site",
-    drawingNo: "DRG No.01",
-    date: new Date().toISOString().split("T")[0],
-    takenBy: "",
-    checkedBy: "",
-    scale: "1:100",
+  const [projectInfo, setProjectInfo] = useState(() => {
+    const defaults = {
+      projectName: "PROPOSED EXTERNAL WORKS",
+      location: "Sample Site",
+      drawingNo: "DRG No.01",
+      date: new Date().toISOString().split("T")[0],
+      takenBy: "",
+      checkedBy: "",
+      scale: "1:100",
+    };
+    try {
+      const saved = localStorage.getItem("fundi_boq_company_info_v1");
+      return saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
+    } catch {
+      return defaults;
+    }
   });
+  const [infoDraft, setInfoDraft] = useState(projectInfo);
+
+  const saveProjectInfo = () => {
+    setProjectInfo(infoDraft);
+    try {
+      localStorage.setItem("fundi_boq_company_info_v1", JSON.stringify(infoDraft));
+    } catch {
+      /* ignore storage errors */
+    }
+    setEditingInfo(false);
+  };
 
   const [takeoffItems, setTakeoffItems] = useState(initialItems);
 
@@ -892,15 +912,68 @@ export default function EnglishMethodTakeoffSheet({
               {projectInfo.location} · {projectInfo.drawingNo} · {projectInfo.date}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setInfoExpanded((v) => !v)}
-            className="no-print md:hidden shrink-0 inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-[#162344]"
-          >
-            {infoExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-            <span>{infoExpanded ? "Hide" : "Details"}</span>
-          </button>
+          <div className="no-print flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setInfoDraft(projectInfo);
+                setEditingInfo((v) => !v);
+                setInfoExpanded(true);
+              }}
+              className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-[#162344]"
+            >
+              <Edit2 size={12} />
+              <span>{editingInfo ? "Cancel" : "Edit"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoExpanded((v) => !v)}
+              className="md:hidden inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-[#162344]"
+            >
+              {infoExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              <span>{infoExpanded ? "Hide" : "Details"}</span>
+            </button>
+          </div>
         </div>
+        {editingInfo ? (
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+            {[
+              ["projectName", "Project / Company"],
+              ["location", "Location"],
+              ["drawingNo", "Drawing No"],
+              ["date", "Date"],
+              ["scale", "Scale"],
+              ["takenBy", "Taken by"],
+              ["checkedBy", "Checked by"],
+            ].map(([key, label]) => (
+              <label key={key} className="flex flex-col gap-0.5">
+                <span className="text-gray-500 dark:text-slate-400 font-medium">{label}</span>
+                <input
+                  type="text"
+                  value={infoDraft[key] || ""}
+                  onChange={(e) => setInfoDraft((prev) => ({ ...prev, [key]: e.target.value }))}
+                  className="rounded border border-gray-300 dark:border-[#1E305C] bg-white dark:bg-[#0D1730] px-2 py-1 text-xs text-gray-900 dark:text-white"
+                />
+              </label>
+            ))}
+            <div className="sm:col-span-3 flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setEditingInfo(false)}
+                className="rounded px-2.5 py-1 text-xs text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-[#162344]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={saveProjectInfo}
+                className="rounded bg-blue-600 hover:bg-blue-700 px-3 py-1 text-xs font-semibold text-white"
+              >
+                Save Details
+              </button>
+            </div>
+          </div>
+        ) : (
         <div className={`${infoExpanded ? "grid" : "hidden md:grid"} mt-2 grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-[11px] text-gray-700 dark:text-slate-300`}>
           <div><strong>Location:</strong> {projectInfo.location}</div>
           <div><strong>Drawing No:</strong> {projectInfo.drawingNo}</div>
@@ -909,6 +982,7 @@ export default function EnglishMethodTakeoffSheet({
           <div><strong>Taken by:</strong> {projectInfo.takenBy || "—"}</div>
           <div><strong>Checked by:</strong> {projectInfo.checkedBy || "—"}</div>
         </div>
+        )}
       </div>
 
       {editorSubTab === "sheet" ? (

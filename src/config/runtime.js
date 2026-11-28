@@ -79,6 +79,12 @@ export function isCapacitorNative(location = {}) {
   );
 }
 
+export function isPhysicalAndroidDevice() {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  return /Android/i.test(ua) && !/sdk_gphone|emulator|Android SDK built for/i.test(ua);
+}
+
 /**
  * Resolve the backend origin.
  *
@@ -86,6 +92,7 @@ export function isCapacitorNative(location = {}) {
  * @param {string} [options.explicit] Override value; defaults to `REACT_APP_API_BASE`
  * @param {object} [options.location] `window.location`-like object
  * @param {string} [options.port]     backend port to assume (defaults to 8001)
+ * @param {boolean} [options.isPhysicalDevice] override physical-device detection for tests
  * @returns {{origin: string, source: string, detail: string, sameOrigin: boolean}}
  */
 export function resolveApiOrigin(options = {}) {
@@ -118,15 +125,30 @@ export function resolveApiOrigin(options = {}) {
   }
 
   // Capacitor Android/iOS bundled WebView uses a virtual hostname (e.g. app.fundistudio.com)
-  // that does not host the Python backend. Default to 10.0.2.2 (Android emulator host)
-  // or 127.0.0.1 (adb reverse) rather than https://app.fundistudio.com:8001.
+  // that does not host the Python backend.
+  // - On a physical phone (Termux on the same device, or adb reverse), use 127.0.0.1.
+  // - On an Android Emulator, use 10.0.2.2 (emulator host loopback).
   if (isCapacitorNative(location)) {
+    const physical =
+      typeof options.isPhysicalDevice === 'boolean'
+        ? options.isPhysicalDevice
+        : isPhysicalAndroidDevice();
+    if (physical) {
+      return {
+        origin: `http://127.0.0.1:${port}`,
+        source: 'capacitor-termux',
+        detail:
+          `Android device detected — using http://127.0.0.1:${port} (Termux on this phone / USB adb reverse). ` +
+          'For a PC backend on Wi-Fi, set your PC LAN IP in Settings -> Backend Server.',
+        sameOrigin: false,
+      };
+    }
     return {
       origin: `http://10.0.2.2:${port}`,
       source: 'capacitor-default',
       detail:
         `Android app detected — using http://10.0.2.2:${port} (emulator host). ` +
-        'For a physical phone on Wi-Fi, set your PC LAN IP in Settings -> Backend Server.',
+        'For Termux on a physical phone use http://127.0.0.1:8001, or set your PC LAN IP in Settings -> Backend Server.',
       sameOrigin: false,
     };
   }

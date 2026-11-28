@@ -142,7 +142,7 @@ const BoltedConnectionsModule = () => {
                 bolt_diameter: parseInt(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="12">M12</option>
             <option value="16">M16</option>
@@ -163,7 +163,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setOrdinaryBolt({ ...ordinaryBolt, bolt_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="4.6">Grade 4.6 (General)</option>
             <option value="8.8">Grade 8.8 (High Strength)</option>
@@ -184,7 +184,7 @@ const BoltedConnectionsModule = () => {
                 num_bolts: parseInt(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             min="1"
           />
         </div>
@@ -198,7 +198,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setOrdinaryBolt({ ...ordinaryBolt, shear_plane: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="single">Single Shear</option>
             <option value="double">Double Shear</option>
@@ -217,7 +217,7 @@ const BoltedConnectionsModule = () => {
                 thread_condition: e.target.value,
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="threads_in_shear_plane">
               Threads in Shear Plane
@@ -275,7 +275,7 @@ const BoltedConnectionsModule = () => {
                 plate_thickness: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             step="0.5"
           />
         </div>
@@ -289,7 +289,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setOrdinaryBolt({ ...ordinaryBolt, plate_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="S275">S275</option>
             <option value="S355">S355</option>
@@ -310,7 +310,7 @@ const BoltedConnectionsModule = () => {
                 edge_distance: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             step="1"
           />
         </div>
@@ -341,7 +341,7 @@ const BoltedConnectionsModule = () => {
                 bolt_diameter: parseInt(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="16">M16</option>
             <option value="20">M20</option>
@@ -360,7 +360,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setHsfgBolt({ ...hsfgBolt, bolt_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="HSFG_8.8">HSFG 8.8</option>
             <option value="HSFG_10.9">HSFG 10.9</option>
@@ -377,7 +377,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setHsfgBolt({ ...hsfgBolt, num_bolts: parseInt(e.target.value) })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             min="1"
           />
         </div>
@@ -391,7 +391,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setHsfgBolt({ ...hsfgBolt, shear_plane: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="single">Single Shear</option>
             <option value="double">Double Shear</option>
@@ -429,7 +429,7 @@ const BoltedConnectionsModule = () => {
                 plate_thickness: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             step="0.5"
           />
         </div>
@@ -443,7 +443,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setHsfgBolt({ ...hsfgBolt, surface_condition: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="normal">Normal (μ = 0.3)</option>
             <option value="wire_brushed">Wire Brushed (μ = 0.4)</option>
@@ -452,7 +452,7 @@ const BoltedConnectionsModule = () => {
         </div>
       </div>
 
-      <div className="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded">
+      <div className="bg-blue-600/10 border-l-4 border-blue-600 p-4 rounded">
         <p className="text-sm text-blue-800">
           <strong>HSFG Bolts:</strong> High Strength Friction Grip bolts are
           designed for slip-critical connections. The friction factor (μ)
@@ -485,7 +485,7 @@ const BoltedConnectionsModule = () => {
                 bolt_diameter: parseInt(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="16">M16</option>
             <option value="20">M20</option>
@@ -503,7 +503,7 @@ const BoltedConnectionsModule = () => {
             onChange={(e) =>
               setBoltGroup({ ...boltGroup, bolt_grade: e.target.value })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
           >
             <option value="8.8">Grade 8.8</option>
             <option value="10.9">Grade 10.9</option>
@@ -523,7 +523,7 @@ const BoltedConnectionsModule = () => {
                 num_bolts_x: parseInt(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             min="1"
             max="10"
           />
@@ -542,7 +542,7 @@ const BoltedConnectionsModule = () => {
                 num_bolts_y: parseInt(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             min="1"
             max="10"
           />
@@ -561,7 +561,7 @@ const BoltedConnectionsModule = () => {
                 spacing_x: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             step="5"
           />
         </div>
@@ -579,7 +579,7 @@ const BoltedConnectionsModule = () => {
                 spacing_y: parseFloat(e.target.value),
               })
             }
-            className="w-full px-4 py-2 border-2 border-amber-500/20 rounded-lg focus:outline-none focus:border-amber-500"
+            className="w-full px-4 py-2 border-2 border-blue-600/20 rounded-lg focus:outline-none focus:border-blue-600"
             step="5"
           />
         </div>
@@ -665,7 +665,7 @@ const BoltedConnectionsModule = () => {
       return (
         <div className="mt-8 bg-white dark:bg-[#111C38] rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Wrench className="text-amber-500" size={28} />
+            <Wrench className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Ordinary Bolts Results
             </h3>
@@ -694,7 +694,7 @@ const BoltedConnectionsModule = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-blue-600/20 pb-2">
                 Bolt Properties
               </h4>
               <div className="space-y-2">
@@ -730,7 +730,7 @@ const BoltedConnectionsModule = () => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-blue-600/20 pb-2">
                 Capacities per Bolt
               </h4>
               <div className="space-y-2">
@@ -833,7 +833,7 @@ const BoltedConnectionsModule = () => {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-amber-500/10 rounded-lg border border-amber-500/30">
+          <div className="mt-6 p-4 bg-blue-600/10 rounded-lg border border-blue-600/30">
             <p className="text-sm text-blue-800">
               <strong>Reference:</strong> BS 5950-1:2000 Section 6.3 - Design of
               ordinary bolted connections
@@ -848,7 +848,7 @@ const BoltedConnectionsModule = () => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Wrench className="text-amber-500" size={28} />
+            <Wrench className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               HSFG Bolts Results
             </h3>
@@ -926,7 +926,7 @@ const BoltedConnectionsModule = () => {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-amber-500/10 rounded-lg border border-amber-500/30">
+          <div className="mt-6 p-4 bg-blue-600/10 rounded-lg border border-blue-600/30">
             <p className="text-sm text-blue-800">
               <strong>Reference:</strong> BS 5950-1:2000 Section 6.4 - Design of
               HSFG bolt connections
@@ -941,7 +941,7 @@ const BoltedConnectionsModule = () => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Wrench className="text-amber-500" size={28} />
+            <Wrench className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Bolt Group Analysis
             </h3>
@@ -1032,15 +1032,15 @@ const BoltedConnectionsModule = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Wrench className="text-amber-500" size={32} />
+        <Wrench className="text-blue-600" size={32} />
         <h2 className="text-3xl font-bold text-gray-800 dark:text-slate-100">
           Bolted Connections Design
         </h2>
       </div>
 
-      <div className="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border-2 border-amber-500/20">
+      <div className="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border-2 border-blue-600/20">
         <div className="flex items-start gap-2">
-          <Info className="text-amber-500 mt-1" size={20} />
+          <Info className="text-blue-600 mt-1" size={20} />
           <p className="text-sm text-gray-700">
             <strong>BS 5950-1:2000 Sections 6.2-6.4:</strong> Design of bolted
             connections including ordinary bolts, HSFG (High Strength Friction

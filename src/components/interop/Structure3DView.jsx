@@ -27,7 +27,7 @@
 
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
-import { Line, OrbitControls } from '@react-three/drei';
+import { Line, OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import {
   AlertTriangle,
@@ -42,6 +42,7 @@ import {
 
 import { boxesBounds, boxTransform, buildCanonicalBoxes } from './modelGeometry';
 import { buildViewModel3D, unwrapAnalysisResults } from '../../analysis/viewModel3D.mjs';
+import { getSectionProfile, MATERIAL_COLORS, STEEL_MATERIALS } from '../structural-workspace/steelAdapter';
 
 const CLASS_COLORS = {
   IfcBeam: '#8fa3ad',
@@ -67,7 +68,7 @@ function formatForce(value, unit) {
 
 /* ------------------------------------------------------------------ camera rig */
 
-function CameraRig({ bounds, resetKey }) {
+function CameraRig({ bounds, resetKey, viewPreset = 'iso' }) {
   const { camera, controls } = useThree();
   const initialised = useRef(false);
 
@@ -77,7 +78,16 @@ function CameraRig({ bounds, resetKey }) {
     camera.up.set(0, 0, 1);
     const [cx, cy, cz] = bounds.center;
     const distance = Math.max(bounds.radius * 2.6, 4);
-    camera.position.set(cx + distance * 0.7, cy - distance * 0.9, cz + distance * 0.75);
+    if (viewPreset === 'top') {
+      camera.up.set(0, 1, 0);
+      camera.position.set(cx, cy, cz + distance * 1.4);
+    } else if (viewPreset === 'front') {
+      camera.position.set(cx, cy - distance * 1.3, cz);
+    } else if (viewPreset === 'side') {
+      camera.position.set(cx + distance * 1.3, cy, cz);
+    } else {
+      camera.position.set(cx + distance * 0.7, cy - distance * 0.9, cz + distance * 0.75);
+    }
     camera.lookAt(new THREE.Vector3(cx, cy, cz));
     camera.updateProjectionMatrix();
     if (controls) {
@@ -86,23 +96,53 @@ function CameraRig({ bounds, resetKey }) {
     }
     initialised.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resetKey, camera, controls]);
+  }, [resetKey, viewPreset, camera, controls]);
 
   return null;
 }
 
 /* ------------------------------------------------------------- model geometry */
 
-function MemberBox({ box, selected, onSelect }) {
+function MemberBox({ box, selected, onSelect, renderMode = 'solid_edges', showDimensions = true }) {
   const [hovered, setHovered] = useState(false);
   const transform = boxTransform(box);
-  const color = selected ? SELECTED_COLOR : hovered ? '#c8d2da' : CLASS_COLORS[box.ifcClass] || DEFAULT_COLOR;
+
+  const isSteel = Boolean(
+    box.section ||
+    (typeof box.material === 'string' && /^(S\d{3}|steel)/i.test(box.material))
+  );
+  const steelMat = isSteel ? (STEEL_MATERIALS[box.material] || MATERIAL_COLORS.steel) : MATERIAL_COLORS.concrete;
+  const baseColor = isSteel
+    ? (steelMat.color || MATERIAL_COLORS.steel.color)
+    : (CLASS_COLORS[box.ifcClass] || DEFAULT_COLOR);
+  const color = selected ? SELECTED_COLOR : hovered ? '#c8d2da' : baseColor;
+
+  const isWireframe = renderMode === 'wireframe';
+  const isXray = renderMode === 'xray';
+  const showEdges = renderMode === 'solid_edges' || selected;
+
+  const extrudedGeo = useMemo(() => {
+    if (!isSteel || !box.section) return null;
+    const pts = getSectionProfile(box.section);
+    if (!pts || pts.length < 3) return null;
+    const shape = new THREE.Shape();
+    shape.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i += 1) shape.lineTo(pts[i][0], pts[i][1]);
+    shape.closePath();
+    const len = transform.args[2] || transform.args[0] || 1;
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false });
+    geo.translate(0, 0, -len / 2);
+    return geo;
+  }, [isSteel, box.section, transform.args]);
+
+  const spanLen = Math.max(...(transform.args || [1]));
 
   return (
     <group>
       <mesh
         position={transform.position}
         rotation={transform.rotation}
+        geometry={extrudedGeo || undefined}
         onClick={(event) => {
           event.stopPropagation();
           onSelect(box.id);
@@ -113,19 +153,29 @@ function MemberBox({ box, selected, onSelect }) {
         }}
         onPointerOut={() => setHovered(false)}
       >
-        <boxGeometry args={transform.args} />
+        {!extrudedGeo && <boxGeometry args={transform.args} />}
         <meshStandardMaterial
           color={color}
-          roughness={0.62}
-          metalness={0.05}
+          roughness={isSteel ? 0.25 : 0.65}
+          metalness={isSteel ? 0.75 : 0.05}
+          wireframe={isWireframe}
           transparent
-          opacity={0.92}
+          opacity={isXray ? 0.28 : 0.94}
         />
       </mesh>
-      <lineSegments position={transform.position} rotation={transform.rotation}>
-        <edgesGeometry args={[new THREE.BoxGeometry(...transform.args)]} />
-        <lineBasicMaterial color={selected ? '#ffffff' : '#2b3138'} />
-      </lineSegments>
+      {showEdges && !extrudedGeo && !isWireframe && (
+        <lineSegments position={transform.position} rotation={transform.rotation}>
+          <edgesGeometry args={[new THREE.BoxGeometry(...transform.args)]} />
+          <lineBasicMaterial color={selected ? '#ffffff' : '#2b3138'} />
+        </lineSegments>
+      )}
+      {showDimensions && selected && (
+        <Html position={transform.position} center distanceFactor={14}>
+          <div className="pointer-events-none rounded bg-[#0B132B]/90 px-1.5 py-0.5 text-[10px] font-mono text-white border border-blue-500/50 whitespace-nowrap">
+            {box.id} · {spanLen.toFixed(2)} m {box.section ? `· ${box.section}` : ''}
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
@@ -221,6 +271,9 @@ export default function Structure3DView({
   const [diagram, setDiagram] = useState('moment');
   const [deformationScale, setDeformationScale] = useState(50);
   const [resetKey, setResetKey] = useState(0);
+  const [viewPreset, setViewPreset] = useState('iso');
+  const [renderMode, setRenderMode] = useState('solid_edges');
+  const [showDimensions, setShowDimensions] = useState(true);
   const [showPanel, setShowPanel] = useState(true);
 
   const geometry = useMemo(() => buildCanonicalBoxes(model), [model]);
@@ -320,7 +373,7 @@ export default function Structure3DView({
             position={[bounds.center[0], bounds.center[1], 0]}
             rotation={[Math.PI / 2, 0, 0]}
           />
-          <CameraRig bounds={bounds} resetKey={resetKey} />
+          <CameraRig bounds={bounds} resetKey={resetKey} viewPreset={viewPreset} />
           <OrbitControls makeDefault enableDamping dampingFactor={0.08} target={bounds.center} />
           {geometry.boxes.map((box) => (
             <MemberBox
@@ -328,6 +381,8 @@ export default function Structure3DView({
               box={box}
               selected={selectedId === box.id}
               onSelect={onSelect}
+              renderMode={renderMode}
+              showDimensions={showDimensions}
             />
           ))}
           <AnalysisOverlay
@@ -428,12 +483,61 @@ export default function Structure3DView({
               />
             </label>
 
+            <div className="grid grid-cols-4 gap-1">
+              {[
+                { id: 'solid', label: 'Solid' },
+                { id: 'solid_edges', label: 'Edges' },
+                { id: 'wireframe', label: 'Wire' },
+                { id: 'xray', label: 'X-Ray' },
+              ].map((rm) => (
+                <button
+                  key={rm.id}
+                  type="button"
+                  onClick={() => setRenderMode(rm.id)}
+                  className={`rounded border px-1 py-0.5 text-[10px] ${
+                    renderMode === rm.id
+                      ? 'border-[#409eff] bg-[#409eff]/20 text-[#e5eaf3]'
+                      : 'border-[#4c4d4f] bg-[#262727] text-[#c8c9cc] hover:bg-[#303030]'
+                  }`}
+                >
+                  {rm.label}
+                </button>
+              ))}
+            </div>
+
+            <label className="flex items-center justify-between gap-2">
+              <span>dimensions</span>
+              <input
+                type="checkbox"
+                checked={showDimensions}
+                onChange={(event) => setShowDimensions(event.target.checked)}
+                className="accent-[#409eff]"
+              />
+            </label>
+
+            <div className="grid grid-cols-4 gap-1">
+              {['iso', 'top', 'front', 'side'].map((vp) => (
+                <button
+                  key={vp}
+                  type="button"
+                  onClick={() => { setViewPreset(vp); setResetKey((v) => v + 1); }}
+                  className={`rounded border px-1.5 py-0.5 text-[10px] uppercase ${
+                    viewPreset === vp
+                      ? 'border-[#409eff] bg-[#409eff]/20 text-[#e5eaf3]'
+                      : 'border-[#4c4d4f] bg-[#262727] text-[#c8c9cc] hover:bg-[#303030]'
+                  }`}
+                >
+                  {vp}
+                </button>
+              ))}
+            </div>
+
             <button
               type="button"
               onClick={() => setResetKey((value) => value + 1)}
               className="flex w-full items-center justify-center gap-1 rounded border border-[#4c4d4f] bg-[#262727] px-2 py-1 text-[11px] hover:bg-[#303030]"
             >
-              <RotateCcw size={12} aria-hidden="true" /> Reset view
+              <RotateCcw size={12} aria-hidden="true" /> Fit Model
             </button>
           </div>
         )}

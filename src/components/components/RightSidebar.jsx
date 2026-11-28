@@ -6,20 +6,30 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
   const [serverUrl, setServerUrl] = useState(API_BASE);
   const [connStatus, setConnStatus] = useState(null); // null | 'testing' | 'ok' | 'error'
   const [connMsg, setConnMsg] = useState("");
+  const [lastSuccessAt, setLastSuccessAt] = useState(null);
+  const [lastError, setLastError] = useState("");
 
   const testConnection = async (targetUrl = serverUrl) => {
     const clean = (targetUrl || "").trim().replace(/\/+$/, "");
     if (!clean) return;
     setConnStatus("testing");
     setConnMsg("Testing connection…");
+    setLastError("");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
     try {
-      const res = await fetch(`${clean}/health`);
+      const res = await fetch(`${clean}/health`, { signal: ctrl.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setConnStatus("ok");
+      setLastSuccessAt(new Date().toLocaleTimeString());
       setConnMsg(`Connected to ${clean}`);
     } catch (err) {
+      const msg = err.name === "AbortError" ? "Request timed out (6s)" : err.message;
       setConnStatus("error");
-      setConnMsg(`Cannot reach ${clean}: ${err.message}`);
+      setLastError(msg);
+      setConnMsg(`Cannot reach ${clean}: ${msg}`);
+    } finally {
+      clearTimeout(timer);
     }
   };
 
@@ -48,13 +58,13 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
       >
         <div className="flex items-center justify-between p-5 border-b border-gray-200 dark:border-[#1E305C] shrink-0">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-white flex items-center gap-2">
-            <Settings size={22} className="text-amber-500" />
+            <Settings size={22} className="text-blue-600 dark:text-blue-400" />
             Settings
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-[#162344] text-gray-500 dark:text-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-[#162344] text-gray-500 dark:text-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
             aria-label="Close settings"
           >
             <X size={24} />
@@ -69,7 +79,7 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
             </h3>
             <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-[#111C38] rounded-2xl border border-gray-100 dark:border-[#1E305C]">
               <div className="flex items-center gap-3">
-                <div className={`p-2 rounded-lg ${isDark ? 'bg-amber-500/20 text-amber-400' : 'bg-yellow-100 text-yellow-600'}`}>
+                <div className={`p-2 rounded-lg ${isDark ? 'bg-blue-500/20 text-blue-400' : 'bg-blue-100 text-blue-600'}`}>
                   {isDark ? <Moon size={18} /> : <Sun size={18} />}
                 </div>
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
@@ -82,7 +92,7 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
                 aria-checked={isDark}
                 aria-label="Dark mode"
                 onClick={toggleTheme}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 ${isDark ? "bg-amber-500" : "bg-gray-300"}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${isDark ? "bg-blue-600" : "bg-gray-300"}`}
               >
                 <span
                   className={`${isDark ? "translate-x-6" : "translate-x-1"} inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-sm`}
@@ -118,10 +128,35 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setServerUrl("http://127.0.0.1:8001")}
+                  onClick={() => { setServerUrl("http://127.0.0.1:8001"); testConnection("http://127.0.0.1:8001"); }}
                   className="rounded-md bg-gray-200 dark:bg-[#162344] px-2 py-1 text-[10px] font-medium text-gray-700 dark:text-slate-300 hover:bg-gray-300 dark:hover:bg-[#1E305C]"
                 >
-                  USB (127.0.0.1)
+                  Termux / USB (127.0.0.1)
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    for (const candidate of ["http://127.0.0.1:8001", "http://10.0.2.2:8001"]) {
+                      try {
+                        const c = new AbortController();
+                        const t = setTimeout(() => c.abort(), 2000);
+                        const r = await fetch(`${candidate}/health`, { signal: c.signal });
+                        clearTimeout(t);
+                        if (r.ok) {
+                          setServerUrl(candidate);
+                          setConnStatus("ok");
+                          setLastSuccessAt(new Date().toLocaleTimeString());
+                          setConnMsg(`Detected backend at ${candidate}`);
+                          return;
+                        }
+                      } catch { /* try next */ }
+                    }
+                    setConnStatus("error");
+                    setConnMsg("No local Termux or Emulator backend responded on port 8001.");
+                  }}
+                  className="rounded-md bg-blue-600/15 text-blue-600 dark:text-blue-400 px-2 py-1 text-[10px] font-semibold hover:bg-blue-600/25"
+                >
+                  Auto-Detect
                 </button>
               </div>
               <div className="flex gap-2">
@@ -147,6 +182,13 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
                   <span className="break-all">{connMsg}</span>
                 </div>
               )}
+              <div className="pt-2 border-t border-gray-200 dark:border-[#1E305C] space-y-1 text-[10px] text-gray-500 dark:text-slate-400">
+                <div className="flex justify-between gap-2"><span>Active URL:</span><span className="font-mono truncate">{API_BASE}</span></div>
+                <div className="flex justify-between gap-2"><span>Status:</span><span className="font-semibold uppercase">{connStatus || "idle"}</span></div>
+                <div className="flex justify-between gap-2"><span>Last Health Check:</span><span>{lastSuccessAt || "—"}</span></div>
+                <div className="flex justify-between gap-2"><span>Auth Mode:</span><span>Local / LAN Session</span></div>
+                {lastError && <div className="text-rose-400 break-all">Last Error: {lastError}</div>}
+              </div>
             </div>
           </div>
         </div>

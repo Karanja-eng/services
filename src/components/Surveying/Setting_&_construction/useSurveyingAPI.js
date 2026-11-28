@@ -8,9 +8,10 @@
  */
 
 import { useState, useCallback } from 'react';
+import { API_BASE } from '../../../config/runtime';
 
-// API Base URL - configure based on environment
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+// API Base URL - resolved centrally from runtime config
+const API_BASE_URL = API_BASE;
 
 // ==================== GENERIC API HOOK ====================
 

@@ -6,9 +6,7 @@ import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffShee
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
 import StructuralVisualizationComponent from '../../Drawings/visualise_component';
 import { PageHeader, MetaChip, ErrorNotice, text } from '../../shared/ui';
-
-const API_BASE = `http://${window.location.hostname}:8001`;
-console.log("🚀 API BASE URL:", API_BASE);
+import { API_BASE } from '../../../config/runtime';
 
 const SuperstructureTakeoffApp = () => {
   // Main UI Tabs (Calculator, Takeoff, Sheet, BOQ)

@@ -27,7 +27,7 @@ router = APIRouter(prefix="/api/drawing", tags=["drawing-intelligence"])
 UPLOAD_DIR = Path(os.environ.get("FUNDI_UPLOAD_DIR", "/tmp/fundi_drawings"))
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-_ALLOWED_EXTS = {".dxf", ".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
+_ALLOWED_EXTS = {".dxf", ".dwg", ".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
 
 
 def _file_path(file_id: str, suffix: str) -> Path:

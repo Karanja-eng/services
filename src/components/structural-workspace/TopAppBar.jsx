@@ -3,7 +3,7 @@
  * Strictly <= 100 lines per code modularity rule.
  */
 import React from 'react';
-import { Undo2, Redo2, Settings, Building2, CheckCircle2, AlertCircle, RefreshCw, FileUp } from 'lucide-react';
+import { Undo2, Redo2, Settings, Building2, CheckCircle2, AlertCircle, RefreshCw, FileUp, Save } from 'lucide-react';
 import { SAVE_STATUSES } from './types';
 
 function renderSaveBadge(status) {
@@ -32,6 +32,7 @@ export default function TopAppBar({
   canRedo = false,
   onToggleSettings,
   onImportDrawing,
+  onSaveProject,
 }) {
   return (
     <header className="flex h-11 w-full items-center justify-between border-b border-gray-200 bg-white px-3 dark:border-[#1E305C] dark:bg-[#0B132B] select-none">
@@ -50,6 +51,17 @@ export default function TopAppBar({
       </div>
 
       <div className="flex items-center gap-3">
+        {onSaveProject && (
+          <button
+            type="button"
+            onClick={onSaveProject}
+            className="inline-flex items-center gap-1 rounded border border-gray-300 dark:border-[#1E305C] bg-white dark:bg-[#162344] hover:bg-gray-100 dark:hover:bg-[#1E305C] px-2.5 py-1 text-[11px] font-semibold text-gray-700 dark:text-slate-100 shadow-sm"
+            title="Save Project Revision"
+          >
+            <Save size={13} />
+            <span className="hidden sm:inline">Save</span>
+          </button>
+        )}
         {onImportDrawing && (
           <button
             type="button"

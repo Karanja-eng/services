@@ -89,13 +89,58 @@ function main() {
     missing.push(`${cadWorkerSource}  (MLightCAD MTEXT layout worker)`);
   }
 
+  // LibreDWG WASM worker & binary for @mlightcad/libredwg-converter (.dwg support).
+  const libreDwgAssets = [
+    'libredwg-parser-worker.js',
+    'libredwg-web.wasm',
+  ];
+  const copiedCadWorkers = fs.existsSync(path.join(cadWorkerDir, 'mtext-renderer-worker.js'))
+    ? ['mtext-renderer-worker.js']
+    : [];
+
+  for (const fileName of libreDwgAssets) {
+    const srcPath = path.join(
+      root,
+      'node_modules',
+      '@mlightcad',
+      'libredwg-converter',
+      'dist',
+      fileName
+    );
+    if (fs.existsSync(srcPath)) {
+      const destPath = path.join(cadWorkerDir, fileName);
+      fs.copyFileSync(srcPath, destPath);
+      copiedCadWorkers.push(fileName);
+      console.log(
+        `[cad-bim-assets] cad-workers/${fileName} <- ` +
+          `${path.relative(root, srcPath)} (${fs.statSync(destPath).size} bytes)`
+      );
+    } else {
+      missing.push(`${srcPath}  (LibreDWG WASM DWG converter asset)`);
+    }
+  }
+
+  // Patch extensionless relative ESM imports in @mlightcad/libredwg-converter/lib/*.js
+  // so webpack 5 (CRA5) strict ESM (`fullySpecified: true`) resolves them cleanly.
+  const libreDwgLibDir = path.join(root, 'node_modules', '@mlightcad', 'libredwg-converter', 'lib');
+  if (fs.existsSync(libreDwgLibDir)) {
+    for (const entry of fs.readdirSync(libreDwgLibDir)) {
+      if (!entry.endsWith('.js')) continue;
+      const fullPath = path.join(libreDwgLibDir, entry);
+      const src = fs.readFileSync(fullPath, 'utf8');
+      const patched = src.replace(/((?:import|export)\s+[^'"]*?\s+from\s+['"]\.\/[^'".]+)(['"])/g, '$1.js$2');
+      if (patched !== src) {
+        fs.writeFileSync(fullPath, patched, 'utf8');
+        console.log(`[cad-bim-assets] patched ESM relative imports in ${path.relative(root, fullPath)}`);
+      }
+    }
+  }
+
   const manifest = {
     generatedBy: 'scripts/copy-cad-bim-assets.js',
     note: 'Copied from node_modules so the browser can fetch them by URL.',
     assets: ASSETS.filter((asset) => fs.existsSync(asset.from)).map((asset) => asset.to),
-    cadWorkers: fs.existsSync(path.join(cadWorkerDir, 'mtext-renderer-worker.js'))
-      ? ['mtext-renderer-worker.js']
-      : [],
+    cadWorkers: copiedCadWorkers,
   };
   fs.writeFileSync(
     path.join(targetDir, 'manifest.json'),

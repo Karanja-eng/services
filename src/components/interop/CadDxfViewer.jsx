@@ -39,6 +39,13 @@ import {
   CAD_WORKER_URLS,
 } from './compat/cadSimpleViewer';
 import {
+  DwgConverterUnavailableError,
+  isDwgConverterRegistered,
+  isDwgFile,
+  LIBREDWG_WORKER_URL,
+  registerLibreDwgConverter,
+} from './compat/dwgConverter';
+import {
   AlertTriangle,
   Crosshair,
   Download,
@@ -150,8 +157,17 @@ export default function CadDxfViewer({
         setFailure('the CAD engine is not initialised');
         return;
       }
+      if (isDwgFile(fileName) && !isDwgConverterRegistered) {
+        const msg =
+          'DWG conversion is unavailable: the LibreDWG WASM converter could not be loaded. ' +
+          'Please open a DXF file instead or ensure /cad-workers/libredwg-parser-worker.js is served.';
+        setPhase('error');
+        setFailure(msg);
+        publish(msg);
+        return;
+      }
       setPhase('loading');
-      publish(`Opening ${fileName}…`);
+      publish(isDwgFile(fileName) ? `Converting & opening ${fileName}…` : `Opening ${fileName}…`);
       const started = performance.now();
       try {
         const ok = await manager.openDocument(fileName, arrayBuffer, {
@@ -161,7 +177,7 @@ export default function CadDxfViewer({
         const durationMs = Math.round(performance.now() - started);
         if (!ok) {
           setPhase('error');
-          setFailure(`${fileName} could not be parsed as a DXF drawing`);
+          setFailure(`${fileName} could not be parsed as a ${isDwgFile(fileName) ? 'DWG' : 'DXF'} drawing`);
           publish(`Failed to open ${fileName}`);
           return;
         }
@@ -194,8 +210,12 @@ export default function CadDxfViewer({
       } catch (error) {
         console.error('[Fundi CAD] openDocument failed:', error);
         setPhase('error');
-        setFailure(error.message || String(error));
-        publish(`Could not open the drawing: ${error.message || error}`);
+        const msg =
+          error instanceof DwgConverterUnavailableError
+            ? `DWG conversion unavailable: ${error.message}`
+            : error.message || String(error);
+        setFailure(msg);
+        publish(`Could not open the drawing: ${msg}`);
       }
     },
     [onLoaded, publish]
@@ -237,6 +257,14 @@ export default function CadDxfViewer({
         if (existing) await existing.destroy();
 
         if (dark) acedApplyUiTheme('dark', hostRef.current);
+
+        // Register LibreDWG WASM converter BEFORE creating AcApDocManager so
+        // the document manager's converter registry includes DWG support.
+        try {
+          await registerLibreDwgConverter(LIBREDWG_WORKER_URL);
+        } catch (err) {
+          console.warn('[Fundi CAD] LibreDWG converter not available:', err);
+        }
 
         containerRef.current = createViewerContainer(hostRef.current);
         const manager = AcApDocManager.createInstance({
@@ -291,7 +319,7 @@ export default function CadDxfViewer({
         if (!disposed) {
           setPhase('ready');
           if (dxfUrl) await loadFromUrl(dxfUrl);
-          else publish('Cad editor ready — open a DXF file to begin');
+          else publish('CAD editor ready — open a DXF or DWG file to begin');
         }
       } catch (error) {
         console.error('[Fundi CAD] init error:', error);
@@ -469,11 +497,11 @@ export default function CadDxfViewer({
           <button type="button" onClick={() => nudgeZoom('out')} className={toolbarButton} title="Zoom out" aria-label="Zoom out">
             <ZoomOut size={12} aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => fileInputRef.current?.click()} className={toolbarButton} title="Open a local DXF file">
+          <button type="button" onClick={() => fileInputRef.current?.click()} className={toolbarButton} title="Open a local DXF or DWG file">
             <Crosshair size={12} aria-hidden="true" />
-            <span className="hidden sm:inline">Open DXF</span>
+            <span className="hidden sm:inline">Open DXF/DWG</span>
           </button>
-          <input ref={fileInputRef} type="file" accept=".dxf" onChange={handleFileUpload} className="hidden" />
+          <input ref={fileInputRef} type="file" accept=".dxf,.dwg" onChange={handleFileUpload} className="hidden" />
           <button type="button" onClick={retry} className={toolbarButton} title="Reload the generated drawing">
             <RefreshCcw size={12} aria-hidden="true" />
             <span className="hidden sm:inline">Reload</span>

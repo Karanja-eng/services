@@ -287,9 +287,22 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
   const InteractiveFrameSchematic = ({ joints: initialJoints, members, results, readOnly = false, onUpdateJoint }) => {
     // Local state for smooth dragging without parent re-renders
     const [localJoints, setLocalJoints] = useState(initialJoints);
-    const [containerDimensions, setContainerDimensions] = useState({ width: 800, height: 500 });
+    const [containerDimensions, setContainerDimensions] = useState({ width: 800, height: 420 });
     const containerRef = useRef(null);
     const [snapLines, setSnapLines] = useState([]);
+
+    useEffect(() => {
+      const el = containerRef.current;
+      if (!el || typeof ResizeObserver === 'undefined') return undefined;
+      const ro = new ResizeObserver((entries) => {
+        const w = entries[0]?.contentRect?.width;
+        if (w && w > 0) {
+          setContainerDimensions({ width: Math.max(300, Math.floor(w)), height: w < 540 ? 340 : 460 });
+        }
+      });
+      ro.observe(el);
+      return () => ro.disconnect();
+    }, []);
 
     // Sync local state when props change (outside of drag)
     useEffect(() => {
@@ -419,7 +432,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
       >
         <h3 className="text-lg font-semibold mb-2 flex items-center justify-between">
           <div className="flex items-center">
-            <Move className="h-5 w-5 mr-2 text-amber-500" />
+            <Move className="h-5 w-5 mr-2 text-blue-600" />
             Interactive Frame Editor {readOnly && "(View Only)"}
           </div>
           <span className="text-xs text-slate-500 font-normal bg-slate-100 px-2 py-1 rounded">
@@ -555,11 +568,39 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
   };
 
   const UnifiedDiagrams = ({ joints, members, results, type = 'moment' }) => {
-    // ... [Previous implementation of UnifiedDiagrams, no changes needed really, just ensuring it exists]
-    // Repeating the implementation briefly to ensure it works in the Context
-    const [containerDimensions, setContainerDimensions] = useState({ width: 800, height: 500 });
+    const [containerDimensions, setContainerDimensions] = useState({ width: 800, height: 420 });
+    const [diagViewMode, setDiagViewMode] = useState(members.length >= 3 ? 'readable' : 'fit');
+    const [selectedSpanIdx, setSelectedSpanIdx] = useState(0);
+    const diagRef = useRef(null);
+    const scrollRef = useRef(null);
 
-    // Calculate bounds and scale (same as FrameSchematic)
+    useEffect(() => {
+      const el = diagRef.current;
+      if (!el) return undefined;
+      const updateSize = () => {
+        const w = el.clientWidth;
+        if (w && w > 0) {
+          setContainerDimensions({ width: Math.max(300, Math.floor(w)), height: w < 540 ? 340 : 460 });
+        }
+      };
+      updateSize();
+      window.addEventListener('orientationchange', updateSize);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(updateSize);
+        ro.observe(el);
+        return () => {
+          ro.disconnect();
+          window.removeEventListener('orientationchange', updateSize);
+        };
+      }
+      window.addEventListener('resize', updateSize);
+      return () => {
+        window.removeEventListener('resize', updateSize);
+        window.removeEventListener('orientationchange', updateSize);
+      };
+    }, []);
+
+    // Calculate bounds and scale
     const allX = joints.map((j) => j.x_coordinate);
     const allY = joints.map((j) => j.y_coordinate);
     const minX = Math.min(...allX) - 1;
@@ -567,11 +608,18 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
     const minY = Math.min(...allY) - 1;
     const maxY = Math.max(...allY) + 1;
 
-    const scaleX = (containerDimensions.width - 100) / (maxX - minX || 1);
-    const scaleY = (containerDimensions.height - 100) / (maxY - minY || 1);
-    const scale = Math.min(scaleX, scaleY);
+    const spanRangeX = maxX - minX || 1;
+    const MIN_READABLE_PX_PER_M = 48;
+    const stageWidth =
+      diagViewMode === 'fit'
+        ? containerDimensions.width
+        : Math.max(containerDimensions.width, Math.ceil(spanRangeX * MIN_READABLE_PX_PER_M) + 100);
 
-    const offsetX = (containerDimensions.width - (maxX - minX) * scale) / 2 - minX * scale;
+    const scaleX = (stageWidth - 100) / spanRangeX;
+    const scaleY = (containerDimensions.height - 100) / (maxY - minY || 1);
+    const scale = diagViewMode === 'fit' ? Math.min(scaleX, scaleY) : scaleX;
+
+    const offsetX = (stageWidth - spanRangeX * scale) / 2 - minX * scale;
     const drawingHeight = (maxY - minY) * scale;
     const topPadding = (containerDimensions.height - drawingHeight) / 2;
     const finalOffsetY = containerDimensions.height - topPadding + minY * scale;
@@ -581,6 +629,22 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
       y: finalOffsetY - y * scale
     });
 
+    const scrollToSpan = (idx) => {
+      const clamped = Math.max(0, Math.min(members.length - 1, idx));
+      setSelectedSpanIdx(clamped);
+      setDiagViewMode('readable');
+      const m = members[clamped];
+      if (!m || !scrollRef.current) return;
+      const j1 = joints.find((j) => j.joint_id === m.start_joint_id);
+      const j2 = joints.find((j) => j.joint_id === m.end_joint_id);
+      if (!j1 || !j2) return;
+      const midX = ((j1.x_coordinate + j2.x_coordinate) / 2) * scale + offsetX;
+      scrollRef.current.scrollTo({
+        left: Math.max(0, midX - containerDimensions.width / 2),
+        behavior: 'smooth',
+      });
+    };
+
     // Max value for scaling diagrams
     const maxValue = type === 'moment'
       ? Math.max(...Object.values(results.moment_data || {}).flat().map(p => Math.abs(p.y)), 1)
@@ -589,11 +653,45 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
     const diagramScale = 40 / (maxValue || 1); // 40 pixels max height
 
     return (
-      <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200 mt-6">
-        <h3 className="text-lg font-semibold mb-4 text-center">
-          {type === 'moment' ? "Bending Moment Diagram (Unified)" : "Shear Force Diagram (Unified)"}
-        </h3>
-        <Stage width={containerDimensions.width} height={500}>
+      <div ref={diagRef} className="w-full min-w-0 bg-white dark:bg-[#111C38] p-3 sm:p-4 rounded-lg shadow-lg border border-gray-200 dark:border-[#1E305C] mt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+            {type === 'moment' ? "Bending Moment Diagram (Unified)" : "Shear Force Diagram (Unified)"}
+          </h3>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setDiagViewMode('fit')}
+              className={`px-2 py-1 rounded border font-medium ${diagViewMode === 'fit' ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 text-gray-700 dark:border-[#1E305C] dark:text-slate-300'}`}
+            >
+              Fit Diagram
+            </button>
+            <button
+              type="button"
+              onClick={() => setDiagViewMode('readable')}
+              className={`px-2 py-1 rounded border font-medium ${diagViewMode === 'readable' ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 text-gray-700 dark:border-[#1E305C] dark:text-slate-300'}`}
+            >
+              Readable Scroll
+            </button>
+            {members.length > 1 && (
+              <div className="flex items-center gap-1">
+                <button type="button" onClick={() => scrollToSpan(selectedSpanIdx - 1)} disabled={selectedSpanIdx <= 0} className="px-2 py-1 rounded border border-gray-300 disabled:opacity-40 dark:border-[#1E305C]">◀</button>
+                <select
+                  value={selectedSpanIdx}
+                  onChange={(e) => scrollToSpan(Number(e.target.value))}
+                  className="h-7 rounded border border-gray-300 px-1.5 text-xs dark:border-[#1E305C] dark:bg-[#0B132B] dark:text-white"
+                >
+                  {members.map((m, idx) => (
+                    <option key={m.member_id || idx} value={idx}>Span {m.member_id || idx + 1}</option>
+                  ))}
+                </select>
+                <button type="button" onClick={() => scrollToSpan(selectedSpanIdx + 1)} disabled={selectedSpanIdx >= members.length - 1} className="px-2 py-1 rounded border border-gray-300 disabled:opacity-40 dark:border-[#1E305C]">▶</button>
+              </div>
+            )}
+          </div>
+        </div>
+        <div ref={scrollRef} className="w-full overflow-x-auto">
+        <Stage width={stageWidth} height={containerDimensions.height} pixelRatio={typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1}>
           <Layer>
             {/* Skeleton */}
             {members.map((member, i) => {
@@ -663,6 +761,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
 
           </Layer>
         </Stage>
+        </div>
       </div>
     );
   };

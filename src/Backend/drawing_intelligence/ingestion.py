@@ -14,6 +14,7 @@ from typing import Any
 import ezdxf
 
 from .units import detect_units, UnitsReport
+from .dwg_converter import convert_dwg_to_dxf
 
 # ---------------------------------------------------------------------------
 # Public data types
@@ -246,6 +247,11 @@ def ingest_drawing(file_path: str | Path) -> NormalisedDrawingDocument:
     if suffix == ".dxf":
         sheets, metadata = _ingest_dxf(path, warnings)
         fmt = "dxf"
+    elif suffix == ".dwg":
+        converted = convert_dwg_to_dxf(path)
+        sheets, metadata = _ingest_dxf(converted, warnings)
+        metadata["converted_from_dwg"] = str(path)
+        fmt = "dwg"
     elif suffix == ".pdf":
         sheets, metadata = _ingest_pdf(path, warnings)
         fmt = "pdf-vector"

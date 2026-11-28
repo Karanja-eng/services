@@ -22,8 +22,13 @@ export default function DrawingImportScreen({
   const [ingestData, setIngestData] = useState(null);
   const [reviewData, setReviewData] = useState(null);
   const [resultData, setResultData] = useState(null);
+  const [rejectedIds, setRejectedIds] = useState({});
 
   if (!isOpen) return null;
+
+  const toggleProposal = (id) => {
+    setRejectedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
@@ -78,7 +83,16 @@ export default function DrawingImportScreen({
 
   const handleConfirmImport = () => {
     if (onImport && resultData) {
-      onImport({ mode, fileId, filename, ingest: ingestData, review: reviewData, result: resultData });
+      const filteredResult =
+        mode === 'structural'
+          ? {
+              ...resultData,
+              columns: (resultData.columns || []).filter((c) => !rejectedIds[c.id]),
+              beams: (resultData.beams || []).filter((b) => !rejectedIds[b.id]),
+              slabs: (resultData.slabs || []).filter((s) => !rejectedIds[s.id]),
+            }
+          : resultData;
+      onImport({ mode, fileId, filename, ingest: ingestData, review: reviewData, result: filteredResult });
     }
     onClose();
   };
@@ -164,12 +178,33 @@ export default function DrawingImportScreen({
               </div>
 
               {mode === 'structural' && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Columns: <b>{resultData.columns?.length || 0}</b></div>
-                  <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Beams: <b>{resultData.beams?.length || 0}</b></div>
-                  <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Slabs: <b>{resultData.slabs?.length || 0}</b></div>
-                  <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Supports: <b>{resultData.supports?.length || 0}</b></div>
-                </div>
+                <>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Columns: <b>{(resultData.columns || []).filter((c) => !rejectedIds[c.id]).length}/{resultData.columns?.length || 0}</b></div>
+                    <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Beams: <b>{(resultData.beams || []).filter((b) => !rejectedIds[b.id]).length}/{resultData.beams?.length || 0}</b></div>
+                    <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Slabs: <b>{(resultData.slabs || []).filter((s) => !rejectedIds[s.id]).length}/{resultData.slabs?.length || 0}</b></div>
+                    <div className="p-2.5 rounded-lg bg-gray-50 dark:bg-[#111C38]">Supports: <b>{resultData.supports?.length || 0}</b></div>
+                  </div>
+                  <div className="max-h-40 overflow-y-auto rounded-lg border border-gray-200 dark:border-[#1E305C] p-2 space-y-1">
+                    <div className="text-[11px] font-semibold text-gray-500 dark:text-slate-400">
+                      Review &amp; Accept/Reject Proposed Elements
+                    </div>
+                    {[
+                      ...(resultData.columns || []).map((c) => ({ id: c.id, kind: 'Column', detail: `${c.source} (${c.position?.[0]?.toFixed(2)}, ${c.position?.[1]?.toFixed(2)})` })),
+                      ...(resultData.beams || []).map((b) => ({ id: b.id, kind: 'Beam', detail: `${b.source}` })),
+                      ...(resultData.slabs || []).map((s) => ({ id: s.id, kind: 'Slab', detail: `${s.area} m²` })),
+                    ].slice(0, 40).map((item) => (
+                      <label key={item.id} className="flex items-center justify-between gap-2 rounded px-2 py-1 hover:bg-gray-100 dark:hover:bg-[#162344] cursor-pointer">
+                        <span className="flex items-center gap-2">
+                          <input type="checkbox" checked={!rejectedIds[item.id]} onChange={() => toggleProposal(item.id)} className="accent-blue-600" />
+                          <span className="font-mono font-semibold">{item.id}</span>
+                          <span className="text-blue-500">{item.kind}</span>
+                        </span>
+                        <span className="text-[11px] text-gray-400 truncate">{item.detail}</span>
+                      </label>
+                    ))}
+                  </div>
+                </>
               )}
 
               {mode === 'electrical' && (

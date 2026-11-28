@@ -85,6 +85,16 @@ describe('resolveApiOrigin', () => {
     expect(result.origin).toBe('http://10.0.2.2:8001');
     expect(result.source).toBe('capacitor-default');
   });
+
+  test('Capacitor on a physical phone (Termux) resolves to 127.0.0.1:8001', () => {
+    const result = resolveApiOrigin({
+      explicit: '',
+      location: { protocol: 'http:', hostname: 'app.fundistudio.com', port: '' },
+      isPhysicalDevice: true,
+    });
+    expect(result.origin).toBe('http://127.0.0.1:8001');
+    expect(result.source).toBe('capacitor-termux');
+  });
 });
 
 describe('backendStartCommands', () => {

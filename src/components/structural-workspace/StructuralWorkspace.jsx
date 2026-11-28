@@ -6,11 +6,14 @@
  *
  * <= 100 lines. All heavy sub-panels are in separate modules.
  */
-import React, { lazy, Suspense, useCallback } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect } from 'react';
+import axios from 'axios';
 import { Loader2 } from 'lucide-react';
+import { API_BASE } from '../../config/runtime';
 import { useIsPhone } from '../../hooks/useMediaQuery';
-import { VIEW_MODES } from './types';
-import { useWorkspaceState } from './useWorkspaceState';
+import { VIEW_MODES, SAVE_STATUSES } from './types';
+import { useWorkspaceState, buildDefaultStories } from './useWorkspaceState';
+import { StructuralGrid } from '../ReinforcedConcrete/FramedandTall/StructuralClasses';
 import { useAnalysisEngine } from './useAnalysisEngine';
 import TopAppBar from './TopAppBar';
 import StageNavToolbar from './StageNavToolbar';
@@ -23,6 +26,8 @@ import BottomResultsPanel from './BottomResultsPanel';
 import MobileWorkspaceShell from './MobileWorkspaceShell';
 import MemberDesignerBridge from './MemberDesignerBridge';
 import DrawingImportScreen from '../interop/DrawingImportScreen';
+import StructuralWelcomeScreen, { generateCanonicalFrameElements } from './StructuralWelcomeScreen';
+import { readWorkspaceHandoff } from '../Templates/libraryStorage';
 
 const ModelStagePanel = lazy(() => import('./ModelStagePanel'));
 const LoadsManagerPanel = lazy(() => import('./LoadsManagerPanel'));
@@ -32,8 +37,9 @@ const MembersStagePanel = lazy(() => import('./MembersStagePanel'));
 
 const RCBeamDesigner = lazy(() => import('../ReinforcedConcrete/Beams/RCBeamDesigner'));
 const ColumnApp = lazy(() => import('../ReinforcedConcrete/Columns/Columnmain'));
+const SteelDesignApp = lazy(() => import('../SteelDesign/steel_design_app'));
 
-const DESIGNER_MAP = { beam: RCBeamDesigner, column: ColumnApp };
+const DESIGNER_MAP = { beam: RCBeamDesigner, column: ColumnApp, steel: SteelDesignApp };
 
 function PanelFallback() {
   return (
@@ -43,10 +49,26 @@ function PanelFallback() {
   );
 }
 
-function renderStageContent(stage, ws, analysis, onOpenDesigner, slabLoad, onSlabLoadChange) {
+function renderStageContent(stage, ws, analysis, onOpenDesigner, slabLoad, onSlabLoadChange, tool, onToolChange, onOpenTemplates) {
   switch (stage) {
     case 'model':
-      return <ModelStagePanel elements={ws.elements} activeLayer={ws.activeStory} onLayerChange={ws.setActiveStory} tool="select" onToolChange={() => {}} onGenerateTemplate={() => {}} onReset={() => ws.setElements([])} />;
+      return (
+        <ModelStagePanel
+          elements={ws.elements}
+          stories={ws.stories}
+          activeLayer={ws.activeStory}
+          onLayerChange={ws.setActiveStory}
+          onStoriesChange={ws.setStories}
+          units={ws.units}
+          onUnitsChange={ws.setUnits}
+          grid={ws.grid}
+          onGridUpdate={ws.refreshGrid}
+          tool={tool}
+          onToolChange={onToolChange}
+          onGenerateTemplate={onOpenTemplates}
+          onReset={() => ws.setElements([])}
+        />
+      );
     case 'loads':
       return <LoadsManagerPanel slabDeadLoad={slabLoad.dead} slabLiveLoad={slabLoad.live} onSlabLoadChange={onSlabLoadChange} includeSelfWeight={true} onToggleSelfWeight={() => {}} />;
     case 'analysis':
@@ -71,7 +93,101 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
   const [isFullScreen, setIsFullScreen] = React.useState(false);
   const [activeDesigner, setActiveDesigner] = React.useState(null);
   const [importOpen, setImportOpen] = React.useState(false);
+  const [startedBlank, setStartedBlank] = React.useState(initialElements.length > 0);
+  const [showWelcome, setShowWelcome] = React.useState(false);
+  const [activeTool, setActiveTool] = React.useState('select');
+  const [projectId, setProjectId] = React.useState(null);
+  const [currentProjectName, setCurrentProjectName] = React.useState(projectName || 'Structural Project');
+  const [currentBuildingName, setCurrentBuildingName] = React.useState(buildingName || 'Building A');
   const isPhone = useIsPhone();
+
+  // If opened from Engineering Library with a structural building template, initialise immediately
+  useEffect(() => {
+    if (initialElements.length > 0 || startedBlank) return;
+    const handoff = readWorkspaceHandoff();
+    if (handoff && handoff.resourceId === 'struct-building-3s' && Date.now() - (handoff.timestamp || 0) < 30000) {
+      const storeys = Math.max(1, Number(handoff.config?.storeys) || 3);
+      const bayX = Math.max(2, Number(handoff.config?.bay_x_m) || 5);
+      const bayY = Math.max(2, Number(handoff.config?.bay_y_m) || 5);
+      const els = generateCanonicalFrameElements({ storeys, storeyHeight: 3.5, baysX: 2, baysY: 2, spacingX: bayX, spacingY: bayY });
+      setCurrentProjectName(handoff.name || '3-Storey RC Moment Frame');
+      setCurrentBuildingName(`${storeys} Storey(s) · RC Moment Frame`);
+      ws.setStories(buildDefaultStories(storeys, 3.5));
+      ws.setElements(els);
+      setStartedBlank(true);
+      setShowWelcome(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleToolChange = useCallback((nextTool) => {
+    setActiveTool(nextTool);
+    if (nextTool !== 'select' && ws.viewMode !== VIEW_MODES.VIEW_2D && ws.viewMode !== VIEW_MODES.VIEW_3D) {
+      ws.setViewMode(VIEW_MODES.VIEW_2D);
+    } else if (nextTool !== 'select' && ws.viewMode === VIEW_MODES.VIEW_3D) {
+      ws.setViewMode(VIEW_MODES.VIEW_2D);
+    }
+  }, [ws]);
+
+  const handleSaveProject = useCallback(async () => {
+    ws.setSaveStatus(SAVE_STATUSES.SAVING);
+    try {
+      let pid = projectId;
+      if (!pid) {
+        const createRes = await axios.post(`${API_BASE}/api/projects`, {
+          name: currentProjectName,
+          description: currentBuildingName,
+          length_unit: ws.units || 'm',
+        });
+        pid = createRes.data.id;
+        setProjectId(pid);
+      }
+      await axios.post(`${API_BASE}/api/projects/${pid}/revisions`, {
+        model_id: `struct-${pid}`,
+        document_json: {
+          projectName: currentProjectName,
+          buildingName: currentBuildingName,
+          units: ws.units,
+          stories: ws.stories,
+          grid: ws.grid ? { spacing: ws.grid.spacing, xLines: ws.grid.xLines, yLines: ws.grid.yLines } : null,
+          elements: ws.elements,
+          slabLoad,
+        },
+      });
+      ws.setSaveStatus(SAVE_STATUSES.SAVED);
+    } catch {
+      ws.setSaveStatus(SAVE_STATUSES.FAILED);
+    }
+  }, [projectId, currentProjectName, currentBuildingName, ws, slabLoad]);
+
+  const handleOpenSavedProject = useCallback(async (proj) => {
+    try {
+      const res = await axios.get(`${API_BASE}/api/projects/${proj.id}`);
+      const revs = res.data?.revisions || [];
+      setProjectId(proj.id);
+      setCurrentProjectName(proj.name);
+      setCurrentBuildingName(proj.description || 'Building A');
+      const doc = revs[0]?.document_json;
+      if (doc) {
+        if (Array.isArray(doc.elements)) ws.setElements(doc.elements);
+        if (Array.isArray(doc.stories) && doc.stories.length > 0) {
+          ws.setStories(doc.stories);
+          ws.setActiveStory(doc.stories[0].name);
+        }
+        if (doc.units) ws.setUnits(doc.units);
+        if (doc.grid && doc.grid.xLines && doc.grid.yLines) {
+          const restoredGrid = new StructuralGrid(doc.grid.spacing || 5);
+          restoredGrid.xLines = doc.grid.xLines;
+          restoredGrid.yLines = doc.grid.yLines;
+          ws.refreshGrid(restoredGrid);
+        }
+      }
+      setStartedBlank(true);
+      setShowWelcome(false);
+    } catch {
+      ws.setSaveStatus(SAVE_STATUSES.FAILED);
+    }
+  }, [ws]);
 
   const handleImportProposals = useCallback(({ result }) => {
     const imported = [];
@@ -80,7 +196,7 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
         id: c.id,
         type: 'column',
         layer: ws.activeStory,
-        position: { x: c.position[0], y: 0, z: c.position[1] },
+        position: { x: c.position[0], y: c.position[1], z: 0 },
         properties: { width: c.width || 0.3, depth: c.depth || 0.3, height: 3.5, source: c.source },
       });
     });
@@ -89,8 +205,10 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
         id: b.id,
         type: 'beam',
         layer: ws.activeStory,
-        start: { x: b.start[0], y: 3.5, z: b.start[1] },
-        end: { x: b.end[0], y: 3.5, z: b.end[1] },
+        position: {
+          start: { x: b.start[0], y: b.start[1], z: 3.5 },
+          end: { x: b.end[0], y: b.end[1], z: 3.5 },
+        },
         properties: { width: 0.3, depth: 0.5, source: b.source },
       });
     });
@@ -103,14 +221,22 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
         properties: { area: s.area, thickness: 0.2, roomId: s.source_room_id },
       });
     });
-    if (imported.length > 0) ws.setElements(imported);
+    if (imported.length > 0) {
+      ws.setElements(imported);
+      setStartedBlank(true);
+      setShowWelcome(false);
+    }
   }, [ws]);
 
   const analysis = useAnalysisEngine(ws.elements, null);
   const onSlabLoadChange = useCallback((key, val) => setSlabLoad((p) => ({ ...p, [key]: val })), []);
   const onOpenDesigner = useCallback((member) => setActiveDesigner(member), []);
   const onCloseDesigner = useCallback(() => setActiveDesigner(null), []);
-  const DesignerComponent = activeDesigner ? (DESIGNER_MAP[activeDesigner.type] || null) : null;
+  const DesignerComponent = activeDesigner
+    ? (activeDesigner.properties?.material === 'steel'
+        ? DESIGNER_MAP.steel
+        : DESIGNER_MAP[activeDesigner.type] || null)
+    : null;
 
   if (activeDesigner) {
     return (
@@ -120,13 +246,57 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
     );
   }
 
+  if ((ws.elements.length === 0 && !startedBlank) || showWelcome) {
+    return (
+      <>
+        <StructuralWelcomeScreen
+          onImportPlan={() => setImportOpen(true)}
+          onStartFromTemplate={(tpl, els) => {
+            setCurrentProjectName(tpl.name);
+            setCurrentBuildingName(`${tpl.storeys} Storey(s) · ${tpl.system}`);
+            ws.setStories(buildDefaultStories(tpl.storeys || 3, 3.5));
+            ws.setElements(els);
+            setStartedBlank(true);
+            setShowWelcome(false);
+          }}
+          onStartBlank={({ projectName: pName, storeys }) => {
+            setCurrentProjectName(pName || 'New Structural Building');
+            setCurrentBuildingName(`${storeys} Storey(s)`);
+            ws.setStories(buildDefaultStories(storeys || 3, 3.5));
+            ws.setViewMode(VIEW_MODES.VIEW_2D);
+            setStartedBlank(true);
+            setShowWelcome(false);
+          }}
+          onOpenSavedProject={handleOpenSavedProject}
+        />
+        <DrawingImportScreen isOpen={importOpen} onClose={() => setImportOpen(false)} mode="structural" onImport={handleImportProposals} />
+      </>
+    );
+  }
+
   const viewport = (
     <div className="flex flex-col h-full">
       <ViewportHeader viewMode={ws.viewMode} onViewChange={ws.setViewMode} showGrid={showGrid} onToggleGrid={() => setShowGrid(!showGrid)} isFullScreen={isFullScreen} onToggleFullScreen={() => setIsFullScreen(!isFullScreen)} />
       {ws.viewMode === VIEW_MODES.WIREFRAME && (
         <WireframeAnalysisToolbar resultMode={analysis.resultMode} onResultModeChange={analysis.setResultMode} activeCombination={analysis.activeCombination} onCombinationChange={analysis.setActiveCombination} scale={analysis.deformScale} onScaleChange={analysis.setDeformScale} isStale={analysis.isStale} hasResults={Boolean(analysis.analysisResults)} />
       )}
-      <ViewportHost viewMode={ws.viewMode} elements={ws.elements} selectedId={ws.selectedId} onSelectElement={ws.selectElement} showGrid={showGrid} scale={analysis.deformScale} activeLayer={ws.activeStory} analysisResults={analysis.analysisResults} resultMode={analysis.resultMode} />
+      <ViewportHost
+        viewMode={ws.viewMode}
+        elements={ws.elements}
+        selectedId={ws.selectedId}
+        onSelectElement={ws.selectElement}
+        onElementsAdd={ws.addElements}
+        onElementDragEnd={(id, pos) => ws.updateElementPosition(id, pos)}
+        showGrid={showGrid}
+        scale={analysis.deformScale}
+        activeLayer={ws.activeStory}
+        stories={ws.stories}
+        grid={ws.grid}
+        onGridUpdate={ws.refreshGrid}
+        analysisResults={analysis.analysisResults}
+        resultMode={analysis.resultMode}
+        tool={activeTool}
+      />
     </div>
   );
 
@@ -139,18 +309,18 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
   }
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-gray-50 dark:bg-[#070D1E]">
-      <TopAppBar projectName={projectName || 'Project'} buildingName={buildingName || 'Building A'} stageLabel={ws.stage} saveStatus={ws.saveStatus} onUndo={ws.undo} onRedo={ws.redo} canUndo={ws.canUndo} canRedo={ws.canRedo} onImportDrawing={() => setImportOpen(true)} />
+    <div className="flex h-full min-w-0 w-full flex-col overflow-hidden bg-gray-50 dark:bg-[#070D1E]">
+      <TopAppBar projectName={currentProjectName} buildingName={currentBuildingName} stageLabel={ws.stage} saveStatus={ws.saveStatus} onUndo={ws.undo} onRedo={ws.redo} canUndo={ws.canUndo} canRedo={ws.canRedo} onImportDrawing={() => setImportOpen(true)} onSaveProject={handleSaveProject} />
       <StageNavToolbar activeStage={ws.stage} onSelectStage={ws.setStage} isStale={analysis.isStale} />
-      <div className="flex flex-1 min-h-0 overflow-hidden">
-        {showSidebar && <ModelTreeSidebar stories={['Floor 1','Floor 2','Floor 3','Floor 4','Floor 5','Floor 6']} activeStory={ws.activeStory} onSelectStory={ws.setActiveStory} members={ws.elements} selectedId={ws.selectedId} onSelectMember={ws.selectElement} />}
-        <div className="flex flex-col flex-1 min-w-0">
+      <div className="flex flex-1 min-h-0 min-w-0 overflow-hidden">
+        {showSidebar && <ModelTreeSidebar stories={ws.stories.map((s) => s.name)} activeStory={ws.activeStory} onSelectStory={ws.setActiveStory} members={ws.elements} selectedId={ws.selectedId} onSelectMember={ws.selectElement} />}
+        <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
           <Suspense fallback={<PanelFallback />}>
-            {renderStageContent(ws.stage, ws, analysis, onOpenDesigner, slabLoad, onSlabLoadChange)}
+            {renderStageContent(ws.stage, ws, analysis, onOpenDesigner, slabLoad, onSlabLoadChange, activeTool, handleToolChange, () => setShowWelcome(true))}
           </Suspense>
           {viewport}
         </div>
-        {showProps && <ContextualPropertiesPanel selectedElement={ws.selectedElement} onClose={() => setShowProps(false)} onPropertyChange={ws.updateElementProperty} onOpenDesigner={onOpenDesigner} />}
+        {showProps && <ContextualPropertiesPanel selectedElement={ws.selectedElement} stories={ws.stories} onClose={() => setShowProps(false)} onPropertyChange={ws.updateElementProperty} onDeleteElement={ws.deleteElement} onCopyElement={ws.copyElement} onOpenDesigner={onOpenDesigner} />}
       </div>
       <BottomResultsPanel diagnostics={analysis.diagnostics} isAnalyzing={analysis.isAnalyzing} />
       <DrawingImportScreen isOpen={importOpen} onClose={() => setImportOpen(false)} mode="structural" onImport={handleImportProposals} />
