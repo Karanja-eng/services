@@ -24,6 +24,12 @@ from .stair import (
     StairEngineeringModel,
     StairDrawingRenderer,
 )
+from .strip_footing import (
+    StripFootingParams,
+    StripFootingModel,
+    StripFootingDrawingRenderer,
+    ConfigError as StripFootingConfigError,
+)
 
 __all__ = [
     "SlabParams",
@@ -49,5 +55,9 @@ __all__ = [
     "StairParams",
     "StairEngineeringModel",
     "StairDrawingRenderer",
+    "StripFootingParams",
+    "StripFootingModel",
+    "StripFootingDrawingRenderer",
+    "StripFootingConfigError",
 ]
 

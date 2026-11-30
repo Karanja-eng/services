@@ -39,47 +39,6 @@ const WASM = `${DIST}/opencascade.wasm.wasm`;
  * @returns {Promise<object>} the emscripten module (`oc`)
  */
 export async function loadKernel(options = {}) {
-  const isNode =
-    typeof process !== 'undefined' && Boolean(process.versions?.node) && typeof window === 'undefined';
-
-  if (isNode) {
-    const fs = await import('node:fs');
-    const path = await import('node:path');
-    const { createRequire } = await import('node:module');
-    const { fileURLToPath } = await import('node:url');
-
-    // Resolve relative to this file so the caller's cwd does not matter. fileURLToPath
-    // is required: import.meta.url percent-encodes spaces ("Java%20script").
-    const here = path.dirname(fileURLToPath(import.meta.url));
-    const distDir = path.resolve(here, '..', '..', ...DIST.split('/'));
-    const glueSource = path.join(distDir, 'opencascade.wasm.js');
-    const wasmPath = path.join(distDir, 'opencascade.wasm.wasm');
-
-    const cacheDir = path.resolve(here, '..', '..', '.test-artifacts', 'oc');
-    fs.mkdirSync(cacheDir, { recursive: true });
-    const cjsPath = path.join(cacheDir, 'opencascade.kernel.cjs');
-    if (!fs.existsSync(cjsPath)) {
-      const source = fs.readFileSync(glueSource, 'utf8');
-      if (!source.includes('export default opencascade;')) {
-        throw new Error(
-          `unexpected opencascade.js glue format in ${glueSource}: the CJS shim needs ` +
-            'the `export default opencascade;` tail. Re-check the package version.',
-        );
-      }
-      fs.writeFileSync(
-        cjsPath,
-        source.replace('export default opencascade;', 'module.exports = opencascade;'),
-        'utf8',
-      );
-    }
-    const factory = createRequire(import.meta.url)(cjsPath);
-    return factory({
-      wasmBinary: options.wasmBinary ?? fs.readFileSync(wasmPath),
-      print: options.print ?? (() => {}),
-      printErr: options.printErr ?? (() => {}),
-    });
-  }
-
   const mod = await import('opencascade.js');
   return mod.initOpenCascade({
     locateFile: options.locateFile ?? ((file) => new URL(file, import.meta.url).href),
@@ -136,9 +95,9 @@ export class Kernel {
   /**
    * OCCT primitives, with their 3-double constructor discovered once and cached.
    *
-   * The overload suffix numbering is *not* consistent across OCCT classes — `gp_Pnt_3`
+   * The overload suffix numbering is *not* consistent across OCCT classes â€” `gp_Pnt_3`
    * is the (x, y, z) constructor while `gp_Dir_2` and `gp_Vec_3` are copy
-   * constructors — so each is resolved by trying the candidates in order.
+   * constructors â€” so each is resolved by trying the candidates in order.
    */
   _pnt(x, y, z) {
     const oc = this.oc;
@@ -366,3 +325,4 @@ export class Kernel {
 }
 
 export default loadKernel;
+

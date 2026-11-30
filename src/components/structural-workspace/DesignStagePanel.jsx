@@ -14,7 +14,7 @@ function MemberRow({ member, onOpenDesigner }) {
   const badge = util === null ? '—' : `${(util * 100).toFixed(0)}%`;
 
   return (
-    <tr className="border-b border-gray-100 hover:bg-amber-500/10/40 dark:border-[#1E305C] dark:hover:bg-slate-800/40 text-[11px]">
+    <tr className="border-b border-gray-100 hover:bg-blue-600/10 dark:border-[#1E305C] dark:hover:bg-slate-800/40 text-[11px]">
       <td className="py-1.5 pl-3 font-mono text-gray-900 dark:text-white">{member.id}</td>
       <td className="py-1.5 px-2 capitalize text-gray-600 dark:text-slate-300">{member.type}</td>
       <td className="py-1.5 px-2 text-gray-500">{member.layer || '—'}</td>
@@ -24,7 +24,7 @@ function MemberRow({ member, onOpenDesigner }) {
           <button
             type="button"
             onClick={() => onOpenDesigner(member)}
-            className="flex items-center gap-1 text-amber-500 hover:text-blue-800 dark:text-amber-400 font-medium"
+            className="flex items-center gap-1 text-blue-600 hover:text-blue-800 dark:text-blue-400 font-medium"
           >
             <ExternalLink size={11} />
             <span>Design</span>
@@ -43,7 +43,7 @@ export default function DesignStagePanel({ members = [], onOpenDesigner, hasAnal
     <div className="p-4 space-y-4 max-w-5xl mx-auto text-xs text-gray-800 dark:text-slate-200">
       <div className="border-b pb-2 dark:border-[#1E305C]">
         <h2 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-          <ShieldCheck size={14} className="text-amber-500" />
+          <ShieldCheck size={14} className="text-blue-600 dark:text-blue-400" />
           <span>Design Checks & Member Capacity</span>
         </h2>
         <p className="text-[11px] text-gray-500">Select a critical member to open its individual designer and perform code checks.</p>

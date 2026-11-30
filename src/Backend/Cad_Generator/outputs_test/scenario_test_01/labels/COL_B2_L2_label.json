@@ -1,0 +1,74 @@
+{
+  "member_id": "COL_B2_L2",
+  "member_type": "column",
+  "grid_location": "B-2",
+  "storey_level": 2,
+  "origin_3d": [
+    6000.0,
+    5000.0,
+    3500.0
+  ],
+  "bounding_box_3d": {
+    "min_x": 5800.0,
+    "max_x": 6200.0,
+    "min_y": 4800.0,
+    "max_y": 5200.0,
+    "min_z": 3500.0,
+    "max_z": 6700.0
+  },
+  "parameters": {
+    "width_mm": 400.0,
+    "depth_mm": 400.0,
+    "height_mm": 3200.0,
+    "cover_nominal_mm": 35.0,
+    "fck_MPa": 30.0,
+    "fyk_MPa": 500.0,
+    "bar_dia_mm": 25,
+    "bar_count": 4
+  },
+  "parameter_provenance": {
+    "width_mm": "user_specified",
+    "depth_mm": "user_specified",
+    "height_mm": "grid_derived",
+    "cover_nominal_mm": "engineering_default",
+    "fck_MPa": "user_specified",
+    "fyk_MPa": "engineering_default",
+    "bar_dia_mm": "engineering_default",
+    "bar_count": "engineering_default"
+  },
+  "geometry_metadata": {
+    "width_mm": 400.0,
+    "depth_mm": 400.0,
+    "height_mm": 3200.0,
+    "As_min_mm2": 320.0,
+    "As_provided_mm2": 1963.6,
+    "bar_groups": [
+      {
+        "group_id": "BG_COL_MAIN",
+        "count": 4,
+        "dia_mm": 25
+      },
+      {
+        "group_id": "BG_COL_LINKS_LAP",
+        "count": 8,
+        "dia_mm": 10
+      },
+      {
+        "group_id": "BG_COL_LINKS_MID",
+        "count": 12,
+        "dia_mm": 10
+      }
+    ]
+  },
+  "validation": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "connected_members": [
+    "COL_B2_L1",
+    "BEAM_X_A_B_2_L2",
+    "BEAM_X_B_C_2_L2",
+    "BEAM_Y_B_1_2_L2"
+  ],
+  "dxf_file": "members/COL_B2_L2.dxf"
+}

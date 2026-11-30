@@ -25,7 +25,7 @@
 // The existing R3F stack (@react-three/fiber + drei) is reused; no second renderer
 // is introduced.
 
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Line, OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
@@ -66,18 +66,49 @@ function formatForce(value, unit) {
   return `${value.toFixed(1)} ${unit || ''}`.trim();
 }
 
+class CanvasErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-xs text-red-500">
+          <AlertTriangle size={20} />
+          <span>3D Viewport encountered an error: {this.state.error.message || 'Render failure'}</span>
+          <button
+            type="button"
+            onClick={() => this.setState({ error: null })}
+            className="rounded bg-blue-600 px-3 py-1 text-white hover:bg-blue-700"
+          >
+            Retry 3D View
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 /* ------------------------------------------------------------------ camera rig */
 
 function CameraRig({ bounds, resetKey, viewPreset = 'iso' }) {
   const { camera, controls } = useThree();
   const initialised = useRef(false);
+  const cx = bounds.center[0];
+  const cy = bounds.center[1];
+  const cz = bounds.center[2];
+  const radius = bounds.radius;
 
   useEffect(() => {
     // The canonical frame is Z-up. three.js defaults to Y-up, so the camera's up
     // vector has to be set explicitly or every elevation is rolled 90°.
     camera.up.set(0, 0, 1);
-    const [cx, cy, cz] = bounds.center;
-    const distance = Math.max(bounds.radius * 2.6, 4);
+    const distance = Math.max(radius * 2.6, 4);
     if (viewPreset === 'top') {
       camera.up.set(0, 1, 0);
       camera.position.set(cx, cy, cz + distance * 1.4);
@@ -95,8 +126,7 @@ function CameraRig({ bounds, resetKey, viewPreset = 'iso' }) {
       controls.update?.();
     }
     initialised.current = true;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resetKey, viewPreset, camera, controls]);
+  }, [resetKey, viewPreset, cx, cy, cz, radius, camera, controls]);
 
   return null;
 }
@@ -264,6 +294,8 @@ export default function Structure3DView({
   selectedId = null,
   onSelect,
   onStatus,
+  isDark = true,
+  showGrid = true,
 }) {
   const [showUndeformed, setShowUndeformed] = useState(true);
   const [showDeformed, setShowDeformed] = useState(true);
@@ -340,7 +372,7 @@ export default function Structure3DView({
 
   if (!model) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#141414] p-6 text-center text-[12px] text-[#909399]">
+      <div className={`flex h-full items-center justify-center p-6 text-center text-[12px] ${isDark ? 'bg-[#070D1E] text-slate-400' : 'bg-slate-100 text-slate-500'}`}>
         Generate a model to populate the 3D view.
       </div>
     );
@@ -348,52 +380,68 @@ export default function Structure3DView({
 
   const diagramUnit = viewModel?.diagramUnits?.[diagram] || (diagram === 'moment' ? 'N*m' : 'N');
   const diagramMax = viewModel?.diagramScale?.maxAbs ?? null;
+  const bgColor = isDark ? '#070D1E' : '#F1F5F9';
 
   return (
-    <div data-canvas-interactive="true" className="relative h-full min-h-[300px] w-full bg-[#141414]">
-      <Suspense
-        fallback={
-          <div className="flex h-full items-center justify-center gap-2 text-[12px] text-[#909399]">
-            <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Building the scene…
-          </div>
-        }
-      >
-        <Canvas
-          dpr={[1, 2]}
-          camera={{ fov: 45, near: 0.05, far: 5000, position: [10, -12, 10], up: [0, 0, 1] }}
-          onPointerMissed={() => onSelect?.(null)}
-          gl={{ antialias: true }}
+    <div data-canvas-interactive="true" className={`relative h-full min-h-[300px] w-full ${isDark ? 'bg-[#070D1E]' : 'bg-slate-100'}`}>
+      <CanvasErrorBoundary>
+        <Suspense
+          fallback={
+            <div className="flex h-full items-center justify-center gap-2 text-[12px] text-[#909399]">
+              <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Building the scene…
+            </div>
+          }
         >
-          <color attach="background" args={['#141414']} />
-          <ambientLight intensity={0.85} />
-          <directionalLight position={[12, -14, 18]} intensity={1.5} />
-          <directionalLight position={[-10, 12, 6]} intensity={0.5} />
-          <gridHelper
-            args={[Math.max(bounds.radius * 8, 20), 20, '#2b3138', '#1d2024']}
-            position={[bounds.center[0], bounds.center[1], 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-          />
-          <CameraRig bounds={bounds} resetKey={resetKey} viewPreset={viewPreset} />
-          <OrbitControls makeDefault enableDamping dampingFactor={0.08} target={bounds.center} />
-          {geometry.boxes.map((box) => (
-            <MemberBox
-              key={box.id}
-              box={box}
-              selected={selectedId === box.id}
-              onSelect={onSelect}
-              renderMode={renderMode}
-              showDimensions={showDimensions}
+          <Canvas
+            dpr={[1, 2]}
+            camera={{ fov: 45, near: 0.05, far: 5000, position: [10, -12, 10], up: [0, 0, 1] }}
+            onPointerMissed={() => onSelect?.(null)}
+            gl={{ antialias: true, powerPreference: 'high-performance' }}
+            onCreated={({ gl }) => {
+              gl.domElement.addEventListener('webglcontextlost', (e) => {
+                e.preventDefault();
+                if (onStatus) onStatus({ message: 'WebGL context lost — retrying automatically' });
+              });
+            }}
+          >
+            <color attach="background" args={[bgColor]} />
+            <ambientLight intensity={isDark ? 0.85 : 1.0} />
+            <directionalLight position={[12, -14, 18]} intensity={1.5} />
+            <directionalLight position={[-10, 12, 6]} intensity={0.5} />
+            {showGrid && (
+              <gridHelper
+                args={[
+                  Math.max(bounds.radius * 8, 20),
+                  20,
+                  isDark ? '#1E305C' : '#94A3B8',
+                  isDark ? '#111C38' : '#CBD5E1',
+                ]}
+                position={[bounds.center[0], bounds.center[1], 0]}
+                rotation={[Math.PI / 2, 0, 0]}
+              />
+            )}
+            <CameraRig bounds={bounds} resetKey={resetKey} viewPreset={viewPreset} />
+            <OrbitControls makeDefault enableDamping dampingFactor={0.08} target={bounds.center} />
+            {geometry.boxes.map((box) => (
+              <MemberBox
+                key={box.id}
+                box={box}
+                selected={selectedId === box.id}
+                onSelect={onSelect}
+                renderMode={renderMode}
+                showDimensions={showDimensions}
+              />
+            ))}
+            <AnalysisOverlay
+              viewModel={viewModel}
+              showUndeformed={showUndeformed}
+              showDeformed={showDeformed && Boolean(viewModel)}
+              showDiagram={showDiagram && Boolean(viewModel)}
+              stale={stale}
             />
-          ))}
-          <AnalysisOverlay
-            viewModel={viewModel}
-            showUndeformed={showUndeformed}
-            showDeformed={showDeformed && Boolean(viewModel)}
-            showDiagram={showDiagram && Boolean(viewModel)}
-            stale={stale}
-          />
-        </Canvas>
-      </Suspense>
+          </Canvas>
+        </Suspense>
+      </CanvasErrorBoundary>
 
       {/* ---------------- controls (top-left, collapsible) ---------------- */}
       <div className="absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] rounded-lg border border-[#4c4d4f] bg-[#1a1b1c]/95 text-[11px] text-[#e5eaf3] shadow-lg">

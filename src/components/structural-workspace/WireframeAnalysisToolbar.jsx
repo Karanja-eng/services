@@ -29,7 +29,7 @@ export default function WireframeAnalysisToolbar({
     <div className="flex flex-wrap items-center justify-between border-b border-gray-200 bg-white px-3 py-1.5 text-xs dark:border-[#1E305C] dark:bg-[#0B132B] gap-2 select-none">
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1.5 font-medium text-gray-700 dark:text-slate-300">
-          <Activity size={14} className="text-amber-500" />
+          <Activity size={14} className="text-blue-600 dark:text-blue-400" />
           <span>Results:</span>
         </div>
 
@@ -72,7 +72,7 @@ export default function WireframeAnalysisToolbar({
           max="50"
           value={scale}
           onChange={(e) => onScaleChange(Number(e.target.value))}
-          className="w-20 accent-amber-500 h-1.5 cursor-pointer"
+          className="w-20 accent-blue-600 h-1.5 cursor-pointer"
           title="Visualization scale factor"
         />
         <span className="font-mono text-[11px] text-gray-700 dark:text-slate-300 w-6 text-right">{scale}x</span>

@@ -1,0 +1,49 @@
+{
+  "sample_id": "strip_footing_42_0001",
+  "member_type": "strip_footing",
+  "seed": 107420369,
+  "params": {
+    "name": "SF-01",
+    "foot_w": 750.0,
+    "foot_d": 300.0,
+    "blind_t": 50.0,
+    "slab_t": 150.0,
+    "hc_h": 300.0,
+    "wall_t": 270.0,
+    "wall_x0": null,
+    "cover": 35.0,
+    "bar_d": 16.0,
+    "link_d": 12.0,
+    "n_bars": 4,
+    "link_type": "U",
+    "link_mark": "01",
+    "link_spacing": 200.0,
+    "bar_mark": "02",
+    "agg_size": 20.0,
+    "brc_ref": "A142"
+  },
+  "dxf_path": "outputs_test/dataset\\strip_footing_42_0001.dxf",
+  "geometry_metadata": {
+    "foot_w_mm": 750.0,
+    "foot_d_mm": 300.0,
+    "wall_t_mm": 270.0,
+    "cover_mm": 35.0,
+    "bar_d_mm": 16.0,
+    "n_bars": 4,
+    "bar_x_positions": [
+      55.0,
+      268.33333333333337,
+      481.6666666666667,
+      695.0
+    ]
+  },
+  "validation_results": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "annotations": {},
+  "template_version": "1.0.0",
+  "generation_ok": true,
+  "errors": [],
+  "preview_path": null
+}

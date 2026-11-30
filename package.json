@@ -52,6 +52,7 @@
                     "postinstall":  "node scripts/fix-three-exports.js \u0026\u0026 node scripts/copy-cad-bim-assets.js",
                     "verify:thatopen-three":  "node scripts/verify/thatopen-three-compat.mjs",
                     "verify:peers":  "node scripts/verify/find-unmet-peers.mjs",
+                    "verify:browser-env":  "node scripts/verify/check-no-node-builtins.mjs",
                     "start":  "react-scripts start",
                     "build":  "node scripts/build.js",
                     "build:cra":  "react-scripts build",

@@ -41,7 +41,7 @@ export default function MembersStagePanel({
     <div className="p-4 space-y-4 max-w-5xl mx-auto text-xs text-gray-800 dark:text-slate-200">
       <div className="border-b pb-2 dark:border-[#1E305C]">
         <h2 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-          <Layers size={14} className="text-amber-500" /> Members Catalogue
+          <Layers size={14} className="text-blue-600 dark:text-blue-400" /> Members Catalogue
         </h2>
         <p className="text-[11px] text-gray-500">Locate members by ID, type or storey. Open individual designers for code checks.</p>
       </div>
@@ -99,7 +99,7 @@ export default function MembersStagePanel({
                   <tr
                     key={m.id}
                     onClick={() => onSelectMember(m.id)}
-                    className={`border-b border-gray-100 dark:border-[#1E305C]/60 cursor-pointer transition-colors ${isSelected ? 'bg-amber-500/10 dark:bg-[#111C38]' : 'hover:bg-gray-50 dark:hover:bg-slate-800/40'}`}
+                    className={`border-b border-gray-100 dark:border-[#1E305C]/60 cursor-pointer transition-colors ${isSelected ? 'bg-blue-600/10 dark:bg-[#111C38]' : 'hover:bg-gray-50 dark:hover:bg-slate-800/40'}`}
                   >
                     <td className="pl-3 py-1.5 font-mono font-semibold text-gray-900 dark:text-white">{m.id}</td>
                     <td className="px-2 py-1.5">
@@ -121,7 +121,7 @@ export default function MembersStagePanel({
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); onOpenDesigner(m); }}
-                          className="flex items-center gap-1 text-amber-500 hover:text-blue-800 dark:text-amber-400 font-medium"
+                          className="flex items-center gap-1 text-blue-600 hover:text-blue-800 dark:text-blue-400 font-medium"
                         >
                           <ExternalLink size={11} /> Design
                         </button>

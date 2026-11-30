@@ -216,20 +216,24 @@ class SlabDrawingRenderer:
         dxf.add_line((tx1, ty), (tx2, ty), layer="REBAR_TOP")
         dxf.add_line((tx1, ty), (tx1, ty - (th - 2 * c)), layer="REBAR_TOP")
 
-        # Dimensions
+        # Dimensions (scale 1:20)
+        scale = 20.0
+        h_title = 5.0 * scale
         DimensionRenderer.add_dimension(
             dxf,
-            (ox + sw_l, oy - 50.0),
-            (ox + sw_l + span, oy - 50.0),
-            offset=-30.0,
-            text=f"{int(span)}"
+            (ox + sw_l, oy - 120.0),
+            (ox + sw_l + span, oy - 120.0),
+            offset=-100.0,
+            text=f"{int(span)}",
+            scale=scale,
         )
         DimensionRenderer.add_dimension(
             dxf,
-            (ox - 30.0, oy),
-            (ox - 30.0, oy + th),
-            offset=-20.0,
-            text=f"{int(th)}"
+            (ox - 80.0, oy),
+            (ox - 80.0, oy + th),
+            offset=-60.0,
+            text=f"{int(th)}",
+            scale=scale,
         )
 
         # Callouts
@@ -239,10 +243,11 @@ class SlabDrawingRenderer:
                 AnnotationRenderer.add_rebar_callout(
                     dxf, callout,
                     bar_point=(ox + sw_l + span / 2.0, by),
-                    text_pos=(ox + sw_l + span / 2.0 - 50.0, by - 80.0)
+                    text_pos=(ox + sw_l + span / 2.0 - 150.0, by - 250.0),
+                    scale=scale,
                 )
 
-        dxf.add_text(f"{member.name} — ELEVATION", (ox, oy + th + 40.0), height=5.0, layer="ANNOTATIONS")
+        dxf.add_text(f"{member.name} — ELEVATION", (ox, oy + th + 60.0), height=h_title, layer="ANNOTATIONS")
 
 
 # ---------------------------------------------------------------------------

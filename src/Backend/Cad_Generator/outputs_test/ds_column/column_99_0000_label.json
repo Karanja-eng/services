@@ -1,0 +1,57 @@
+{
+  "sample_id": "column_99_0000",
+  "member_type": "column",
+  "seed": 1735072617,
+  "params": {
+    "width_mm": 300.0,
+    "depth_mm": 250.0,
+    "height_mm": 3500.0,
+    "cover_nominal_mm": 35.0,
+    "fck_MPa": 28.0,
+    "fyk_MPa": 500.0,
+    "bar_dia_mm": 25,
+    "bar_count": 8,
+    "link_dia_mm": 10,
+    "link_pitch_standard_mm": 200.0,
+    "link_pitch_lap_mm": 120.0,
+    "lap_length_mm": null,
+    "crank_slope": 0.1,
+    "intersecting_beam_fck_MPa": 30.0,
+    "is_tension_bar": false,
+    "aggregate_size_dg_mm": 20.0
+  },
+  "dxf_path": "outputs_test/ds_column\\column_99_0000.dxf",
+  "geometry_metadata": {
+    "width_mm": 300.0,
+    "depth_mm": 250.0,
+    "height_mm": 3500.0,
+    "As_min_mm2": 150.0,
+    "As_provided_mm2": 3927.2,
+    "bar_groups": [
+      {
+        "group_id": "BG_COL_MAIN",
+        "count": 8,
+        "dia_mm": 25
+      },
+      {
+        "group_id": "BG_COL_LINKS_LAP",
+        "count": 8,
+        "dia_mm": 10
+      },
+      {
+        "group_id": "BG_COL_LINKS_MID",
+        "count": 13,
+        "dia_mm": 10
+      }
+    ]
+  },
+  "validation_results": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "annotations": {},
+  "template_version": "1.0.0",
+  "generation_ok": true,
+  "errors": [],
+  "preview_path": null
+}

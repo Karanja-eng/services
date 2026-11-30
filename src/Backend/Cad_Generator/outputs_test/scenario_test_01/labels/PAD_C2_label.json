@@ -1,0 +1,57 @@
+{
+  "member_id": "PAD_C2",
+  "member_type": "pad_footing",
+  "grid_location": "C-2",
+  "storey_level": 0,
+  "origin_3d": [
+    11000.0,
+    5000.0,
+    -500.0
+  ],
+  "bounding_box_3d": {
+    "min_x": 10000.0,
+    "max_x": 12000.0,
+    "min_y": 4000.0,
+    "max_y": 6000.0,
+    "min_z": -500.0,
+    "max_z": 0.0
+  },
+  "parameters": {
+    "lx_mm": 2000.0,
+    "ly_mm": 2000.0,
+    "depth_mm": 500.0,
+    "cx_mm": 400.0,
+    "cy_mm": 400.0,
+    "cover_mm": 75.0,
+    "concrete_grade": "C30/37",
+    "bar_dia_mm": 20
+  },
+  "parameter_provenance": {
+    "lx_mm": "user_specified",
+    "ly_mm": "user_specified",
+    "depth_mm": "user_specified",
+    "cx_mm": "grid_derived",
+    "cy_mm": "grid_derived",
+    "cover_mm": "engineering_default",
+    "concrete_grade": "user_specified",
+    "bar_dia_mm": "engineering_default"
+  },
+  "geometry_metadata": {
+    "lx_mm": 2000.0,
+    "ly_mm": 2000.0,
+    "depth_mm": 500.0,
+    "d_eff_mm": 395.0,
+    "band_x_required": false,
+    "band_y_required": false,
+    "bob_ends_required": true,
+    "anchorage_length_mm": 740.0
+  },
+  "validation": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "connected_members": [
+    "COL_C2_L1"
+  ],
+  "dxf_file": "members/PAD_C2.dxf"
+}

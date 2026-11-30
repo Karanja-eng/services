@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import { Weight, Plus, Trash2, CheckCircle2 } from 'lucide-react';
 import { DEFAULT_LOAD_COMBINATIONS } from './types';
+import LoadCombinationPanel from '../bim_components/fundi-analysis/fundi-analysis/src/components/analysis/LoadCombinationPanel';
 
 export default function LoadsManagerPanel({
   slabDeadLoad = 1.5,
@@ -24,7 +25,7 @@ export default function LoadsManagerPanel({
       <div className="flex items-center justify-between border-b pb-2 dark:border-[#1E305C]">
         <div>
           <h2 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-            <Weight size={15} className="text-amber-500" />
+            <Weight size={15} className="text-blue-600 dark:text-blue-400" />
             <span>Structural Loading & Load Combinations</span>
           </h2>
           <p className="text-[11px] text-gray-500">Define gravity, member actions and code-governed combinations.</p>
@@ -60,7 +61,7 @@ export default function LoadsManagerPanel({
                 type="checkbox"
                 checked={includeSelfWeight}
                 onChange={(e) => onToggleSelfWeight(e.target.checked)}
-                className="rounded accent-amber-500"
+                className="rounded accent-blue-600"
               />
               <span className="text-[11px] font-medium">Auto-include structural element self-weight (24 kN/m³)</span>
             </label>
@@ -78,6 +79,10 @@ export default function LoadsManagerPanel({
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="rounded border border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B]">
+        <LoadCombinationPanel />
       </div>
     </div>
   );

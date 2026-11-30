@@ -252,11 +252,27 @@ function fixViewerDistExports() {
   }
 }
 
+function fixLibreDwgNodeImport() {
+  const wasmGlue = path.join(mlightcadDir, 'libredwg-web', 'wasm', 'libredwg-web.js');
+  if (!fs.existsSync(wasmGlue)) return;
+  const original = fs.readFileSync(wasmGlue, 'utf8');
+  // Emscripten emits `await import("node:module")` inside ENVIRONMENT_IS_NODE;
+  // Webpack 5 chokes on the `node:` URI scheme unless webpackIgnore is set.
+  const target = 'import("node:module")';
+  const replacement = 'import(/* webpackIgnore: true */ "node:module")';
+  if (original.includes(target) && !original.includes(replacement)) {
+    const updated = original.replaceAll(target, replacement);
+    fs.writeFileSync(wasmGlue, updated, 'utf8');
+    changes.push('@mlightcad/libredwg-web: annotated import("node:module") with webpackIgnore');
+  }
+}
+
 try {
   fixThreeExports();
   fixRelativeImports();
   fixTypeScriptExportTargets();
   fixViewerDistExports();
+  fixLibreDwgNodeImport();
 } catch (error) {
   log(`warning: ${error.message}`);
   process.exit(0); // never break install

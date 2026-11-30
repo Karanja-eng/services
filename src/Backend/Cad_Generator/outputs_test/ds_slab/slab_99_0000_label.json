@@ -1,0 +1,41 @@
+{
+  "sample_id": "slab_99_0000",
+  "member_type": "slab",
+  "seed": 1735072617,
+  "params": {
+    "span_clear_mm": 4000.0,
+    "support_left_width_mm": 215.0,
+    "support_right_width_mm": 215.0,
+    "thickness_mm": 175.0,
+    "cover_nominal_mm": 25.0,
+    "fck_MPa": 35.0,
+    "fyk_MPa": 500.0,
+    "bottom_bar_dia_mm": 16,
+    "bottom_bar_pitch_mm": 200.0,
+    "top_bar_dia_mm": 12,
+    "top_bar_pitch_mm": 200.0,
+    "distribution_bar_dia_mm": 10,
+    "distribution_bar_pitch_mm": 250.0,
+    "is_continuous_left": false,
+    "is_continuous_right": false,
+    "slab_width_mm": 1000.0,
+    "is_end_support": true
+  },
+  "dxf_path": "outputs_test/ds_slab\\slab_99_0000.dxf",
+  "geometry_metadata": {
+    "depth_mm": 175.0,
+    "thickness_mm": 175.0,
+    "span_mm": 4000.0,
+    "span_clear_mm": 4000.0,
+    "As_min_mm2": null
+  },
+  "validation_results": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "annotations": {},
+  "template_version": "1.0.0",
+  "generation_ok": true,
+  "errors": [],
+  "preview_path": null
+}

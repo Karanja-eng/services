@@ -17,13 +17,13 @@ Generates representative CAD drawings and models for:
 import os
 import sys
 import argparse
-from typing import Optional, Dict
+from typing import Optional, Dict, Any
 
 from .drawing.dxf import DXFDocument
 from .drawing.standards import SHEET_DIMENSIONS_MM
 from .drawing.annotations import AnnotationRenderer
 from .drawing.schedules import BarSchedule, BarScheduleEntry
-from .core.model import DrawingPanel, DrawingSheet
+from .core.model import DrawingPanel, DrawingSheet, Member
 from .core.reinforcement import BS8666Catalogue, TableB1, BarAreaCalculator
 
 from .members.slab import SlabParams, SlabEngineeringModel, SlabDrawingRenderer
@@ -38,13 +38,33 @@ from .details.nib import NibGeometry, NibDetailGenerator
 from .members.wall import WallParams, WallEngineeringModel, WallDrawingRenderer, CantileverRetainingWallParams, RetainingWallDrawingRenderer
 from .members.foundation import PadFootingParams, PadFootingEngineeringModel, PadFootingDrawingRenderer
 from .members.stair import StairParams, StairEngineeringModel, StairDrawingRenderer
+# Phase 3d: Strip Footing (new member from footing_sections_v2 reference)
+from .members.strip_footing import StripFootingParams, StripFootingModel, StripFootingDrawingRenderer
+# Roof Templates (integrated from files (18))
+from .roofs import generate_roof_dxf, RoofParams
+
+# ---------------------------------------------------------------------------
+# Standalone engine imports — wrapped for canonical TemplateAPI integration.
+# Each wrapper isolates the engine's sys.path requirements and returns a path.
+# ---------------------------------------------------------------------------
+import importlib.util as _iutil
+import sys as _sys
+import pathlib as _pathlib
+
+_REPO_ROOT = _pathlib.Path(__file__).resolve().parent.parent
 
 
-def generate_slab_dxf(output_path: str = "outputs/slab_detail.dxf") -> str:
+def generate_slab_dxf(
+    output_path: str = "outputs/slab_detail.dxf",
+    params: Optional[SlabParams] = None,
+    model: Optional[Member] = None,
+) -> str:
     """Generate representative DXF for solid slab (MS1)."""
     dxf = DXFDocument()
-    params = SlabParams()
-    model = SlabEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = SlabParams()
+        model = SlabEngineeringModel.create_model(params)
     SlabDrawingRenderer.render_elevation(model, dxf, origin=(50.0, 100.0))
 
     # Add Title Panel
@@ -61,11 +81,17 @@ def generate_slab_dxf(output_path: str = "outputs/slab_detail.dxf") -> str:
     return output_path
 
 
-def generate_beam_dxf(output_path: str = "outputs/beam_detail.dxf") -> str:
+def generate_beam_dxf(
+    output_path: str = "outputs/beam_detail.dxf",
+    params: Optional[BeamParams] = None,
+    model: Optional[Member] = None,
+) -> str:
     """Generate representative DXF for suspended beam (MB1)."""
     dxf = DXFDocument()
-    params = BeamParams()
-    model = BeamEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = BeamParams()
+        model = BeamEngineeringModel.create_model(params)
     BeamDrawingRenderer.render_elevation(model, dxf, origin=(50.0, 250.0))
     BeamDrawingRenderer.render_section(model, dxf, origin=(1000.0, 250.0))
 
@@ -82,11 +108,17 @@ def generate_beam_dxf(output_path: str = "outputs/beam_detail.dxf") -> str:
     return output_path
 
 
-def generate_column_dxf(output_path: str = "outputs/column_detail.dxf") -> str:
+def generate_column_dxf(
+    output_path: str = "outputs/column_detail.dxf",
+    params: Optional[ColumnParams] = None,
+    model: Optional[Member] = None,
+) -> str:
     """Generate representative DXF for in-situ column."""
     dxf = DXFDocument()
-    params = ColumnParams()
-    model = ColumnEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = ColumnParams()
+        model = ColumnEngineeringModel.create_model(params)
     ColumnDrawingRenderer.render_elevation(model, dxf, origin=(150.0, 100.0))
     ColumnDrawingRenderer.render_section(model, dxf, origin=(700.0, 100.0))
 
@@ -103,10 +135,14 @@ def generate_column_dxf(output_path: str = "outputs/column_detail.dxf") -> str:
     return output_path
 
 
-def generate_intersection_dxf(output_path: str = "outputs/beam_column_intersection.dxf") -> str:
+def generate_intersection_dxf(
+    output_path: str = "outputs/beam_column_intersection.dxf",
+    params: Optional[BeamColumnIntersectionParams] = None,
+) -> str:
     """Generate representative DXF for beam/column intersection."""
     dxf = DXFDocument()
-    params = BeamColumnIntersectionParams()
+    if params is None:
+        params = BeamColumnIntersectionParams()
     gen = BeamColumnIntersectionGenerator(params)
     gen.render_elevation(dxf, origin=(50.0, 350.0))
     gen.render_plan(dxf, origin=(50.0, 50.0))
@@ -124,11 +160,15 @@ def generate_intersection_dxf(output_path: str = "outputs/beam_column_intersecti
     return output_path
 
 
-def generate_corbel_dxf(output_path: str = "outputs/corbel_detail.dxf") -> str:
+def generate_corbel_dxf(
+    output_path: str = "outputs/corbel_detail.dxf",
+    params: Optional[CorbelGeometry] = None,
+) -> str:
     """Generate representative DXF for RC corbel (MCB1)."""
     dxf = DXFDocument()
-    geom = CorbelGeometry()
-    gen = CorbelDetailGenerator(geom)
+    if params is None:
+        params = CorbelGeometry()
+    gen = CorbelDetailGenerator(params)
     gen.render_dxf(dxf, origin=(200.0, 150.0))
 
     panel = DrawingPanel(
@@ -144,7 +184,7 @@ def generate_corbel_dxf(output_path: str = "outputs/corbel_detail.dxf") -> str:
     return output_path
 
 
-def generate_bs8666_shapes_dxf(output_path: str = "outputs/bs8666_bar_shapes.dxf") -> str:
+def generate_bs8666_shapes_dxf(output_path: str = "outputs/bs8666_bar_shapes.dxf", *args, **kwargs) -> str:
     """Generate representative DXF displaying BS 8666 bar shapes and a schedule table."""
     dxf = DXFDocument()
 
@@ -195,7 +235,7 @@ def generate_bs8666_shapes_dxf(output_path: str = "outputs/bs8666_bar_shapes.dxf
         no_of_members=1, no_bars_in_each=30, shape_code="51", A_mm=400, B_mm=1500, C_mm=100
     ))
 
-    schedule.render_table(dxf, top_left=(50.0, 320.0), row_height=7.0, text_height=2.2)
+    schedule.render_table(dxf, top_left=(50.0, 320.0), row_height=7.0, text_height=2.5)
 
     # Title panel
     panel = DrawingPanel(
@@ -211,11 +251,15 @@ def generate_bs8666_shapes_dxf(output_path: str = "outputs/bs8666_bar_shapes.dxf
     return output_path
 
 
-def generate_half_joint_dxf(output_path: str = "outputs/half_joint_detail.dxf") -> str:
+def generate_half_joint_dxf(
+    output_path: str = "outputs/half_joint_detail.dxf",
+    params: Optional[HalfJointGeometry] = None,
+) -> str:
     """Generate representative DXF for RC half-joint (MHJ)."""
     dxf = DXFDocument()
-    geom = HalfJointGeometry()
-    gen = HalfJointDetailGenerator(geom)
+    if params is None:
+        params = HalfJointGeometry()
+    gen = HalfJointDetailGenerator(params)
     gen.render_dxf(dxf, origin=(100.0, 300.0))
 
     panel = DrawingPanel(
@@ -231,11 +275,15 @@ def generate_half_joint_dxf(output_path: str = "outputs/half_joint_detail.dxf") 
     return output_path
 
 
-def generate_nib_dxf(output_path: str = "outputs/nib_detail.dxf") -> str:
+def generate_nib_dxf(
+    output_path: str = "outputs/nib_detail.dxf",
+    params: Optional[NibGeometry] = None,
+) -> str:
     """Generate representative DXF for RC continuous nib (MN1)."""
     dxf = DXFDocument()
-    geom = NibGeometry()
-    gen = NibDetailGenerator(geom)
+    if params is None:
+        params = NibGeometry()
+    gen = NibDetailGenerator(params)
     gen.render_dxf(dxf, origin=(150.0, 200.0))
 
     panel = DrawingPanel(
@@ -251,12 +299,18 @@ def generate_nib_dxf(output_path: str = "outputs/nib_detail.dxf") -> str:
     return output_path
 
 
-def generate_wall_dxf(output_path: str = "outputs/wall_detail.dxf") -> str:
+def generate_wall_dxf(
+    output_path: str = "outputs/wall_detail.dxf",
+    params: Optional[WallParams] = None,
+    model: Optional[Member] = None,
+) -> str:
     """Generate representative DXF for RC wall elevation + plan section (MW1/files(10))."""
     dxf = DXFDocument()
-    params = WallParams(thickness_mm=250.0, length_mm=2400.0, height_mm=3000.0,
-                        opening=(900.0, 1000.0, 600.0, 800.0))
-    model = WallEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = WallParams(thickness_mm=250.0, length_mm=2400.0, height_mm=3000.0,
+                                opening=(900.0, 1000.0, 600.0, 800.0))
+        model = WallEngineeringModel.create_model(params)
     WallDrawingRenderer.render_plan_section(model, dxf, origin=(50.0, 50.0))
     WallDrawingRenderer.render_elevation(model, dxf, origin=(50.0, 450.0))
 
@@ -272,10 +326,14 @@ def generate_wall_dxf(output_path: str = "outputs/wall_detail.dxf") -> str:
     return output_path
 
 
-def generate_retaining_wall_dxf(output_path: str = "outputs/retaining_wall_detail.dxf") -> str:
+def generate_retaining_wall_dxf(
+    output_path: str = "outputs/retaining_wall_detail.dxf",
+    params: Optional[CantileverRetainingWallParams] = None,
+) -> str:
     """Generate representative DXF for cantilever retaining wall section (MRW1/files(10))."""
     dxf = DXFDocument()
-    params = CantileverRetainingWallParams()
+    if params is None:
+        params = CantileverRetainingWallParams()
     RetainingWallDrawingRenderer.render_section(params, dxf, origin=(100.0, 100.0))
 
     panel = DrawingPanel(
@@ -290,12 +348,18 @@ def generate_retaining_wall_dxf(output_path: str = "outputs/retaining_wall_detai
     return output_path
 
 
-def generate_pad_footing_dxf(output_path: str = "outputs/pad_footing_detail.dxf") -> str:
+def generate_pad_footing_dxf(
+    output_path: str = "outputs/pad_footing_detail.dxf",
+    params: Optional[PadFootingParams] = None,
+    model: Optional[PadFootingEngineeringModel] = None,
+) -> str:
     """Generate representative DXF for RC pad footing plan + section (MF1/files(10))."""
     dxf = DXFDocument()
-    params = PadFootingParams(lx_mm=2500.0, ly_mm=2500.0, depth_mm=600.0,
-                              cx_mm=400.0, cy_mm=400.0)
-    model = PadFootingEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = PadFootingParams(lx_mm=2500.0, ly_mm=2500.0, depth_mm=600.0,
+                                      cx_mm=400.0, cy_mm=400.0)
+        model = PadFootingEngineeringModel.create_model(params)
     PadFootingDrawingRenderer.render_plan(model, dxf, origin=(50.0, 50.0))
     PadFootingDrawingRenderer.render_section(model, dxf, origin=(50.0, 400.0))
 
@@ -311,12 +375,18 @@ def generate_pad_footing_dxf(output_path: str = "outputs/pad_footing_detail.dxf"
     return output_path
 
 
-def generate_stair_dxf(output_path: str = "outputs/stair_detail.dxf") -> str:
+def generate_stair_dxf(
+    output_path: str = "outputs/stair_detail.dxf",
+    params: Optional[StairParams] = None,
+    model: Optional[StairEngineeringModel] = None,
+) -> str:
     """Generate representative DXF for end-supported stair flight (MST1/files(10))."""
     dxf = DXFDocument()
-    params = StairParams(stair_type="MST1", going_mm=250.0, rise_mm=175.0, n_steps=12,
-                         waist_mm=200.0, landing_length_mm=1000.0, concrete_grade="30/37")
-    model = StairEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = StairParams(stair_type="MST1", going_mm=250.0, rise_mm=175.0, n_steps=12,
+                                 waist_mm=200.0, landing_length_mm=1000.0, concrete_grade="30/37")
+        model = StairEngineeringModel.create_model(params)
     StairDrawingRenderer.render_mst1_section(model, dxf, origin=(50.0, 100.0))
 
     panel = DrawingPanel(
@@ -331,12 +401,18 @@ def generate_stair_dxf(output_path: str = "outputs/stair_detail.dxf") -> str:
     return output_path
 
 
-def generate_stair_mst2_dxf(output_path: str = "outputs/stair_mst2_detail.dxf") -> str:
+def generate_stair_mst2_dxf(
+    output_path: str = "outputs/stair_mst2_detail.dxf",
+    params: Optional[StairParams] = None,
+    model: Optional[StairEngineeringModel] = None,
+) -> str:
     """Generate representative DXF for cantilever stair section (MST2/files(10))."""
     dxf = DXFDocument()
-    params = StairParams(stair_type="MST2", going_mm=250.0, rise_mm=175.0, n_steps=10,
-                         waist_mm=200.0, landing_length_mm=0.0, concrete_grade="30/37")
-    model = StairEngineeringModel.create_model(params)
+    if model is None:
+        if params is None:
+            params = StairParams(stair_type="MST2", going_mm=250.0, rise_mm=175.0, n_steps=10,
+                                 waist_mm=200.0, landing_length_mm=0.0, concrete_grade="30/37")
+        model = StairEngineeringModel.create_model(params)
     StairDrawingRenderer.render_mst2_section(model, dxf, origin=(300.0, 100.0))
 
     panel = DrawingPanel(
@@ -348,6 +424,187 @@ def generate_stair_mst2_dxf(output_path: str = "outputs/stair_mst2_detail.dxf") 
     )
     AnnotationRenderer.add_title_panel_a(dxf, panel, 841.0, 594.0)
     dxf.save(output_path)
+    return output_path
+
+
+def generate_strip_footing_dxf(
+    output_path: str = "outputs/strip_footing_detail.dxf",
+    params: Optional[StripFootingParams] = None,
+    model: Optional[StripFootingModel] = None,
+) -> str:
+    """Generate representative DXF for strip footing + masonry wall section."""
+    dxf = DXFDocument()
+    if model is None:
+        if params is None:
+            params = StripFootingParams(name="SF-01", foot_w=900.0, foot_d=300.0)
+        model = StripFootingModel.create_model(params)
+    StripFootingDrawingRenderer.render_section(model, dxf, origin=(200.0, 600.0))
+
+    panel = DrawingPanel(
+        project_title="Standard Method of Detailing",
+        drawing_number="SF-01",
+        revision="A",
+        drawing_title="Strip Footing Section (MF3-equivalent)",
+        scale="1:20"
+    )
+    AnnotationRenderer.add_title_panel_a(dxf, panel, 841.0, 594.0)
+    dxf.save(output_path)
+    return output_path
+
+
+# ---------------------------------------------------------------------------
+# Standalone engine wrappers — connect external packages into TemplateAPI
+# ---------------------------------------------------------------------------
+
+def generate_water_tank_dxf(
+    output_path: str = "outputs/water_tank.dxf",
+    params: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Generate underground water tank DXF via cadkit engine (tank1 preset by default)."""
+    _pkg = str(_REPO_ROOT / "water_tank_template_project")
+    if _pkg not in _sys.path:
+        _sys.path.insert(0, _pkg)
+    from cadkit.tank_model import preset_tank1, TankParams
+    from cadkit.tank import generate as _tank_generate
+
+    p = preset_tank1()
+    if params:
+        from dataclasses import fields as _fields, replace as _replace
+        valid = {f.name for f in _fields(TankParams)}
+        kw = {k: v for k, v in params.items() if k in valid}
+        if kw:
+            p = _replace(p, **kw)
+
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    generate = _tank_generate  # already imported
+    generate(p, output_path)
+    return output_path
+
+
+def generate_paving_dxf(
+    output_path: str = "outputs/paving_sections",
+    params: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Generate road/paving cross-section DXFs (sections CC, AA, BB, XX)."""
+    _pkg = str(_REPO_ROOT / "pavings")
+    if _pkg not in _sys.path:
+        _sys.path.insert(0, _pkg)
+
+    # paving_sections_dxf uses a directory, not a single file path
+    out_dir = output_path if not output_path.endswith(".dxf") else os.path.dirname(output_path)
+    os.makedirs(out_dir, exist_ok=True)
+
+    import importlib
+    spec = _iutil.spec_from_file_location(
+        "paving_sections_dxf",
+        str(_REPO_ROOT / "pavings" / "paving_sections_dxf.py"),
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.build_all(out_dir)
+    return os.path.join(out_dir, "paving_sections_all.dxf")
+
+
+def generate_civil_manhole_dxf(
+    output_path: str = "outputs/drainage_manhole.dxf",
+    params: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Generate drainage manhole system DXF via civil_works engine."""
+    _pkg = str(_REPO_ROOT / "civil_works")
+    if _pkg not in _sys.path:
+        _sys.path.insert(0, _pkg)
+
+    import importlib
+    spec = _iutil.spec_from_file_location(
+        "drainage_manhole_system",
+        str(_REPO_ROOT / "civil_works" / "drainage_manhole_system.py"),
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    mod.create_drainage_dxf(output_path)
+    return output_path
+
+
+def generate_sanitation_dxf(
+    output_path: str = "outputs/sanitation_inspection_chamber.dxf",
+    params: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Generate sanitation unit DXF via sanitation_cad_source factory.
+    Default: inspection_chamber.  Pass params={'kind': 'septic_tank_two_chamber'} etc.
+    """
+    _pkg = str(_REPO_ROOT / "sanitation_cad_source")
+    if _pkg not in _sys.path:
+        _sys.path.insert(0, _pkg)
+
+    kind = (params or {}).get("kind", "inspection_chamber")
+    unit_params = {k: v for k, v in (params or {}).items() if k != "kind"}
+
+    from factory import make
+    unit = make(kind, **unit_params)
+    drafter = unit.build()
+
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    drafter.doc.saveas(output_path)
+    return output_path
+
+
+def generate_slab_plan_dxf(
+    output_path: str = "outputs/slab_plan.dxf",
+    params: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Generate reinforced concrete floor slab plan DXF via slab_plan_generator_v3."""
+    _pkg = str(_REPO_ROOT / "slab_plan_generator_v3")
+    if _pkg not in _sys.path:
+        _sys.path.insert(0, _pkg)
+
+    import importlib
+    import ezdxf as _ezdxf
+    spec = _iutil.spec_from_file_location(
+        "slab_plan_dxf",
+        str(_REPO_ROOT / "slab_plan_generator_v3" / "slab_plan_dxf.py"),
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    inv_path = (params or {}).get("inventory") or str(_REPO_ROOT / "slab_plan_generator_v3" / "inventory_S.json")
+    bars, zones, tags = mod.load_inventory(inv_path)
+    doc = _ezdxf.new("R2010", setup=True)
+    mod.make_layers(doc)
+    msp = doc.modelspace()
+    for wing in ("S", "N"):
+        mod.draw_slab(msp, wing)
+        mod.draw_beams(msp, wing)
+        mod.draw_opening_and_stair(msp, wing)
+        mod.draw_columns(msp, wing)
+    mod.draw_grids(msp)
+    mod.draw_dimensions(msp)
+    mod.draw_notes_and_title(msp)
+    mod.draw_reinforcement(msp, bars, zones, tags)
+
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    doc.saveas(output_path)
+    return output_path
+
+
+def generate_stair_dxf_detail(
+    output_path: str = "outputs/stair_detail_dxf.dxf",
+    params: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Generate detailed staircase DXF via stair_dxf engine (DRG1 or DRG2 preset)."""
+    _pkg = str(_REPO_ROOT / "stair_dxf" / "stair_dxf")
+    if _pkg not in _sys.path:
+        _sys.path.insert(0, _pkg)
+
+    from draw import build_sheet
+    from presets import DRG1, DRG2
+    from model import Rules
+
+    preset_key = str((params or {}).get("preset", "DRG1")).upper()
+    preset = DRG2 if preset_key == "DRG2" else DRG1
+    doc, _g, _lay = build_sheet(preset, Rules())
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    doc.saveas(output_path)
     return output_path
 
 
@@ -369,6 +626,8 @@ def generate_all(out_dir: str = "outputs") -> Dict[str, str]:
     results["pad_footing"] = generate_pad_footing_dxf(os.path.join(out_dir, "pad_footing_detail.dxf"))
     results["stair"] = generate_stair_dxf(os.path.join(out_dir, "stair_detail.dxf"))
     results["stair_mst2"] = generate_stair_mst2_dxf(os.path.join(out_dir, "stair_mst2_detail.dxf"))
+    results["strip_footing"] = generate_strip_footing_dxf(os.path.join(out_dir, "strip_footing_detail.dxf"))
+    results["roof"] = generate_roof_dxf(os.path.join(out_dir, "roof_detail.dxf"))
     return results
 
 
@@ -377,7 +636,7 @@ def main():
     parser.add_argument(
         "--target",
         choices=["all", "slab", "beam", "column", "intersection", "corbel", "half_joint", "nib", "bs8666",
-                 "wall", "retaining_wall", "pad_footing", "stair", "stair_mst2"],
+                 "wall", "retaining_wall", "pad_footing", "stair", "stair_mst2", "strip_footing", "roof"],
         default="all",
         help="Target detail or drawing to generate"
     )
@@ -428,6 +687,12 @@ def main():
         print(f"Generated: {p}")
     elif args.target == "stair_mst2":
         p = generate_stair_mst2_dxf(os.path.join(args.outdir, "stair_mst2_detail.dxf"))
+        print(f"Generated: {p}")
+    elif args.target == "strip_footing":
+        p = generate_strip_footing_dxf(os.path.join(args.outdir, "strip_footing_detail.dxf"))
+        print(f"Generated: {p}")
+    elif args.target == "roof":
+        p = generate_roof_dxf(os.path.join(args.outdir, "roof_detail.dxf"))
         print(f"Generated: {p}")
 
 

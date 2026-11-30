@@ -95,7 +95,7 @@ class AnalysisResultDocument:
 
 def _run_pynite(model: AnalysisModel) -> AnalysisResultDocument:
     try:
-        from PyNite import FEModel3D  # type: ignore
+        from Pynite import FEModel3D  # type: ignore
     except ImportError:
         return AnalysisResultDocument(
             solver="pynite",
@@ -103,7 +103,7 @@ def _run_pynite(model: AnalysisModel) -> AnalysisResultDocument:
             node_displacements={},
             member_forces={},
             reactions={},
-            warnings=["PyNite not installed (pip install PyNite). "
+            warnings=["PyNiteFEA not installed (pip install PyNiteFEA). "
                       "Falling back to OpenSeesPy adapter."],
         )
 
@@ -112,9 +112,12 @@ def _run_pynite(model: AnalysisModel) -> AnalysisResultDocument:
         fem.add_node(n.id, n.x, n.y, n.z)
     for s in model.supports:
         fem.def_support(s.node_id, s.Dx, s.Dy, s.Dz, s.Rx, s.Ry, s.Rz)
-    for m in model.members:
-        fem.add_member(m.id, m.start_node_id, m.end_node_id,
-                       m.E, m.J, m.Iy, m.Iz, m.Ky, m.Kz, m.A)
+    for idx, m in enumerate(model.members):
+        mat_name = f"MAT_{idx}"
+        sec_name = f"SEC_{idx}"
+        fem.add_material(mat_name, E=m.E, G=m.E / 2.4, nu=0.2, rho=2400.0)
+        fem.add_section(sec_name, A=m.A, Iy=m.Iy, Iz=m.Iz, J=m.J)
+        fem.add_member(m.id, m.start_node_id, m.end_node_id, mat_name, sec_name)
     for lc in ["LC1"]:
         fem.add_load_combo(lc, {"D": 1.4, "L": 1.6})
     for pl in model.point_loads:

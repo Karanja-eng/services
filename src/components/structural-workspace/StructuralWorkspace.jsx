@@ -26,8 +26,15 @@ import BottomResultsPanel from './BottomResultsPanel';
 import MobileWorkspaceShell from './MobileWorkspaceShell';
 import MemberDesignerBridge from './MemberDesignerBridge';
 import DrawingImportScreen from '../interop/DrawingImportScreen';
+import FileOpenModal from '../bim_components/FileOpenModal';
+import { syncBIMToWorkspace } from '../bim_components/BIMWorkspaceSync';
+import { DrawingImportPanel } from '../bim_components/fundi-drawing-import/fundi-drawing-import/src/components/import';
+import { useAutoSave } from '../bim_components/persistence-layer/useAutoSave';
+import { BIMViewerProvider, useBIMViewerContext } from './BIMViewerContext';
+import { adaptCanonicalToWorkspace } from './canonicalBridgeAdapter';
 import StructuralWelcomeScreen, { generateCanonicalFrameElements } from './StructuralWelcomeScreen';
 import { readWorkspaceHandoff } from '../Templates/libraryStorage';
+import { useNavigationController } from '../../navigation/NavigationContext';
 
 const ModelStagePanel = lazy(() => import('./ModelStagePanel'));
 const LoadsManagerPanel = lazy(() => import('./LoadsManagerPanel'));
@@ -84,8 +91,9 @@ function renderStageContent(stage, ws, analysis, onOpenDesigner, slabLoad, onSla
   }
 }
 
-export default function StructuralWorkspace({ initialElements = [], projectName, buildingName }) {
+function StructuralWorkspaceInner({ initialElements = [], projectName, buildingName }) {
   const ws = useWorkspaceState(initialElements);
+  const bimCtx = useBIMViewerContext();
   const [slabLoad, setSlabLoad] = React.useState({ dead: 1.5, live: 3.0 });
   const [showSidebar, setShowSidebar] = React.useState(true);
   const [showProps, setShowProps] = React.useState(true);
@@ -93,13 +101,27 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
   const [isFullScreen, setIsFullScreen] = React.useState(false);
   const [activeDesigner, setActiveDesigner] = React.useState(null);
   const [importOpen, setImportOpen] = React.useState(false);
+  const [fileOpenModalOpen, setFileOpenModalOpen] = React.useState(false);
   const [startedBlank, setStartedBlank] = React.useState(initialElements.length > 0);
   const [showWelcome, setShowWelcome] = React.useState(false);
   const [activeTool, setActiveTool] = React.useState('select');
   const [projectId, setProjectId] = React.useState(null);
   const [currentProjectName, setCurrentProjectName] = React.useState(projectName || 'Structural Project');
   const [currentBuildingName, setCurrentBuildingName] = React.useState(buildingName || 'Building A');
+  const autoSave = useAutoSave({
+    ws,
+    projectName: currentProjectName,
+    buildingName: currentBuildingName,
+    projectId,
+    enabled: startedBlank,
+  });
   const isPhone = useIsPhone();
+  const nav = useNavigationController();
+
+  useEffect(() => {
+    if (!isFullScreen || !nav?.registerImmersiveExit) return undefined;
+    return nav.registerImmersiveExit(() => setIsFullScreen(false));
+  }, [isFullScreen, nav]);
 
   // If opened from Engineering Library with a structural building template, initialise immediately
   useEffect(() => {
@@ -122,10 +144,8 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
 
   const handleToolChange = useCallback((nextTool) => {
     setActiveTool(nextTool);
-    if (nextTool !== 'select' && ws.viewMode !== VIEW_MODES.VIEW_2D && ws.viewMode !== VIEW_MODES.VIEW_3D) {
-      ws.setViewMode(VIEW_MODES.VIEW_2D);
-    } else if (nextTool !== 'select' && ws.viewMode === VIEW_MODES.VIEW_3D) {
-      ws.setViewMode(VIEW_MODES.VIEW_2D);
+    if (nextTool !== 'select' && ws.viewMode !== VIEW_MODES.GRID_PLAN) {
+      ws.setViewMode(VIEW_MODES.GRID_PLAN);
     }
   }, [ws]);
 
@@ -228,6 +248,21 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
     }
   }, [ws]);
 
+  const handleCanonicalImport = useCallback((canonical) => {
+    if (!canonical) return;
+    const { stories, elements } = adaptCanonicalToWorkspace(canonical);
+    if (stories.length > 0) {
+      ws.setStories(stories);
+      ws.setActiveStory(stories[0].name);
+    }
+    if (elements.length > 0) {
+      ws.setElements(elements);
+      setStartedBlank(true);
+      setShowWelcome(false);
+      autoSave.saveNow?.();
+    }
+  }, [ws, autoSave]);
+
   const analysis = useAnalysisEngine(ws.elements, null);
   const onSlabLoadChange = useCallback((key, val) => setSlabLoad((p) => ({ ...p, [key]: val })), []);
   const onOpenDesigner = useCallback((member) => setActiveDesigner(member), []);
@@ -263,7 +298,7 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
             setCurrentProjectName(pName || 'New Structural Building');
             setCurrentBuildingName(`${storeys} Storey(s)`);
             ws.setStories(buildDefaultStories(storeys || 3, 3.5));
-            ws.setViewMode(VIEW_MODES.VIEW_2D);
+            ws.setViewMode(VIEW_MODES.GRID_PLAN);
             setStartedBlank(true);
             setShowWelcome(false);
           }}
@@ -275,7 +310,13 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
   }
 
   const viewport = (
-    <div className="flex flex-col h-full">
+    <div
+      className={
+        isFullScreen
+          ? 'fixed inset-0 z-[90] flex flex-col bg-white dark:bg-[#070D1E] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]'
+          : 'flex flex-col flex-1 min-h-0 min-w-0'
+      }
+    >
       <ViewportHeader viewMode={ws.viewMode} onViewChange={ws.setViewMode} showGrid={showGrid} onToggleGrid={() => setShowGrid(!showGrid)} isFullScreen={isFullScreen} onToggleFullScreen={() => setIsFullScreen(!isFullScreen)} />
       {ws.viewMode === VIEW_MODES.WIREFRAME && (
         <WireframeAnalysisToolbar resultMode={analysis.resultMode} onResultModeChange={analysis.setResultMode} activeCombination={analysis.activeCombination} onCombinationChange={analysis.setActiveCombination} scale={analysis.deformScale} onScaleChange={analysis.setDeformScale} isStale={analysis.isStale} hasResults={Boolean(analysis.analysisResults)} />
@@ -285,17 +326,22 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
         elements={ws.elements}
         selectedId={ws.selectedId}
         onSelectElement={ws.selectElement}
-        onElementsAdd={ws.addElements}
-        onElementDragEnd={(id, pos) => ws.updateElementPosition(id, pos)}
         showGrid={showGrid}
         scale={analysis.deformScale}
         activeLayer={ws.activeStory}
-        stories={ws.stories}
         grid={ws.grid}
-        onGridUpdate={ws.refreshGrid}
+        stories={ws.stories}
+        tool={activeTool}
+        onToolChange={handleToolChange}
+        onElementsSet={ws.setElements}
+        onSave={handleSaveProject}
+        projectName={currentProjectName}
+        buildingName={currentBuildingName}
+        onBimFragmentsLoaded={(fragments) => {
+          if (fragments) handleCanonicalImport(syncBIMToWorkspace(fragments));
+        }}
         analysisResults={analysis.analysisResults}
         resultMode={analysis.resultMode}
-        tool={activeTool}
       />
     </div>
   );
@@ -310,8 +356,24 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
 
   return (
     <div className="flex h-full min-w-0 w-full flex-col overflow-hidden bg-gray-50 dark:bg-[#070D1E]">
-      <TopAppBar projectName={currentProjectName} buildingName={currentBuildingName} stageLabel={ws.stage} saveStatus={ws.saveStatus} onUndo={ws.undo} onRedo={ws.redo} canUndo={ws.canUndo} canRedo={ws.canRedo} onImportDrawing={() => setImportOpen(true)} onSaveProject={handleSaveProject} />
+      <TopAppBar projectName={currentProjectName} buildingName={currentBuildingName} stageLabel={ws.stage} saveStatus={ws.saveStatus} onUndo={ws.undo} onRedo={ws.redo} canUndo={ws.canUndo} canRedo={ws.canRedo} onImportDrawing={() => setImportOpen(true)} onOpenDrawing={() => setFileOpenModalOpen(true)} onSaveProject={handleSaveProject} />
       <StageNavToolbar activeStage={ws.stage} onSelectStage={ws.setStage} isStale={analysis.isStale} />
+      <div className="flex items-center justify-between border-b border-gray-200 bg-white px-2 py-1 text-[11px] dark:border-[#1E305C] dark:bg-[#0B132B]">
+        <button
+          type="button"
+          onClick={() => setShowSidebar((v) => !v)}
+          className="rounded px-2 py-0.5 font-medium text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          {showSidebar ? 'Hide Tree' : 'Show Tree'}
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowProps((v) => !v)}
+          className="rounded px-2 py-0.5 font-medium text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          {showProps ? 'Hide Properties' : 'Show Properties'}
+        </button>
+      </div>
       <div className="flex flex-1 min-h-0 min-w-0 overflow-hidden">
         {showSidebar && <ModelTreeSidebar stories={ws.stories.map((s) => s.name)} activeStory={ws.activeStory} onSelectStory={ws.setActiveStory} members={ws.elements} selectedId={ws.selectedId} onSelectMember={ws.selectElement} />}
         <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
@@ -324,6 +386,20 @@ export default function StructuralWorkspace({ initialElements = [], projectName,
       </div>
       <BottomResultsPanel diagnostics={analysis.diagnostics} isAnalyzing={analysis.isAnalyzing} />
       <DrawingImportScreen isOpen={importOpen} onClose={() => setImportOpen(false)} mode="structural" onImport={handleImportProposals} />
+      {importOpen && (
+        <div className="fixed bottom-4 right-4 z-[60] w-80 max-w-[90vw] rounded-xl border border-gray-200 dark:border-[#1E305C] bg-white dark:bg-[#0B132B] shadow-2xl overflow-hidden">
+          <DrawingImportPanel ws={ws} />
+        </div>
+      )}
+      <FileOpenModal isOpen={fileOpenModalOpen} onClose={() => setFileOpenModalOpen(false)} bimContext={bimCtx} onCanonicalReady={handleCanonicalImport} />
     </div>
+  );
+}
+
+export default function StructuralWorkspace(props) {
+  return (
+    <BIMViewerProvider>
+      <StructuralWorkspaceInner {...props} />
+    </BIMViewerProvider>
   );
 }

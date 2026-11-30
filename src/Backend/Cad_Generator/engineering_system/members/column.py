@@ -173,7 +173,83 @@ class ColumnEngineeringModel:
 
 
 class ColumnDrawingRenderer:
-    """Renders a Column engineering model to DXF."""
+    """
+    Renders a Column engineering model to DXF.
+
+    Section geometry upgraded from gen_columns_dxf (2).py reference:
+    - Bar positions derived from link inner face geometry
+    - 135° hook tails on outer link and diamond tie
+    - Diamond tie for columns with ≥6 bars (per EC2 §9.5.3)
+    - Solid-filled bar circles in section view
+    - Hatch on concrete outline in section
+    """
+
+    # ── section geometry helpers ──────────────────────────────────────────────
+
+    @staticmethod
+    def _link_inner_col(w: float, d: float, c: float, link_dia: float) -> Tuple[float, float, float, float]:
+        """Return (lx0, ly0, lx1, ly1) inner face of outer column link."""
+        return c + link_dia, c + link_dia, w - c - link_dia, d - c - link_dia
+
+    @staticmethod
+    def _draw_link_with_hook(
+        dxf: DXFDocument,
+        lx0: float, ly0: float, lx1: float, ly1: float,
+        ox: float, oy: float,
+        link_dia: float,
+        layer: str = "REBAR_LINKS",
+    ) -> None:
+        """Closed rectangular link with 135° hook tail at top-right corner."""
+        import math as _math
+        tail = max(10.0 * link_dia, 75.0)
+        pts = [
+            (ox + lx0, oy + ly0),
+            (ox + lx1, oy + ly0),
+            (ox + lx1, oy + ly1),
+            (ox + lx0, oy + ly1),
+        ]
+        dxf.add_polyline(pts, layer=layer, is_closed=True)
+        # 135° hook (diagonal inward-downward at 45°)
+        hx = ox + lx1
+        hy = oy + ly1
+        dx = -tail / _math.sqrt(2.0)
+        dy = -tail / _math.sqrt(2.0)
+        dxf.add_line((hx, hy), (hx + dx, hy + dy), layer=layer)
+
+    @staticmethod
+    def _draw_diamond_tie(
+        dxf: DXFDocument,
+        lx0: float, ly0: float, lx1: float, ly1: float,
+        ox: float, oy: float,
+        link_dia: float,
+        layer: str = "REBAR_LINKS",
+    ) -> None:
+        """
+        Diamond tie from midpoint of each outer link leg.
+        Per EC2 §9.5.3: every bar within a corner bar must be within 150mm of
+        a restrained bar; diamond tie provides intermediate restraint.
+        """
+        mx = (lx0 + lx1) / 2.0
+        my = (ly0 + ly1) / 2.0
+        pts = [
+            (ox + mx,  oy + ly1),  # top mid
+            (ox + lx1, oy + my),   # right mid
+            (ox + mx,  oy + ly0),  # bottom mid
+            (ox + lx0, oy + my),   # left mid
+        ]
+        dxf.add_polyline(pts, layer=layer, is_closed=True)
+
+    @staticmethod
+    def _draw_solid_bar_col(dxf: DXFDocument, cx: float, cy: float, r: float, layer: str = "REBAR_MAIN") -> None:
+        """Solid-filled circle for column bar in section."""
+        dxf.add_circle((cx, cy), radius=r, layer=layer)
+        msp = dxf.msp
+        h = msp.add_hatch(dxfattribs={"layer": layer, "color": 1})
+        h.set_solid_fill()
+        ep = h.paths.add_edge_path()
+        ep.add_arc((cx, cy), r, 0, 360, True)
+
+    # ── public renderers ──────────────────────────────────────────────────────
 
     @staticmethod
     def render_elevation(
@@ -203,20 +279,31 @@ class ColumnDrawingRenderer:
         dxf.add_line((bx1, oy - 200.0), (bx1, oy + h + l_0), layer="REBAR_MAIN")
         dxf.add_line((bx2, oy - 200.0), (bx2, oy + h + l_0), layer="REBAR_MAIN")
 
-        # Links in lap zone (base)
+        # Links in lap zone (denser pitch per EC2 §9.5.3)
+        link_bg = next((bg for bg in member.bar_groups if "LINK" in bg.group_id), None)
+        lap_pitch = 120.0
+        std_pitch = 200.0
+        if link_bg:
+            std_pitch = float(link_bg.pitch_mm or 200.0)
+            lap_pitch = min(120.0, std_pitch * 0.6)
+
         cur_y = oy
         while cur_y <= oy + l_0:
             dxf.add_line((bx1, cur_y), (bx2, cur_y), layer="REBAR_LINKS")
-            cur_y += 120.0
+            cur_y += lap_pitch
 
         # Links in standard zone
         while cur_y <= oy + h:
             dxf.add_line((bx1, cur_y), (bx2, cur_y), layer="REBAR_LINKS")
-            cur_y += 200.0
+            cur_y += std_pitch
 
         # Dimensions
-        DimensionRenderer.add_dimension(dxf, (ox, oy - 40.0), (ox + w, oy - 40.0), offset=-20.0, text=f"{int(w)}")
-        DimensionRenderer.add_dimension(dxf, (ox - 30.0, oy), (ox - 30.0, oy + h), offset=-30.0, text=f"{int(h)}")
+        DimensionRenderer.add_dimension(
+            dxf, (ox, oy - 150.0), (ox + w, oy - 150.0), offset=-100.0, text=f"{int(w)}", scale=20.0
+        )
+        DimensionRenderer.add_dimension(
+            dxf, (ox - 100.0, oy), (ox - 100.0, oy + h), offset=-100.0, text=f"{int(h)}", scale=20.0
+        )
 
         # Callouts
         main_bg = next((bg for bg in member.bar_groups if bg.group_id == "BG_COL_MAIN"), None)
@@ -224,10 +311,11 @@ class ColumnDrawingRenderer:
             AnnotationRenderer.add_rebar_callout(
                 dxf, main_bg.rebar.formatted_callout(main_bg.count),
                 bar_point=(bx1, oy + h / 2.0),
-                text_pos=(bx1 - 120.0, oy + h / 2.0)
+                text_pos=(bx1 - 250.0, oy + h / 2.0),
+                scale=20.0,
             )
 
-        dxf.add_text(f"{member.name} — ELEVATION", (ox, oy + h + l_0 + 30.0), height=5.0, layer="ANNOTATIONS")
+        dxf.add_text(f"{member.name} — ELEVATION", (ox, oy + h + l_0 + 60.0), height=5.0 * 20.0, layer="ANNOTATIONS")
 
     @staticmethod
     def render_section(
@@ -235,36 +323,83 @@ class ColumnDrawingRenderer:
         dxf: DXFDocument,
         origin: Tuple[float, float] = (500.0, 50.0),
     ) -> None:
+        """
+        Column cross-section with upgraded geometry:
+        - Outer link with 135° hook tail
+        - Diamond tie for columns with ≥6 main bars
+        - Bar positions from link inner face
+        - Solid-filled bar circles
+        - Concrete hatch
+        """
         dims = member.dimensions
         w = dims["width"]
         d = dims["depth"]
         c = member.cover_nominal_mm
         ox, oy = origin
 
-        # Concrete outline
-        dxf.add_polyline([(ox, oy), (ox + w, oy), (ox + w, oy + d), (ox, oy + d), (ox, oy)], layer="CONCRETE")
+        # Resolve link diameter
+        link_bg = next((bg for bg in member.bar_groups if "LINK" in bg.group_id), None)
+        link_dia = float(link_bg.rebar.bar_size) if link_bg else 10.0
 
-        # Outer link
-        lx1 = ox + c
-        ly1 = oy + c
-        lx2 = ox + w - c
-        ly2 = oy + d - c
-        dxf.add_polyline([(lx1, ly1), (lx2, ly1), (lx2, ly2), (lx1, ly2), (lx1, ly1)], layer="REBAR_LINKS")
+        # Inner link face geometry
+        lx0, ly0, lx1, ly1 = ColumnDrawingRenderer._link_inner_col(w, d, c, link_dia)
 
-        # Corner bars
+        # Concrete outline + hatch
+        outline_pts = [(ox, oy), (ox + w, oy), (ox + w, oy + d), (ox, oy + d)]
+        dxf.add_polyline(outline_pts + [(ox, oy)], layer="CONCRETE")
+        dxf.add_hatch(outline_pts, pattern="ANSI31", scale=1.5, layer="HATCH")
+
+        # Outer link with 135° hook
+        ColumnDrawingRenderer._draw_link_with_hook(dxf, lx0, ly0, lx1, ly1, ox, oy, link_dia)
+
+        # Main bars
         main_bg = next((bg for bg in member.bar_groups if bg.group_id == "BG_COL_MAIN"), None)
-        dia = main_bg.rebar.bar_size if main_bg else 25
-        r = dia / 2.0
+        bar_dia = float(main_bg.rebar.bar_size) if main_bg else 25.0
+        bar_count = main_bg.count if main_bg else 4
+        r = bar_dia / 2.0
+
+        # Corner bars always at 4 corners
         corners = [
-            (lx1 + r, ly1 + r),
-            (lx2 - r, ly1 + r),
-            (lx2 - r, ly2 - r),
-            (lx1 + r, ly2 - r),
+            (ox + lx0 + r, oy + ly0 + r),
+            (ox + lx1 - r, oy + ly0 + r),
+            (ox + lx1 - r, oy + ly1 - r),
+            (ox + lx0 + r, oy + ly1 - r),
         ]
-        for cx, cy in corners:
-            dxf.add_circle((cx, cy), radius=r, layer="REBAR_MAIN")
+        for bx, by in corners:
+            ColumnDrawingRenderer._draw_solid_bar_col(dxf, bx, by, r)
+
+        # Extra bars on long faces for bar_count > 4
+        if bar_count > 4:
+            n_extra_x = (bar_count - 4) // 2
+            if n_extra_x > 0:
+                inner_w = lx1 - lx0 - 2 * r
+                step = inner_w / (n_extra_x + 1)
+                for i in range(1, n_extra_x + 1):
+                    bx = ox + lx0 + r + i * step
+                    ColumnDrawingRenderer._draw_solid_bar_col(dxf, bx, oy + ly0 + r, r)
+                    ColumnDrawingRenderer._draw_solid_bar_col(dxf, bx, oy + ly1 - r, r)
+
+        # Diamond tie for ≥6 bars (EC2 §9.5.3)
+        if bar_count >= 6:
+            ColumnDrawingRenderer._draw_diamond_tie(dxf, lx0, ly0, lx1, ly1, ox, oy, link_dia)
 
         # Dimensions
-        DimensionRenderer.add_dimension(dxf, (ox, oy - 20.0), (ox + w, oy - 20.0), offset=-15.0, text=f"{int(w)}")
-        DimensionRenderer.add_dimension(dxf, (ox - 20.0, oy), (ox - 20.0, oy + d), offset=-15.0, text=f"{int(d)}")
-        dxf.add_text("COLUMN SECTION B-B", (ox, oy + d + 20.0), height=4.0, layer="ANNOTATIONS")
+        DimensionRenderer.add_dimension(
+            dxf, (ox, oy - 80.0), (ox + w, oy - 80.0), offset=-60.0, text=f"{int(w)}", scale=20.0
+        )
+        DimensionRenderer.add_dimension(
+            dxf, (ox - 80.0, oy), (ox - 80.0, oy + d), offset=-60.0, text=f"{int(d)}", scale=20.0
+        )
+
+        # Callout
+        if main_bg:
+            callout = main_bg.rebar.formatted_callout(main_bg.count)
+            AnnotationRenderer.add_rebar_callout(
+                dxf, callout,
+                bar_point=(ox + lx0 + r, oy + ly0 + r),
+                text_pos=(ox - 250.0, oy + d / 2.0),
+                has_dot=False,
+                scale=20.0,
+            )
+
+        dxf.add_text("COLUMN SECTION B-B", (ox, oy + d + 60.0), height=3.5 * 20.0, layer="ANNOTATIONS")

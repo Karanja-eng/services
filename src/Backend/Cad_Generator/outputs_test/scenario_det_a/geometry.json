@@ -1,0 +1,863 @@
+{
+  "scenario_id": "DET_TEST",
+  "units": "mm",
+  "grid": {
+    "axes_x": {
+      "A": 0.0,
+      "B": 5000.0
+    },
+    "axes_y": {
+      "1": 0.0,
+      "2": 4000.0
+    }
+  },
+  "storeys": [
+    {
+      "level": 0,
+      "name": "Level 0 (Foundation/Ground)",
+      "elevation_mm": 0.0,
+      "height_mm": 0.0
+    },
+    {
+      "level": 1,
+      "name": "Level 1 (Roof)",
+      "elevation_mm": 3200.0,
+      "height_mm": 3200.0
+    }
+  ],
+  "members": {
+    "PAD_A1": {
+      "member_id": "PAD_A1",
+      "member_type": "pad_footing",
+      "grid_location": "A-1",
+      "storey_level": 0,
+      "origin_3d": [
+        0.0,
+        0.0,
+        -500.0
+      ],
+      "bounding_box_3d": {
+        "min_x": -1000.0,
+        "max_x": 1000.0,
+        "min_y": -1000.0,
+        "max_y": 1000.0,
+        "min_z": -500.0,
+        "max_z": 0.0
+      },
+      "params": {
+        "lx_mm": 2000.0,
+        "ly_mm": 2000.0,
+        "depth_mm": 500.0,
+        "cx_mm": 400.0,
+        "cy_mm": 400.0,
+        "cover_mm": 75.0,
+        "concrete_grade": "C30/37",
+        "bar_dia_mm": 20
+      },
+      "parameter_provenance": {
+        "lx_mm": "user_specified",
+        "ly_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "cx_mm": "grid_derived",
+        "cy_mm": "grid_derived",
+        "cover_mm": "engineering_default",
+        "concrete_grade": "user_specified",
+        "bar_dia_mm": "engineering_default"
+      },
+      "connected_members": [
+        "COL_A1_L1"
+      ],
+      "dxf_filename": "PAD_A1.dxf",
+      "label_filename": "PAD_A1_label.json"
+    },
+    "PAD_A2": {
+      "member_id": "PAD_A2",
+      "member_type": "pad_footing",
+      "grid_location": "A-2",
+      "storey_level": 0,
+      "origin_3d": [
+        0.0,
+        4000.0,
+        -500.0
+      ],
+      "bounding_box_3d": {
+        "min_x": -1000.0,
+        "max_x": 1000.0,
+        "min_y": 3000.0,
+        "max_y": 5000.0,
+        "min_z": -500.0,
+        "max_z": 0.0
+      },
+      "params": {
+        "lx_mm": 2000.0,
+        "ly_mm": 2000.0,
+        "depth_mm": 500.0,
+        "cx_mm": 400.0,
+        "cy_mm": 400.0,
+        "cover_mm": 75.0,
+        "concrete_grade": "C30/37",
+        "bar_dia_mm": 20
+      },
+      "parameter_provenance": {
+        "lx_mm": "user_specified",
+        "ly_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "cx_mm": "grid_derived",
+        "cy_mm": "grid_derived",
+        "cover_mm": "engineering_default",
+        "concrete_grade": "user_specified",
+        "bar_dia_mm": "engineering_default"
+      },
+      "connected_members": [
+        "COL_A2_L1"
+      ],
+      "dxf_filename": "PAD_A2.dxf",
+      "label_filename": "PAD_A2_label.json"
+    },
+    "PAD_B1": {
+      "member_id": "PAD_B1",
+      "member_type": "pad_footing",
+      "grid_location": "B-1",
+      "storey_level": 0,
+      "origin_3d": [
+        5000.0,
+        0.0,
+        -500.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 4000.0,
+        "max_x": 6000.0,
+        "min_y": -1000.0,
+        "max_y": 1000.0,
+        "min_z": -500.0,
+        "max_z": 0.0
+      },
+      "params": {
+        "lx_mm": 2000.0,
+        "ly_mm": 2000.0,
+        "depth_mm": 500.0,
+        "cx_mm": 400.0,
+        "cy_mm": 400.0,
+        "cover_mm": 75.0,
+        "concrete_grade": "C30/37",
+        "bar_dia_mm": 20
+      },
+      "parameter_provenance": {
+        "lx_mm": "user_specified",
+        "ly_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "cx_mm": "grid_derived",
+        "cy_mm": "grid_derived",
+        "cover_mm": "engineering_default",
+        "concrete_grade": "user_specified",
+        "bar_dia_mm": "engineering_default"
+      },
+      "connected_members": [
+        "COL_B1_L1"
+      ],
+      "dxf_filename": "PAD_B1.dxf",
+      "label_filename": "PAD_B1_label.json"
+    },
+    "PAD_B2": {
+      "member_id": "PAD_B2",
+      "member_type": "pad_footing",
+      "grid_location": "B-2",
+      "storey_level": 0,
+      "origin_3d": [
+        5000.0,
+        4000.0,
+        -500.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 4000.0,
+        "max_x": 6000.0,
+        "min_y": 3000.0,
+        "max_y": 5000.0,
+        "min_z": -500.0,
+        "max_z": 0.0
+      },
+      "params": {
+        "lx_mm": 2000.0,
+        "ly_mm": 2000.0,
+        "depth_mm": 500.0,
+        "cx_mm": 400.0,
+        "cy_mm": 400.0,
+        "cover_mm": 75.0,
+        "concrete_grade": "C30/37",
+        "bar_dia_mm": 20
+      },
+      "parameter_provenance": {
+        "lx_mm": "user_specified",
+        "ly_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "cx_mm": "grid_derived",
+        "cy_mm": "grid_derived",
+        "cover_mm": "engineering_default",
+        "concrete_grade": "user_specified",
+        "bar_dia_mm": "engineering_default"
+      },
+      "connected_members": [
+        "COL_B2_L1"
+      ],
+      "dxf_filename": "PAD_B2.dxf",
+      "label_filename": "PAD_B2_label.json"
+    },
+    "COL_A1_L1": {
+      "member_id": "COL_A1_L1",
+      "member_type": "column",
+      "grid_location": "A-1",
+      "storey_level": 1,
+      "origin_3d": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounding_box_3d": {
+        "min_x": -200.0,
+        "max_x": 200.0,
+        "min_y": -200.0,
+        "max_y": 200.0,
+        "min_z": 0.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "width_mm": 400.0,
+        "depth_mm": 400.0,
+        "height_mm": 3200.0,
+        "cover_nominal_mm": 35.0,
+        "fck_MPa": 30.0,
+        "fyk_MPa": 500.0,
+        "bar_dia_mm": 25,
+        "bar_count": 4
+      },
+      "parameter_provenance": {
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "height_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "fyk_MPa": "engineering_default",
+        "bar_dia_mm": "engineering_default",
+        "bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "PAD_A1",
+        "BEAM_X_A_B_1_L1",
+        "BEAM_Y_A_1_2_L1"
+      ],
+      "dxf_filename": "COL_A1_L1.dxf",
+      "label_filename": "COL_A1_L1_label.json"
+    },
+    "COL_A2_L1": {
+      "member_id": "COL_A2_L1",
+      "member_type": "column",
+      "grid_location": "A-2",
+      "storey_level": 1,
+      "origin_3d": [
+        0.0,
+        4000.0,
+        0.0
+      ],
+      "bounding_box_3d": {
+        "min_x": -200.0,
+        "max_x": 200.0,
+        "min_y": 3800.0,
+        "max_y": 4200.0,
+        "min_z": 0.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "width_mm": 400.0,
+        "depth_mm": 400.0,
+        "height_mm": 3200.0,
+        "cover_nominal_mm": 35.0,
+        "fck_MPa": 30.0,
+        "fyk_MPa": 500.0,
+        "bar_dia_mm": 25,
+        "bar_count": 4
+      },
+      "parameter_provenance": {
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "height_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "fyk_MPa": "engineering_default",
+        "bar_dia_mm": "engineering_default",
+        "bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "PAD_A2",
+        "BEAM_X_A_B_2_L1",
+        "BEAM_Y_A_1_2_L1"
+      ],
+      "dxf_filename": "COL_A2_L1.dxf",
+      "label_filename": "COL_A2_L1_label.json"
+    },
+    "COL_B1_L1": {
+      "member_id": "COL_B1_L1",
+      "member_type": "column",
+      "grid_location": "B-1",
+      "storey_level": 1,
+      "origin_3d": [
+        5000.0,
+        0.0,
+        0.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 4800.0,
+        "max_x": 5200.0,
+        "min_y": -200.0,
+        "max_y": 200.0,
+        "min_z": 0.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "width_mm": 400.0,
+        "depth_mm": 400.0,
+        "height_mm": 3200.0,
+        "cover_nominal_mm": 35.0,
+        "fck_MPa": 30.0,
+        "fyk_MPa": 500.0,
+        "bar_dia_mm": 25,
+        "bar_count": 4
+      },
+      "parameter_provenance": {
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "height_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "fyk_MPa": "engineering_default",
+        "bar_dia_mm": "engineering_default",
+        "bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "PAD_B1",
+        "BEAM_X_A_B_1_L1",
+        "BEAM_Y_B_1_2_L1"
+      ],
+      "dxf_filename": "COL_B1_L1.dxf",
+      "label_filename": "COL_B1_L1_label.json"
+    },
+    "COL_B2_L1": {
+      "member_id": "COL_B2_L1",
+      "member_type": "column",
+      "grid_location": "B-2",
+      "storey_level": 1,
+      "origin_3d": [
+        5000.0,
+        4000.0,
+        0.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 4800.0,
+        "max_x": 5200.0,
+        "min_y": 3800.0,
+        "max_y": 4200.0,
+        "min_z": 0.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "width_mm": 400.0,
+        "depth_mm": 400.0,
+        "height_mm": 3200.0,
+        "cover_nominal_mm": 35.0,
+        "fck_MPa": 30.0,
+        "fyk_MPa": 500.0,
+        "bar_dia_mm": 25,
+        "bar_count": 4
+      },
+      "parameter_provenance": {
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "height_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "fyk_MPa": "engineering_default",
+        "bar_dia_mm": "engineering_default",
+        "bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "PAD_B2",
+        "BEAM_X_A_B_2_L1",
+        "BEAM_Y_B_1_2_L1"
+      ],
+      "dxf_filename": "COL_B2_L1.dxf",
+      "label_filename": "COL_B2_L1_label.json"
+    },
+    "BEAM_X_A_B_1_L1": {
+      "member_id": "BEAM_X_A_B_1_L1",
+      "member_type": "beam",
+      "grid_location": "A-B/1",
+      "storey_level": 1,
+      "origin_3d": [
+        200.0,
+        0.0,
+        2600.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 200.0,
+        "max_x": 4800.0,
+        "min_y": -150.0,
+        "max_y": 150.0,
+        "min_z": 2600.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "span_clear_mm": 4600.0,
+        "width_mm": 300.0,
+        "depth_mm": 600.0,
+        "support_left_width_mm": 400.0,
+        "support_right_width_mm": 400.0,
+        "cover_nominal_mm": 30.0,
+        "fck_MPa": 30.0,
+        "bot_bar_dia_mm": 25,
+        "bot_bar_count": 4
+      },
+      "parameter_provenance": {
+        "span_clear_mm": "grid_derived",
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "support_left_width_mm": "grid_derived",
+        "support_right_width_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "bot_bar_dia_mm": "engineering_default",
+        "bot_bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "COL_A1_L1",
+        "COL_B1_L1",
+        "SLAB_BAY_AB_12_L1"
+      ],
+      "dxf_filename": "BEAM_X_A_B_1_L1.dxf",
+      "label_filename": "BEAM_X_A_B_1_L1_label.json"
+    },
+    "BEAM_X_A_B_2_L1": {
+      "member_id": "BEAM_X_A_B_2_L1",
+      "member_type": "beam",
+      "grid_location": "A-B/2",
+      "storey_level": 1,
+      "origin_3d": [
+        200.0,
+        4000.0,
+        2600.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 200.0,
+        "max_x": 4800.0,
+        "min_y": 3850.0,
+        "max_y": 4150.0,
+        "min_z": 2600.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "span_clear_mm": 4600.0,
+        "width_mm": 300.0,
+        "depth_mm": 600.0,
+        "support_left_width_mm": 400.0,
+        "support_right_width_mm": 400.0,
+        "cover_nominal_mm": 30.0,
+        "fck_MPa": 30.0,
+        "bot_bar_dia_mm": 25,
+        "bot_bar_count": 4
+      },
+      "parameter_provenance": {
+        "span_clear_mm": "grid_derived",
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "support_left_width_mm": "grid_derived",
+        "support_right_width_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "bot_bar_dia_mm": "engineering_default",
+        "bot_bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "COL_A2_L1",
+        "COL_B2_L1",
+        "SLAB_BAY_AB_12_L1"
+      ],
+      "dxf_filename": "BEAM_X_A_B_2_L1.dxf",
+      "label_filename": "BEAM_X_A_B_2_L1_label.json"
+    },
+    "BEAM_Y_A_1_2_L1": {
+      "member_id": "BEAM_Y_A_1_2_L1",
+      "member_type": "beam",
+      "grid_location": "A/1-2",
+      "storey_level": 1,
+      "origin_3d": [
+        0.0,
+        200.0,
+        2600.0
+      ],
+      "bounding_box_3d": {
+        "min_x": -150.0,
+        "max_x": 150.0,
+        "min_y": 200.0,
+        "max_y": 3800.0,
+        "min_z": 2600.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "span_clear_mm": 3600.0,
+        "width_mm": 300.0,
+        "depth_mm": 600.0,
+        "support_left_width_mm": 400.0,
+        "support_right_width_mm": 400.0,
+        "cover_nominal_mm": 30.0,
+        "fck_MPa": 30.0,
+        "bot_bar_dia_mm": 25,
+        "bot_bar_count": 4
+      },
+      "parameter_provenance": {
+        "span_clear_mm": "grid_derived",
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "support_left_width_mm": "grid_derived",
+        "support_right_width_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "bot_bar_dia_mm": "engineering_default",
+        "bot_bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "COL_A1_L1",
+        "COL_A2_L1",
+        "SLAB_BAY_AB_12_L1"
+      ],
+      "dxf_filename": "BEAM_Y_A_1_2_L1.dxf",
+      "label_filename": "BEAM_Y_A_1_2_L1_label.json"
+    },
+    "BEAM_Y_B_1_2_L1": {
+      "member_id": "BEAM_Y_B_1_2_L1",
+      "member_type": "beam",
+      "grid_location": "B/1-2",
+      "storey_level": 1,
+      "origin_3d": [
+        5000.0,
+        200.0,
+        2600.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 4850.0,
+        "max_x": 5150.0,
+        "min_y": 200.0,
+        "max_y": 3800.0,
+        "min_z": 2600.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "span_clear_mm": 3600.0,
+        "width_mm": 300.0,
+        "depth_mm": 600.0,
+        "support_left_width_mm": 400.0,
+        "support_right_width_mm": 400.0,
+        "cover_nominal_mm": 30.0,
+        "fck_MPa": 30.0,
+        "bot_bar_dia_mm": 25,
+        "bot_bar_count": 4
+      },
+      "parameter_provenance": {
+        "span_clear_mm": "grid_derived",
+        "width_mm": "user_specified",
+        "depth_mm": "user_specified",
+        "support_left_width_mm": "grid_derived",
+        "support_right_width_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified",
+        "bot_bar_dia_mm": "engineering_default",
+        "bot_bar_count": "engineering_default"
+      },
+      "connected_members": [
+        "COL_B1_L1",
+        "COL_B2_L1",
+        "SLAB_BAY_AB_12_L1"
+      ],
+      "dxf_filename": "BEAM_Y_B_1_2_L1.dxf",
+      "label_filename": "BEAM_Y_B_1_2_L1_label.json"
+    },
+    "SLAB_BAY_AB_12_L1": {
+      "member_id": "SLAB_BAY_AB_12_L1",
+      "member_type": "slab",
+      "grid_location": "A-B/1-2",
+      "storey_level": 1,
+      "origin_3d": [
+        150.0,
+        150.0,
+        3000.0
+      ],
+      "bounding_box_3d": {
+        "min_x": 150.0,
+        "max_x": 4850.0,
+        "min_y": 150.0,
+        "max_y": 3850.0,
+        "min_z": 3000.0,
+        "max_z": 3200.0
+      },
+      "params": {
+        "span_clear_mm": 3700.0,
+        "thickness_mm": 200.0,
+        "support_left_width_mm": 300.0,
+        "support_right_width_mm": 300.0,
+        "cover_nominal_mm": 25.0,
+        "fck_MPa": 30.0
+      },
+      "parameter_provenance": {
+        "span_clear_mm": "grid_derived",
+        "thickness_mm": "user_specified",
+        "support_left_width_mm": "grid_derived",
+        "support_right_width_mm": "grid_derived",
+        "cover_nominal_mm": "engineering_default",
+        "fck_MPa": "user_specified"
+      },
+      "connected_members": [
+        "BEAM_X_A_B_1_L1",
+        "BEAM_X_A_B_2_L1",
+        "BEAM_Y_A_1_2_L1",
+        "BEAM_Y_B_1_2_L1"
+      ],
+      "dxf_filename": "SLAB_BAY_AB_12_L1.dxf",
+      "label_filename": "SLAB_BAY_AB_12_L1_label.json"
+    }
+  },
+  "connections": [
+    {
+      "connection_id": "CONN_0001",
+      "connection_type": "FOUNDATION_COLUMN",
+      "primary_member_id": "PAD_A1",
+      "secondary_member_id": "COL_A1_L1",
+      "location_3d": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "details": {
+        "starter_leg_mm": 450.0,
+        "joint": "IN_SITU_SOCKET_STUB"
+      }
+    },
+    {
+      "connection_id": "CONN_0002",
+      "connection_type": "FOUNDATION_COLUMN",
+      "primary_member_id": "PAD_A2",
+      "secondary_member_id": "COL_A2_L1",
+      "location_3d": [
+        0.0,
+        4000.0,
+        0.0
+      ],
+      "details": {
+        "starter_leg_mm": 450.0,
+        "joint": "IN_SITU_SOCKET_STUB"
+      }
+    },
+    {
+      "connection_id": "CONN_0003",
+      "connection_type": "FOUNDATION_COLUMN",
+      "primary_member_id": "PAD_B1",
+      "secondary_member_id": "COL_B1_L1",
+      "location_3d": [
+        5000.0,
+        0.0,
+        0.0
+      ],
+      "details": {
+        "starter_leg_mm": 450.0,
+        "joint": "IN_SITU_SOCKET_STUB"
+      }
+    },
+    {
+      "connection_id": "CONN_0004",
+      "connection_type": "FOUNDATION_COLUMN",
+      "primary_member_id": "PAD_B2",
+      "secondary_member_id": "COL_B2_L1",
+      "location_3d": [
+        5000.0,
+        4000.0,
+        0.0
+      ],
+      "details": {
+        "starter_leg_mm": 450.0,
+        "joint": "IN_SITU_SOCKET_STUB"
+      }
+    },
+    {
+      "connection_id": "CONN_0005",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_A1_L1",
+      "secondary_member_id": "BEAM_X_A_B_1_L1",
+      "location_3d": [
+        200.0,
+        0.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "WEST",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0006",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_B1_L1",
+      "secondary_member_id": "BEAM_X_A_B_1_L1",
+      "location_3d": [
+        4800.0,
+        0.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "EAST",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0007",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_A2_L1",
+      "secondary_member_id": "BEAM_X_A_B_2_L1",
+      "location_3d": [
+        200.0,
+        4000.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "WEST",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0008",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_B2_L1",
+      "secondary_member_id": "BEAM_X_A_B_2_L1",
+      "location_3d": [
+        4800.0,
+        4000.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "EAST",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0009",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_A1_L1",
+      "secondary_member_id": "BEAM_Y_A_1_2_L1",
+      "location_3d": [
+        0.0,
+        200.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "SOUTH",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0010",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_A2_L1",
+      "secondary_member_id": "BEAM_Y_A_1_2_L1",
+      "location_3d": [
+        0.0,
+        3800.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "NORTH",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0011",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_B1_L1",
+      "secondary_member_id": "BEAM_Y_B_1_2_L1",
+      "location_3d": [
+        5000.0,
+        200.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "SOUTH",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0012",
+      "connection_type": "COLUMN_BEAM",
+      "primary_member_id": "COL_B2_L1",
+      "secondary_member_id": "BEAM_Y_B_1_2_L1",
+      "location_3d": [
+        5000.0,
+        3800.0,
+        3200.0
+      ],
+      "details": {
+        "support_face": "NORTH",
+        "hogging_top_bars": true
+      }
+    },
+    {
+      "connection_id": "CONN_0013",
+      "connection_type": "BEAM_SLAB",
+      "primary_member_id": "BEAM_X_A_B_1_L1",
+      "secondary_member_id": "SLAB_BAY_AB_12_L1",
+      "location_3d": [
+        2500.0,
+        2000.0,
+        3200.0
+      ],
+      "details": {
+        "monolithic_cast": true
+      }
+    },
+    {
+      "connection_id": "CONN_0014",
+      "connection_type": "BEAM_SLAB",
+      "primary_member_id": "BEAM_X_A_B_2_L1",
+      "secondary_member_id": "SLAB_BAY_AB_12_L1",
+      "location_3d": [
+        2500.0,
+        2000.0,
+        3200.0
+      ],
+      "details": {
+        "monolithic_cast": true
+      }
+    },
+    {
+      "connection_id": "CONN_0015",
+      "connection_type": "BEAM_SLAB",
+      "primary_member_id": "BEAM_Y_A_1_2_L1",
+      "secondary_member_id": "SLAB_BAY_AB_12_L1",
+      "location_3d": [
+        2500.0,
+        2000.0,
+        3200.0
+      ],
+      "details": {
+        "monolithic_cast": true
+      }
+    },
+    {
+      "connection_id": "CONN_0016",
+      "connection_type": "BEAM_SLAB",
+      "primary_member_id": "BEAM_Y_B_1_2_L1",
+      "secondary_member_id": "SLAB_BAY_AB_12_L1",
+      "location_3d": [
+        2500.0,
+        2000.0,
+        3200.0
+      ],
+      "details": {
+        "monolithic_cast": true
+      }
+    }
+  ]
+}

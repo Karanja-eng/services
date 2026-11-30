@@ -128,6 +128,8 @@ export function buildCanonicalBoxes(model) {
         id: element.id,
         name: element.name,
         ifcClass: element.ifcClass,
+        material: element.material || null,
+        section: element.section || null,
         center: { x: Number(placement.x) || 0, y: Number(placement.y) || 0, z: Number(placement.z) || 0 },
         size,
         rotationZdeg: Number(element.rotationZdeg ?? element.rotation_z_deg ?? 0) || 0,

@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0.0",
+  "source_document": {
+    "title": "Roofs",
+    "publisher": "KE (Kenya Engineering)",
+    "pages": 56,
+    "file": "ROOFS.pdf"
+  },
+  "records": [
+    {
+      "id": "KR-001",
+      "category": "classification",
+      "topic": "Roof span classification",
+      "source_page": 1,
+      "confidence": "stated",
+      "content": {
+        "short_span": { "max_m": 7.0, "typical_structure": "traditional timber", "covering": "flexible sheet or tiles/slates" },
+        "medium_span": { "min_m": 7.0, "max_m": 24.0, "typical_structure": "truss or lattice of standard steel sections", "covering": "corrugated asbestos cement or structural decking" },
+        "long_span": { "min_m": 24.0, "typical_structure": "girder, space deck or vaulting", "note": "beyond basic technology course scope" }
+      }
+    },
+    {
+      "id": "KR-002",
+      "category": "classification",
+      "topic": "Roof type taxonomy",
+      "source_page": 1,
+      "confidence": "stated",
+      "content": {
+        "types": ["flat roofs", "pitched roofs", "shells and folded plates"],
+        "flat_roof": { "slope_max_deg": 10, "waterproofing": "coba concrete or waterproofing chemicals" },
+        "pitched_roof": { "slope_min_deg": 10, "slope_max_deg": 70, "sub_types": ["single", "double/purlin", "trussed"] },
+        "shell_and_folded": { "mechanism": "membrane compression rather than bending" }
+      }
+    },
+    {
+      "id": "KR-003",
+      "category": "component",
+      "topic": "Single roof types — dimensions and members",
+      "source_page": "2-3",
+      "figure_ref": "Fig. 1a-d",
+      "confidence": "stated",
+      "content": {
+        "applicability": "span < 5.0 m",
+        "rafter_spacing_mm": { "min": 600, "max": 800 },
+        "lean_to": {
+          "max_span_m": 2.4,
+          "rafter": "100×50 mm at 400 c/c",
+          "wall_plate": "100×50 mm",
+          "ridge_element": "32 mm thick wall board at abutment wall",
+          "support": "abutment wall one side"
+        },
+        "couple_roof": {
+          "max_span_m": 3.6,
+          "rafter": "100×50 mm at 400 c/c",
+          "wall_plate": "100×50 mm",
+          "ridge": "32 mm thick ridge board",
+          "note": "no tie — rafters can spread walls"
+        },
+        "closed_couple_roof": {
+          "max_span_m": 4.8,
+          "rafter": "150×50 mm at 400 c/c",
+          "wall_plate": "100×50 mm",
+          "ridge": "32 mm thick ridge board",
+          "collar": "200×50 mm at 400 c/c (ceiling joists)"
+        },
+        "collar_beam_roof": {
+          "max_span_m": 5.5,
+          "rafter": "125×50 mm at 400 c/c",
+          "collar": "150×50 mm at 400 c/c",
+          "collar_height": "h/3 from bottom (h = rise)",
+          "wall_plate": "100×50 mm",
+          "ridge": "32 mm thick ridge board"
+        }
+      }
+    },
+    {
+      "id": "KR-004",
+      "category": "component",
+      "topic": "Double/purlin roof members",
+      "source_page": 4,
+      "figure_ref": "Fig. 2",
+      "confidence": "stated",
+      "content": {
+        "applicability": "span > 5.0 m, typically up to 7200 mm",
+        "rafters": "100×50 mm in pairs at 400 c/c",
+        "purlin": "150×63 mm at mid-span of rafter",
+        "struts": "100×50 mm at 1600 c/c fixed to purlin",
+        "collars": "100×50 mm at 1600 c/c fixed to rafters",
+        "hangers": "100×50 mm at 1600 c/c fixed to collar and binder",
+        "ridge": "32 mm thick ridge board",
+        "binder": "125×50 mm",
+        "wall_plate": "100×75 mm",
+        "ceiling_joists": "100×50 mm at 400 c/c",
+        "binder_at_midspan": "100×50 mm binder at mid-span of ceiling joist",
+        "note_struts_collars_hangers": "occur only at every 4th pair of rafters",
+        "eaves_types": { "closed": "fascia, soffit, block filling", "open": "continuous tilting fillet over rafters" }
+      }
+    },
+    {
+      "id": "KR-005",
+      "category": "classification",
+      "topic": "Truss type catalogue with span ranges",
+      "source_page": "4-5",
+      "figure_ref": "Fig. 3",
+      "confidence": "stated",
+      "content": {
+        "king_post": { "max_span_m": 8, "web_config": "single vertical post + 2 diagonals" },
+        "queen_post": { "max_span_m": 10, "web_config": "2 vertical posts + diagonals" },
+        "howe_4panel": { "span_range_m": [6, 30], "web_config": "vertical members + diagonals" },
+        "howe_8panel": { "span_range_m": [6, 30] },
+        "pratt": { "span_range_m": [6, 100] },
+        "modified_pratt": { "span_range_m": [6, 100] },
+        "fink_french": { "max_span_m": 10, "web_config": "W-web pattern" },
+        "compound_french": { "span_range_m": [20, 30] },
+        "cambered_french": { "span_range_m": [20, 30] },
+        "fan": { "span_range_m": [10, 15] },
+        "north_light": { "span_range_m": [8, 10], "feature": "glazed steep face for daylighting" },
+        "quadrangular": { "span": "large, flat-chord" },
+        "large_span_curved": { "span": "> 30 m" }
+      }
+    },
+    {
+      "id": "KR-006",
+      "category": "component",
+      "topic": "Timber pitched roof members — full glossary",
+      "source_page": "11-12",
+      "figure_ref": "Fig. 7",
+      "confidence": "stated",
+      "content": {
+        "ridge": "Spine of roof; pitching plate for rafters; depth governed by pitch steepness",
+        "common_rafters": "Main loadbearing members spanning wall plate to ridge; notched over wall plate (notch ≤ 1/3 rafter depth)",
+        "jack_cripple_rafters": "Span ridge-to-valley or hip-to-wall plate; same function as common rafters",
+        "hip_rafters": "Ridge of external angle; span ridge to wall plate",
+        "valley_rafters": "Internal angle member",
+        "wall_plates": "Bearing/fixing medium; bedded in cement mortar on loadbearing walls; 100×50 mm typical",
+        "dragon_ties": "Across corners over wall plates; resist hip rafter thrust",
+        "ceiling_joists": "Tie feet of rafter pairs; support ceiling boards and cisterns",
+        "struts": "Compression members transferring purlin load to internal support",
+        "collars": "Extra ties at purlin level for additional strength",
+        "binders": "Beams supporting ceiling joists when span > 2400 mm",
+        "hangers": "Vertical members supporting binders when binder span > 3600 mm",
+        "battens": "Fixing medium for roof coverings and underlay",
+        "purlins": "Reduce rafter span; gable end = corbelled/built-in; hipped end = ring beam mitered at corners",
+        "verge": "Gable termination; directs water back to main roof",
+        "hip": "External angle of roof",
+        "valley": "Internal angle of roof",
+        "fascia": "Closing member at rafter feet (eaves)",
+        "soffit": "Board closing underside of eaves box",
+        "note": "Struts, collars, hangers only at every 4th or 5th pair of rafters"
+      }
+    },
+    {
+      "id": "KR-007",
+      "category": "sizing_table",
+      "topic": "GS grade softwood rafter span table",
+      "source_page": 14,
+      "table_ref": "Table 1",
+      "confidence": "stated",
+      "units": "mm for size, m for span",
+      "imposed_load_kN_m2": 0.75,
+      "pitch_range_deg": "30-45",
+      "note_clear_span": "Measured between wallplate and purlin, or purlin and ridge board",
+      "content": {
+        "dead_load_categories": [
+          { "label": "light", "kg_m2_max": 50, "kN_m2_max": 0.50 },
+          { "label": "medium", "kg_m2_range": [50, 75], "kN_m2_range": [0.50, 0.75] },
+          { "label": "heavy", "kg_m2_range": [75, 125], "kN_m2_range": [0.75, 1.25] }
+        ],
+        "entries": [
+          { "size": "38x100", "spacings": { "400": [2.28, 2.10, 1.96], "450": [2.23, 2.05, 1.91], "600": [2.10, 1.91, 1.76] } },
+          { "size": "38x125", "spacings": { "400": [3.07, 2.87, 2.65], "450": [2.95, 2.77, 2.56], "600": [2.69, 2.52, 2.35] } },
+          { "size": "38x150", "spacings": { "400": [3.67, 3.44, 3.26], "450": [3.53, 3.31, 3.14], "600": [3.22, 3.01, 2.85] } },
+          { "size": "50x100", "spacings": { "400": [2.69, 2.53, 2.38], "450": [2.59, 2.43, 2.30], "600": [2.36, 2.21, 2.09] } },
+          { "size": "50x125", "spacings": { "400": [3.35, 3.15, 2.98], "450": [3.23, 3.03, 2.87], "600": [2.94, 2.76, 2.61] } },
+          { "size": "50x150", "spacings": { "400": [4.00, 3.76, 3.57], "450": [3.86, 3.62, 3.44], "600": [3.52, 3.30, 3.13] } }
+        ]
+      }
+    },
+    {
+      "id": "KR-008",
+      "category": "detail",
+      "topic": "Eaves — types and dimensions",
+      "source_page": "14-15",
+      "figure_ref": "Fig. 9, Fig. 10",
+      "confidence": "stated",
+      "content": {
+        "projection_typical_mm": { "min": 300, "max": 450 },
+        "functions": ["wall protection", "rainwater gutter fixing medium"],
+        "open_eaves": {
+          "description": "Rafters left exposed on underside; treated with preservative",
+          "fillet": "Continuous triangular tilting fillet over rafter backs",
+          "use": "Less expensive"
+        },
+        "closed_eaves": {
+          "description": "Rafter feet boxed using vertical fascia board; ventilated soffit board in space between fascia and wall",
+          "wall_plate": "100×50 mm",
+          "components": ["fascia board", "ventilated soffit on cradling", "cement particle board cavity closer"]
+        },
+        "flush_eaves": {
+          "description": "Cheaper variant — rafters cut marginally beyond wall face; fascia only"
+        }
+      }
+    },
+    {
+      "id": "KR-009",
+      "category": "component",
+      "topic": "Timber roof truss — structural principles",
+      "source_page": 15,
+      "figure_ref": "Fig. 11",
+      "confidence": "stated",
+      "content": {
+        "definition": "Triangulated plane roof frame; clear span between external walls",
+        "max_span_fig11_mm": 8000,
+        "truss_spacing_mm": 1800,
+        "infill": "Common rafters between trusses",
+        "connection_type": "Bolts + square/circular toothed timber connectors OR gusset plates",
+        "connector_action": "Teeth bite into surface when clamped; spread stress over greater area",
+        "members_fig11": {
+          "rafter": "100×38 mm",
+          "purlin": "100×50 mm",
+          "strut": "100×50 mm",
+          "strut_small": "75×50 mm notched under rafter over joist",
+          "hanger": "75×38 mm",
+          "ties": "2 No. 75×38 mm",
+          "packing": "38 mm thick between ties",
+          "binder": "125×50 mm",
+          "ceiling_joist_tie": "100×38 mm",
+          "ridge": "25 mm thick",
+          "wall_plate": "100×50 mm"
+        },
+        "symmetry": "Trusses are symmetrical about the centre"
+      }
+    },
+    {
+      "id": "KR-010",
+      "category": "component",
+      "topic": "Trussed rafters — construction method",
+      "source_page": "16-17",
+      "figure_ref": "Fig. 12, Fig. 13",
+      "confidence": "stated",
+      "content": {
+        "max_span_mm": 11000,
+        "spacing_mm": 600,
+        "joint_type": "Butt joints secured with nail/truss plates OR plywood gusset plates",
+        "member_faces": "All members machined on all faces — identical thickness for plate connection",
+        "tiling_battens": "38×25 mm tied over backs",
+        "wind_bracing": "100×25 mm diagonal from bottom corner to top corner",
+        "longitudinal_ties": "Two 100×25 mm horizontal along ceiling ties",
+        "no_purlin_required": true,
+        "no_ridge_required": true,
+        "truss_plates": {
+          "type_1": "Punched holes for nails — site assembly with nailing gun",
+          "type_2": "Teeth punched and bent from galvanised plate — factory presses"
+        },
+        "specification_inputs": ["span", "loading (tile type)", "exposure", "pitch", "spacing", "special loads (cistern)"]
+      }
+    },
+    {
+      "id": "KR-011",
+      "category": "component",
+      "topic": "Gambrel/Mansard roof",
+      "source_page": "17-18",
+      "figure_ref": "Fig. 14",
+      "confidence": "stated",
+      "content": {
+        "definition": "Double-pitched with a break in slope",
+        "upper_pitch_deg": { "typical": 30, "rule": "less than 45°" },
+        "lower_pitch_deg": { "typical": 60 },
+        "purpose": "Increased attic headroom; can incorporate dormers and rooflights",
+        "members": {
+          "upper": ["low pitch rafter", "ridge board", "collar", "alternative purlin support"],
+          "lower": ["high pitch rafter", "partition stud framing", "binder and sole plate", "ceiling tie and/or floor joist", "wall plate"],
+          "connection": "birds mouth notching to partition head plate"
+        },
+        "clear_span_method": {
+          "description": "Struts notched to brace and rafter; 2 No. braces one each side of rafters"
+        },
+        "accommodation": "Headroom created using double head plate and partition studding"
+      }
+    },
+    {
+      "id": "KR-012",
+      "category": "detail",
+      "topic": "Valley construction",
+      "source_page": 19,
+      "figure_ref": "Fig. 15",
+      "confidence": "stated",
+      "content": {
+        "uses": [
+          "Visual enhancement of plain roof",
+          "Where roof plan turns through angle (usually 90°)",
+          "Intersection of main and projecting roofs (bay window, dormer)"
+        ],
+        "method_1": "Framework of cut rafters trimmed to valley rafters",
+        "method_2": "Valley or lay board over main rafters; jack rafters fixed to lay board",
+        "method_1_preference": "Traditional cut-and-trim",
+        "method_2_preference": "Favoured for building extensions",
+        "members": ["valley or lay board", "jack rafter", "common/main rafters", "ceiling joist", "wallplate", "ridge board"]
+      }
+    },
+    {
+      "id": "KR-013",
+      "category": "detail",
+      "topic": "Sprocket eaves",
+      "source_page": "19-20",
+      "figure_ref": "Fig. 16",
+      "confidence": "stated",
+      "content": {
+        "purpose": ["Enhance roof profile", "Slow rainwater velocity to prevent gutter overshoot"],
+        "suitable_for": "Wide, steeply pitched roofs",
+        "method_1": "Taper-cut timber sprockets attached to top of overhanging rafters",
+        "method_2": "Rafter birds-mouthed onto wall plate; short same-size timber fixed to rafter foot",
+        "constraint": "Reduced pitch must not be less than minimum for the specific roof covering"
+      }
+    },
+    {
+      "id": "KR-014",
+      "category": "system",
+      "topic": "Timber flat roof — construction",
+      "source_page": "21-28",
+      "figure_ref": "Fig. 1-11 (flat section)",
+      "confidence": "stated",
+      "content": {
+        "definition": "BS 6100: pitch ≤ 10° to horizontal",
+        "max_timber_span_mm": 4000,
+        "beyond_4000": "Reinforced concrete slab or patent decking",
+        "strutting_trigger_mm": 2400,
+        "fall_direction": "One direction to gutter or outlet",
+        "minimum_fall_felt": "17 mm per 1000 mm (1°)",
+        "disadvantages": [
+          "Limited insulation capacity",
+          "Style mismatch with adjacent buildings",
+          "Ponding risk if not properly designed",
+          "Little space for services"
+        ],
+        "fall_methods": {
+          "joists_cut_to_falls": "Simple; wasteful unless 2 joists cut from one piece",
+          "joists_laid_to_falls": "Economic but sloping soffit",
+          "firrings_with_joist_run": "Flat soffit; no cross ventilation; firrings taper along joist run; 12 mm min firring at thin end",
+          "firrings_against_joist_run": "Cross ventilation; more timber; 50 mm min firring; joists span shortest plan distance"
+        },
+        "thermal_systems": {
+          "cold_deck": "Insulation on ceiling lining between joists; metallised plasterboard VCL; min 50 mm air space above insulation to decking; eaves vents",
+          "warm_deck": "Rigid insulation above decking below waterproof membrane; no ventilation needed; VCL must stay above dewpoint",
+          "inverted_warm_deck": "Rigid insulation above waterproof membrane; must be water-resistant; ballasted with stone/pavers"
+        }
+      }
+    },
+    {
+      "id": "KR-015",
+      "category": "material",
+      "topic": "Flat roof decking materials",
+      "source_page": 25,
+      "confidence": "stated",
+      "content": {
+        "timber": {
+          "types": ["plain-edge sawn softwood", "T&G boards", "chipboard", "OSB", "WBP exterior plywood"],
+          "max_joist_spacing_plain_edge_mm": 450,
+          "plywood_note": "Requires support on all 4 edges — needs noggins between joists"
+        },
+        "compressed_straw_slabs": {
+          "size_mm": "1200×2400",
+          "thickness_mm": 58,
+          "max_span_mm": 600,
+          "edge_support": "All edges must be supported and fixed",
+          "ventilation": "Cross-bearers at right angles to joists for cross-ventilation"
+        },
+        "wood_wool_slabs": {
+          "width_mm": 610,
+          "thickness_roof_mm": 51,
+          "max_span_mm": 1200,
+          "material": "Shredded wood fibres chemically treated and bound with cement"
+        }
+      }
+    },
+    {
+      "id": "KR-016",
+      "category": "material",
+      "topic": "Built-up roofing felt — specification",
+      "source_page": "27-28",
+      "confidence": "stated",
+      "content": {
+        "standard": "BS 747",
+        "type_3": "Glass fibre reinforced",
+        "type_5": "Polyester reinforced",
+        "polymer_modifications": {
+          "SBS": "Styrene-butadiene-styrene; improves physical properties",
+          "APP": "Atactic-polypropylene; higher melting point; torch-on applications"
+        },
+        "layers_flat_roof": 3,
+        "first_layer_direction": "At right angles to fall, commencing at eaves",
+        "fixing_on_timber": "Large flat-head felt nails for first layer; hot bitumen compound for subsequent",
+        "fixing_on_non_timber": "All three layers bonded with hot bitumen compound",
+        "minimum_fall": "17 mm per 1000 mm (1°)",
+        "surface_finish_reg": "Stone chippings (asbestos-free) required by Building Regulations",
+        "stone_chippings": "12.5 mm at ~50 kg per 2.5 m²; limestone/granite/light gravel"
+      }
+    },
+    {
+      "id": "KR-017",
+      "category": "system",
+      "topic": "Steel roof truss — structural principles",
+      "source_page": "29-31",
+      "figure_ref": "Fig. 12, Fig. 13",
+      "confidence": "stated",
+      "content": {
+        "definition": "Plane frame of rigid triangles; compression members = rafters/struts; tension members = ties",
+        "material": "Standard mild steel angles",
+        "connection": "Gusset plates; riveted, bolted, or welded",
+        "gusset_thickness_mm": {
+          "7500_span": 8,
+          "10000_span": 8,
+          "15000_span": 10
+        },
+        "rafter_division": "Principal rafter divided into equal parts; intersection locates strut/tie centreline",
+        "truss_spacing_m": { "min": 3.0, "max": 7.5 },
+        "support": "Capped universal columns or bolted to padstones bedded on brick walls/piers",
+        "purlin_connection": "Cleats on rafter backs OR zed section (no cleat needed)",
+        "purlin_position": "Ideally over strut/tie intersection points to avoid local bending",
+        "alternatives": {
+          "steel_tubes": "Lighter, less dust, less paint area",
+          "cold_rolled_channels": "Outward-lipped channels with bar/tube/hollow square web sections"
+        }
+      }
+    },
+    {
+      "id": "KR-018",
+      "category": "material",
+      "topic": "Corrugated sheet covering — classes and fixing",
+      "source_page": "33-38",
+      "figure_ref": "Fig. 16-21",
+      "confidence": "stated",
+      "content": {
+        "corrugation_pitch_mm": 75,
+        "corrugations_per_sheet": [7, 8, 9, 10],
+        "sheet_lengths_m": [1.5, 3.6],
+        "classes": {
+          "class_1": { "profile_height_mm": [15, 30], "width_mm": 762, "min_pitch_deg": 10, "max_purlin_spacing_mm": 900, "length_range_m": [1.225, 3.050] },
+          "class_2": { "profile_height_mm": [30, 50], "width_1_mm": 1086, "width_2_mm": 1118, "min_pitch_deg": 10, "max_purlin_spacing_mm": 1400, "length_range_m": [1.525, 3.050] },
+          "class_3": { "profile_height_mm": [50, 90], "width_mm": 1092, "min_pitch_deg": 4, "max_purlin_spacing_mm": 1680, "length_range_m": [1.675, 3.050] },
+          "class_4": { "profile_height_mm": [50, 90], "width_mm": 1041, "min_pitch_deg": 4, "max_purlin_spacing_mm": 1980, "length_range_m": [1.825, 3.050] }
+        },
+        "fixings": {
+          "angle_purlin": "8 mm dia. galvanised hook bolt with diamond washer and square nut",
+          "zed_purlin": "8 mm dia. galvanised zed-type hook bolt with diamond washer",
+          "tubular_purlin": "8 mm dia. galvanised J-bolt with diamond washer and square nut"
+        },
+        "laps": {
+          "end_to_20deg_min_mm": 150,
+          "end_sealant": "Butyl or silicon sealant",
+          "side_normal": "1.5 corrugation lap away from prevailing wind",
+          "side_severe": "2 corrugation lap"
+        },
+        "purlin_spacing_m": { "min": 1.5, "max": 3.0 }
+      }
+    },
+    {
+      "id": "KR-019",
+      "category": "system",
+      "topic": "Large span roof systems",
+      "source_page": "42-44",
+      "figure_ref": "Fig. 25-29",
+      "confidence": "stated",
+      "content": {
+        "definition": "Span > 12 m",
+        "materials": ["steel", "aluminium alloy", "timber", "RC", "prestressed concrete"],
+        "pitched_trusses": {
+          "spacing_m": { "min": 4.5, "max": 6.0 },
+          "max_span_m": 30.0,
+          "depth_to_span_ratio": "1:5 minimum",
+          "types": ["Howe", "Fink/Belgian", "French"]
+        },
+        "flat_top_girders": {
+          "spacing_m": { "min": 4.5, "max": 6.0 },
+          "max_span_m": 45.0,
+          "depth_to_span_ratio": { "min": "1:10", "max": "1:8" },
+          "types": ["N/Pratt", "Warren"]
+        },
+        "bowstring_trusses": {
+          "spacing_m": { "min": 4.5, "max": 6.0 },
+          "max_span_m": 75.0,
+          "depth_to_span_ratio": { "min": "1:8", "max": "1:6" },
+          "top_chord_radius": "approximately equal to span",
+          "belfast_truss": "Older form with interlacing struts; difficult to analyse; expensive"
+        },
+        "northlight": {
+          "description": "Glazed face; good rainwater run-off; eliminates solar glare if correctly oriented",
+          "coverage": "Long spans as series of short span frames"
+        },
+        "monitor": {
+          "description": "Cranked beams; glazed monitor rooflights; daylight unaffected by orientation"
+        }
+      }
+    },
+    {
+      "id": "KR-020",
+      "category": "covering",
+      "topic": "Plain tiling — dimensions and laying",
+      "source_page": "47-52",
+      "figure_ref": "Fig. 31-39",
+      "confidence": "stated",
+      "content": {
+        "pitch_range_deg": [15, 45],
+        "principle": "Double lap",
+        "tile_types": {
+          "handmade_clay": { "min_pitch_deg": 45, "note": "Risk of freeze/spall if saturated" },
+          "machine_pressed_clay": { "min_pitch_deg": 35 },
+          "concrete_plain": { "same_size_as_clay": true, "advantage": "lower cost", "disadvantage": "heavier" }
+        },
+        "dimensions_mm": {
+          "standard_plain_tile": { "length": 265, "width": 165 },
+          "eaves_tile": { "length": 190, "width": 165 },
+          "tile_and_half": { "length": 265, "width": 248 }
+        },
+        "gauge_formula": "Gauge = (tile_length - lap) / 2",
+        "worked_example": { "tile_length_mm": 265, "lap_mm": 65, "gauge_mm": 100 },
+        "battens": "38×25 mm softwood fixed to at least 3 rafters",
+        "nailing": "2 galvanised nails per tile in every 4th or 5th course",
+        "laying_rules": [
+          "Boarding/sheeting underlay before battens",
+          "Always ≥ 2 tile thicknesses over any roof area",
+          "No vertical joint over vertical joint below",
+          "Alternate courses start with tile-and-a-half",
+          "Ridge capped with special tile in cement mortar"
+        ],
+        "ridge_types": ["angle section (105° or 90°)", "segmental section (105°)", "hog back section", "half-round (300 or 450 × 200 mm)"],
+        "hip_treatment": "Ridge tile mitred over hip OR bonnet tiles (nailed and bedded in 1:3 cm.mt.)",
+        "valley_treatment": ["special valley tiles", "mitred plain tiles with lead soakers", "open lead-lined gutter"],
+        "verge": "Undercloak of plain tiles face-down; bedded mortar top; overhang ≥ 50 mm",
+        "abutment": "Lead soakers + stepped flashing dressed over tiling"
+      }
+    },
+    {
+      "id": "KR-021",
+      "category": "covering",
+      "topic": "Single-lap tiling",
+      "source_page": 53,
+      "figure_ref": "Fig. 40-43",
+      "confidence": "stated",
+      "content": {
+        "principle": "Single lap with interlocking side joints (tongue and groove)",
+        "types": {
+          "roll_type": {
+            "size_mm": "418×330",
+            "min_pitch_deg": 30,
+            "head_lap_mm": 75,
+            "side_lap_mm": 30,
+            "gauge_mm": 343
+          },
+          "trough_type": {
+            "size_mm": "413×330",
+            "min_pitch_deg": 15,
+            "head_lap_mm": 75,
+            "side_lap_mm": 38,
+            "gauge_mm": 338
+          }
+        },
+        "gauge_formula": "Gauge = tile_length - head_lap",
+        "nailing": "Minimum every alternate course twice nailed; good spec: every tile twice nailed",
+        "hip_finish": "Half-round tile as capping",
+        "valley_finish": "Special valley trough tiles or lead-lined gutter"
+      }
+    },
+    {
+      "id": "KR-022",
+      "category": "covering",
+      "topic": "Slating",
+      "source_page": "54-56",
+      "figure_ref": "Fig. 44-46",
+      "confidence": "stated",
+      "content": {
+        "material": "Naturally dense sedimentary rock; splits into thin sheets",
+        "dimensions_mm": { "width": [450, 600], "length": 300, "thickness": [4, 8] },
+        "min_pitch_deg": 25,
+        "every_slate": "Twice nailed",
+        "nailing_methods": {
+          "centre_nailing": {
+            "use": "Standard; overcomes wind vibration snap risk",
+            "gauge_formula": "Gauge = (slate_length - lap) / 2",
+            "example_500x250": { "batten": "50×25 mm at 200 mm gauge", "under_eaves": "300 mm long slate (G + L + 25)" }
+          },
+          "head_nailing": {
+            "use": "Long slates and pitches below 35°",
+            "gauge_formula": "Gauge = (slate_length - (lap + 25)) / 2",
+            "example_600x300": { "batten": "50×25 mm at 260 mm gauge", "under_eaves": "365 mm long slate", "margin": 260, "lap": 80 }
+          }
+        },
+        "ridge": "Double course at ridge; clay angle ridge tile bedded in 1:3 cement mortar"
+      }
+    },
+    {
+      "id": "KR-023",
+      "category": "performance",
+      "topic": "Roof performance requirements and functions",
+      "source_page": 7,
+      "confidence": "stated",
+      "content": {
+        "performance_requirements": [
+          "Adequate weather exclusion",
+          "Reasonable durability",
+          "Aesthetically acceptable",
+          "Resistance to excessive heat loss",
+          "Structural resistance to self weight, wind, snow",
+          "Adequate drainage",
+          "Sound insulation",
+          "Accessible for maintenance",
+          "Provide natural daylight if required"
+        ],
+        "functions": [
+          "Keep out rain, wind, snow and dust",
+          "Prevent excessive heat loss in winter",
+          "Keep interior cool in summer",
+          "Accommodate all stresses",
+          "Accept movement from temperature and moisture",
+          "Provide lateral restraint to adjacent walls",
+          "Resist fire penetration and flame spread"
+        ]
+      }
+    },
+    {
+      "id": "KR-024",
+      "category": "regulation",
+      "topic": "Building regulations — roof requirements",
+      "source_page": 10,
+      "confidence": "stated",
+      "content": {
+        "requirements": [
+          "Building work with proper materials in workmanlike manner",
+          "Adequate resistance to spread of fire over roof",
+          "Adequately resist passage of moisture to inside",
+          "Insulation for fuel and power conservation"
+        ]
+      }
+    },
+    {
+      "id": "KR-025",
+      "category": "material",
+      "topic": "AC and GI sheet comparison",
+      "source_page": 46,
+      "table_ref": "Table 2",
+      "confidence": "stated",
+      "content": {
+        "AC_sheet": {
+          "composition": "15% asbestos fibres + cement, pressed",
+          "width_m": [1.0, 1.2],
+          "length_m": [1.75, 3.0],
+          "profiles": ["corrugated", "trafford"],
+          "fixing": "J-bolts to steel purlins"
+        },
+        "GI_sheet": {
+          "composition": "Galvanised iron corrugated",
+          "width_m": [1.0, 1.2],
+          "length_m": [1.5, 3.6],
+          "fixing": "J-bolts and washers to steel purlins"
+        },
+        "comparison": {
+          "thickness": "GI thinner",
+          "weight": "GI lighter",
+          "handling": "GI won't break; AC can break",
+          "corrosion": "GI can corrode; AC none",
+          "noise": "GI noisier",
+          "fire": "GI less fire resistant; AC more",
+          "acid_resistance": "GI less; AC more",
+          "cost": "GI more expensive; AC less costly"
+        }
+      }
+    }
+  ]
+}

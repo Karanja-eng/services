@@ -1,0 +1,40 @@
+{
+  "sample_id": "pad_footing_99_0001",
+  "member_type": "pad_footing",
+  "seed": 1635320116,
+  "params": {
+    "lx_mm": 2000.0,
+    "ly_mm": 2000.0,
+    "depth_mm": 700.0,
+    "cx_mm": 300.0,
+    "cy_mm": 300.0,
+    "bar_dia_mm": 20,
+    "pitch_mm": 200.0,
+    "cover_mm": 75.0,
+    "concrete_grade": "28/35",
+    "bond": "good",
+    "n_starters": 4,
+    "starter_dia_mm": 20,
+    "starter_leg_mm": 450.0
+  },
+  "dxf_path": "outputs_test/ds_pad_footing\\pad_footing_99_0001.dxf",
+  "geometry_metadata": {
+    "lx_mm": 2000.0,
+    "ly_mm": 2000.0,
+    "depth_mm": 700.0,
+    "d_eff_mm": 595.0,
+    "band_x_required": false,
+    "band_y_required": false,
+    "bob_ends_required": false,
+    "anchorage_length_mm": 740.0
+  },
+  "validation_results": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "annotations": {},
+  "template_version": "1.0.0",
+  "generation_ok": true,
+  "errors": [],
+  "preview_path": null
+}

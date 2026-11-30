@@ -102,6 +102,16 @@ import MasonryUI from "./masonry/Masonry_ui";
 //// Masonry //////
 
 import { getToolMeta, getGroupLabel } from "../navigation/toolRegistry";
+import { NavigationProvider, useNavigationController } from "../navigation/NavigationContext";
+import AgentComposer from "./chat/AgentComposer";
+import AgentWorkspaceShell from "./chat/AgentWorkspaceShell";
+import { AGENT_MODES, getModelProvider } from "../agent/modelAdapter";
+import {
+  loadArtifacts,
+  saveArtifacts,
+  createArtifactRecord,
+  reviseArtifactRecord,
+} from "../agent/artifactRegistry";
 import { action } from "./shared/ui/tokens";
 import { API_BASE } from "../config/runtime";
 import { TakeoffBridgeProvider } from "../state/TakeoffBridgeContext";
@@ -493,11 +503,35 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
   // null = not verified yet; true/false is set from real request outcomes so the
   // status badge never claims the service is online or offline without evidence.
   const [isAiLive, setIsAiLive] = useState(null);
+  const [agentMode, setAgentMode] = useState(AGENT_MODES.DEVELOPMENT);
+  const [agentTimeline, setAgentTimeline] = useState([]);
+  const [artifacts, setArtifacts] = useState(() => loadArtifacts());
+  const [activeArtifactId, setActiveArtifactId] = useState(null);
   const timerRef = useRef(null);
 
   const navigate = useNavigate();
   const location = useLocation();
+  const nav = useNavigationController();
   const isHomePage = location.pathname === "/";
+
+  useEffect(() => {
+    saveArtifacts(artifacts);
+  }, [artifacts]);
+
+  useEffect(() => {
+    if (!leftSidebarOpen || !nav?.registerOverlay) return undefined;
+    return nav.registerOverlay("left-sidebar", () => setLeftSidebarOpen(false), 2);
+  }, [leftSidebarOpen, nav]);
+
+  useEffect(() => {
+    if (!rightSidebarOpen || !nav?.registerOverlay) return undefined;
+    return nav.registerOverlay("right-sidebar", () => setRightSidebarOpen(false), 2);
+  }, [rightSidebarOpen, nav]);
+
+  useEffect(() => {
+    if (!chatOpen || !nav?.registerOverlay) return undefined;
+    return nav.registerOverlay("agent-workspace", () => setChatOpen(false), 1);
+  }, [chatOpen, nav]);
 
   // Route metadata drives the header title, the back control and the document
   // title. Purely presentational — routes themselves are unchanged.
@@ -520,12 +554,35 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
     });
   }, [activeTool.path, activeTool.title, groupLabel, isHomePage]);
 
+  const handleAddOrReviseArtifact = (record, targetId = null) => {
+    if (targetId) {
+      setArtifacts((prev) =>
+        prev.map((a) =>
+          a.id === targetId
+            ? reviseArtifactRecord(a, { data: record.data, fileRef: record.fileRef })
+            : a
+        )
+      );
+      setActiveArtifactId(targetId);
+      return;
+    }
+    setArtifacts((prev) => [...prev, record]);
+    setActiveArtifactId(record.id);
+  };
+
+  const handleUpdateArtifactData = (artifactId, nextData) => {
+    setArtifacts((prev) =>
+      prev.map((a) => (a.id === artifactId ? { ...a, data: nextData } : a))
+    );
+  };
+
   const handleSend = async () => {
     if (!input.trim() && attachments.length === 0) return;
 
-    setChatOpen(true); // Open chat view when sending
+    const promptText = input.trim();
+    setChatOpen(true);
     const userMessage = {
-      text: input.trim(),
+      text: promptText,
       user: true,
       attachments,
       timestamp: new Date().toISOString(),
@@ -535,9 +592,46 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
     setInput("");
     setAttachments([]);
     setLoading(true);
+    setAgentTimeline([]);
 
-    // Insert an empty assistant message before the request so both streamed
-    // text and service errors update the same bubble.
+    if (agentMode === AGENT_MODES.DEVELOPMENT) {
+      try {
+        const provider = getModelProvider(AGENT_MODES.DEVELOPMENT);
+        const result = await provider.runTurn({
+          prompt: promptText,
+          artifacts,
+          onTimelineStep: (step) => setAgentTimeline((prev) => [...prev, step]),
+        });
+        setMessages((prev) => [
+          ...prev,
+          { id: Date.now() + 1, text: result.reply, user: false, timestamp: new Date().toISOString() },
+        ]);
+        for (const act of result.actions || []) {
+          if (act.type === "revise_artifact" && act.targetId) {
+            handleAddOrReviseArtifact(act, act.targetId);
+          } else if (act.artifactType) {
+            const rec = createArtifactRecord({
+              type: act.artifactType,
+              title: act.title,
+              sourceTool: act.sourceTool,
+              data: act.data,
+              fileRef: act.fileRef,
+            });
+            handleAddOrReviseArtifact(rec);
+          }
+        }
+      } catch (err) {
+        setMessages((prev) => [
+          ...prev,
+          { id: Date.now() + 1, text: `Agent error: ${err.message}`, user: false, timestamp: new Date().toISOString() },
+        ]);
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // Real Model Mode: preserve existing streaming endpoint
     const aiMessageId = Date.now() + 1;
     setMessages((prev) => [
       ...prev,
@@ -649,16 +743,17 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
     setAttachments((prev) => [...prev, ...newAttachments]);
   };
 
-  // Helper to render search input to pass down or render directly
+  // Helper to render spacious two-row engineering composer
   const renderSearchInput = () => (
-    <ChatInputWithLogic
+    <AgentComposer
       input={input}
       setInput={setInput}
-      handleSend={handleSend}
+      onSend={handleSend}
       attachments={attachments}
       setAttachments={setAttachments}
-      fileInputRef={fileInputRef}
-      handleFileSelect={handleFileSelect}
+      isSending={loading}
+      agentMode={agentMode}
+      onAgentModeChange={setAgentMode}
     />
   );
 
@@ -755,9 +850,9 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             {!isHomePage && (
               <button
                 type="button"
-                onClick={() => navigate(activeTool.parent || "/")}
+                onClick={() => (nav ? nav.handleBack() : navigate(activeTool.parent || "/"))}
                 className={action.icon}
-                aria-label={`Back to ${getToolMeta(activeTool.parent || "/").title}`}
+                aria-label={`Back to ${nav?.previousEntry?.label || getToolMeta(activeTool.parent || "/").title}`}
               >
                 <ChevronLeft size={20} aria-hidden="true" />
               </button>
@@ -823,145 +918,27 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
         </div>
       </header>
 
-      {/* ------------------------------------------------------- chat overlay */}
-      {chatOpen && (
-        <div
-          className="fixed inset-0 z-[70] flex h-[100dvh] flex-col bg-gray-50 dark:bg-[#070D1E] animate-in slide-in-from-bottom-5 duration-300"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Fundi engineering assistant conversation"
-        >
-          {/* Overlay header */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2 dark:border-[#1E305C] dark:bg-[#0B132B] sm:px-4">
-            <div className="flex min-w-0 items-center gap-2">
-              <div className="rounded-lg bg-blue-100 p-2 dark:bg-blue-500/20 border border-blue-500/30">
-                <MessageSquare size={18} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="truncate text-sm font-bold text-gray-800 dark:text-gray-100 sm:text-base">
-                    Engineering Assistant
-                  </h3>
-                  <span
-                    className={`flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${aiBadgeClass}`}
-                    title={
-                      aiStatus === "standby"
-                        ? "Service status is verified when you send a message."
-                        : undefined
-                    }
-                  >
-                    <span className={`h-1.5 w-1.5 rounded-full ${aiDotClass}`} aria-hidden="true" />
-                    {aiStatusLabel}
-                  </span>
-                </div>
-                <p className="text-[10px] text-gray-500 dark:text-gray-400 sm:text-xs">
-                  Powered by Fundi AI
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setChatOpen(false)}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-800"
-              aria-label="Close conversation"
-            >
-              <X size={22} aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Messages Area - Scrollable, header/input stay pinned */}
-          <div
-            className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-4"
-            role="log"
-            aria-live="polite"
-            aria-relevant="additions text"
-          >
-            <div className="mx-auto w-full max-w-4xl space-y-4 sm:space-y-5">
-              {messages.length === 0 && (
-                <div className="mt-16 text-center text-sm text-gray-400">
-                  <p>Start a new conversation…</p>
-                  <p className="mt-1 text-xs">
-                    Ask about a design check, a quantity or a drawing.
-                  </p>
-                </div>
-              )}
-
-              {messages.map((msg, idx) => (
-                <div
-                  key={idx}
-                  className={`flex w-full ${msg.user ? "justify-end" : "justify-start"}`}
-                >
-                  <div
-                    className={`relative max-w-[92%] rounded-2xl p-3 shadow-sm sm:max-w-[80%] sm:p-4 ${
-                      msg.user
-                        ? "rounded-br-none bg-blue-600 text-white font-medium"
-                        : "rounded-bl-none border border-gray-100 bg-white text-gray-800 dark:border-[#1E305C] dark:bg-[#0B132B] dark:text-gray-200"
-                    }`}
-                  >
-                    {/* Message Content: rendered with engineering code/CAD/BOQ support */}
-                    <div className="leading-relaxed">
-                      <EngineeringMessageRenderer content={msg.text} isUser={msg.user} />
-                    </div>
-
-                    {/* Attachments included with the message */}
-                    {msg.attachments && msg.attachments.length > 0 && (
-                      <div className="mt-3 grid grid-cols-2 gap-2">
-                        {msg.attachments.map((att, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center gap-1 overflow-hidden rounded bg-black/10 p-2 text-xs dark:bg-white/10"
-                          >
-                            <Paperclip size={12} aria-hidden="true" />
-                            <span className="truncate">{att.name}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <div
-                      className={`mt-1 flex items-center gap-1 text-[10px] opacity-70 ${
-                        msg.user ? "justify-end text-blue-100" : "text-gray-400"
-                      }`}
-                    >
-                      {new Date(msg.timestamp).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </div>
-                  </div>
-                </div>
-              ))}
-
-              {loading && (
-                <div className="flex w-full justify-start">
-                  <div className="flex items-center gap-3 rounded-2xl rounded-bl-none border border-gray-100 bg-white p-4 shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]">
-                    <Loader2 className="animate-spin text-blue-600 dark:text-blue-400" size={24} />
-                    <div className="flex flex-col">
-                      <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                        Fundi is thinking...
-                      </span>
-                      <span className="font-mono text-[10px] text-gray-400">
-                        Thinking time:{" "}
-                        {thinkingTime > 59
-                          ? `${Math.floor(thinkingTime / 60)}:${String(
-                              Math.floor(thinkingTime % 60)
-                            ).padStart(2, "0")}`
-                          : `${thinkingTime}s`}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-              <div id="messages-end" className="h-2" />
-            </div>
-          </div>
-
-          {/* Input Area - pinned below the scroll region, safe-area aware */}
-          <div className="shrink-0 border-t border-gray-200 bg-white/90 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg dark:border-[#1E305C] dark:bg-gray-950/90 sm:px-4 sm:py-3">
-            <div className="mx-auto max-w-4xl">{renderSearchInput()}</div>
-          </div>
-        </div>
-      )}
+      {/* ------------------------------------------------------- agentic chat + workspace */}
+      <AgentWorkspaceShell
+        open={chatOpen}
+        onClose={() => setChatOpen(false)}
+        messages={messages}
+        timeline={agentTimeline}
+        artifacts={artifacts}
+        activeArtifactId={activeArtifactId}
+        onSelectArtifact={setActiveArtifactId}
+        onAddOrReviseArtifact={handleAddOrReviseArtifact}
+        onUpdateArtifactData={handleUpdateArtifactData}
+        input={input}
+        setInput={setInput}
+        onSend={handleSend}
+        attachments={attachments}
+        setAttachments={setAttachments}
+        isSending={loading}
+        agentMode={agentMode}
+        onAgentModeChange={setAgentMode}
+        isDark={isDark}
+      />
 
       {/* ---------------------------------------------------------- main region */}
       <main
@@ -1118,9 +1095,11 @@ const EngineeringApp = () => {
 
   return (
     <Router>
-      <AppLayout isDark={isDark} toggleTheme={toggleTheme}>
-        {/* Routes are handled inside AppLayout to access renderSearchInput */}
-      </AppLayout>
+      <NavigationProvider>
+        <AppLayout isDark={isDark} toggleTheme={toggleTheme}>
+          {/* Routes are handled inside AppLayout to access renderSearchInput */}
+        </AppLayout>
+      </NavigationProvider>
     </Router>
   );
 };

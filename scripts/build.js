@@ -43,6 +43,13 @@ const reactScripts = require.resolve('react-scripts/bin/react-scripts.js', {
   paths: [path.resolve(__dirname, '..')],
 });
 
+const verifyScript = path.resolve(__dirname, 'verify', 'check-no-node-builtins.mjs');
+const verifyRes = spawnSync(process.execPath, [verifyScript], { stdio: 'inherit' });
+if (verifyRes.status !== 0) {
+  console.error('[build] browser environment check failed; aborting build.');
+  process.exit(verifyRes.status || 1);
+}
+
 // `stdio: 'inherit'` keeps the compiler output streaming straight through, which is
 // also what the Windows sandbox allows (it forbids capturing a child's piped stdio).
 const result = spawnSync(process.execPath, [reactScripts, 'build', ...craArgs], {

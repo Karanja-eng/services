@@ -143,11 +143,23 @@ def _ingest_dxf(path: str | Path, warnings: list[str]) -> tuple[list[RawSheet], 
         if raw:
             entities.append(raw)
     sheet = RawSheet("Model", "modelspace", entities, _bbox(entities))
+    fundi_xdata: list[dict] = []
+    try:
+        import sys as _sys
+        from pathlib import Path as _Path
+        _cg = str(_Path(__file__).resolve().parent.parent / "Cad_Generator")
+        if _cg not in _sys.path:
+            _sys.path.insert(0, _cg)
+        from engineering_system.drawing.xdata import FundiXDataReader
+        fundi_xdata = FundiXDataReader.read_document(doc)
+    except Exception:
+        fundi_xdata = []
     metadata = {
         "dxf_version": doc.dxfversion,
         "insunits": int(doc.header.get("$INSUNITS", 0)),
         "layer_names": [l.dxf.name for l in doc.layers],
         "block_names": [b.name for b in doc.blocks if not b.name.startswith("*")],
+        "fundi_xdata": fundi_xdata,
     }
     return [sheet], metadata
 

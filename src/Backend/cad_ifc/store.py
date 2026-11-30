@@ -53,7 +53,7 @@ DATA_DIR = os.path.join(PUBLIC_DIR, "cad")
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-]{0,120}$")
 
 #: Artefact extensions this module will ever serve.
-ALLOWED_EXTENSIONS = ("dxf", "ifc", "json")
+ALLOWED_EXTENSIONS = ("dxf", "ifc", "json", "png", "svg")
 
 
 class StoreError(ValueError):
@@ -101,13 +101,15 @@ def path_for(identifier: str, extension: str) -> str:
         return os.path.join(_ensure(CAD_DIR), f"{identifier}.dxf")
     if extension == "ifc":
         return os.path.join(_ensure(IFC_DIR), f"{identifier}.ifc")
-    return os.path.join(_ensure(DATA_DIR), f"{identifier}.json")
+    if extension in ("dxf", "png", "svg", "json"):
+        return os.path.join(_ensure(CAD_DIR), f"{identifier}.{extension}")
+    return os.path.join(_ensure(DATA_DIR), f"{identifier}.{extension}")
 
 
 def url_for(identifier: str, extension: str) -> str:
     """Public URL (relative to the app root) for an artefact."""
     path_for(identifier, extension)  # validation only
-    folder = {"dxf": "cad", "ifc": "ifc", "json": "cad"}[extension]
+    folder = "ifc" if extension == "ifc" else "cad"
     return f"/{folder}/{identifier}.{extension}"
 
 
@@ -137,7 +139,7 @@ def list_artefacts(extension: str) -> List[str]:
     """Identifiers of every artefact with ``extension`` currently on disk."""
     if extension not in ALLOWED_EXTENSIONS:
         raise StoreError(f"unsupported artefact extension {extension!r}")
-    folder = {"dxf": CAD_DIR, "ifc": IFC_DIR, "json": DATA_DIR}[extension]
+    folder = IFC_DIR if extension == "ifc" else CAD_DIR
     if not os.path.isdir(folder):
         return []
     suffix = f".{extension}"

@@ -1,0 +1,45 @@
+{
+  "sample_id": "stair_99_0000",
+  "member_type": "stair",
+  "seed": 1735072617,
+  "params": {
+    "stair_type": "MST1",
+    "going_mm": 300.0,
+    "rise_mm": 150.0,
+    "n_steps": 13,
+    "waist_mm": 150.0,
+    "landing_length_mm": 1000.0,
+    "concrete_grade": "30/37",
+    "exposure": "internal",
+    "dcdev_mm": 10.0,
+    "main_dia_mm": 12,
+    "main_pitch_mm": 150.0,
+    "distribution_dia_mm": 10,
+    "distribution_pitch_mm": 300.0,
+    "link_dia_mm": 8,
+    "link_pitch_mm": 300.0,
+    "bond": "good",
+    "cover_mm": null
+  },
+  "dxf_path": "outputs_test/ds_stair\\stair_99_0000.dxf",
+  "geometry_metadata": {
+    "stair_type": "MST1",
+    "going_mm": 300.0,
+    "rise_mm": 150.0,
+    "n_steps": 13,
+    "waist_mm": 150.0,
+    "run_mm": 3900.0,
+    "rise_total_mm": 1950.0,
+    "slope_length_mm": 4360.33255612459,
+    "A_extension_mm": 590.0
+  },
+  "validation_results": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "annotations": {},
+  "template_version": "1.0.0",
+  "generation_ok": true,
+  "errors": [],
+  "preview_path": null
+}

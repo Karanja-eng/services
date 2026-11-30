@@ -1,0 +1,15 @@
+{
+  "valid": true,
+  "rule_checks": {
+    "grid_monotonic_x": true,
+    "grid_monotonic_y": true,
+    "storeys_monotonic": true,
+    "columns_vertically_aligned": true,
+    "columns_elevation_continuous": true,
+    "foundations_concentric_with_columns": true,
+    "beams_supported_by_columns": true,
+    "connection_topology_valid": true
+  },
+  "warnings": [],
+  "errors": []
+}

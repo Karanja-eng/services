@@ -393,7 +393,7 @@ class TestDXFIntegrity(unittest.TestCase):
     def test_generated_dxfs_open(self):
         test_out = "outputs_test"
         res = generate_all(test_out)
-        self.assertEqual(len(res), 13)
+        self.assertEqual(len(res), 15)
 
         for name, path in res.items():
             self.assertTrue(os.path.exists(path), f"File {path} does not exist!")
@@ -401,6 +401,335 @@ class TestDXFIntegrity(unittest.TestCase):
             doc = ezdxf.readfile(path)
             self.assertIsNotNone(doc.modelspace())
             self.assertTrue(len(doc.modelspace()) > 0, f"Modelspace in {path} is empty!")
+
+
+class TestConsumerAPIs(unittest.TestCase):
+    """Verifies the three canonical consumer interfaces: TemplateAPI, Agent Tool, Dataset."""
+
+    def test_template_api_generate(self):
+        from engineering_system.template_api import TemplateAPI
+        res = TemplateAPI.generate("strip_footing", {"foot_w": 900.0, "foot_d": 300.0}, out_dir="outputs_test")
+        self.assertTrue(res.success)
+        self.assertTrue(os.path.exists(res.dxf_path))
+        doc = ezdxf.readfile(res.dxf_path)
+        self.assertTrue(len(doc.modelspace()) > 0)
+
+    def test_agent_tool_generate_detail(self):
+        from engineering_system.agent_tool import generate_detail, DetailRequest
+        req = DetailRequest(
+            member_type="beam",
+            dimensions={"span_clear_mm": 6000.0, "width_mm": 300.0, "depth_mm": 600.0},
+            output_preferences={"out_dir": "outputs_test"}
+        )
+        res = generate_detail(req)
+        self.assertTrue(res.success)
+        self.assertTrue(os.path.exists(res.dxf_path))
+
+    def test_agent_tool_missing_essential_inputs(self):
+        from engineering_system.agent_tool import generate_detail, DetailRequest
+        req = DetailRequest(member_type="beam", dimensions={"span_clear_mm": 6000.0})
+        res = generate_detail(req)
+        self.assertFalse(res.success)
+        self.assertIn("width_mm", res.missing_inputs)
+        self.assertIn("depth_mm", res.missing_inputs)
+
+    def test_dataset_generator(self):
+        from engineering_system.dataset import DatasetGenerator
+        gen = DatasetGenerator(member_type="strip_footing", n_samples=2, seed=42, out_dir="outputs_test/dataset")
+        samples = gen.generate()
+        self.assertEqual(len(samples), 2)
+        for s in samples:
+            self.assertTrue(s.generation_ok)
+            self.assertTrue(os.path.exists(s.dxf_path))
+
+
+class TestStripFootingMember(unittest.TestCase):
+    """Verifies StripFootingParams, Model, and ConfigError guards."""
+
+    def test_strip_footing_valid(self):
+        from engineering_system.members.strip_footing import StripFootingParams, StripFootingModel
+        p = StripFootingParams(foot_w=800.0, foot_d=250.0, wall_t=270.0, n_bars=4)
+        m = StripFootingModel.create_model(p)
+        self.assertEqual(len(m.bar_x_positions), 4)
+
+    def test_strip_footing_invalid_config_error(self):
+        from engineering_system.members import StripFootingParams, StripFootingConfigError
+        with self.assertRaises(StripFootingConfigError):
+            StripFootingParams(foot_w=200.0, wall_t=270.0)  # wall wider than footing
+
+
+class TestRoofTemplates(unittest.TestCase):
+    """Verifies the integrated roof template library (files (18))."""
+
+    def test_roof_generate_t05(self):
+        from engineering_system.roofs import generate_roof_dxf
+        out_path = "outputs_test/test_roof_t05.dxf"
+        p = generate_roof_dxf(out_path, template_id="T05")
+        self.assertTrue(os.path.exists(p))
+        doc = ezdxf.readfile(p)
+        self.assertTrue(len(doc.modelspace()) > 0)
+
+    def test_roof_generate_s01_steel_truss(self):
+        from engineering_system.roofs import generate_roof_dxf
+        out_path = "outputs_test/test_roof_s01.dxf"
+        p = generate_roof_dxf(out_path, template_id="S01")
+        self.assertTrue(os.path.exists(p))
+        doc = ezdxf.readfile(p)
+        self.assertTrue(len(doc.modelspace()) > 0)
+
+    def test_roof_template_api(self):
+        from engineering_system.template_api import TemplateAPI
+        res = TemplateAPI.generate("roof", {"template_id": "T01"}, out_dir="outputs_test")
+        self.assertTrue(res.success)
+        self.assertTrue(os.path.exists(res.dxf_path))
+
+    def test_roof_dataset_generator(self):
+        from engineering_system.dataset import DatasetGenerator
+        gen = DatasetGenerator(member_type="roof", n_samples=2, seed=123, out_dir="outputs_test/dataset_roof")
+        samples = gen.generate()
+        self.assertEqual(len(samples), 2)
+        for s in samples:
+            self.assertTrue(s.generation_ok)
+            self.assertTrue(os.path.exists(s.dxf_path))
+
+
+class TestDatasetGeometryLabelIntegrity(unittest.TestCase):
+    """
+    Regression test suite verifying that:
+    1. Sampled parameters reach the actual DXF geometry generator.
+    2. Changing input parameters changes the corresponding DXF geometry.
+    3. DXF geometry and JSON metadata describe the exact same generated model.
+    4. Generation failures are accurately recorded (failures not marked successful).
+    Covers: beam, column, slab, pad footing, stair, and strip footing.
+    """
+
+    def _get_dxf_texts(self, path: str):
+        doc = ezdxf.readfile(path)
+        texts = []
+        for e in doc.modelspace():
+            if e.dxftype() == "TEXT":
+                texts.append(e.dxf.text)
+            elif e.dxftype() == "MTEXT":
+                texts.append(e.text)
+        return texts
+
+    def _get_polyline_bbox(self, path: str):
+        doc = ezdxf.readfile(path)
+        xs, ys = [], []
+        for e in doc.modelspace():
+            if e.dxftype() == "LWPOLYLINE":
+                for pt in e.get_points():
+                    xs.append(pt[0])
+                    ys.append(pt[1])
+            elif e.dxftype() == "LINE":
+                xs.extend([e.dxf.start[0], e.dxf.end[0]])
+                ys.extend([e.dxf.start[1], e.dxf.end[1]])
+        if not xs:
+            return (0, 0, 0, 0)
+        return (min(xs), max(xs), min(ys), max(ys))
+
+    def test_beam_geometry_and_label_integrity(self):
+        from engineering_system.template_api import TemplateAPI
+        from engineering_system.dataset import _extract_geometry_metadata
+
+        p1 = {"span_clear_mm": 5000.0, "width_mm": 250.0, "depth_mm": 450.0}
+        p2 = {"span_clear_mm": 8000.0, "width_mm": 400.0, "depth_mm": 750.0}
+
+        r1 = TemplateAPI.generate("beam", p1, output_path="outputs_test/beam_p1.dxf")
+        r2 = TemplateAPI.generate("beam", p2, output_path="outputs_test/beam_p2.dxf")
+
+        self.assertTrue(r1.success)
+        self.assertTrue(r2.success)
+        self.assertIsNotNone(r1.model)
+        self.assertIsNotNone(r2.model)
+
+        # Verify metadata derived from model matches inputs
+        g1, _, _, err1 = _extract_geometry_metadata("beam", None, model=r1.model)
+        g2, _, _, err2 = _extract_geometry_metadata("beam", None, model=r2.model)
+        self.assertEqual(len(err1), 0)
+        self.assertEqual(len(err2), 0)
+        self.assertEqual(g1["span_clear_mm"], 5000.0)
+        self.assertEqual(g1["width_mm"], 250.0)
+        self.assertEqual(g1["depth_mm"], 450.0)
+        self.assertEqual(g2["span_clear_mm"], 8000.0)
+        self.assertEqual(g2["width_mm"], 400.0)
+        self.assertEqual(g2["depth_mm"], 750.0)
+
+        # Verify DXF geometry differs and contains parameter-specific dimensions
+        texts1 = self._get_dxf_texts(r1.dxf_path)
+        texts2 = self._get_dxf_texts(r2.dxf_path)
+        self.assertIn("250", texts1)
+        self.assertIn("450", texts1)
+        self.assertNotIn("400", texts1)
+        self.assertNotIn("750", texts1)
+
+        self.assertIn("400", texts2)
+        self.assertIn("750", texts2)
+        self.assertNotIn("250", texts2)
+
+        # Coordinate bounding boxes must reflect span difference (8000 > 5000)
+        bbox1 = self._get_polyline_bbox(r1.dxf_path)
+        bbox2 = self._get_polyline_bbox(r2.dxf_path)
+        width_span1 = bbox1[1] - bbox1[0]
+        width_span2 = bbox2[1] - bbox2[0]
+        self.assertGreater(width_span2, width_span1 + 2500.0)
+
+    def test_column_geometry_and_label_integrity(self):
+        from engineering_system.template_api import TemplateAPI
+        from engineering_system.dataset import _extract_geometry_metadata
+
+        p1 = {"width_mm": 250.0, "depth_mm": 250.0, "height_mm": 3000.0}
+        p2 = {"width_mm": 500.0, "depth_mm": 500.0, "height_mm": 4000.0}
+
+        r1 = TemplateAPI.generate("column", p1, output_path="outputs_test/col_p1.dxf")
+        r2 = TemplateAPI.generate("column", p2, output_path="outputs_test/col_p2.dxf")
+
+        self.assertTrue(r1.success)
+        self.assertTrue(r2.success)
+
+        g1, _, _, _ = _extract_geometry_metadata("column", None, model=r1.model)
+        g2, _, _, _ = _extract_geometry_metadata("column", None, model=r2.model)
+        self.assertEqual(g1["width_mm"], 250.0)
+        self.assertEqual(g2["width_mm"], 500.0)
+
+        texts1 = self._get_dxf_texts(r1.dxf_path)
+        texts2 = self._get_dxf_texts(r2.dxf_path)
+        self.assertIn("250", texts1)
+        self.assertIn("500", texts2)
+        self.assertNotIn("500", texts1)
+
+    def test_slab_geometry_and_label_integrity(self):
+        from engineering_system.template_api import TemplateAPI
+        from engineering_system.dataset import _extract_geometry_metadata
+
+        p1 = {"span_clear_mm": 4000.0, "thickness_mm": 175.0}
+        p2 = {"span_clear_mm": 6000.0, "thickness_mm": 250.0}
+
+        r1 = TemplateAPI.generate("slab", p1, output_path="outputs_test/slab_p1.dxf")
+        r2 = TemplateAPI.generate("slab", p2, output_path="outputs_test/slab_p2.dxf")
+
+        self.assertTrue(r1.success)
+        self.assertTrue(r2.success)
+
+        g1, _, _, _ = _extract_geometry_metadata("slab", None, model=r1.model)
+        g2, _, _, _ = _extract_geometry_metadata("slab", None, model=r2.model)
+        self.assertEqual(g1["span_clear_mm"], 4000.0)
+        self.assertEqual(g2["span_clear_mm"], 6000.0)
+
+        texts1 = self._get_dxf_texts(r1.dxf_path)
+        texts2 = self._get_dxf_texts(r2.dxf_path)
+        self.assertIn("4000", texts1)
+        self.assertIn("6000", texts2)
+
+        bbox1 = self._get_polyline_bbox(r1.dxf_path)
+        bbox2 = self._get_polyline_bbox(r2.dxf_path)
+        self.assertGreater(bbox2[1] - bbox2[0], bbox1[1] - bbox1[0] + 1500.0)
+
+    def test_pad_footing_geometry_and_label_integrity(self):
+        from engineering_system.template_api import TemplateAPI
+        from engineering_system.dataset import _extract_geometry_metadata
+
+        p1 = {"lx_mm": 1800.0, "ly_mm": 1800.0, "depth_mm": 400.0, "cx_mm": 300.0}
+        p2 = {"lx_mm": 3000.0, "ly_mm": 3000.0, "depth_mm": 700.0, "cx_mm": 450.0}
+
+        r1 = TemplateAPI.generate("pad_footing", p1, output_path="outputs_test/pad_p1.dxf")
+        r2 = TemplateAPI.generate("pad_footing", p2, output_path="outputs_test/pad_p2.dxf")
+
+        self.assertTrue(r1.success)
+        self.assertTrue(r2.success)
+
+        g1, _, _, _ = _extract_geometry_metadata("pad_footing", None, model=r1.model)
+        g2, _, _, _ = _extract_geometry_metadata("pad_footing", None, model=r2.model)
+        self.assertEqual(g1["lx_mm"], 1800.0)
+        self.assertEqual(g1["depth_mm"], 400.0)
+        self.assertEqual(g2["lx_mm"], 3000.0)
+        self.assertEqual(g2["depth_mm"], 700.0)
+
+        texts1 = self._get_dxf_texts(r1.dxf_path)
+        texts2 = self._get_dxf_texts(r2.dxf_path)
+        self.assertIn("1800", texts1)
+        self.assertIn("400", texts1)
+        self.assertIn("3000", texts2)
+        self.assertIn("700", texts2)
+
+    def test_stair_geometry_and_label_integrity(self):
+        from engineering_system.template_api import TemplateAPI
+        from engineering_system.dataset import _extract_geometry_metadata
+
+        p1 = {"going_mm": 250.0, "rise_mm": 150.0, "n_steps": 8, "waist_mm": 175.0}
+        p2 = {"going_mm": 300.0, "rise_mm": 190.0, "n_steps": 14, "waist_mm": 225.0}
+
+        r1 = TemplateAPI.generate("stair", p1, output_path="outputs_test/stair_p1.dxf")
+        r2 = TemplateAPI.generate("stair", p2, output_path="outputs_test/stair_p2.dxf")
+
+        self.assertTrue(r1.success)
+        self.assertTrue(r2.success)
+
+        g1, _, _, _ = _extract_geometry_metadata("stair", None, model=r1.model)
+        g2, _, _, _ = _extract_geometry_metadata("stair", None, model=r2.model)
+        self.assertEqual(g1["n_steps"], 8)
+        self.assertEqual(g1["going_mm"], 250.0)
+        self.assertEqual(g2["n_steps"], 14)
+        self.assertEqual(g2["going_mm"], 300.0)
+
+        bbox1 = self._get_polyline_bbox(r1.dxf_path)
+        bbox2 = self._get_polyline_bbox(r2.dxf_path)
+        self.assertGreater(bbox2[1] - bbox2[0], bbox1[1] - bbox1[0] + 1800.0)
+        self.assertGreater(bbox2[3] - bbox2[2], bbox1[3] - bbox1[2] + 1000.0)
+
+    def test_strip_footing_geometry_and_label_integrity(self):
+        from engineering_system.template_api import TemplateAPI
+        from engineering_system.dataset import _extract_geometry_metadata
+
+        p1 = {"foot_w": 600.0, "foot_d": 200.0, "wall_t": 215.0, "n_bars": 3}
+        p2 = {"foot_w": 900.0, "foot_d": 300.0, "wall_t": 270.0, "n_bars": 5}
+
+        r1 = TemplateAPI.generate("strip_footing", p1, output_path="outputs_test/sf_p1.dxf")
+        r2 = TemplateAPI.generate("strip_footing", p2, output_path="outputs_test/sf_p2.dxf")
+
+        self.assertTrue(r1.success)
+        self.assertTrue(r2.success)
+
+        g1, _, _, _ = _extract_geometry_metadata("strip_footing", None, model=r1.model)
+        g2, _, _, _ = _extract_geometry_metadata("strip_footing", None, model=r2.model)
+        self.assertEqual(g1["foot_w_mm"], 600.0)
+        self.assertEqual(g1["foot_d_mm"], 200.0)
+        self.assertEqual(g1["n_bars"], 3)
+        self.assertEqual(g2["foot_w_mm"], 900.0)
+        self.assertEqual(g2["foot_d_mm"], 300.0)
+        self.assertEqual(g2["n_bars"], 5)
+
+        texts1 = self._get_dxf_texts(r1.dxf_path)
+        texts2 = self._get_dxf_texts(r2.dxf_path)
+        self.assertIn("600", texts1)
+        self.assertIn("200", texts1)
+        self.assertIn("900", texts2)
+        self.assertIn("300", texts2)
+
+    def test_dataset_generator_end_to_end_and_failure_accuracy(self):
+        from engineering_system.dataset import DatasetGenerator
+        from engineering_system.template_api import TemplateAPI
+        import json
+
+        # Valid dataset generation across members
+        for mtype in ["beam", "column", "slab", "pad_footing", "stair", "strip_footing"]:
+            gen = DatasetGenerator(member_type=mtype, n_samples=2, seed=99, out_dir=f"outputs_test/ds_{mtype}")
+            samples = gen.generate()
+            self.assertEqual(len(samples), 2)
+            for s in samples:
+                self.assertTrue(s.generation_ok, f"{mtype} sample generation failed: {s.errors}")
+                self.assertTrue(os.path.exists(s.dxf_path))
+                label_path = s.dxf_path.replace(".dxf", "_label.json")
+                self.assertTrue(os.path.exists(label_path))
+                with open(label_path) as f:
+                    label = json.load(f)
+                self.assertTrue(label["generation_ok"])
+                self.assertIsNotNone(label["geometry_metadata"])
+
+        # Failure accuracy check: invalid configuration MUST mark sample as failed
+        res_fail = TemplateAPI.generate("strip_footing", {"foot_w": 200.0, "wall_t": 300.0})
+        self.assertFalse(res_fail.success)
+        self.assertTrue(len(res_fail.errors) > 0)
 
 
 if __name__ == "__main__":

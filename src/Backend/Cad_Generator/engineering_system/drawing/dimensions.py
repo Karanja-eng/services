@@ -21,6 +21,7 @@ class DimensionRenderer:
         layer: str = "DIMENSIONS",
         tick_size: float = 5.0,
         text_height: float = 2.5,
+        scale: float = 1.0,
     ) -> None:
         """
         Draw an aligned/orthogonal dimension between p1 and p2,
@@ -35,6 +36,9 @@ class DimensionRenderer:
         if length < 1e-4:
             return
 
+        eff_tick = tick_size * scale
+        eff_text_h = text_height * scale
+
         # Unit vector along points
         ux = dx / length
         uy = dy / length
@@ -48,8 +52,8 @@ class DimensionRenderer:
         dp2 = (x2 + nx * offset, y2 + ny * offset)
 
         # Extension/witness lines (from source with 2mm gap to 2mm beyond dim line)
-        gap = 2.0 * (1.0 if offset >= 0 else -1.0)
-        ext = 3.0 * (1.0 if offset >= 0 else -1.0)
+        gap = 2.0 * scale * (1.0 if offset >= 0 else -1.0)
+        ext = 3.0 * scale * (1.0 if offset >= 0 else -1.0)
         wp1_start = (x1 + nx * gap, y1 + ny * gap)
         wp1_end = (dp1[0] + nx * ext, dp1[1] + ny * ext)
         wp2_start = (x2 + nx * gap, y2 + ny * gap)
@@ -62,7 +66,7 @@ class DimensionRenderer:
         dxf.add_line(dp1, dp2, layer=layer)
 
         # 45-degree ticks at dim line ends
-        tick_offset = tick_size * 0.7071
+        tick_offset = eff_tick * 0.7071
         for px, py in [dp1, dp2]:
             t_start = (px - tick_offset, py - tick_offset)
             t_end = (px + tick_offset, py + tick_offset)
@@ -70,8 +74,8 @@ class DimensionRenderer:
 
         # Dimension text
         dim_value = f"{int(round(length))}" if text is None else text
-        mid_x = (dp1[0] + dp2[0]) / 2.0 + nx * (text_height * 0.8)
-        mid_y = (dp1[1] + dp2[1]) / 2.0 + ny * (text_height * 0.8)
+        mid_x = (dp1[0] + dp2[0]) / 2.0 + nx * (eff_text_h * 0.8)
+        mid_y = (dp1[1] + dp2[1]) / 2.0 + ny * (eff_text_h * 0.8)
 
         # Rotation in degrees
         angle = math.degrees(math.atan2(dy, dx))
@@ -80,7 +84,7 @@ class DimensionRenderer:
         elif angle < -90.0:
             angle += 180.0
 
-        dxf.add_text(dim_value, (mid_x, mid_y), height=text_height, layer=layer, rotation=angle)
+        dxf.add_text(dim_value, (mid_x, mid_y), height=eff_text_h, layer=layer, rotation=angle)
 
     # ------------------------------------------------------------------
     # Convenience aliases used by wall.py, foundation.py, stair.py
@@ -94,9 +98,10 @@ class DimensionRenderer:
         offset: float,
         text: Optional[str] = None,
         layer: str = "DIMENSIONS",
+        scale: float = 1.0,
     ) -> None:
         """Alias: aligned (or vertical) dimension.  Delegates to add_dimension."""
-        DimensionRenderer.add_dimension(dxf, p1, p2, offset, text=text, layer=layer)
+        DimensionRenderer.add_dimension(dxf, p1, p2, offset, text=text, layer=layer, scale=scale)
 
     @staticmethod
     def render_linear_dimension_h(
@@ -106,6 +111,7 @@ class DimensionRenderer:
         offset: float,
         text: Optional[str] = None,
         layer: str = "DIMENSIONS",
+        scale: float = 1.0,
     ) -> None:
         """Alias: horizontal linear dimension.  Delegates to add_dimension."""
-        DimensionRenderer.add_dimension(dxf, p1, p2, offset, text=text, layer=layer)
+        DimensionRenderer.add_dimension(dxf, p1, p2, offset, text=text, layer=layer, scale=scale)

@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "46308d54-8105-4818-ba51-4637fa324c99",
+  "name": "Purlin Double Roof \u2014 7200mm Span",
+  "units": {
+    "internal": "mm",
+    "display": "mm",
+    "angle_unit": "degrees"
+  },
+  "roof_system": {
+    "roof_type": "purlin_double",
+    "structural_material": "timber_softwood",
+    "span_category": "medium",
+    "covering_type": "plain_tiles"
+  },
+  "geometry": {
+    "span_mm": 7200,
+    "pitch_deg": 35,
+    "rise_mm": 2520.7,
+    "rafter_length_mm": 4394.8,
+    "rafter_total_with_eaves_mm": 4852.6,
+    "eaves_projection_mm": 375.0,
+    "building_length_mm": 12000,
+    "batten_gauge_mm": 100.0,
+    "key_points": {
+      "left_wall_plate": [
+        0.0,
+        0.0
+      ],
+      "right_wall_plate": [
+        7200,
+        0.0
+      ],
+      "ridge": [
+        3600.0,
+        2520.747137554955
+      ],
+      "left_eaves": [
+        -375.0,
+        0.0
+      ],
+      "right_eaves": [
+        7575.0,
+        0.0
+      ]
+    }
+  },
+  "components": [
+    {
+      "component_id": "wp_left",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "",
+      "width_mm": 100,
+      "depth_mm": 75,
+      "length_mm": 12000,
+      "component_type": "wall_plate"
+    },
+    {
+      "component_id": "wp_right",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "",
+      "width_mm": 100,
+      "depth_mm": 75,
+      "length_mm": 12000,
+      "component_type": "wall_plate"
+    },
+    {
+      "component_id": "ridge",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "",
+      "thickness_mm": 32,
+      "depth_mm": 150,
+      "length_mm": 12000,
+      "component_type": "ridge_board"
+    },
+    {
+      "component_id": "rafter",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "In pairs at 400 c/c",
+      "width_mm": 100,
+      "depth_mm": 50,
+      "spacing_mm": 400,
+      "span_mm": 3600.0,
+      "pitch_deg": 35,
+      "eaves_projection_mm": 375.0,
+      "component_type": "common_rafter"
+    },
+    {
+      "component_id": "purlin",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "",
+      "width_mm": 63,
+      "depth_mm": 150,
+      "length_mm": 12000,
+      "position_ratio": 0.5,
+      "component_type": "purlin"
+    },
+    {
+      "component_id": "collar",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "At every 4th pair of rafters (1600 c/c)",
+      "width_mm": 50,
+      "depth_mm": 100,
+      "spacing_mm": 1600,
+      "height_ratio": 0.5,
+      "component_type": "collar"
+    },
+    {
+      "component_id": "strut",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "Compression; transfers purlin load to internal support",
+      "width_mm": 50,
+      "depth_mm": 100,
+      "spacing_mm": 1600,
+      "component_type": "strut"
+    },
+    {
+      "component_id": "ceiling_joist",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "",
+      "width_mm": 50,
+      "depth_mm": 100,
+      "spacing_mm": 400,
+      "span_mm": 7200,
+      "component_type": "ceiling_joist"
+    },
+    {
+      "component_id": "binder",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "",
+      "width_mm": 50,
+      "depth_mm": 125,
+      "span_mm": 7200,
+      "component_type": "binder"
+    },
+    {
+      "component_id": "hanger",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-004",
+      "notes": "Vertical; supports binder; at 1600 c/c with collar",
+      "width_mm": 38,
+      "depth_mm": 75,
+      "component_type": "hanger"
+    },
+    {
+      "component_id": "batten",
+      "material": "timber_softwood",
+      "grade": "GS",
+      "source_ref": "KR-020",
+      "notes": "Gauge = (265.0-65.0)/2 = 100 mm",
+      "width_mm": 38,
+      "depth_mm": 25,
+      "gauge_mm": 100.0,
+      "length_mm": 12000,
+      "component_type": "batten"
+    }
+  ],
+  "validation": {
+    "status": "valid",
+    "checks": [
+      {
+        "check_id": "ALL_CHECKS",
+        "result": "pass",
+        "message": "All parameterised checks passed"
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "A-001",
+      "description": "Wall plate bedded in cement mortar",
+      "basis": "source_document"
+    },
+    {
+      "id": "A-002",
+      "description": "Structural softwood grade GS unless stated",
+      "basis": "source_document"
+    },
+    {
+      "id": "A-003",
+      "description": "Rafter notch at wall plate \u2264 1/3 rafter depth",
+      "basis": "source_document"
+    },
+    {
+      "id": "A-004",
+      "description": "No structural analysis performed \u2014 geometry only",
+      "basis": "derived"
+    }
+  ]
+}

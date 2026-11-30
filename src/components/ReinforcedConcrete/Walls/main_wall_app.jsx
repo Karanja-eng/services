@@ -4,7 +4,7 @@ import { BookOpen, Euro, Download, FileText, CheckCircle, AlertTriangle, Eye, Ar
 import { LoadingSpinner } from "../../components/LoadingSpinner";
 import EurocodeWallCalculator from "./eurocode_wall_calc";
 import Wall3DVisualization from "../../components/wall_3d_helper";
-import WallDetailedDrawing from "./Wall_visualiser";
+import CadGeneratorDxfView from "../../interop/CadGeneratorDxfView";
 import DesignCodeToggle from "../../shared/primitives/DesignCodeToggle";
 import { WorkspacePage, PageHeader, MetaChip } from "../../shared/ui";
 
@@ -255,8 +255,20 @@ const WallDesignCalculator = ({ isDark }) => {
                     wallType={wallType}
                   />
                 ) : (
-                  <div className="bg-white h-full p-4 overflow-auto">
-                    <WallDetailedDrawing design={result} inputs={{ ...inputs, coverDepth: inputs.coverDepth || 40 }} />
+                  <div className="p-2">
+                    <CadGeneratorDxfView
+                      elementId={`wall-${wallType || 'bs'}`}
+                      elementType="wall"
+                      parameters={{
+                        thickness_mm: Number(inputs.thickness || 250),
+                        length_mm: Number(inputs.length || 2400),
+                        height_mm: Number(inputs.height || 3) * 1000,
+                        cover_nominal_mm: Number(inputs.coverDepth || 40),
+                      }}
+                      height="460px"
+                      isDark={isDark}
+                      title="RC Wall Elevation & Plan — CAD Generator + MLightCAD"
+                    />
                   </div>
                 )}
               </div>

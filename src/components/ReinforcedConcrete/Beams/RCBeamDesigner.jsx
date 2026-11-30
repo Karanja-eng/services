@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stage } from "@react-three/drei";
-import BeamColumnDrawer from "./BeamDrawer";
+import CadGeneratorDxfView from "../../interop/CadGeneratorDxfView";
 import { MultiSpanBeam3D } from "./Beam_THree";
 import { API_BASE } from "../../../config/runtime";
 import {
@@ -515,8 +515,24 @@ const RCBeamDesigner = ({
                   Send to CAD
                 </button>
               </div>
-              <div className="overflow-x-auto p-2">
-                <BeamColumnDrawer config={get2DConfig(span, idx)} section="both" />
+              <div className="p-2">
+                <CadGeneratorDxfView
+                  elementId={`beam-span-${idx + 1}`}
+                  elementType="beam"
+                  designRevision={1}
+                  parameters={{
+                    span_clear_mm: (Number(span.length || 6) * 1000),
+                    width_mm: Number(get2DConfig(span, idx)?.width || 300),
+                    depth_mm: Number(get2DConfig(span, idx)?.depth || 500),
+                    bot_bar_count: Number(get2DConfig(span, idx)?.bottomBars?.count || 4),
+                    bot_bar_dia_mm: Number(get2DConfig(span, idx)?.bottomBars?.diameter || 20),
+                    link_dia_mm: Number(get2DConfig(span, idx)?.links?.diameter || 10),
+                  }}
+                  reinforcement={get2DConfig(span, idx)}
+                  height="420px"
+                  isDark={isDark}
+                  title={`Beam Span ${idx + 1} — CAD Generator + MLightCAD`}
+                />
               </div>
             </div>
           ))}

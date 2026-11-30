@@ -127,7 +127,7 @@ export function fetchGenerators() {
 
 /** Dependency / store health of the interoperability layer. */
 export function fetchHealth() {
-  return request('/health', { timeoutMs: 20000 });
+  return request('/health', { timeoutMs: 5000 });
 }
 
 /**

@@ -88,7 +88,9 @@ export function generateSteelTemplateElements(templateId, overrideCfg = {}) {
     const ey = Number(m.end?.y || 0);
     const ez = Number(m.end?.z || 0) + zShift;
 
-    if (isCol && Math.abs(sx - ex) < 0.01 && Math.abs(sy - ey) < 0.01) {
+    if (Math.hypot(ex - sx, ey - sy, ez - sz) < 0.001) return null;
+
+    if ((isCol || Math.abs(ez - sz) >= 0.01) && Math.abs(sx - ex) < 0.01 && Math.abs(sy - ey) < 0.01) {
       return {
         id: m.label || `SC${idx + 1}`,
         type: 'column',
@@ -121,7 +123,7 @@ export function generateSteelTemplateElements(templateId, overrideCfg = {}) {
         role: m.role,
       },
     };
-  });
+  }).filter(Boolean);
 
   return {
     elements,

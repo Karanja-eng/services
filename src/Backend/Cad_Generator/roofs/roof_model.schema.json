@@ -1,0 +1,234 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://roofengine.ke/schemas/roof_model.schema.json",
+  "title": "RoofModel",
+  "description": "Canonical parametric roof model schema for timber and steel roofs",
+  "version": "1.0.0",
+  "type": "object",
+  "required": ["schema_version", "model_id", "units", "roof_system", "geometry", "components"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "model_id": { "type": "string", "description": "UUID for this model instance" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "source_reference": {
+      "type": "object",
+      "properties": {
+        "document": { "type": "string" },
+        "page": { "type": ["integer", "string"] },
+        "figure": { "type": "string" }
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": ["internal", "display"],
+      "properties": {
+        "internal": { "type": "string", "const": "mm", "description": "All internal geometry in millimetres" },
+        "display": { "type": "string", "enum": ["mm", "m"] },
+        "angle_unit": { "type": "string", "const": "degrees" }
+      }
+    },
+    "roof_system": {
+      "type": "object",
+      "required": ["roof_type", "structural_material", "span_category"],
+      "properties": {
+        "roof_type": {
+          "type": "string",
+          "enum": ["lean_to", "couple", "closed_couple", "collar_beam", "purlin_double", "trussed_rafter", "timber_truss", "steel_truss", "gambrel", "flat", "hipped", "gable", "valley_junction"]
+        },
+        "structural_material": {
+          "type": "string",
+          "enum": ["timber_softwood", "mild_steel_angle", "cold_rolled_steel", "steel_tube", "reinforced_concrete"]
+        },
+        "span_category": {
+          "type": "string",
+          "enum": ["short", "medium", "large"]
+        },
+        "covering_type": {
+          "type": "string",
+          "enum": ["plain_tiles", "single_lap_tiles", "slates", "GI_sheet", "AC_sheet", "profiled_steel", "aluminium_sheet", "built_up_felt", "mastic_asphalt", "thatch", "shingle"]
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["span_mm", "pitch_deg"],
+      "properties": {
+        "span_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Clear span between wall plates or supports"
+        },
+        "pitch_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 70,
+          "description": "Roof pitch angle from horizontal"
+        },
+        "rise_mm": {
+          "type": "number",
+          "description": "Derived: rise = (span/2) * tan(pitch). Do not set independently."
+        },
+        "rafter_length_mm": {
+          "type": "number",
+          "description": "Derived: rafter = (span/2) / cos(pitch)"
+        },
+        "eaves_projection_mm": {
+          "type": "number",
+          "minimum": 0,
+          "default": 375,
+          "description": "Typical 300-450 mm per document"
+        },
+        "building_length_mm": {
+          "type": "number",
+          "description": "Length of building along ridge"
+        },
+        "ridge_offset_mm": {
+          "type": "number",
+          "default": 0,
+          "description": "0 for symmetric; non-zero for asymmetric lean-to or offset ridge"
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "description": "All structural components in the model",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "component_type", "section"],
+        "properties": {
+          "component_id": { "type": "string" },
+          "component_type": {
+            "type": "string",
+            "enum": [
+              "ridge_board", "common_rafter", "hip_rafter", "valley_rafter",
+              "jack_rafter", "wall_plate", "ceiling_joist", "purlin",
+              "collar", "strut", "binder", "hanger", "dragon_tie",
+              "truss_chord_upper", "truss_chord_lower", "truss_web",
+              "fascia", "soffit_board", "batten", "sprocket",
+              "gusset_plate", "truss_plate", "cleat",
+              "decking", "insulation_layer", "vapour_control_layer",
+              "firring", "joist_hanger"
+            ]
+          },
+          "section": {
+            "type": "object",
+            "description": "Cross-section dimensions",
+            "properties": {
+              "width_mm": { "type": "number" },
+              "depth_mm": { "type": "number" },
+              "thickness_mm": { "type": "number", "description": "For plates and boards" },
+              "designation": { "type": "string", "description": "e.g. '100x50', 'L75x75x6'" }
+            }
+          },
+          "spacing_mm": {
+            "type": "number",
+            "description": "Centre-to-centre spacing where repeated"
+          },
+          "position": {
+            "type": "object",
+            "description": "Insertion point in model coordinate system (origin at wall plate, left eave)",
+            "properties": {
+              "x_mm": { "type": "number" },
+              "y_mm": { "type": "number" },
+              "z_mm": { "type": "number" }
+            }
+          },
+          "rotation_deg": {
+            "type": "number",
+            "default": 0,
+            "description": "Rotation about vertical axis (plan view)"
+          },
+          "length_mm": { "type": "number" },
+          "count": { "type": "integer", "minimum": 1 },
+          "material": { "type": "string" },
+          "grade": { "type": "string", "description": "e.g. GS, SS for timber; S275 for steel" },
+          "source_ref": { "type": "string", "description": "Knowledge record ID, e.g. KR-003" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "assemblies": {
+      "type": "array",
+      "description": "Named groups of components forming sub-assemblies",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assembly_id": { "type": "string" },
+          "assembly_type": {
+            "type": "string",
+            "enum": ["eaves_open", "eaves_closed", "ridge_assembly", "hip_assembly", "valley_assembly", "truss_instance", "purlin_run", "collar_set"]
+          },
+          "component_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "position": { "type": "object" },
+          "mirrored": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "connection_id": { "type": "string" },
+          "connection_type": {
+            "type": "string",
+            "enum": ["birds_mouth_notch", "nailed", "bolted", "riveted", "welded", "gusset_bolted", "truss_plate", "toothed_connector", "hook_bolt", "drive_screw", "j_bolt"]
+          },
+          "component_a": { "type": "string" },
+          "component_b": { "type": "string" },
+          "fastener": { "type": "string", "description": "e.g. '8mm galv hook bolt'" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "views": {
+      "type": "array",
+      "description": "Drawing views to generate",
+      "items": {
+        "type": "object",
+        "properties": {
+          "view_id": { "type": "string" },
+          "view_type": {
+            "type": "string",
+            "enum": ["plan", "cross_section", "longitudinal_section", "elevation_gable", "elevation_eaves", "detail_eaves", "detail_ridge", "detail_hip", "detail_valley", "detail_connection"]
+          },
+          "scale": { "type": "number" },
+          "cut_plane_mm": { "type": "number" }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["valid", "warnings", "errors", "unvalidated"] },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_id": { "type": "string" },
+              "description": { "type": "string" },
+              "result": { "type": "string", "enum": ["pass", "fail", "warning", "skipped"] },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "Explicitly stated engineering assumptions not from source document",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "basis": { "type": "string", "enum": ["source_document", "general_practice", "default_value", "user_input", "derived"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "tests": [
+    {
+      "test": "Plain tile gauge formula",
+      "formula": "Gauge = (265 - 65) / 2",
+      "expected": 100.0,
+      "got": 100.0,
+      "result": "PASS",
+      "source": "ROOFS.pdf p.52"
+    },
+    {
+      "test": "Head-nailed slate gauge (500\u00d7250, lap=75)",
+      "formula": "Gauge = (500 - (75+25)) / 2",
+      "expected": 200.0,
+      "got": 200.0,
+      "result": "PASS",
+      "source": "ROOFS.pdf p.55 Fig.44"
+    },
+    {
+      "test": "Centre-nailed slate gauge (600\u00d7300, lap=80)",
+      "formula": "Gauge = (600 - 80) / 2",
+      "expected": 260.0,
+      "got": 260.0,
+      "result": "PASS",
+      "source": "ROOFS.pdf p.55 Fig.45"
+    },
+    {
+      "test": "Single-lap Roll tile gauge",
+      "expected": 343,
+      "got": 343,
+      "result": "PASS",
+      "source": "ROOFS.pdf p.53"
+    },
+    {
+      "test": "Single-lap Trough tile gauge",
+      "expected": 338,
+      "got": 338,
+      "result": "PASS",
+      "source": "ROOFS.pdf p.53"
+    },
+    {
+      "test": "Span limit rejection (closed couple > 4800 mm)",
+      "expected": "validation error",
+      "got": "error",
+      "result": "PASS",
+      "source": "ROOFS.pdf p.3, KR-003"
+    },
+    {
+      "test": "Closed couple 4800 mm passes validation",
+      "expected": "pass",
+      "got": "pass",
+      "result": "PASS",
+      "source": "ROOFS.pdf p.3, KR-003"
+    },
+    {
+      "test": "Rise calculation (4800mm span, 35\u00b0)",
+      "formula": "(4800/2) \u00d7 tan(35\u00b0)",
+      "expected": 1680.5,
+      "got": 1680.5,
+      "result": "PASS",
+      "source": "Derived geometry"
+    },
+    {
+      "test": "Rafter length (4800mm span, 35\u00b0, no eaves)",
+      "formula": "(4800/2) / cos(35\u00b0)",
+      "expected": 2929.9,
+      "got": 2929.9,
+      "result": "PASS",
+      "source": "Derived geometry"
+    },
+    {
+      "test": "Handmade clay tiles at 35\u00b0 rejected (min 45\u00b0)",
+      "expected": "covering pitch fail",
+      "got": "fail",
+      "result": "PASS",
+      "source": "ROOFS.pdf p.47, KR-020"
+    },
+    {
+      "test": "Purlin double roof DXF generated and readable",
+      "expected": "valid DXF file with entities",
+      "got": "file size 63355 bytes, 151 entities",
+      "result": "PASS",
+      "source": "Generated output"
+    }
+  ]
+}

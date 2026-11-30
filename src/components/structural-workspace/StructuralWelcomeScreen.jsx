@@ -62,14 +62,14 @@ export function generateCanonicalFrameElements({
     const topY = (s + 1) * storeyHeight;
     const layer = `Floor ${s + 1}`;
 
-    // Columns at every grid intersection
+    // Columns at every grid intersection (Z-up canonical coordinates)
     for (let ix = 0; ix <= baysX; ix++) {
       for (let iy = 0; iy <= baysY; iy++) {
         elements.push({
           id: `C${colIdx++}`,
           type: 'column',
           layer,
-          position: { x: ix * spacingX, y: baseY, z: iy * spacingY },
+          position: { x: ix * spacingX, y: iy * spacingY, z: baseY },
           properties: {
             width: material === 'steel' ? 0.25 : 0.3,
             depth: material === 'steel' ? 0.25 : 0.3,
@@ -81,15 +81,17 @@ export function generateCanonicalFrameElements({
       }
     }
 
-    // X-direction beams
+    // X-direction beams (at each grid line in Y, spanning X bays, Z-up)
     for (let iy = 0; iy <= baysY; iy++) {
       for (let ix = 0; ix < baysX; ix++) {
         elements.push({
           id: `B${beamIdx++}`,
           type: 'beam',
           layer,
-          start: { x: ix * spacingX, y: topY, z: iy * spacingY },
-          end: { x: (ix + 1) * spacingX, y: topY, z: iy * spacingY },
+          position: {
+            start: { x: ix * spacingX, y: iy * spacingY, z: topY },
+            end: { x: (ix + 1) * spacingX, y: iy * spacingY, z: topY },
+          },
           properties: {
             width: material === 'steel' ? 0.17 : 0.3,
             depth: material === 'steel' ? 0.31 : 0.5,
@@ -100,15 +102,17 @@ export function generateCanonicalFrameElements({
       }
     }
 
-    // Y-direction beams
+    // Y-direction beams (at each grid line in X, spanning Y bays, Z-up)
     for (let ix = 0; ix <= baysX; ix++) {
       for (let iy = 0; iy < baysY; iy++) {
         elements.push({
           id: `B${beamIdx++}`,
           type: 'beam',
           layer,
-          start: { x: ix * spacingX, y: topY, z: iy * spacingY },
-          end: { x: ix * spacingX, y: topY, z: (iy + 1) * spacingY },
+          position: {
+            start: { x: ix * spacingX, y: iy * spacingY, z: topY },
+            end: { x: ix * spacingX, y: (iy + 1) * spacingY, z: topY },
+          },
           properties: {
             width: material === 'steel' ? 0.17 : 0.3,
             depth: material === 'steel' ? 0.31 : 0.5,
@@ -119,27 +123,27 @@ export function generateCanonicalFrameElements({
       }
     }
 
-    // Slabs per bay (skip roof if steel portal)
+    // Slabs per bay (skip for steel portal frames, Z-up)
     if (material !== 'steel') {
       for (let ix = 0; ix < baysX; ix++) {
         for (let iy = 0; iy < baysY; iy++) {
           const x0 = ix * spacingX;
-          const z0 = iy * spacingY;
+          const y0 = iy * spacingY;
+          // Centre of this bay panel
+          const cx = x0 + spacingX / 2;
+          const cy = y0 + spacingY / 2;
           elements.push({
             id: `S${slabIdx++}`,
             type: 'slab',
             layer,
-            boundary: [
-              [x0, z0],
-              [x0 + spacingX, z0],
-              [x0 + spacingX, z0 + spacingY],
-              [x0, z0 + spacingY],
-            ],
+            // position is the panel centre at deck level (Z-up)
+            position: { x: cx, y: cy, z: topY },
             properties: {
-              area: Number((spacingX * spacingY).toFixed(2)),
+              width: spacingX,
+              depth: spacingY,
               thickness: 0.18,
-              elevation: topY,
               material: 'concrete',
+              elevation: topY,
             },
           });
         }

@@ -223,11 +223,15 @@ class WallDrawingRenderer:
             y = oy + c + j * model.hpitch
             dxf.add_line((ox + c, y), (ox + L - c, y), layer="HIDDEN")
 
+        scale = 20.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
         # Starter lap text at top (Rule W26)
         dxf.add_text(
             f"Compression lap {model.compression_lap_mm:.0f}mm + kicker above floor [Rule W26]",
-            (ox + 20.0, oy + H + 25.0),
-            height=2.5,
+            (ox + 20.0, oy + H + 40.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
 
@@ -252,15 +256,15 @@ class WallDrawingRenderer:
             dxf.add_line((bx + ow + off, by - la), (bx + ow + off, by + oh + la), layer="REBAR_MAIN")
             dxf.add_text(
                 f"Trimmers 2H{model.trimmer_dia} each side, anchorage {la:.0f}mm beyond [Rule W21]",
-                (bx - la, by + oh + off + 15.0),
-                height=2.2,
+                (bx - la, by + oh + off + 20.0),
+                height=h_ann,
                 layer="ANNOTATIONS",
             )
 
         # Dimensions
-        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + L, oy), offset=-120.0, text=f"{L:.0f}")
-        DimensionRenderer.render_aligned_dimension(dxf, (ox, oy), (ox, oy + H), offset=-120.0, text=f"{H:.0f}")
-        dxf.add_text(f"WALL ELEVATION", (ox + L / 2.0 - 80.0, oy - 180.0), height=3.5, layer="ANNOTATIONS")
+        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + L, oy), offset=-180.0, text=f"{L:.0f}", scale=scale)
+        DimensionRenderer.render_aligned_dimension(dxf, (ox, oy), (ox, oy + H), offset=-180.0, text=f"{H:.0f}", scale=scale)
+        dxf.add_text(f"WALL ELEVATION", (ox + L / 2.0 - 150.0, oy - 280.0), height=h_title, layer="ANNOTATIONS")
 
 
 @dataclass
@@ -312,10 +316,14 @@ class RetainingWallDrawingRenderer:
         ]
         dxf.add_polyline(outline, layer="CONCRETE", is_closed=True)
 
+        scale = 20.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
         # Kicker (Rule RW08: 150 below ground / 75 above base)
         k_y = oy + b_t + 75.0
-        dxf.add_line((ox + toe - 30.0, k_y), (ox + toe + t_stem + 30.0, k_y), layer="CENTRELINES")
-        dxf.add_text("kicker 75 [Rule RW08/RW13]", (ox + toe + t_stem + 40.0, k_y - 5.0), height=2.5, layer="ANNOTATIONS")
+        dxf.add_line((ox + toe - 50.0, k_y), (ox + toe + t_stem + 50.0, k_y), layer="CENTRELINES")
+        dxf.add_text("kicker 75 [Rule RW08/RW13]", (ox + toe + t_stem + 60.0, k_y - 10.0), height=h_ann, layer="ANNOTATIONS")
 
         # Earth face vertical bar: continues into base with bend to toe side (L-bar)
         lb = table_lap_length(params.vdia_earth_mm, params.concrete_grade, "retaining_walls")
@@ -344,11 +352,11 @@ class RetainingWallDrawingRenderer:
         dxf.add_line((ox + params.cover_ext_mm, oy + b_t - params.cover_ext_mm), (ox + b_L - params.cover_ext_mm, oy + b_t - params.cover_ext_mm), layer="REBAR_TOP")
 
         # Callouts & Dimensions
-        dxf.add_text(f"Earth Face: H{params.vdia_earth_mm}@{params.vpitch_earth_mm:.0f} (T)", (xe + 20.0, oy + b_t + H * 0.6), height=2.5, layer="ANNOTATIONS")
-        dxf.add_text(f"Exposed Face: H{params.hdia_mm}@{params.hpitch_mm:.0f} (NF)", (xf - 240.0, oy + b_t + H * 0.3), height=2.5, layer="ANNOTATIONS")
-        dxf.add_text(f"Base: H{params.base_dia_mm}@{params.base_pitch_mm:.0f} (B)", (ox + b_L * 0.4, oy + params.cover_base_mm - 30.0), height=2.5, layer="ANNOTATIONS")
-        dxf.add_text(f"Cover: {params.cover_earth_mm:.0f} buried / {params.cover_ext_mm:.0f} exposed / {params.cover_base_mm:.0f} base [Rule RW03]", (ox, oy - 80.0), height=2.5, layer="ANNOTATIONS")
+        dxf.add_text(f"Earth Face: H{params.vdia_earth_mm}@{params.vpitch_earth_mm:.0f} (T)", (xe + 40.0, oy + b_t + H * 0.6), height=h_ann, layer="ANNOTATIONS")
+        dxf.add_text(f"Exposed Face: H{params.hdia_mm}@{params.hpitch_mm:.0f} (NF)", (xf - 450.0, oy + b_t + H * 0.3), height=h_ann, layer="ANNOTATIONS")
+        dxf.add_text(f"Base: H{params.base_dia_mm}@{params.base_pitch_mm:.0f} (B)", (ox + b_L * 0.4, oy + params.cover_base_mm - 60.0), height=h_ann, layer="ANNOTATIONS")
+        dxf.add_text(f"Cover: {params.cover_earth_mm:.0f} buried / {params.cover_ext_mm:.0f} exposed / {params.cover_base_mm:.0f} base [Rule RW03]", (ox, oy - 160.0), height=h_ann, layer="ANNOTATIONS")
 
-        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + b_L, oy), offset=-140.0, text=f"{b_L:.0f}")
-        DimensionRenderer.render_aligned_dimension(dxf, (ox + b_L, oy), (ox + b_L, oy + b_t + H), offset=100.0, text=f"{b_t + H:.0f}")
-        dxf.add_text(f"CANTILEVER RETAINING WALL (MRW1)", (ox + b_L / 2.0 - 150.0, oy - 200.0), height=3.5, layer="ANNOTATIONS")
+        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + b_L, oy), offset=-220.0, text=f"{b_L:.0f}", scale=scale)
+        DimensionRenderer.render_aligned_dimension(dxf, (ox + b_L, oy), (ox + b_L, oy + b_t + H), offset=180.0, text=f"{b_t + H:.0f}", scale=scale)
+        dxf.add_text(f"CANTILEVER RETAINING WALL (MRW1)", (ox + b_L / 2.0 - 250.0, oy - 320.0), height=h_title, layer="ANNOTATIONS")

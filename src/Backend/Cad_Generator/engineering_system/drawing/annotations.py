@@ -142,25 +142,29 @@ class AnnotationRenderer:
         has_dot: bool = True,
         layer: str = "ANNOTATIONS",
         height: float = 3.5,
+        scale: float = 1.0,
     ) -> None:
         """Draws a leader line from bar_point to text_pos with dot and text."""
         bx, by = bar_point
         tx, ty = text_pos
+
+        eff_h = height * scale
+        eff_radius = 2.0 * scale
 
         # Leader line
         dxf.add_line(bar_point, text_pos, layer=layer)
 
         # Dot at bar contact point
         if has_dot:
-            dxf.add_circle(bar_point, radius=2.0, layer="REBAR_MAIN")
+            dxf.add_circle(bar_point, radius=eff_radius, layer="REBAR_MAIN")
 
         # Horizontal landing line
-        landing_length = max(20.0, len(callout_text) * height * 0.7)
+        landing_length = max(20.0 * scale, len(callout_text) * eff_h * 0.7)
         landing_end = (tx + landing_length, ty)
         dxf.add_line(text_pos, landing_end, layer=layer)
 
         # Text placed slightly above horizontal landing line
-        dxf.add_text(callout_text, (tx + 2.0, ty + 1.5), height=height, layer=layer)
+        dxf.add_text(callout_text, (tx + 2.0 * scale, ty + 1.5 * scale), height=eff_h, layer=layer)
 
     @staticmethod
     def add_title_panel_a(
@@ -193,7 +197,7 @@ class AnnotationRenderer:
         # Text fields
         dxf.add_text(f"PROJECT: {panel.project_title}", (ox + 5.0, oy + 65.0), height=3.5, layer="BORDER_TITLE")
         dxf.add_text(f"TITLE:   {panel.drawing_title}", (ox + 5.0, oy + 52.0), height=3.5, layer="BORDER_TITLE")
-        dxf.add_text(f"DWG NO:  {panel.drawing_number}  REV: {panel.revision}", (ox + 5.0, oy + 32.0), height=4.0, layer="BORDER_TITLE")
+        dxf.add_text(f"DWG NO:  {panel.drawing_number}  REV: {panel.revision}", (ox + 5.0, oy + 32.0), height=3.5, layer="BORDER_TITLE")
         dxf.add_text(f"SCALE: {panel.scale}   DATE: {panel.date}   BY: {panel.drawn_by}", (ox + 5.0, oy + 10.0), height=2.5, layer="BORDER_TITLE")
 
     @staticmethod
@@ -204,6 +208,7 @@ class AnnotationRenderer:
         section_label: str = "A",
         layer: str = "SECTION",
         arrow_size: float = 10.0,
+        scale: float = 1.0,
     ) -> None:
         """Draws section cut line with directional arrows and label bubbles."""
         dxf.add_line(p1, p2, layer=layer, linetype="DASHDOT")
@@ -218,9 +223,13 @@ class AnnotationRenderer:
         nx = -dy / length
         ny = dx / length
 
+        eff_arrow = arrow_size * scale
+        eff_radius = 5.0 * scale
+        eff_text_h = 3.5 * scale
+
         for pt in [p1, p2]:
-            tip = (pt[0] + nx * arrow_size, pt[1] + ny * arrow_size)
+            tip = (pt[0] + nx * eff_arrow, pt[1] + ny * eff_arrow)
             dxf.add_line(pt, tip, layer=layer)
-            bubble_center = (tip[0] + nx * 5.0, tip[1] + ny * 5.0)
-            dxf.add_circle(bubble_center, radius=5.0, layer=layer)
-            dxf.add_text(section_label, (bubble_center[0] - 2.0, bubble_center[1] - 2.0), height=4.0, layer=layer)
+            bubble_center = (tip[0] + nx * eff_radius, tip[1] + ny * eff_radius)
+            dxf.add_circle(bubble_center, radius=eff_radius, layer=layer)
+            dxf.add_text(section_label, (bubble_center[0] - eff_text_h * 0.4, bubble_center[1] - eff_text_h * 0.4), height=eff_text_h, layer=layer)

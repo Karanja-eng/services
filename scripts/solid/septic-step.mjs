@@ -27,7 +27,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { Kernel, loadKernel } from '../../src/solid/ocKernel.mjs';
+import { Kernel, loadKernel } from '../../src/solid/ocKernel.node.mjs';
 import { buildSepticSolids, exportStep } from '../../src/solid/septicSolid.mjs';
 
 function parseArgs(argv) {

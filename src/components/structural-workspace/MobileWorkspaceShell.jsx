@@ -25,9 +25,9 @@ export default function MobileWorkspaceShell({
       {/* Compact Header */}
       <header className="flex h-11 items-center justify-between px-3 bg-gray-900 border-b border-slate-800 select-none">
         <div className="flex items-center gap-2 min-w-0 truncate">
-          <div className="h-5 w-5 rounded bg-amber-500 flex items-center justify-center text-[10px] font-bold shrink-0">FS</div>
+          <div className="h-5 w-5 rounded bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white shrink-0">FS</div>
           <span className="text-xs font-semibold truncate">{buildingName}</span>
-          {isStale && <span className="h-2 w-2 rounded-full bg-amber-400 shrink-0" title="Results stale" />}
+          {isStale && <span className="h-2 w-2 rounded-full bg-blue-400 shrink-0" title="Results stale" />}
         </div>
         <button type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-1.5">
           {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -43,7 +43,7 @@ export default function MobileWorkspaceShell({
             onClick={() => { onSelectStage(s.id); setIsMenuOpen(false); }}
             className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
               activeStage === s.id
-                ? 'bg-amber-500 text-slate-950 font-semibold'
+                ? 'bg-blue-600 text-white font-semibold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-700'
             }`}
           >
@@ -66,7 +66,7 @@ export default function MobileWorkspaceShell({
             className="flex w-full items-center justify-between px-4 py-2.5 text-xs"
           >
             <div className="flex items-center gap-2">
-              <span className="font-mono font-semibold text-amber-400">{selectedElement.id}</span>
+              <span className="font-mono font-semibold text-blue-400">{selectedElement.id}</span>
               <span className="capitalize text-slate-400">{selectedElement.type}</span>
               <span className="text-[10px] text-slate-500">{selectedElement.layer}</span>
             </div>
@@ -85,7 +85,7 @@ export default function MobileWorkspaceShell({
                 <button
                   type="button"
                   onClick={() => { onOpenDesigner(selectedElement); setIsPropsOpen(false); }}
-                  className="w-full py-2 rounded bg-amber-500 text-slate-950 font-semibold text-xs font-semibold"
+                  className="w-full py-2 rounded bg-blue-600 text-white font-semibold text-xs"
                 >
                   Open {selectedElement.type === 'column' ? 'Column' : 'Beam'} Designer
                 </button>

@@ -20,9 +20,9 @@ export default function BottomResultsPanel({
         className="flex h-7 cursor-pointer items-center justify-between px-3 text-[11px] font-medium text-gray-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800"
       >
         <div className="flex items-center gap-2">
-          <Terminal size={12} className="text-amber-500" />
+          <Terminal size={12} className="text-blue-600 dark:text-blue-400" />
           <span>Solver Output & Diagnostics</span>
-          {isAnalyzing && <span className="animate-pulse text-amber-500 font-semibold">(Running...)</span>}
+          {isAnalyzing && <span className="animate-pulse text-blue-600 dark:text-blue-400 font-semibold">(Running...)</span>}
           {warnings.length > 0 && (
             <span className="flex items-center gap-1 text-amber-600 font-semibold">
               <AlertCircle size={11} /> {warnings.length} warnings

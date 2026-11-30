@@ -15,7 +15,7 @@ function TreeGroup({ label, icon: Icon, count, isOpen, onToggle, children }) {
       >
         <span className="flex items-center gap-1.5 truncate">
           {isOpen ? <ChevronDown size={13} className="text-gray-400" /> : <ChevronRight size={13} className="text-gray-400" />}
-          <Icon size={13} className="text-amber-500" />
+          <Icon size={13} className="text-blue-600 dark:text-blue-400" />
           <span className="truncate">{label}</span>
         </span>
         {count !== undefined && <span className="text-[10px] text-gray-400 font-mono">({count})</span>}
@@ -41,10 +41,10 @@ export default function ModelTreeSidebar({
   const beams = members.filter((m) => m.type === 'beam');
 
   return (
-    <aside className="w-60 shrink-0 border-r border-gray-200 bg-white flex flex-col text-xs dark:border-[#1E305C] dark:bg-[#0B132B] select-none">
+    <aside className="w-52 lg:w-60 shrink-0 border-r border-gray-200 bg-white flex flex-col text-xs dark:border-[#1E305C] dark:bg-[#0B132B] select-none min-h-0">
       <div className="px-3 py-2 border-b border-gray-200 dark:border-[#1E305C] font-semibold text-gray-900 dark:text-white flex items-center justify-between">
         <span className="uppercase text-[11px] tracking-wide text-gray-500 dark:text-slate-400">Model Tree</span>
-        <span className="text-[10px] text-amber-500 font-mono">{members.length} elements</span>
+        <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono">{members.length} elements</span>
       </div>
 
       <div className="flex-1 overflow-y-auto">
@@ -55,7 +55,7 @@ export default function ModelTreeSidebar({
               type="button"
               onClick={() => onSelectStory(st)}
               className={`block w-full text-left px-2 py-1 rounded truncate text-[11px] ${
-                activeStory === st ? 'bg-amber-500/10 text-amber-500 font-semibold dark:bg-[#111C38] dark:text-amber-400' : 'text-gray-600 hover:bg-gray-50 dark:text-slate-400'
+                activeStory === st ? 'bg-blue-600/10 text-blue-600 font-semibold dark:bg-[#111C38] dark:text-blue-400' : 'text-gray-600 hover:bg-gray-50 dark:text-slate-400'
               }`}
             >
               {st} (Z = +{((parseInt(st.replace(/\D/g, '') || 1) - 1) * 3.5).toFixed(1)}m)
@@ -70,7 +70,7 @@ export default function ModelTreeSidebar({
               type="button"
               onClick={() => onSelectMember(c.id)}
               className={`block w-full text-left px-2 py-0.5 rounded truncate text-[11px] font-mono ${
-                selectedId === c.id ? 'bg-amber-500 text-slate-950 font-semibold font-semibold' : 'text-gray-600 hover:bg-gray-50 dark:text-slate-400'
+                selectedId === c.id ? 'bg-blue-600 text-white font-semibold' : 'text-gray-600 hover:bg-gray-50 dark:text-slate-400'
               }`}
             >
               {c.id} · {c.properties?.width ? `${c.properties.width}x${c.properties.depth}m` : '300x300'}
@@ -85,7 +85,7 @@ export default function ModelTreeSidebar({
               type="button"
               onClick={() => onSelectMember(b.id)}
               className={`block w-full text-left px-2 py-0.5 rounded truncate text-[11px] font-mono ${
-                selectedId === b.id ? 'bg-amber-500 text-slate-950 font-semibold font-semibold' : 'text-gray-600 hover:bg-gray-50 dark:text-slate-400'
+                selectedId === b.id ? 'bg-blue-600 text-white font-semibold' : 'text-gray-600 hover:bg-gray-50 dark:text-slate-400'
               }`}
             >
               {b.id} · {b.properties?.width ? `${b.properties.width}x${b.properties.depth}m` : '200x450'}

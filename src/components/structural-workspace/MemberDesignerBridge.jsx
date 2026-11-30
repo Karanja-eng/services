@@ -60,12 +60,12 @@ export default function MemberDesignerBridge({ element, onClose, DesignerCompone
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-1 text-xs text-amber-500 hover:text-blue-800 mr-2 font-medium"
+            className="flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 mr-2 font-medium"
           >
             <ArrowLeft size={13} /> Back to Building
           </button>
           <span className="text-gray-300">|</span>
-          <span className="font-mono text-amber-500">{element.id}</span>
+          <span className="font-mono text-blue-600 dark:text-blue-400">{element.id}</span>
           <span className="capitalize text-gray-600 dark:text-slate-300">{element.type} Designer</span>
           <span className="text-[11px] px-2 py-0.5 rounded bg-gray-100 dark:bg-[#111C38] text-gray-500">
             {element.layer || '—'}

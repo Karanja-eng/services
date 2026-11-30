@@ -3,7 +3,7 @@
  * Strictly <= 100 lines per code modularity rule.
  */
 import React from 'react';
-import { Undo2, Redo2, Settings, Building2, CheckCircle2, AlertCircle, RefreshCw, FileUp, Save } from 'lucide-react';
+import { Undo2, Redo2, Settings, Building2, CheckCircle2, AlertCircle, RefreshCw, FileUp, FolderOpen, Save } from 'lucide-react';
 import { SAVE_STATUSES } from './types';
 
 function renderSaveBadge(status) {
@@ -32,18 +32,19 @@ export default function TopAppBar({
   canRedo = false,
   onToggleSettings,
   onImportDrawing,
+  onOpenDrawing,
   onSaveProject,
 }) {
   return (
     <header className="flex h-11 w-full items-center justify-between border-b border-gray-200 bg-white px-3 dark:border-[#1E305C] dark:bg-[#0B132B] select-none">
       <div className="flex items-center gap-3 min-w-0">
         <div className="flex items-center gap-1.5 font-bold text-gray-900 dark:text-white text-sm tracking-tight">
-          <div className="flex h-6 w-6 items-center justify-center rounded bg-amber-500 text-slate-950 font-semibold font-mono text-xs font-semibold">FS</div>
+          <div className="flex h-6 w-6 items-center justify-center rounded bg-blue-600 text-white font-semibold font-mono text-xs">FS</div>
           <span className="hidden sm:inline">Fundi Studio</span>
         </div>
         <span className="text-gray-300 dark:text-slate-700">|</span>
         <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-300 min-w-0 truncate">
-          <Building2 size={13} className="text-amber-500 shrink-0" />
+          <Building2 size={13} className="text-blue-600 dark:text-blue-400 shrink-0" />
           <span className="font-medium text-gray-900 dark:text-white truncate">{buildingName}</span>
           <span className="text-gray-400">·</span>
           <span className="text-gray-500 truncate">{projectName}</span>
@@ -62,6 +63,17 @@ export default function TopAppBar({
             <span className="hidden sm:inline">Save</span>
           </button>
         )}
+        {onOpenDrawing && (
+          <button
+            type="button"
+            onClick={onOpenDrawing}
+            className="inline-flex items-center gap-1.5 rounded border border-blue-600/40 bg-blue-600/10 hover:bg-blue-600/20 px-2.5 py-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400"
+            title="Open IFC or DWG/DXF Drawing"
+          >
+            <FolderOpen size={13} />
+            <span className="hidden sm:inline">Open Drawing</span>
+          </button>
+        )}
         {onImportDrawing && (
           <button
             type="button"
@@ -74,7 +86,7 @@ export default function TopAppBar({
           </button>
         )}
         <div className="hidden md:flex items-center px-2 py-0.5 rounded bg-gray-100 dark:bg-[#111C38] text-[11px] font-mono text-gray-600 dark:text-slate-300">
-          Stage: <strong className="ml-1 text-amber-500 uppercase">{stageLabel}</strong>
+          Stage: <strong className="ml-1 text-blue-600 dark:text-blue-400 uppercase">{stageLabel}</strong>
         </div>
 
         <div className="hidden sm:flex items-center pl-2 border-l border-gray-200 dark:border-[#1E305C]">

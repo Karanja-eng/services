@@ -10,7 +10,7 @@ import {
   Download
 } from "lucide-react";
 import Wall3DVisualization from "../../components/wall_3d_helper";
-import WallDetailedDrawing from "./Wall_visualiser";
+import CadGeneratorDxfView from "../../interop/CadGeneratorDxfView";
 
 const API_BASE_URL = "${API_BASE}/eurocode_walls/";
 
@@ -726,26 +726,19 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                       wallType={wallType}
                     />
                   ) : (
-                    <div className="p-4 overflow-auto bg-white">
-                      <WallDetailedDrawing
-                        design={{
-                          ...result,
-                          reinforcement: {
-                            vertical: {
-                              diameter: result.reinforcement.vertical.outerLayer.diameter,
-                              spacing: result.reinforcement.vertical.outerLayer.spacing,
-                            },
-                            horizontal: {
-                              diameter: result.reinforcement.horizontal.outerLayer.diameter,
-                              spacing: result.reinforcement.horizontal.outerLayer.spacing,
-                            }
-                          }
+                    <div className="p-2">
+                      <CadGeneratorDxfView
+                        elementId={`wall-ec2-${wallType || 'shear'}`}
+                        elementType="wall"
+                        parameters={{
+                          thickness_mm: Number(inputs?.thickness || 250),
+                          length_mm: Number(inputs?.length || 2400),
+                          height_mm: Number(inputs?.height || 3) * 1000,
+                          cover_nominal_mm: Number(inputs?.cover || 35),
                         }}
-                        inputs={{
-                          ...inputs,
-                          concreteGrade: inputs.concreteClass.split('/')[0].replace('C', ''),
-                          steelGrade: inputs.steelClass.replace('B', '').replace('A', '').replace('C', '')
-                        }}
+                        height="460px"
+                        isDark={isDark}
+                        title="EC2 RC Wall Elevation & Plan — CAD Generator + MLightCAD"
                       />
                     </div>
                   )}

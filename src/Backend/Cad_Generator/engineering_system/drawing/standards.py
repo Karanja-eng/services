@@ -54,6 +54,36 @@ STANDARD_TEXT_HEIGHTS_MM = {
     "NOTE": 2.5,
 }
 
+MEMBER_DRAWING_SCALES: Dict[str, float] = {
+    "beam": 20.0,
+    "column": 20.0,
+    "slab": 20.0,
+    "pad_footing": 25.0,
+    "strip_footing": 20.0,
+    "stair": 20.0,
+    "stair_mst2": 20.0,
+    "wall": 20.0,
+    "retaining_wall": 20.0,
+    "corbel": 10.0,
+    "half_joint": 10.0,
+    "nib": 10.0,
+    "intersection": 20.0,
+    "roof": 50.0,
+    "water_tank": 50.0,
+    "paving": 20.0,
+    "civil_manhole": 50.0,
+    "slab_plan": 50.0,
+}
+
+
+def get_model_text_height(role: str = "DIMENSION", scale: float = 1.0) -> float:
+    """
+    Returns the scaled text height in model space units.
+    Standard sheet heights in mm are multiplied by the drawing scale factor.
+    """
+    base = STANDARD_TEXT_HEIGHTS_MM.get(role, 2.5)
+    return base * scale
+
 SHEET_DIMENSIONS_MM: Dict[str, Tuple[float, float]] = {
     "A0": (1189.0, 841.0),
     "A1": (841.0, 594.0),

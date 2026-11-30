@@ -254,51 +254,55 @@ class StairDrawingRenderer:
             y_d = oy + t_frac * rise_t + c
             dxf.add_circle((x_d, y_d), p.distribution_dia_mm / 2.0, layer="HIDDEN")
 
-        # Annotations
+        # Annotations (scale 1:20)
+        scale = 20.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
         dxf.add_text(
             f"'A' = max(0.1×span, lbd, 500) = {A:.0f}mm [Rule S07]",
-            (ox + landing + run / 2.0 + 80.0, oy + rise_t / 2.0 + 50.0),
-            height=2.5,
+            (ox + landing + run / 2.0 + 80.0, oy + rise_t / 2.0 + 80.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
         dxf.add_text(
             f"U-bars = 50% As(bottom) at landings [Rule S07]",
             (ox + landing + run / 2.0 + 80.0, oy + rise_t / 2.0 + 20.0),
-            height=2.5,
+            height=h_ann,
             layer="ANNOTATIONS",
         )
         dxf.add_text(
             f"Main: H{p.main_dia_mm}@{p.main_pitch_mm:.0f}mm B; Distribution: H{p.distribution_dia_mm}@{p.distribution_pitch_mm:.0f}mm [Rule S04/S05]",
-            (ox, oy - 60.0),
-            height=2.5,
+            (ox, oy - 120.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
         dxf.add_text(
             f"Cover {c:.0f}mm [Rule S03]; Waist {waist:.0f}mm",
-            (ox, oy - 90.0),
-            height=2.5,
+            (ox, oy - 180.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
         dxf.add_text(
             f"Grade {p.concrete_grade}; lbd = {model.anchorage_length_mm:.0f}mm [Table 6.11, Rule S06]",
-            (ox, oy - 120.0),
-            height=2.5,
+            (ox, oy - 240.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
 
         # Dimensions
         DimensionRenderer.render_linear_dimension_h(
-            dxf, (ox + landing, oy), (ox + landing + run, oy), offset=-180.0, text=f"{run:.0f}"
+            dxf, (ox + landing, oy), (ox + landing + run, oy), offset=-250.0, text=f"{run:.0f}", scale=scale
         )
         DimensionRenderer.render_linear_dimension_h(
-            dxf, (ox, oy), (ox + landing, oy), offset=-140.0, text=f"{landing:.0f}"
+            dxf, (ox, oy), (ox + landing, oy), offset=-200.0, text=f"{landing:.0f}", scale=scale
         )
         DimensionRenderer.render_aligned_dimension(
             dxf, (ox + landing + run + landing, oy), (ox + landing + run + landing, oy + rise_t),
-            offset=100.0, text=f"{rise_t:.0f}",
+            offset=150.0, text=f"{rise_t:.0f}", scale=scale
         )
 
-        dxf.add_text("STAIR LONGITUDINAL SECTION (MST1)", (ox + landing / 2.0, oy - 200.0), height=3.5, layer="ANNOTATIONS")
+        dxf.add_text("STAIR LONGITUDINAL SECTION (MST1)", (ox + landing / 2.0, oy - 350.0), height=h_title, layer="ANNOTATIONS")
 
     @staticmethod
     def render_mst2_section(
@@ -344,14 +348,18 @@ class StairDrawingRenderer:
                 layer="CONCRETE",
             )
 
+        scale = 20.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
         # Main cantilever bars (top, anchored into wall)
         bar_y = oy + waist - c
         anch = model.anchorage_length_mm
         dxf.add_line((ox - anch, bar_y), (ox + run - c, bar_y), layer="REBAR_TOP")
         dxf.add_text(
             f"Tension anchorage {anch:.0f}mm into wall [Rule S09]",
-            (ox - anch + 10.0, bar_y + 15.0),
-            height=2.5,
+            (ox - anch + 10.0, bar_y + 20.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
 
@@ -376,28 +384,28 @@ class StairDrawingRenderer:
         # Annotations
         dxf.add_text(
             f"Links: H{p.link_dia_mm}@{p.link_pitch_mm:.0f} per tread [Rule S09]",
-            (ox + run + 40.0, oy + rise_t / 2.0 + 30.0),
-            height=2.5,
+            (ox + run + 60.0, oy + rise_t / 2.0 + 50.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
         dxf.add_text(
             f"Distribution: H{p.distribution_dia_mm}@{p.distribution_pitch_mm:.0f} [Rule S09]",
-            (ox + run + 40.0, oy + rise_t / 2.0),
-            height=2.5,
+            (ox + run + 60.0, oy + rise_t / 2.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
         dxf.add_text(
             f"Cover {c:.0f}mm [Rule S03]",
-            (ox, oy - 60.0),
-            height=2.5,
+            (ox, oy - 100.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
 
         DimensionRenderer.render_linear_dimension_h(
-            dxf, (ox, oy - 50.0), (ox + run, oy - 50.0), offset=-100.0, text=f"{run:.0f}"
+            dxf, (ox, oy - 50.0), (ox + run, oy - 50.0), offset=-150.0, text=f"{run:.0f}", scale=scale
         )
         DimensionRenderer.render_aligned_dimension(
-            dxf, (ox + run, oy), (ox + run, oy + rise_t), offset=100.0, text=f"{rise_t:.0f}"
+            dxf, (ox + run, oy), (ox + run, oy + rise_t), offset=150.0, text=f"{rise_t:.0f}", scale=scale
         )
 
-        dxf.add_text("CANTILEVER STAIR SECTION A-A (MST2)", (ox, oy - 200.0), height=3.5, layer="ANNOTATIONS")
+        dxf.add_text("CANTILEVER STAIR SECTION A-A (MST2)", (ox, oy - 280.0), height=h_title, layer="ANNOTATIONS")

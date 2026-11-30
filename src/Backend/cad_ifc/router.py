@@ -32,9 +32,10 @@ import os
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Body, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
 from . import (
+    cad_generator_service,
     canonical,
     dxf_export,
     generator_cad,
@@ -444,6 +445,29 @@ def run_analysis(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict
     return response
 
 
+@router.get("/analysis/capabilities")
+def analysis_capabilities() -> Dict[str, Any]:
+    """Return the multi-solver capability registry (anaStruct, PyNiteFEA, OpenSeesPy)."""
+    from . import solver_orchestrator
+    return {
+        "solvers": solver_orchestrator.SOLVER_CAPABILITIES,
+        "routing_policy": "capability-assessed",
+    }
+
+
+@router.post("/analysis/orchestrate")
+def orchestrate_analysis(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+    """Run unified multi-solver structural analysis via capability-based routing."""
+    from . import solver_orchestrator
+    try:
+        model = solver_orchestrator.model_from_payload(dict(payload or {}))
+        return solver_orchestrator.run_orchestrated_analysis(model)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=f"Invalid structural model payload: {exc}") from exc
+    except solver_orchestrator.SolverOrchestratorError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @router.get("/analysis/engine")
 def analysis_engine() -> Dict[str, Any]:
     """Report whether the OpenSees engine is usable, and with which interpreter.
@@ -475,8 +499,8 @@ def get_file(model_id: str, extension: str) -> FileResponse:
     sheet a user may be editing. ``/file/{model_id}.dxf`` therefore resolves the
     model's newest drawing instead of assuming the two ids are the same.
     """
-    if extension not in {"ifc", "dxf", "json"}:
-        raise HTTPException(status_code=400, detail="extension must be ifc, dxf or json")
+    if extension not in {"ifc", "dxf", "json", "png", "svg"}:
+        raise HTTPException(status_code=400, detail="extension must be ifc, dxf, json, png or svg")
     try:
         path = store.path_for(model_id, extension)
     except store.StoreError as exc:
@@ -545,3 +569,173 @@ def _newest_drawing_path(model_id: str) -> Optional[str]:
         return None
     candidate = os.path.join(store.CAD_DIR, f"{best[1]}.dxf")
     return candidate if os.path.exists(candidate) else None
+
+
+@router.post("/export-structural-dxf")
+def export_structural_dxf(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+    """Generate a structural plan DXF from Structure Builder elements and grid."""
+    payload = payload or {}
+    elements = payload.get("elements") or []
+    active_story = payload.get("active_story") or "Floor 1"
+    project_name = str(payload.get("project_name") or "Fundi Studio Project")
+    building_name = str(payload.get("building_name") or "Building A")
+    model_id = str(payload.get("model_id") or "structural-plan")
+    grid = payload.get("grid") or {}
+
+    try:
+        store.validate_id(model_id, "model id")
+    except store.StoreError:
+        model_id = "structural-plan"
+
+    drawing_id = f"{model_id}-plan"
+    out_path = store.path_for(drawing_id, "dxf")
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+
+    ezdxf = dxf_export.ezdxf
+    doc = ezdxf.new("R2010", setup=True)
+    doc.header["$INSUNITS"] = units.DXF_INSUNITS_MM
+    doc.header["$MEASUREMENT"] = 1
+
+    for layer_name, color in (
+        ("FUNDI_GRID", 8),
+        ("FUNDI_SLABS", 9),
+        ("FUNDI_BEAMS", 3),
+        ("FUNDI_COLUMNS", 1),
+        ("FUNDI_WALLS", 7),
+        ("FUNDI_ANNO", 2),
+        ("FUNDI_TITLE", 5),
+    ):
+        if layer_name not in doc.layers:
+            doc.layers.add(layer_name, color=color)
+
+    msp = doc.modelspace()
+    scale = 1000.0  # metres -> millimetres
+    story_elements = [
+        el for el in elements
+        if not el.get("layer") or el.get("layer") == active_story
+    ] or elements
+
+    min_x, min_y, max_x, max_y = 0.0, 0.0, 10000.0, 10000.0
+    xs: List[float] = []
+    ys: List[float] = []
+    entity_count = 0
+
+    for el in story_elements:
+        etype = el.get("type")
+        props = el.get("properties") or {}
+        pos = el.get("position") or {}
+        eid = str(el.get("id") or "")
+
+        if etype == "column":
+            cx = float(pos.get("x") or 0.0) * scale
+            cy = float(pos.get("y") or 0.0) * scale
+            w = float(props.get("width") or 0.3) * scale
+            d = float(props.get("depth") or 0.3) * scale
+            hw, hd = w / 2.0, d / 2.0
+            pts = [(cx - hw, cy - hd), (cx + hw, cy - hd), (cx + hw, cy + hd), (cx - hw, cy + hd)]
+            msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "FUNDI_COLUMNS"})
+            if eid:
+                msp.add_text(eid, height=150, dxfattribs={"layer": "FUNDI_ANNO", "insert": (cx + hw + 80, cy + hd + 80)})
+            xs.extend([cx - hw, cx + hw])
+            ys.extend([cy - hd, cy + hd])
+            entity_count += 1
+        elif etype in ("beam", "wall"):
+            start = pos.get("start") or pos
+            end = pos.get("end") or pos
+            x0, y0 = float(start.get("x") or 0.0) * scale, float(start.get("y") or 0.0) * scale
+            x1, y1 = float(end.get("x") or 0.0) * scale, float(end.get("y") or 0.0) * scale
+            layer = "FUNDI_WALLS" if etype == "wall" else "FUNDI_BEAMS"
+            msp.add_line((x0, y0), (x1, y1), dxfattribs={"layer": layer})
+            if eid:
+                msp.add_text(eid, height=140, dxfattribs={"layer": "FUNDI_ANNO", "insert": ((x0 + x1) / 2.0, (y0 + y1) / 2.0 + 120)})
+            xs.extend([x0, x1])
+            ys.extend([y0, y1])
+            entity_count += 1
+        elif etype == "slab":
+            cx = float(pos.get("x") or 0.0) * scale
+            cy = float(pos.get("y") or 0.0) * scale
+            w = float(props.get("width") or 4.0) * scale
+            d = float(props.get("depth") or 4.0) * scale
+            hw, hd = w / 2.0, d / 2.0
+            pts = [(cx - hw, cy - hd), (cx + hw, cy - hd), (cx + hw, cy + hd), (cx - hw, cy + hd)]
+            msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "FUNDI_SLABS"})
+            if eid:
+                msp.add_text(f"{eid} ({int(float(props.get('thickness') or 0.18)*1000)}mm)", height=130, dxfattribs={"layer": "FUNDI_ANNO", "insert": (cx - 400, cy)})
+            xs.extend([cx - hw, cx + hw])
+            ys.extend([cy - hd, cy + hd])
+            entity_count += 1
+
+    if xs and ys:
+        min_x, max_x = min(xs), max(xs)
+        min_y, max_y = min(ys), max(ys)
+
+    for gx in (grid.get("xLines") or []):
+        x_mm = float(gx.get("coord") if isinstance(gx, dict) else gx) * scale
+        msp.add_line((x_mm, min_y - 1000), (x_mm, max_y + 1000), dxfattribs={"layer": "FUNDI_GRID"})
+    for gy in (grid.get("yLines") or []):
+        y_mm = float(gy.get("coord") if isinstance(gy, dict) else gy) * scale
+        msp.add_line((min_x - 1000, y_mm), (max_x + 1000, y_mm), dxfattribs={"layer": "FUNDI_GRID"})
+
+    msp.add_text(
+        f"FUNDI STUDIO - {project_name.upper()} | {building_name} | {active_story} PLAN",
+        height=220,
+        dxfattribs={"layer": "FUNDI_TITLE", "insert": (min_x, min_y - 1600)},
+    )
+    doc.saveas(out_path)
+
+    return {
+        "ok": True,
+        "drawing_id": drawing_id,
+        "url": store.url_for(drawing_id, "dxf"),
+        "entity_count": entity_count,
+        "active_story": active_story,
+    }
+
+
+@router.get("/templates")
+def list_cad_templates() -> Dict[str, Any]:
+    """Catalogue of all TemplateAPI generators from the embedded CAD Generator."""
+    return cad_generator_service.list_templates()
+
+
+@router.post("/templates/generate")
+def generate_cad_template(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+    """Generate an editable DXF (and optional preview) via TemplateAPI without requiring IfcOpenShell."""
+    body = dict(payload or {})
+    if "member_type" in body and "element_type" not in body:
+        body["element_type"] = body["member_type"]
+    res = cad_generator_service.draw_engineering_element(body)
+    if not res.get("success"):
+        raise HTTPException(status_code=422, detail=res.get("errors") or ["CAD generation failed"])
+    return res
+
+
+@router.post("/draw")
+def draw_engineering_element_endpoint(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+    """Shared Phase 12 engineering drawing contract endpoint."""
+    res = cad_generator_service.draw_engineering_element(dict(payload or {}))
+    if not res.get("success"):
+        raise HTTPException(status_code=422, detail=res.get("errors") or ["Drawing generation failed"])
+    return res
+
+
+@router.post("/render")
+def render_dxf_endpoint(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Response:
+    """Rasterize a DXF (by drawing_id or dxf_base64) to PNG or SVG using ezdxf."""
+    body = dict(payload or {})
+    fmt = str(body.get("format") or "png").lower().lstrip(".")
+    try:
+        content = cad_generator_service.render_dxf_artefact(
+            drawing_id=body.get("drawing_id"),
+            dxf_base64=body.get("dxf_base64"),
+            fmt=fmt,
+            dpi=int(body.get("dpi") or 150),
+            bg=str(body.get("bg") or "#FFFFFF"),
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (ValueError, store.StoreError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    media_type = "image/png" if fmt == "png" else "image/svg+xml"
+    return Response(content=content, media_type=media_type)

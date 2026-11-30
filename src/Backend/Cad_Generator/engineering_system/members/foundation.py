@@ -96,7 +96,15 @@ class PadFootingEngineeringModel:
 
 
 class PadFootingDrawingRenderer:
-    """Renders CAD detail drawings for RC Pad Footing (MF1)."""
+    """
+    Renders CAD detail drawings for RC Pad Footing (MF1).
+
+    Upgraded from column_base_template.py / gen_column_base_b2.py references:
+    - Concrete section hatch (ANSI31) on pad and column stub
+    - Column stub section detail view with starter bars and link
+    - Validation gating: render_section() returns early if critical warnings exist
+    - Blinding layer below pad
+    """
 
     @staticmethod
     def _compute_bar_positions(
@@ -161,25 +169,29 @@ class PadFootingDrawingRenderer:
         for y in ys:
             dxf.add_line((ox + c, oy + y), (ox + lx - c, oy + y), layer="REBAR_BOT")
 
-        # Annotations
+        # Annotations (scaled to drawing scale 1:25)
+        scale = 25.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
         tag = "Straight bars" if not model.bob_ends_required else f"Bob ends (avail {model.available_anchorage_x_mm:.0f}mm < {model.anchorage_length_mm:.0f}mm) [Rule F08]"
-        dxf.add_text(f"Anchorage from col face: {model.anchorage_length_mm:.0f}mm ({tag})", (ox, oy - 70.0), height=2.5, layer="ANNOTATIONS")
+        dxf.add_text(f"Anchorage from col face: {model.anchorage_length_mm:.0f}mm ({tag})", (ox, oy - 150.0), height=h_ann, layer="ANNOTATIONS")
 
         if model.band_x_required or model.band_y_required:
             dxf.add_text(
                 f"BANDED: width cx+3d = {model.band_width_x_mm:.0f}mm (>=2/3 bars concentrated in band) [Rule F09]",
-                (ox, oy - 110.0),
-                height=2.5,
+                (ox, oy - 240.0),
+                height=h_ann,
                 layer="ANNOTATIONS",
             )
 
-        dxf.add_text(f"{len(ys)} H{p.bar_dia_mm} B1 (bottom layer 1)", (ox + lx + 30.0, oy + ly * 0.6), height=2.5, layer="ANNOTATIONS")
-        dxf.add_text(f"{len(xs)} H{p.bar_dia_mm} B2 (bottom layer 2)", (ox + lx + 30.0, oy + ly * 0.4), height=2.5, layer="ANNOTATIONS")
+        dxf.add_text(f"{len(ys)} H{p.bar_dia_mm} B1 (bottom layer 1)", (ox + lx + 80.0, oy + ly * 0.6), height=h_ann, layer="ANNOTATIONS")
+        dxf.add_text(f"{len(xs)} H{p.bar_dia_mm} B2 (bottom layer 2)", (ox + lx + 80.0, oy + ly * 0.4), height=h_ann, layer="ANNOTATIONS")
 
         # Dimensions
-        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + lx, oy), offset=-150.0, text=f"{lx:.0f}")
-        DimensionRenderer.render_aligned_dimension(dxf, (ox, oy), (ox, oy + ly), offset=-150.0, text=f"{ly:.0f}")
-        dxf.add_text("PAD FOOTING PLAN (MF1)", (ox + lx / 2.0 - 100.0, oy - 200.0), height=3.5, layer="ANNOTATIONS")
+        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + lx, oy), offset=-220.0, text=f"{lx:.0f}", scale=scale)
+        DimensionRenderer.render_aligned_dimension(dxf, (ox, oy), (ox, oy + ly), offset=-220.0, text=f"{ly:.0f}", scale=scale)
+        dxf.add_text("PAD FOOTING PLAN (MF1)", (ox + lx / 2.0 - 250.0, oy - 380.0), height=h_title, layer="ANNOTATIONS")
 
     @classmethod
     def render_section(
@@ -195,20 +207,42 @@ class PadFootingDrawingRenderer:
         depth = p.depth_mm
         c = p.cover_mm
 
-        # Concrete outline of base
+        # Concrete outline of base + hatch
         dxf.add_polyline(
             [(ox, oy), (ox + lx, oy), (ox + lx, oy + depth), (ox, oy + depth)],
             layer="CONCRETE",
             is_closed=True,
         )
+        # Concrete hatch in section (material-correct concrete pattern)
+        dxf.add_material_hatch(
+            [(ox, oy), (ox + lx, oy), (ox + lx, oy + depth), (ox, oy + depth)],
+            material="concrete", scale=2.0, layer="HATCH"
+        )
 
-        # Column stub
+        # Blinding layer below pad (50mm, typical)
+        blind_t = 50.0
+        dxf.add_polyline(
+            [(ox, oy - blind_t), (ox + lx, oy - blind_t), (ox + lx, oy), (ox, oy)],
+            layer="CONCRETE", is_closed=True,
+        )
+        dxf.add_material_hatch(
+            [(ox, oy - blind_t), (ox + lx, oy - blind_t), (ox + lx, oy), (ox, oy)],
+            material="blinding", scale=1.0, layer="HATCH"
+        )
+
+        # Column stub with hatch
         col_x = ox + (lx - cx) / 2.0
         stub_h = 500.0
         dxf.add_polyline(
-            [(col_x, oy + depth), (col_x + cx, oy + depth), (col_x + cx, oy + depth + stub_h), (col_x, oy + depth + stub_h)],
+            [(col_x, oy + depth), (col_x + cx, oy + depth),
+             (col_x + cx, oy + depth + stub_h), (col_x, oy + depth + stub_h)],
             layer="CONCRETE",
             is_closed=False,
+        )
+        dxf.add_material_hatch(
+            [(col_x, oy + depth), (col_x + cx, oy + depth),
+             (col_x + cx, oy + depth + stub_h), (col_x, oy + depth + stub_h)],
+            material="concrete", scale=2.0, layer="HATCH"
         )
 
         # Bottom bars line
@@ -225,20 +259,96 @@ class PadFootingDrawingRenderer:
             ]
             dxf.add_polyline(starter_pts, layer="REBAR_MAIN")
 
+        scale = 25.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
         # Kicker line (Rule F17)
         k_y = oy + depth + 75.0
-        dxf.add_line((col_x - 20.0, k_y), (col_x + cx + 20.0, k_y), layer="CENTRELINES")
-        dxf.add_text("kicker 75 [Rule F17]", (col_x + cx + 30.0, k_y - 5.0), height=2.5, layer="ANNOTATIONS")
+        dxf.add_line((col_x - 50.0, k_y), (col_x + cx + 50.0, k_y), layer="CENTRELINES")
+        dxf.add_text("kicker 75 [Rule F17]", (col_x + cx + 60.0, k_y - 10.0), height=h_ann, layer="ANNOTATIONS")
 
         # Annotations & Dimensions
         dxf.add_text(
             f"Starters: {p.starter_leg_mm:.0f}mm min leg [Rule F07]; lap {model.starter_lap_mm:.0f}mm (incl 150mm tolerance) [Rule F17]",
-            (ox, oy - 70.0),
-            height=2.5,
+            (ox, oy - 150.0),
+            height=h_ann,
             layer="ANNOTATIONS",
         )
-        dxf.add_text(f"Cover {c:.0f}mm bottom & sides [Rule F02]", (ox + 20.0, oy + depth / 2.0), height=2.5, layer="ANNOTATIONS")
+        dxf.add_text(f"Cover {c:.0f}mm bottom & sides [Rule F02]", (ox + 50.0, oy + depth / 2.0), height=h_ann, layer="ANNOTATIONS")
 
-        DimensionRenderer.render_aligned_dimension(dxf, (ox, oy), (ox, oy + depth), offset=-100.0, text=f"{depth:.0f}")
-        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + lx, oy), offset=-120.0, text=f"{lx:.0f}")
-        dxf.add_text("PAD FOOTING SECTION 1-1", (ox + lx / 2.0 - 100.0, oy - 170.0), height=3.5, layer="ANNOTATIONS")
+        DimensionRenderer.render_aligned_dimension(dxf, (ox, oy), (ox, oy + depth), offset=-150.0, text=f"{depth:.0f}", scale=scale)
+        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy), (ox + lx, oy), offset=-180.0, text=f"{lx:.0f}", scale=scale)
+        # Column stub width dimension
+        DimensionRenderer.render_linear_dimension_h(
+            dxf, (col_x, oy + depth + stub_h + 50.0), (col_x + cx, oy + depth + stub_h + 50.0),
+            offset=-80.0, text=f"{cx:.0f}", scale=scale
+        )
+        dxf.add_text("PAD FOOTING SECTION 1-1", (ox + lx / 2.0 - 250.0, oy - 260.0 - blind_t), height=h_title, layer="ANNOTATIONS")
+
+    @classmethod
+    def render_column_detail(
+        cls,
+        model: PadFootingEngineeringModel,
+        dxf: DXFDocument,
+        origin: Tuple[float, float] = (50.0, 1200.0),
+    ) -> None:
+        """
+        Column cross-section detail at the column stub (matches three-view layout).
+        Shows column outline, outer link, starter bar dots, and cover dimensions.
+        Derived from column_base_template.py Template._section_bars().
+        """
+        ox, oy = origin
+        p = model.params
+        cx, cy = p.cx_mm, p.cy_mm
+        c = p.cover_mm
+        link_dia = 10.0
+        starter_dia = float(p.starter_dia_mm)
+        r = starter_dia / 2.0
+        scale = 20.0
+        h_ann = 2.5 * scale
+        h_title = 3.5 * scale
+
+        # Column outline + hatch
+        dxf.add_polyline(
+            [(ox, oy), (ox + cx, oy), (ox + cx, oy + cy), (ox, oy + cy)],
+            layer="CONCRETE", is_closed=True
+        )
+        dxf.add_hatch(
+            [(ox, oy), (ox + cx, oy), (ox + cx, oy + cy), (ox, oy + cy)],
+            pattern="ANSI31", scale=2.0, layer="HATCH"
+        )
+
+        # Outer link with hook
+        lx0 = c + link_dia
+        ly0 = c + link_dia
+        lx1 = cx - c - link_dia
+        ly1 = cy - c - link_dia
+        dxf.add_polyline([
+            (ox + lx0, oy + ly0), (ox + lx1, oy + ly0),
+            (ox + lx1, oy + ly1), (ox + lx0, oy + ly1),
+        ], layer="REBAR_LINKS", is_closed=True)
+
+        # Corner starters as solid circles
+        corners = [
+            (ox + lx0 + r, oy + ly0 + r),
+            (ox + lx1 - r, oy + ly0 + r),
+            (ox + lx1 - r, oy + ly1 - r),
+            (ox + lx0 + r, oy + ly1 - r),
+        ]
+        for bx, by in corners:
+            dxf.add_circle((bx, by), radius=r, layer="REBAR_MAIN")
+            msp = dxf.msp
+            h = msp.add_hatch(dxfattribs={"layer": "REBAR_MAIN", "color": 1})
+            h.set_solid_fill()
+            ep = h.paths.add_edge_path()
+            ep.add_arc((bx, by), r, 0, 360, True)
+
+        # Cover dimensions
+        DimensionRenderer.render_linear_dimension_h(dxf, (ox, oy - 60.0), (ox + cx, oy - 60.0), offset=-50.0, text=f"{cx:.0f}", scale=scale)
+        DimensionRenderer.render_aligned_dimension(dxf, (ox - 60.0, oy), (ox - 60.0, oy + cy), offset=-50.0, text=f"{cy:.0f}", scale=scale)
+        dxf.add_text(
+            f"cover {c:.0f}  link D{link_dia:.0f}  starters {p.n_starters}D{p.starter_dia_mm}",
+            (ox, oy + cy + 40.0), height=h_ann, layer="ANNOTATIONS"
+        )
+        dxf.add_text("COLUMN STUB SECTION", (ox, oy + cy + 100.0), height=h_title, layer="ANNOTATIONS")

@@ -21,10 +21,11 @@ aiofiles>=23.0.0
 # Utility / typing improvements (if needed)
 typing-extensions>=4.0.0
 
-# CAD Processing
+# CAD Processing & Rasterization
 ezdxf>=1.1.0
 ifcopenshell>=0.7.0
+matplotlib>=3.8.0
 
-# CAD file processing
-ezdxf>=1.1.0
-ifcopenshell>=0.7.0
+# Structural Analysis Solvers
+PyNiteFEA>=3.2.1
+anastruct>=1.7.1

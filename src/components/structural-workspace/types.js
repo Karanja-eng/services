@@ -14,9 +14,11 @@ export const WORKSPACE_STAGES = Object.freeze([
 
 export const VIEW_MODES = Object.freeze({
   VIEW_3D: '3d',
-  VIEW_2D: '2d',
+  GRID_PLAN: 'grid_plan',
   WIREFRAME: 'wireframe',
   CAD: 'cad',
+  IFC_BIM: 'ifc_bim',
+  CAD_DRAWING: 'cad_drawing',
 });
 
 export const ANALYSIS_RESULT_MODES = Object.freeze({

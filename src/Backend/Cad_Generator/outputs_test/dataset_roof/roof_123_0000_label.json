@@ -1,0 +1,26 @@
+{
+  "sample_id": "roof_123_0000",
+  "member_type": "roof",
+  "seed": 224899942,
+  "params": {
+    "template_id": "T05",
+    "span_mm": null,
+    "pitch_deg": 45.0,
+    "drg_no": null
+  },
+  "dxf_path": "outputs_test/dataset_roof\\roof_123_0000.dxf",
+  "geometry_metadata": {
+    "template_id": "T05",
+    "span_mm": null,
+    "pitch_deg": 45.0
+  },
+  "validation_results": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "annotations": {},
+  "template_version": "1.0.0",
+  "generation_ok": true,
+  "errors": [],
+  "preview_path": null
+}

@@ -1,0 +1,1625 @@
+{
+ "bars": [
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 640,
+   "a0": -60,
+   "a1": 8225,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    916
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 640,
+   "a0": 13475,
+   "a1": 21760,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    19435,
+    16661
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 2050,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     3400,
+     2050
+    ],
+    [
+     8233,
+     2050
+    ],
+    [
+     8233,
+     2120
+    ],
+    [
+     6944,
+     2120
+    ]
+   ],
+   "dots": [
+    [
+     5361,
+     2050
+    ],
+    [
+     6433,
+     2050
+    ]
+   ],
+   "note": "one bar, U turn at high end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 2050,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     14756,
+     2120
+    ],
+    [
+     13467,
+     2120
+    ],
+    [
+     13467,
+     2050
+    ],
+    [
+     18300,
+     2050
+    ]
+   ],
+   "dots": [
+    [
+     15206,
+     2050
+    ]
+   ],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 2365,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     1180,
+     2435
+    ],
+    [
+     -60,
+     2435
+    ],
+    [
+     -60,
+     2365
+    ],
+    [
+     4040,
+     2365
+    ]
+   ],
+   "dots": [
+    [
+     2404,
+     2365
+    ]
+   ],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 2365,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     17660,
+     2365
+    ],
+    [
+     21760,
+     2365
+    ],
+    [
+     21760,
+     2435
+    ],
+    [
+     20520,
+     2435
+    ]
+   ],
+   "dots": [
+    [
+     20812,
+     2365
+    ]
+   ],
+   "note": "one bar, U turn at high end(s), span carries on"
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 2850,
+   "a0": 2517,
+   "a1": 4920,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    4782
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 2850,
+   "a0": 16780,
+   "a1": 19183,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 4750,
+   "a0": -60,
+   "a1": 8380,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    912,
+    2244
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 4750,
+   "a0": 13320,
+   "a1": 21760,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    16633,
+    19424
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 5270,
+   "a0": 3380,
+   "a1": 8640,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    5386
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 5270,
+   "a0": 13060,
+   "a1": 18320,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    15148
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 6300,
+   "a0": 2517,
+   "a1": 4920,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    4800
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 6300,
+   "a0": 16780,
+   "a1": 19183,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    17073
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 7022,
+   "a0": 3411,
+   "a1": 8567,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    5403
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 7022,
+   "a0": 13133,
+   "a1": 18289,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    15138
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 7320,
+   "a0": 3611,
+   "a1": 8944,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 7320,
+   "a0": 12756,
+   "a1": 18089,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    16617
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 7450,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     1190,
+     7520
+    ],
+    [
+     -60,
+     7520
+    ],
+    [
+     -60,
+     7450
+    ],
+    [
+     4067,
+     7450
+    ]
+   ],
+   "dots": [
+    [
+     2413,
+     7450
+    ],
+    [
+     1778,
+     7450
+    ],
+    [
+     2022,
+     7450
+    ]
+   ],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 7450,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     17633,
+     7450
+    ],
+    [
+     21760,
+     7450
+    ],
+    [
+     21760,
+     7520
+    ],
+    [
+     20510,
+     7520
+    ]
+   ],
+   "dots": [],
+   "note": "one bar, U turn at high end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 8190,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     -60,
+     8190
+    ],
+    [
+     3770,
+     8190
+    ],
+    [
+     3770,
+     8120
+    ],
+    [
+     2530,
+     8120
+    ]
+   ],
+   "dots": [
+    [
+     2425,
+     8190
+    ]
+   ],
+   "note": "one bar, U turn at high end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "EW",
+   "pos": 8190,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     19170,
+     8120
+    ],
+    [
+     17930,
+     8120
+    ],
+    [
+     17930,
+     8190
+    ],
+    [
+     21760,
+     8190
+    ]
+   ],
+   "dots": [
+    [
+     20800,
+     8190
+    ],
+    [
+     21267,
+     8190
+    ]
+   ],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 8780,
+   "a0": -60,
+   "a1": 3770,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    928
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 8780,
+   "a0": 17930,
+   "a1": 21760,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    19407
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 7760,
+   "a0": 8222,
+   "a1": 13478,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    8990
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 8065,
+   "a0": 8211,
+   "a1": 13444,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    11729
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 5090,
+   "a0": 7920,
+   "a1": 13780,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    9889
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 6270,
+   "a0": 7000,
+   "a1": 14700,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    12514,
+    11739
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 3990,
+   "a0": 2540,
+   "a1": 10700,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [],
+   "note": "laps with cranked bar at grid 4"
+  },
+  {
+   "kind": "B",
+   "axis": "EW",
+   "pos": 6550,
+   "a0": 3620,
+   "a1": 10780,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    7956
+   ],
+   "note": "laps with cranked bar at grid 4"
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 450,
+   "a0": 25,
+   "a1": 9325,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6667
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 1240,
+   "a0": 2970,
+   "a1": 5830,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    3736
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 1770,
+   "a0": 30,
+   "a1": 9320,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    5603,
+    7433
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 2020,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     2020,
+     30
+    ],
+    [
+     2020,
+     9300
+    ],
+    [
+     1960,
+     9300
+    ],
+    [
+     1960,
+     8060
+    ]
+   ],
+   "dots": [
+    [
+     2020,
+     5602
+    ],
+    [
+     2020,
+     7433
+    ]
+   ],
+   "note": "one bar, U turn at high end(s), span carries on"
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 3245,
+   "a0": 25,
+   "a1": 9325,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6682
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 4200,
+   "a0": 25,
+   "a1": 7840,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6699
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 6450,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     6360,
+     1300
+    ],
+    [
+     6360,
+     25
+    ],
+    [
+     6450,
+     25
+    ],
+    [
+     6450,
+     7845
+    ]
+   ],
+   "dots": [
+    [
+     6450,
+     2056
+    ]
+   ],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 7650,
+   "a0": 25,
+   "a1": 7845,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6707
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 8610,
+   "a0": 3790,
+   "a1": 7330,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6703
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 10394,
+   "a0": 3775,
+   "a1": 7322,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6690
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 11283,
+   "a0": 3775,
+   "a1": 7322,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6687
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 13056,
+   "a0": 3775,
+   "a1": 7322,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6544
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 14022,
+   "a0": 25,
+   "a1": 7845,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6697
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 16261,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     16151,
+     1270
+    ],
+    [
+     16151,
+     25
+    ],
+    [
+     16261,
+     25
+    ],
+    [
+     16261,
+     7856
+    ]
+   ],
+   "dots": [],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 17489,
+   "a0": 25,
+   "a1": 7856,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6714
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 18450,
+   "a0": 25,
+   "a1": 9325,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6704
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 19780,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     19780,
+     30
+    ],
+    [
+     19780,
+     9300
+    ],
+    [
+     19840,
+     9300
+    ],
+    [
+     19840,
+     8050
+    ]
+   ],
+   "dots": [
+    [
+     19780,
+     5646
+    ]
+   ],
+   "note": "one bar, U turn at high end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 20011,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     19911,
+     1300
+    ],
+    [
+     19911,
+     30
+    ],
+    [
+     20011,
+     30
+    ],
+    [
+     20011,
+     9325
+    ]
+   ],
+   "dots": [
+    [
+     20011,
+     5646
+    ]
+   ],
+   "note": "one bar, U turn at low end(s), span carries on"
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 20450,
+   "a0": 2950,
+   "a1": 5880,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    3734
+   ],
+   "note": ""
+  },
+  {
+   "kind": "B",
+   "axis": "NS",
+   "pos": 21255,
+   "a0": 25,
+   "a1": 9325,
+   "cap": null,
+   "width": 90,
+   "pts": null,
+   "dots": [
+    6710,
+    8244
+   ],
+   "note": ""
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 9622,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     9522,
+     5045
+    ],
+    [
+     9522,
+     3790
+    ],
+    [
+     9622,
+     3790
+    ],
+    [
+     9622,
+     8645
+    ],
+    [
+     9502,
+     8645
+    ],
+    [
+     9502,
+     6050
+    ]
+   ],
+   "dots": [
+    [
+     9622,
+     5634
+    ]
+   ],
+   "note": "one bar, U turn at low+high end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 12222,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     12122,
+     5040
+    ],
+    [
+     12122,
+     3790
+    ],
+    [
+     12222,
+     3790
+    ],
+    [
+     12222,
+     8645
+    ],
+    [
+     12102,
+     8645
+    ],
+    [
+     12102,
+     6050
+    ]
+   ],
+   "dots": [
+    [
+     12222,
+     5632
+    ]
+   ],
+   "note": "one bar, U turn at low+high end(s), span carries on"
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 1965,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     2075,
+     1330
+    ],
+    [
+     2075,
+     30
+    ],
+    [
+     1965,
+     30
+    ],
+    [
+     1965,
+     1330
+    ]
+   ],
+   "dots": [],
+   "note": "stand-alone hairpin closed at a0; no continuing bar found on the photo"
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 6385,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     6475,
+     3150
+    ],
+    [
+     6475,
+     7840
+    ],
+    [
+     6385,
+     7840
+    ],
+    [
+     6385,
+     3150
+    ]
+   ],
+   "dots": [],
+   "note": "stand-alone hairpin closed at a1; no continuing bar found on the photo"
+  },
+  {
+   "kind": "U",
+   "axis": "NS",
+   "pos": 16205,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     16315,
+     3060
+    ],
+    [
+     16315,
+     7860
+    ],
+    [
+     16205,
+     7860
+    ],
+    [
+     16205,
+     3060
+    ]
+   ],
+   "dots": [],
+   "note": "stand-alone hairpin closed at a1; no continuing bar found on the photo"
+  },
+  {
+   "kind": "CR",
+   "axis": "EW",
+   "pos": 3995,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     10470,
+     4100
+    ],
+    [
+     10990,
+     4100
+    ],
+    [
+     11200,
+     3995
+    ],
+    [
+     19160,
+     3995
+    ]
+   ],
+   "dots": [],
+   "note": ""
+  },
+  {
+   "kind": "CR",
+   "axis": "EW",
+   "pos": 6545,
+   "a0": 0,
+   "a1": 0,
+   "cap": null,
+   "width": 90,
+   "pts": [
+    [
+     10560,
+     6635
+    ],
+    [
+     10780,
+     6635
+    ],
+    [
+     11000,
+     6545
+    ],
+    [
+     18080,
+     6545
+    ]
+   ],
+   "dots": [],
+   "note": ""
+  }
+ ],
+ "zones": [
+  {
+   "axis": "NS",
+   "pos": 2390,
+   "a0": 200,
+   "a1": 4200,
+   "spacing": 200,
+   "n_drawn": 21,
+   "label": "x2390 upper"
+  },
+  {
+   "axis": "NS",
+   "pos": 4780,
+   "a0": 200,
+   "a1": 4200,
+   "spacing": 200,
+   "n_drawn": 21,
+   "label": "x4780 upper"
+  },
+  {
+   "axis": "NS",
+   "pos": 5375,
+   "a0": 200,
+   "a1": 4200,
+   "spacing": 200,
+   "n_drawn": 21,
+   "label": "x5375 upper"
+  },
+  {
+   "axis": "NS",
+   "pos": 15239,
+   "a0": 200,
+   "a1": 4200,
+   "spacing": 200,
+   "n_drawn": 21,
+   "label": "x15239 upper"
+  },
+  {
+   "axis": "NS",
+   "pos": 17110,
+   "a0": 200,
+   "a1": 4200,
+   "spacing": 200,
+   "n_drawn": 21,
+   "label": "x17110 upper"
+  },
+  {
+   "axis": "NS",
+   "pos": 20800,
+   "a0": 200,
+   "a1": 4200,
+   "spacing": 200,
+   "n_drawn": 21,
+   "label": "x20800 upper"
+  },
+  {
+   "axis": "NS",
+   "pos": 4780,
+   "a0": 4610,
+   "a1": 5810,
+   "spacing": 200,
+   "n_drawn": 7,
+   "label": "x4780 (7)"
+  },
+  {
+   "axis": "NS",
+   "pos": 4780,
+   "a0": 6030,
+   "a1": 7630,
+   "spacing": 200,
+   "n_drawn": 9,
+   "label": "x4780 (9)"
+  },
+  {
+   "axis": "NS",
+   "pos": 5375,
+   "a0": 4610,
+   "a1": 5810,
+   "spacing": 200,
+   "n_drawn": 7,
+   "label": "x5375 (7)"
+  },
+  {
+   "axis": "NS",
+   "pos": 5375,
+   "a0": 6030,
+   "a1": 7630,
+   "spacing": 200,
+   "n_drawn": 9,
+   "label": "x5375 (9)"
+  },
+  {
+   "axis": "NS",
+   "pos": 15239,
+   "a0": 4610,
+   "a1": 5810,
+   "spacing": 200,
+   "n_drawn": 7,
+   "label": "x15239 (7)"
+  },
+  {
+   "axis": "NS",
+   "pos": 15239,
+   "a0": 6030,
+   "a1": 7630,
+   "spacing": 200,
+   "n_drawn": 9,
+   "label": "x15239 (9)"
+  },
+  {
+   "axis": "NS",
+   "pos": 16660,
+   "a0": 4610,
+   "a1": 5810,
+   "spacing": 200,
+   "n_drawn": 7,
+   "label": "x16660 (7)"
+  },
+  {
+   "axis": "NS",
+   "pos": 16660,
+   "a0": 6030,
+   "a1": 7630,
+   "spacing": 200,
+   "n_drawn": 9,
+   "label": "x16660 (9)"
+  },
+  {
+   "axis": "NS",
+   "pos": 17110,
+   "a0": 4610,
+   "a1": 5810,
+   "spacing": 200,
+   "n_drawn": 7,
+   "label": "x17110 (7)"
+  },
+  {
+   "axis": "NS",
+   "pos": 17110,
+   "a0": 6030,
+   "a1": 7630,
+   "spacing": 200,
+   "n_drawn": 9,
+   "label": "x17110 (9)"
+  },
+  {
+   "axis": "NS",
+   "pos": 2390,
+   "a0": 4550,
+   "a1": 9150,
+   "spacing": 200,
+   "n_drawn": 24,
+   "label": "x2390 (24)"
+  },
+  {
+   "axis": "NS",
+   "pos": 922,
+   "a0": 245,
+   "a1": 995,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "x922 (4)"
+  },
+  {
+   "axis": "NS",
+   "pos": 19430,
+   "a0": 200,
+   "a1": 950,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "x19430 (4)"
+  },
+  {
+   "axis": "EW",
+   "pos": 3200,
+   "a0": 3900,
+   "a1": 8100,
+   "spacing": 200,
+   "n_drawn": 22,
+   "label": "u3200 L (22)"
+  },
+  {
+   "axis": "EW",
+   "pos": 3200,
+   "a0": 13650,
+   "a1": 17850,
+   "spacing": 200,
+   "n_drawn": 22,
+   "label": "u3200 R (22)"
+  },
+  {
+   "axis": "EW",
+   "pos": 5640,
+   "a0": 50,
+   "a1": 3650,
+   "spacing": 200,
+   "n_drawn": 19,
+   "label": "u5640 L (19)"
+  },
+  {
+   "axis": "EW",
+   "pos": 5640,
+   "a0": 18100,
+   "a1": 21700,
+   "spacing": 200,
+   "n_drawn": 19,
+   "label": "u5640 R (19)"
+  },
+  {
+   "axis": "EW",
+   "pos": 5640,
+   "a0": 8400,
+   "a1": 10800,
+   "spacing": 200,
+   "n_drawn": 13,
+   "label": "u5640 C1 (13)"
+  },
+  {
+   "axis": "EW",
+   "pos": 5640,
+   "a0": 11000,
+   "a1": 13400,
+   "spacing": 200,
+   "n_drawn": 13,
+   "label": "u5640 C2 (13)"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 75,
+   "a1": 825,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x450"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 2910,
+   "a1": 3660,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x3285"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 3855,
+   "a1": 4605,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x4230"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 7275,
+   "a1": 8025,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x7650"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 8235,
+   "a1": 8985,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x8610"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 10015,
+   "a1": 10765,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x10390"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 10905,
+   "a1": 11655,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x11280"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 12681,
+   "a1": 13431,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x13056"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 13647,
+   "a1": 14397,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x14022"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 17114,
+   "a1": 17864,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x17489"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 18075,
+   "a1": 18825,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x18450"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "a0": 20880,
+   "a1": 21630,
+   "spacing": 250,
+   "n_drawn": 4,
+   "label": "T2 (4) at x21255"
+  }
+ ],
+ "tags": [
+  {
+   "axis": "NS",
+   "pos": 922,
+   "label": "D8 T2 @ 250"
+  },
+  {
+   "axis": "NS",
+   "pos": 2390,
+   "label": "D10 B1 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 4780,
+   "label": "D10 T1 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 5375,
+   "label": "D10 B2 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 8983,
+   "label": "D10 B2 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 9878,
+   "label": "D10 B1 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 11820,
+   "label": "D8 T2 @ 250"
+  },
+  {
+   "axis": "NS",
+   "pos": 12611,
+   "label": "D10 T1 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 15239,
+   "label": "D10 B2 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 16660,
+   "label": "D8 T2 @ 250"
+  },
+  {
+   "axis": "NS",
+   "pos": 17110,
+   "label": "D10 T1 @ 200"
+  },
+  {
+   "axis": "NS",
+   "pos": 19430,
+   "label": "D8 T2 @ 250"
+  },
+  {
+   "axis": "NS",
+   "pos": 20800,
+   "label": "D10 B1 @ 200"
+  },
+  {
+   "axis": "EW",
+   "pos": 3206,
+   "label": "D10 B1 @ 200"
+  },
+  {
+   "axis": "EW",
+   "pos": 3744,
+   "label": "D10 T1 @ 200"
+  },
+  {
+   "axis": "EW",
+   "pos": 5645,
+   "label": "D10 B2 @ 200"
+  },
+  {
+   "axis": "EW",
+   "pos": 6705,
+   "label": "D8 T2 @ 250"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "member_id": "SLAB_BAY_AB_12_L1",
+  "member_type": "slab",
+  "grid_location": "A-B/1-2",
+  "storey_level": 1,
+  "origin_3d": [
+    150.0,
+    150.0,
+    3300.0
+  ],
+  "bounding_box_3d": {
+    "min_x": 150.0,
+    "max_x": 5850.0,
+    "min_y": 150.0,
+    "max_y": 4850.0,
+    "min_z": 3300.0,
+    "max_z": 3500.0
+  },
+  "parameters": {
+    "span_clear_mm": 4700.0,
+    "thickness_mm": 200.0,
+    "support_left_width_mm": 300.0,
+    "support_right_width_mm": 300.0,
+    "cover_nominal_mm": 25.0,
+    "fck_MPa": 30.0
+  },
+  "parameter_provenance": {
+    "span_clear_mm": "grid_derived",
+    "thickness_mm": "user_specified",
+    "support_left_width_mm": "grid_derived",
+    "support_right_width_mm": "grid_derived",
+    "cover_nominal_mm": "engineering_default",
+    "fck_MPa": "user_specified"
+  },
+  "geometry_metadata": {
+    "depth_mm": 200.0,
+    "thickness_mm": 200.0,
+    "span_mm": 4700.0,
+    "span_clear_mm": 4700.0,
+    "As_min_mm2": null
+  },
+  "validation": {
+    "warnings": [],
+    "rule_checks": {}
+  },
+  "connected_members": [
+    "BEAM_X_A_B_1_L1",
+    "BEAM_X_A_B_2_L1",
+    "BEAM_Y_A_1_2_L1",
+    "BEAM_Y_B_1_2_L1"
+  ],
+  "dxf_file": "members/SLAB_BAY_AB_12_L1.dxf"
+}

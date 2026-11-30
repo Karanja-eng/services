@@ -15,7 +15,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import Column3DVisualization from "../../components/column_3d_helper";
-import ColumnDrawer from "./ColumnDrawer";
+import CadGeneratorDxfView from "../../interop/CadGeneratorDxfView";
 import { control } from "../../shared/ui/tokens";
 
 const ColumnApp = () => {
@@ -687,17 +687,20 @@ const ColumnApp = () => {
                         Export to CAD
                       </button>
                     </div>
-                    <div className="flex justify-center bg-gray-50 rounded-lg overflow-hidden p-4">
-                      <ColumnDrawer
-                        width={b}
-                        depth={h}
-                        cover={cover}
-                        barDia={serverDia ?? barDiameter}
-                        numBars={serverNumBars ?? 4}
-                        tieDia={tieDia}
-                        scale={0.8}
-                        canvasWidth={600}
-                        canvasHeight={600}
+                    <div className="p-2">
+                      <CadGeneratorDxfView
+                        elementId="column-design-1"
+                        elementType="column"
+                        parameters={{
+                          width_mm: Number(b || 300),
+                          depth_mm: Number(h || 300),
+                          cover_nominal_mm: Number(cover || 35),
+                          bar_dia_mm: Number(serverDia ?? barDiameter ?? 16),
+                          bar_count: Number(serverNumBars ?? 4),
+                          link_dia_mm: Number(tieDia || 8),
+                        }}
+                        height="460px"
+                        title="RC Column Section & Elevation — CAD Generator + MLightCAD"
                       />
                     </div>
                   </div>

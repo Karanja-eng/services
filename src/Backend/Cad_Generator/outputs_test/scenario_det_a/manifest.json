@@ -1,0 +1,49 @@
+{
+  "scenario_id": "DET_TEST",
+  "generator_version": "1.0.0",
+  "seed": 777,
+  "created_at": "2026-11-22T12:32:31.163115+00:00",
+  "file_inventory": {
+    "members\\PAD_A1.dxf": 35694,
+    "labels\\PAD_A1_label.json": 1263,
+    "members\\PAD_A2.dxf": 35694,
+    "labels\\PAD_A2_label.json": 1265,
+    "members\\PAD_B1.dxf": 35694,
+    "labels\\PAD_B1_label.json": 1265,
+    "members\\PAD_B2.dxf": 35694,
+    "labels\\PAD_B2_label.json": 1267,
+    "members\\COL_A1_L1.dxf": 36901,
+    "labels\\COL_A1_L1_label.json": 1577,
+    "members\\COL_A2_L1.dxf": 36901,
+    "labels\\COL_A2_L1_label.json": 1581,
+    "members\\COL_B1_L1.dxf": 36901,
+    "labels\\COL_B1_L1_label.json": 1581,
+    "members\\COL_B2_L1.dxf": 36901,
+    "labels\\COL_B2_L1_label.json": 1585,
+    "members\\BEAM_X_A_B_1_L1.dxf": 38345,
+    "labels\\BEAM_X_A_B_1_L1_label.json": 2312,
+    "members\\BEAM_X_A_B_2_L1.dxf": 38345,
+    "labels\\BEAM_X_A_B_2_L1_label.json": 2316,
+    "members\\BEAM_Y_A_1_2_L1.dxf": 37749,
+    "labels\\BEAM_Y_A_1_2_L1_label.json": 2311,
+    "members\\BEAM_Y_B_1_2_L1.dxf": 37749,
+    "labels\\BEAM_Y_B_1_2_L1_label.json": 2315,
+    "members\\SLAB_BAY_AB_12_L1.dxf": 27090,
+    "labels\\SLAB_BAY_AB_12_L1_label.json": 1240,
+    "scenario.json": 827,
+    "geometry.json": 22801,
+    "validation.json": 391
+  },
+  "member_count_by_type": {
+    "pad_footing": 4,
+    "column": 4,
+    "beam": 4,
+    "slab": 1
+  },
+  "total_members": 13,
+  "provenance_summary": {
+    "user_specified": 42,
+    "grid_derived": 27,
+    "engineering_default": 37
+  }
+}
