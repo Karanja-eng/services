@@ -785,7 +785,7 @@ class OpenSeesAdapter:
                 for s in model.supports
             ]
             loads_3d = [
-                analysis3d.NodalLoad3D(node=node_tags[nl.node_id], fx=nl.fx, fy=nl.fy, fz=nl.fz, mx=nl.mx, my=nl.my, mz=nl.mz)
+                analysis3d.Load3D(node=node_tags[nl.node_id], fx=nl.fx, fy=nl.fy, fz=nl.fz, mx=nl.mx, my=nl.my, mz=nl.mz)
                 for nl in model.nodal_loads
             ]
             a_in = analysis3d.AnalysisInput3D(
@@ -793,7 +793,7 @@ class OpenSeesAdapter:
                 nodes=nodes_3d,
                 members=members_3d,
                 supports=supports_3d,
-                loads=loads_3d,
+                cases=[analysis3d.LoadCase3D(case_id="LC1", loads=tuple(loads_3d))],
             )
             res = analysis3d.analyse(a_in)
             return {
@@ -836,6 +836,7 @@ def run_orchestrated_analysis(model: CanonicalStructuralModel) -> Dict[str, Any]
 
     return {
         "schema": "fundi.orchestrated.analysis/1",
+        "sign_convention": "sagging_positive",
         "model_id": si_model.model_id,
         "dimension": dim,
         "solver_key": solver_key,

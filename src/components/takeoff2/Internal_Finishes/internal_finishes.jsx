@@ -198,7 +198,7 @@ const InternalFinishesTakeoff = () => {
         }
       };
 
-      const response = await axios.post("${API_BASE}/internal_finishes_router/api/calculate", payload);
+      const response = await axios.post(`${API_BASE}/internal_finishes_router/api/calculate`, payload);
       const data = response.data;
 
       if (data && data.items) {

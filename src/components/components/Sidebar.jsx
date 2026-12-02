@@ -57,7 +57,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
 
   const isNavItemActive = (item) => {
     if (item.path === "/") return location.pathname === "/";
-    if (item.path === "/structural/manual/beam") {
+    if (item.path === "/structural/workspace" || item.path === "/structural/manual/beam") {
       return location.pathname.startsWith("/structural/");
     }
     if (item.path === "/quantity/manual/taking-off") {

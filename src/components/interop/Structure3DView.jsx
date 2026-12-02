@@ -296,6 +296,12 @@ export default function Structure3DView({
   onStatus,
   isDark = true,
   showGrid = true,
+  showAxes = false,
+  wireframeMode = false,
+  resultsMode = null,
+  externalViewPreset = null,
+  externalDeformationScale = null,
+  hideBuiltInControls = false,
 }) {
   const [showUndeformed, setShowUndeformed] = useState(true);
   const [showDeformed, setShowDeformed] = useState(true);
@@ -304,9 +310,41 @@ export default function Structure3DView({
   const [deformationScale, setDeformationScale] = useState(50);
   const [resetKey, setResetKey] = useState(0);
   const [viewPreset, setViewPreset] = useState('iso');
-  const [renderMode, setRenderMode] = useState('solid_edges');
+  const [renderMode, setRenderMode] = useState(wireframeMode ? 'wireframe' : 'solid_edges');
   const [showDimensions, setShowDimensions] = useState(true);
   const [showPanel, setShowPanel] = useState(true);
+
+  useEffect(() => {
+    setRenderMode(wireframeMode ? 'wireframe' : 'solid_edges');
+  }, [wireframeMode]);
+
+  useEffect(() => {
+    if (externalViewPreset) {
+      setViewPreset(externalViewPreset);
+      setResetKey((v) => v + 1);
+    }
+  }, [externalViewPreset]);
+
+  useEffect(() => {
+    if (externalDeformationScale !== null && externalDeformationScale !== undefined) {
+      setDeformationScale(externalDeformationScale);
+    }
+  }, [externalDeformationScale]);
+
+  useEffect(() => {
+    if (!resultsMode) return;
+    const map = {
+      moment: 'moment',
+      shear: 'shear',
+      axial: 'axial',
+      displacement: 'moment',
+      deformed: 'moment',
+      reactions: 'moment',
+    };
+    if (map[resultsMode]) setDiagram(map[resultsMode]);
+    setShowDeformed(resultsMode === 'deformed' || resultsMode === 'displacement');
+    setShowDiagram(resultsMode !== 'undeformed');
+  }, [resultsMode]);
 
   const geometry = useMemo(() => buildCanonicalBoxes(model), [model]);
   const bounds = useMemo(() => boxesBounds(geometry.boxes), [geometry.boxes]);
@@ -420,6 +458,7 @@ export default function Structure3DView({
                 rotation={[Math.PI / 2, 0, 0]}
               />
             )}
+            {showAxes && <axesHelper args={[Math.max(bounds.radius * 0.8, 3)]} />}
             <CameraRig bounds={bounds} resetKey={resetKey} viewPreset={viewPreset} />
             <OrbitControls makeDefault enableDamping dampingFactor={0.08} target={bounds.center} />
             {geometry.boxes.map((box) => (
@@ -444,6 +483,7 @@ export default function Structure3DView({
       </CanvasErrorBoundary>
 
       {/* ---------------- controls (top-left, collapsible) ---------------- */}
+      {!hideBuiltInControls && (
       <div className="absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] rounded-lg border border-[#4c4d4f] bg-[#1a1b1c]/95 text-[11px] text-[#e5eaf3] shadow-lg">
         <button
           type="button"
@@ -590,8 +630,10 @@ export default function Structure3DView({
           </div>
         )}
       </div>
+      )}
 
       {/* ---------------- legend (bottom-left) ---------------- */}
+      {!hideBuiltInControls && (
       <div className="pointer-events-none absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)] rounded-lg border border-[#4c4d4f] bg-[#1a1b1c]/95 px-2.5 py-2 text-[10px] leading-relaxed text-[#c8c9cc]">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <span className="font-semibold text-[#e5eaf3]">Results</span>
@@ -642,6 +684,7 @@ export default function Structure3DView({
           </div>
         )}
       </div>
+      )}
 
       {/* ---------------- model warnings (bottom-right) ---------------- */}
       {geometry.warnings.length > 0 && (

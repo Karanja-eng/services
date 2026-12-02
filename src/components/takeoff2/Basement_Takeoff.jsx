@@ -101,7 +101,7 @@ const BasementTakeoffApp = () => {
                 has_waterbar: inputs.has_waterbar
             };
 
-            const response = await axios.post("${API_BASE}/basement_router/api/calculate", payload);
+            const response = await axios.post(`${API_BASE}/basement_router/api/calculate`, payload);
             const data = response.data;
 
             if (data && data.items) {

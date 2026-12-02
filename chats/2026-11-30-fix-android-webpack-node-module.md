@@ -25,3 +25,15 @@ Two architectural issues were identified:
 2. Updated `scripts/solid/septic-step.mjs` to import `{ Kernel, loadKernel }` from `../../src/solid/ocKernel.node.mjs`.
 3. Extended `scripts/fix-three-exports.js` (runs on `postinstall`) to idempotently annotate `import("node:module")` in `@mlightcad/libredwg-web/wasm/libredwg-web.js` with `/* webpackIgnore: true */`.
 4. Added `scripts/verify/check-no-node-builtins.mjs` to fail builds/CI if any browser module imports `node:*` or `*.node.mjs` or if `libredwg-web` has an unignored `node:*` import.
+
+## 3. Verification Results (2026-11-30)
+- `node scripts/fix-three-exports.js`: applied `@mlightcad/libredwg-web: annotated import("node:module") with webpackIgnore` + relative imports repair.
+- `npm run verify:browser-env`: `[verify:browser-env] OK — zero forbidden node: or *.node.mjs imports in browser graph.`
+- `ocKernel.node.mjs` Node test: `OpenCascade Node Kernel OK: true true ops: 2` / `OC_NODE_OK true 1`.
+- `npm run build:android`: **SUCCEEDED** (exit code 0, `build\static\js\main.4c94046b.js`, including Phase 13, 14, and 15 changes).
+- `npx cap sync android`: **SUCCEEDED** (`Sync finished in 19.42s`, copied assets to `android\app\src\main\assets\public`).
+
+## 4. Remaining Risks / Unverified Items
+- Physical Android device / emulator deployment (`gradlew assembleDebug` / `cap run android`) was not executed in this session.
+- Live browser / Android WebView UI testing (screenshots at 360px/390px/412px/desktop, MLightCAD rendering, and hardware back button) has not been executed in this session.
+- `DevelopmentModelProvider` Scenarios 1–6 were compiled into the Webpack bundle without errors, but have not yet been executed end-to-end in a live browser/Jest runner.

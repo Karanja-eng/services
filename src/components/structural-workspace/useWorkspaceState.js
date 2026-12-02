@@ -28,6 +28,9 @@ export function useWorkspaceState(initialElements = []) {
   const [saveStatus, setSaveStatus] = useState(SAVE_STATUSES.SAVED);
   const [history, setHistory] = useState({ past: [], future: [] });
   const [activeDesignerMember, setActiveDesignerMember] = useState(null);
+  const [selfWeight, setSelfWeight] = useState(true);
+  const [slabLoad, setSlabLoad] = useState({ dead: 5.0, live: 2.5 });
+  const [gridSnap, setGridSnap] = useState(true);
 
   const selectedElement = elements.find((el) => el.id === selectedId) || null;
 
@@ -96,6 +99,24 @@ export function useWorkspaceState(initialElements = []) {
     setSaveStatus(SAVE_STATUSES.UNSAVED);
   }, []);
 
+  const toggleSelfWeight = useCallback((nextVal) => {
+    setSelfWeight((prev) => (typeof nextVal === 'boolean' ? nextVal : !prev));
+  }, []);
+
+  const toggleGridSnap = useCallback((nextVal) => {
+    setGridSnap((prev) => (typeof nextVal === 'boolean' ? nextVal : !prev));
+  }, []);
+
+  const updateElementsAnalysisResults = useCallback((forces, stamp) => {
+    setElements((prev) =>
+      prev.map((el) => ({
+        ...el,
+        analysisResults: forces?.[el.id] ?? el.analysisResults,
+        analysisStamp: stamp,
+      }))
+    );
+  }, []);
+
   const undo = useCallback(() => {
     setHistory((h) => {
       if (h.past.length === 0) return h;
@@ -121,6 +142,10 @@ export function useWorkspaceState(initialElements = []) {
     stories, setStories, activeStory, setActiveStory,
     units, setUnits, grid, gridVersion, refreshGrid,
     saveStatus, setSaveStatus,
+    selfWeight, setSelfWeight, toggleSelfWeight,
+    slabLoad, setSlabLoad,
+    gridSnap, setGridSnap, toggleGridSnap,
+    updateElementsAnalysisResults,
     undo, redo, canUndo: history.past.length > 0, canRedo: history.future.length > 0,
     activeDesignerMember, setActiveDesignerMember,
   };

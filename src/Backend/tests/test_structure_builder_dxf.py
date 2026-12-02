@@ -198,6 +198,15 @@ def test_structure_builder_pipeline():
     )
 
 
+import pytest
+
+
+@pytest.fixture
+def fixture_path(tmp_path: Path) -> Path:
+    """Provides a deterministic DXF fixture file path."""
+    return create_sample_dxf_fixture(tmp_path / "sample_arch.dxf")
+
+
 def test_deterministic_cad_extractor_fixture(fixture_path: Path):
     """Verify that DeterministicCADExtractor processes a DXF fixture and extracts candidate elements."""
     from calculations.Atomationmodels.arch_pro.deterministic_cad_extractor import (

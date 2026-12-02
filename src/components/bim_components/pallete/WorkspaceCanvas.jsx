@@ -82,6 +82,9 @@ export default function WorkspaceCanvas({
   const [dragPreview, setDragPreview] = useState(null);
   const [panning, setPanning] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [snapEnabled, setSnapEnabled] = useState(true);
+  const [storyTab, setStoryTab] = useState(null);
+  const [ctxMenu, setCtxMenu] = useState(null);
 
   const transform = useCanvasTransform(svgRef, { initialScale });
   const { view, scale, screenToWorld, clientToScreen, zoomAt, panBy, setView, getView, clampScale, fitBounds, reset } = transform;
@@ -90,16 +93,17 @@ export default function WorkspaceCanvas({
   const { grid } = snapper;
 
   const activeStoryId = (ws?.activeStory && typeof ws.activeStory === 'object' ? ws.activeStory.id : ws?.activeStory) ?? null;
+  const effectiveStoryFilter = storyTab === '__all__' ? '__all__' : (storyTab || activeStoryId);
 
   const placement = useElementPlacement({ ws, onSave, snapper, storyId: activeStoryId });
 
   const elements = useMemo(() => {
     const list = Array.isArray(ws?.elements) ? ws.elements : [];
     return list
-      .filter((e) => (e.storyId ?? null) === activeStoryId)
+      .filter((e) => effectiveStoryFilter === '__all__' || (e.storyId ?? null) === effectiveStoryFilter)
       .slice()
       .sort((a, b) => (DRAW_ORDER[a.type] ?? 9) - (DRAW_ORDER[b.type] ?? 9));
-  }, [ws?.elements, activeStoryId]);
+  }, [ws?.elements, effectiveStoryFilter]);
 
   const isControlled = controlledId !== undefined;
   const selectedId = isControlled ? controlledId : internalSel;
@@ -347,6 +351,15 @@ export default function WorkspaceCanvas({
       placement.rotateElement(selectedEl.id);
       return;
     }
+    if (k === 'g') {
+      e.preventDefault();
+      setSnapEnabled((v) => {
+        const next = !v;
+        flash(`Grid snap ${next ? 'ON' : 'OFF'}`);
+        return next;
+      });
+      return;
+    }
     if (k === '0') {
       e.preventDefault();
       fitAll();
@@ -395,12 +408,17 @@ export default function WorkspaceCanvas({
         style={{ cursor }}
         role="application"
         aria-label="Structural workspace canvas"
-        onPointerDown={onPointerDown}
+        onPointerDown={(e) => { setCtxMenu(null); onPointerDown(e); }}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         onPointerLeave={onPointerLeave}
-        onContextMenu={(e) => e.preventDefault()}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          const s = toScreen(e);
+          const w = screenToWorld(s);
+          setCtxMenu({ x: e.clientX, y: e.clientY, world: w });
+        }}
       >
         <defs>
           <ElementDefs isDark={isDark} />
@@ -441,11 +459,100 @@ export default function WorkspaceCanvas({
           {ghost && (
             <>
               <ElementRenderer element={ghost} scale={scale} ghost interactive={false} isDark={isDark} />
-              <circle cx={ghost.x} cy={ghost.y} r={3.5 * inv} fill="#10b981" pointerEvents="none" />
+              <circle cx={ghost.x} cy={ghost.y} r={3.5 * inv} fill={snapEnabled ? '#f59e0b' : '#10b981'} pointerEvents="none" />
             </>
+          )}
+
+          {selectedEl && (
+            <g pointerEvents="none">
+              <line
+                x1={selectedEl.x}
+                y1={selectedEl.y - 14 * inv}
+                x2={selectedEl.x + (selectedEl.width || 0.3)}
+                y2={selectedEl.y - 14 * inv}
+                stroke="#60a5fa"
+                strokeWidth={1.2 * inv}
+              />
+              <text
+                x={selectedEl.x + (selectedEl.width || 0.3) / 2}
+                y={selectedEl.y - 18 * inv}
+                fill="#e2e8f0"
+                fontSize={11 * inv}
+                fontFamily="monospace"
+                textAnchor="middle"
+              >
+                {`${Number(selectedEl.width || 0.3).toFixed(2)} m`}
+              </text>
+            </g>
           )}
         </g>
       </svg>
+
+      {Array.isArray(ws?.stories) && ws.stories.length > 0 && (
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900/90 px-1.5 py-1 text-[11px]">
+          {ws.stories.map((st) => {
+            const name = st.name || st.id;
+            const active = effectiveStoryFilter === name;
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => setStoryTab(name)}
+                className={`rounded px-2 py-0.5 ${active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
+              >
+                {name}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setStoryTab('__all__')}
+            className={`rounded px-2 py-0.5 ${effectiveStoryFilter === '__all__' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
+          >
+            All
+          </button>
+        </div>
+      )}
+
+      {ctxMenu && (
+        <div
+          className="fixed z-50 min-w-[160px] rounded-md border border-slate-700 bg-slate-900 p-1 text-xs text-slate-100 shadow-xl"
+          style={{ left: ctxMenu.x, top: ctxMenu.y }}
+        >
+          <button
+            type="button"
+            className="block w-full rounded px-2.5 py-1.5 text-left hover:bg-blue-600/30"
+            onClick={() => {
+              const res = placement.placeAt('column', ctxMenu.world, !snapEnabled);
+              if (res.ok) select(res.element.id);
+              setCtxMenu(null);
+            }}
+          >
+            Add Column here
+          </button>
+          <button
+            type="button"
+            className="block w-full rounded px-2.5 py-1.5 text-left hover:bg-blue-600/30"
+            onClick={() => {
+              const res = placement.placeAt('beam', ctxMenu.world, !snapEnabled);
+              if (res.ok) select(res.element.id);
+              setCtxMenu(null);
+            }}
+          >
+            Add Beam from here
+          </button>
+          <button
+            type="button"
+            className="block w-full rounded px-2.5 py-1.5 text-left hover:bg-blue-600/30"
+            onClick={() => {
+              setView({ x: size.w / 2 - ctxMenu.world.x * scale, y: size.h / 2 - ctxMenu.world.y * scale, scale });
+              setCtxMenu(null);
+            }}
+          >
+            Center View here
+          </button>
+        </div>
+      )}
 
       <div className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-2">
         {readout && (

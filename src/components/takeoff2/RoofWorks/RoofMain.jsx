@@ -66,7 +66,7 @@ export default function RoofComponent({ isDark = false }) {
         include_rainwater_goods: roofConfig.includeRainwaterGoods
       };
 
-      const response = await axios.post("${API_BASE}/roof_router/api/generate-takeoff", payload);
+      const response = await axios.post(`${API_BASE}/roof_router/api/generate-takeoff`, payload);
       const data = response.data;
 
       if (data && data.takeoff) {

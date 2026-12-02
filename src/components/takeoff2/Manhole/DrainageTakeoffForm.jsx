@@ -127,7 +127,7 @@ const DrainageTakeoffForm = ({ onCalculationComplete }) => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "${API_BASE}/manholes_router/calculate",
+        `${API_BASE}/manholes_router/calculate`,
         projectData
       );
       onCalculationComplete(response.data);

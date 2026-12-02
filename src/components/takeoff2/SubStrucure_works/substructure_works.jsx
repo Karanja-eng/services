@@ -211,7 +211,7 @@ const SubstructureTakeoffApp = () => {
         backfill_reuse_factor: parseFloat(formData.backfill_reuse_factor) || 0,
       };
 
-      const response = await axios.post("${API_BASE}/rc_substructure_router/api/calculate", payload);
+      const response = await axios.post(`${API_BASE}/rc_substructure_router/api/calculate`, payload);
       const data = response.data;
 
       if (data && data.takeoff_items) {

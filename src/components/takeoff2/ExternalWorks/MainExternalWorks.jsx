@@ -201,7 +201,7 @@ export default function ExternalWorksComponent({ isDark = false }) {
         }
       };
 
-      const response = await axios.post("${API_BASE}/external_works/calculate", payload);
+      const response = await axios.post(`${API_BASE}/external_works/calculate`, payload);
       const data = response.data;
 
       if (data && data.items) {
