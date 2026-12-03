@@ -4,6 +4,7 @@
  */
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Loader2, Play } from 'lucide-react';
+import { useIsPhone } from '../../hooks/useMediaQuery';
 import { VIEW_MODES, ANALYSIS_RESULT_MODES } from './types';
 import { builderToCanonicalModel } from '../ReinforcedConcrete/FramedandTall/builderModelAdapter';
 import { generateStructuralDxfUrl } from './structuralDxfGenerator';
@@ -39,11 +40,11 @@ const RESULTS_DIAGRAMS = [
 ];
 
 const VIEW_TABS = [
-  { id: VIEW_MODES.VIEW_3D, label: '3D' },
-  { id: VIEW_MODES.GRID_PLAN, label: 'Plan' },
-  { id: VIEW_MODES.CAD, label: 'CAD' },
-  { id: VIEW_MODES.IFC_BIM, label: 'BIM' },
-  { id: VIEW_RESULTS, label: 'Results' },
+  { id: VIEW_MODES.VIEW_3D, label: '3D', shortLabel: '3D' },
+  { id: VIEW_MODES.GRID_PLAN, label: 'Plan', shortLabel: 'Plan' },
+  { id: VIEW_MODES.CAD, label: 'CAD', shortLabel: 'CAD' },
+  { id: VIEW_MODES.IFC_BIM, label: 'BIM', shortLabel: 'BIM' },
+  { id: VIEW_RESULTS, label: 'Results', shortLabel: 'Res' },
 ];
 
 export default function ViewportHost({
@@ -79,7 +80,9 @@ export default function ViewportHost({
   onBimFragmentsLoaded,
   onOpenDesigner,
   dxfUrl = null,
+  isDark = true,
 }) {
+  const isPhone = useIsPhone();
   const [generatedDxf, setGeneratedDxf] = useState({ url: null, isBlob: false });
   const [envelope, setEnvelope] = useState(false);
   const [animateDeform, setAnimateDeform] = useState(false);
@@ -234,7 +237,7 @@ export default function ViewportHost({
                 onClick={() => onViewChange(tab.id)}
                 className={`${styles.wsViewBtn} ${viewMode === tab.id ? styles.active : ''}`}
               >
-                {tab.label}
+                {isPhone ? tab.shortLabel : tab.label}
               </button>
             ))}
           </div>
@@ -259,22 +262,25 @@ export default function ViewportHost({
               type="button"
               onClick={onToggleWireframe}
               className={`${styles.wsPillBtn} ${wireframeMode || isResultsView ? styles.active : ''}`}
+              title="Toggle wireframe"
             >
-              Wireframe {wireframeMode || isResultsView ? '●' : '○'}
+              {isPhone ? 'WF' : 'Wireframe'} {wireframeMode || isResultsView ? '●' : '○'}
             </button>
             <button
               type="button"
               onClick={onToggleAxes}
               className={`${styles.wsPillBtn} ${showAxes ? styles.active : ''}`}
+              title="Toggle axes"
             >
-              Axes {showAxes ? '●' : '○'}
+              {isPhone ? 'AX' : 'Axes'} {showAxes ? '●' : '○'}
             </button>
             <button
               type="button"
               onClick={onToggleGrid}
               className={`${styles.wsPillBtn} ${showGrid ? styles.active : ''}`}
+              title="Toggle grid"
             >
-              Grid {showGrid ? '●' : '○'}
+              {isPhone ? 'GR' : 'Grid'} {showGrid ? '●' : '○'}
             </button>
           </div>
         )}
@@ -287,7 +293,7 @@ export default function ViewportHost({
               analysisState={isStale ? 'stale' : analysisResults ? 'current' : 'none'}
               selectedId={selectedId}
               onSelect={handleSelect}
-              isDark={true}
+              isDark={isDark}
               showGrid={showGrid}
               showAxes={showAxes}
               wireframeMode={isResultsView || wireframeMode}
@@ -300,13 +306,13 @@ export default function ViewportHost({
 
           {viewMode === VIEW_MODES.GRID_PLAN && (
             <div style={{ display: 'flex', height: '100%', width: '100%', minHeight: 300 }}>
-              <ElementPalette activeTool={tool} onToolChange={onToolChange} isDark={true} />
+              <ElementPalette activeTool={tool} onToolChange={onToolChange} isDark={isDark} />
               <WorkspaceCanvas
                 ws={wsForCanvas}
                 activeTool={tool}
                 onToolChange={onToolChange}
                 onSave={onSave}
-                isDark={true}
+                isDark={isDark}
                 selectedId={selectedId}
                 onSelect={onSelectElement}
               />
@@ -314,7 +320,7 @@ export default function ViewportHost({
           )}
 
           {viewMode === VIEW_MODES.CAD && (
-            <CadDxfViewer dxfUrl={generatedDxf.url || dxfUrl} dark={true} height="100%" />
+            <CadDxfViewer dxfUrl={generatedDxf.url || dxfUrl} dark={isDark} height="100%" />
           )}
 
           {viewMode === VIEW_MODES.IFC_BIM && (

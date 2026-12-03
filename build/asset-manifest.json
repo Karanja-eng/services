@@ -1,0 +1,40 @@
+{
+  "files": {
+    "main.css": "/services/static/css/main.d36150fd.css",
+    "main.js": "/services/static/js/main.504f9330.js",
+    "static/js/285.89cc3302.chunk.js": "/services/static/js/285.89cc3302.chunk.js",
+    "static/js/822.00cdf9d8.chunk.js": "/services/static/js/822.00cdf9d8.chunk.js",
+    "static/js/357.bbc045b1.chunk.js": "/services/static/js/357.bbc045b1.chunk.js",
+    "static/js/500.6c118db3.chunk.js": "/services/static/js/500.6c118db3.chunk.js",
+    "static/js/566.eb5f8ffc.chunk.js": "/services/static/js/566.eb5f8ffc.chunk.js",
+    "static/js/343.4a8b656b.chunk.js": "/services/static/js/343.4a8b656b.chunk.js",
+    "static/js/87.87579447.chunk.js": "/services/static/js/87.87579447.chunk.js",
+    "static/js/802.685f5ae0.chunk.js": "/services/static/js/802.685f5ae0.chunk.js",
+    "static/js/902.850cbd60.chunk.js": "/services/static/js/902.850cbd60.chunk.js",
+    "static/js/324.d6044f1e.chunk.js": "/services/static/js/324.d6044f1e.chunk.js",
+    "static/js/497.4f830803.chunk.js": "/services/static/js/497.4f830803.chunk.js",
+    "static/js/861.98686430.chunk.js": "/services/static/js/861.98686430.chunk.js",
+    "static/js/4.e6abedb4.chunk.js": "/services/static/js/4.e6abedb4.chunk.js",
+    "static/js/568.ae098d7d.chunk.js": "/services/static/js/568.ae098d7d.chunk.js",
+    "static/js/503.71880420.chunk.js": "/services/static/js/503.71880420.chunk.js",
+    "static/js/167.28eac801.chunk.js": "/services/static/js/167.28eac801.chunk.js",
+    "static/js/320.a07b5c1d.chunk.js": "/services/static/js/320.a07b5c1d.chunk.js",
+    "static/js/836.279a21b9.chunk.js": "/services/static/js/836.279a21b9.chunk.js",
+    "static/js/27.12d462d8.chunk.js": "/services/static/js/27.12d462d8.chunk.js",
+    "static/js/596.c957e3c7.chunk.js": "/services/static/js/596.c957e3c7.chunk.js",
+    "static/js/74.c6f5a91d.chunk.js": "/services/static/js/74.c6f5a91d.chunk.js",
+    "static/js/745.38adefab.chunk.js": "/services/static/js/745.38adefab.chunk.js",
+    "static/js/421.cba741b6.chunk.js": "/services/static/js/421.cba741b6.chunk.js",
+    "static/js/215.c28c1d05.chunk.js": "/services/static/js/215.c28c1d05.chunk.js",
+    "static/js/204.fb4afb4f.chunk.js": "/services/static/js/204.fb4afb4f.chunk.js",
+    "static/js/339.90f72798.chunk.js": "/services/static/js/339.90f72798.chunk.js",
+    "static/media/libredwg-web.wasm": "/services/static/media/libredwg-web.fdb65303d240ab484bfb.wasm",
+    "static/media/Gemini_Generated_Image_nwcnzmnwcnzmnwcn (1).png": "/services/static/media/Gemini_Generated_Image_nwcnzmnwcnzmnwcn (1).3c468fc34f3384ff6694.png",
+    "static/media/cad-simple-viewer.umd.cjs": "/services/static/media/cad-simple-viewer.umd.408e43f3e03200a5eb9c.cjs",
+    "index.html": "/services/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.d36150fd.css",
+    "static/js/main.504f9330.js"
+  ]
+}

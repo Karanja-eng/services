@@ -31,7 +31,7 @@ const MORE_ITEMS = [
   { label: "Plumbing", path: "/drawing/plumbing", icon: Droplets },
 ];
 
-export default function MobileBottomNav({ onOpenSettings, onOpenSidebar }) {
+export default function MobileBottomNav({ onOpenSettings, onOpenSidebar, isImmersive = false }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -119,7 +119,7 @@ export default function MobileBottomNav({ onOpenSettings, onOpenSidebar }) {
         aria-label="Mobile primary navigation"
         className="relative z-40 shrink-0 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-[#1E305C] dark:bg-[#0B132B]/95 md:hidden"
       >
-        <div className="grid h-14 grid-cols-5">
+        <div className={`grid grid-cols-5 ${isImmersive ? "h-[52px]" : "h-14"}`}>
           {PRIMARY_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = tab.match(pathname);
@@ -131,14 +131,16 @@ export default function MobileBottomNav({ onOpenSettings, onOpenSidebar }) {
                   setMoreOpen(false);
                   navigate(tab.path);
                 }}
-                className={`flex flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-medium transition-colors ${
+                className={`flex flex-col items-center justify-center gap-0.5 px-1 font-medium transition-colors ${
+                  isImmersive ? "text-[9px]" : "text-[10px]"
+                } ${
                   active
                     ? "text-blue-600 dark:text-blue-400"
                     : "text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
                 aria-current={active ? "page" : undefined}
               >
-                <Icon size={18} strokeWidth={active ? 2.25 : 1.75} />
+                <Icon size={isImmersive ? 16 : 18} strokeWidth={active ? 2.25 : 1.75} />
                 <span className="truncate max-w-full">{tab.label}</span>
               </button>
             );
@@ -146,14 +148,16 @@ export default function MobileBottomNav({ onOpenSettings, onOpenSidebar }) {
           <button
             type="button"
             onClick={() => setMoreOpen((v) => !v)}
-            className={`flex flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center gap-0.5 px-1 font-medium transition-colors ${
+              isImmersive ? "text-[9px]" : "text-[10px]"
+            } ${
               moreOpen || !isPrimaryMatch
                 ? "text-blue-600 dark:text-blue-400"
                 : "text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white"
             }`}
             aria-expanded={moreOpen}
           >
-            <MoreHorizontal size={18} />
+            <MoreHorizontal size={isImmersive ? 16 : 18} />
             <span>More</span>
           </button>
         </div>

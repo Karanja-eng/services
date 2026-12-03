@@ -15,6 +15,7 @@ import {
   Grid3x3,
   Layers,
   Loader2,
+  MoreHorizontal,
   PanelLeftOpen,
   PanelRightOpen,
   Play,
@@ -83,7 +84,7 @@ function PanelFallback() {
   );
 }
 
-function StructuralWorkspaceInner({ initialElements = [], projectName, buildingName }) {
+function StructuralWorkspaceInner({ initialElements = [], projectName, buildingName, isDark = true }) {
   const ws = useWorkspaceState(initialElements);
   const bimCtx = useBIMViewerContext();
   const isPhone = useIsPhone();
@@ -91,6 +92,8 @@ function StructuralWorkspaceInner({ initialElements = [], projectName, buildingN
   const [panelWidths, setPanelWidths] = useState(() => loadStoredJson(WIDTHS_KEY, { left: 240, right: 280 }));
   const [panelCollapse, setPanelCollapse] = useState(() => loadStoredJson(COLLAPSE_KEY, { left: false, right: false }));
   const [stageDrawerOpen, setStageDrawerOpen] = useState(true);
+  const [contextStripOpen, setContextStripOpen] = useState(true);
+  const ribbonTouchYRef = useRef(null);
   const [showGrid, setShowGrid] = useState(true);
   const [showAxes, setShowAxes] = useState(true);
   const [wireframeMode, setWireframeMode] = useState(false);
@@ -140,6 +143,13 @@ function StructuralWorkspaceInner({ initialElements = [], projectName, buildingN
       setPanelCollapse({ left: true, right: true });
     }
   }, [isPhone]);
+
+  // Auto-hide context strip on narrow mobile (< 480px) after 3 s of inactivity
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth >= 480 || !contextStripOpen) return undefined;
+    const timer = setTimeout(() => setContextStripOpen(false), 3000);
+    return () => clearTimeout(timer);
+  }, [contextStripOpen, ws.stage]);
 
   // Engineering Library handoff
   useEffect(() => {
@@ -505,60 +515,93 @@ function StructuralWorkspaceInner({ initialElements = [], projectName, buildingN
   const designedCount = ws.elements.filter((e) => typeof e.analysisResults?.utilization === 'number').length;
 
   return (
-    <div className={styles.wsShell}>
+    <div className={styles.wsShell} data-theme={isDark ? 'dark' : 'light'}>
       {/* 1. Stage Ribbon (48 px) */}
-      <header className={styles.wsRibbon}>
-        <div className={styles.wsBrand}>
-          <span className={styles.wsBrandTitle}>FUNDI STUDIO</span>
-          <span className={styles.wsBrandSub}>{currentProjectName}</span>
-        </div>
+      <div
+        className={styles.wsRibbonWrapper}
+        onTouchStart={(e) => {
+          ribbonTouchYRef.current = e.touches?.[0]?.clientY ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const startY = ribbonTouchYRef.current;
+          const endY = e.changedTouches?.[0]?.clientY ?? null;
+          if (startY !== null && endY !== null && endY - startY > 24) {
+            setContextStripOpen(true);
+          }
+          ribbonTouchYRef.current = null;
+        }}
+      >
+        <header className={styles.wsRibbon}>
+          <div className={styles.wsBrand}>
+            <span className={styles.wsBrandTitle}>FUNDI STUDIO</span>
+            <span className={styles.wsBrandSub}>{currentProjectName}</span>
+          </div>
 
-        <nav className={styles.wsStageGroup} aria-label="Engineering stages">
-          {WORKSPACE_STAGES.map((st) => (
-            <button
-              key={st.id}
-              type="button"
-              onClick={() => {
-                ws.setStage(st.id);
-                setStageDrawerOpen(true);
-              }}
-              className={`${styles.wsRibbonStage} ${ws.stage === st.id ? styles.active : ''}`}
-            >
-              {st.label}
+          <nav className={styles.wsStageGroup} aria-label="Engineering stages">
+            {WORKSPACE_STAGES.map((st) => (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => {
+                  ws.setStage(st.id);
+                  setStageDrawerOpen(true);
+                }}
+                className={`${styles.wsRibbonStage} ${ws.stage === st.id ? styles.active : ''}`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className={styles.wsRibbonActions}>
+            <button type="button" className={styles.wsIconBtn} onClick={ws.undo} disabled={!ws.canUndo} title="Undo">
+              <Undo2 size={13} />
             </button>
-          ))}
-        </nav>
-
-        <div className={styles.wsRibbonActions}>
-          <button type="button" className={styles.wsIconBtn} onClick={ws.undo} disabled={!ws.canUndo} title="Undo">
-            <Undo2 size={13} />
-          </button>
-          <button type="button" className={styles.wsIconBtn} onClick={ws.redo} disabled={!ws.canRedo} title="Redo">
-            <Redo2 size={13} />
-          </button>
-          <button type="button" className={styles.wsIconBtn} onClick={() => setImportOpen(true)} title="Import Drawing">
-            <FolderOpen size={13} /> Import
-          </button>
-          <button type="button" className={styles.wsIconBtn} onClick={handleSaveProject} title="Save Project">
-            <Save size={13} /> {ws.saveStatus === SAVE_STATUSES.SAVING ? 'Saving…' : 'Save'}
-          </button>
-        </div>
-      </header>
+            <button type="button" className={styles.wsIconBtn} onClick={ws.redo} disabled={!ws.canRedo} title="Redo">
+              <Redo2 size={13} />
+            </button>
+            <button type="button" className={styles.wsIconBtn} onClick={() => setImportOpen(true)} title="Import Drawing">
+              <FolderOpen size={13} /> Import
+            </button>
+            <button type="button" className={styles.wsIconBtn} onClick={handleSaveProject} title="Save Project">
+              <Save size={13} /> {ws.saveStatus === SAVE_STATUSES.SAVING ? 'Saving…' : 'Save'}
+            </button>
+            <button
+              type="button"
+              className={`${styles.wsIconBtn} ${styles.wsMobileOnly}`}
+              onClick={() => setContextStripOpen((v) => !v)}
+              title="Toggle action strip"
+              aria-expanded={contextStripOpen}
+            >
+              <MoreHorizontal size={13} />
+            </button>
+          </div>
+        </header>
+      </div>
 
       {/* 2. Context Action Strip (32 px) */}
-      <div className={styles.wsContextStrip}>
-        {renderContextStrip()}
-        <button
-          type="button"
-          className={styles.wsStripBtn}
-          style={{ marginLeft: 'auto' }}
-          onClick={() => setStageDrawerOpen((v) => !v)}
-          title={stageDrawerOpen ? 'Collapse stage panel' : 'Expand stage panel'}
+      {contextStripOpen && (
+        <div
+          className={styles.wsContextStrip}
+          onPointerDown={() => {
+            if (typeof window !== 'undefined' && window.innerWidth < 480) {
+              setContextStripOpen(true);
+            }
+          }}
         >
-          {stageDrawerOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-          <span>{stageDrawerOpen ? 'Hide Panel' : 'Show Panel'}</span>
-        </button>
-      </div>
+          {renderContextStrip()}
+          <button
+            type="button"
+            className={styles.wsStripBtn}
+            style={{ marginLeft: 'auto' }}
+            onClick={() => setStageDrawerOpen((v) => !v)}
+            title={stageDrawerOpen ? 'Collapse stage panel' : 'Expand stage panel'}
+          >
+            {stageDrawerOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+            <span>{stageDrawerOpen ? 'Hide Panel' : 'Show Panel'}</span>
+          </button>
+        </div>
+      )}
 
       {/* 3. Main Four-Zone Body */}
       <div className={styles.wsBody}>
@@ -655,6 +698,7 @@ function StructuralWorkspaceInner({ initialElements = [], projectName, buildingN
               placementMode={placementMode}
               onAddElements={ws.addElements}
               onOpenDesigner={setActiveDesigner}
+              isDark={isDark}
             />
           </div>
         </div>
@@ -706,7 +750,7 @@ function StructuralWorkspaceInner({ initialElements = [], projectName, buildingN
         <span>{ws.stories.length} stories | {ws.elements.length} elements</span>
         <button
           type="button"
-          className={styles.wsStatusItem}
+          className={`${styles.wsStatusItem} ${styles.wsStatusSegmentOptional}`}
           onClick={() => ws.setStage('analysis')}
           title="Switch solver"
         >
@@ -723,7 +767,7 @@ function StructuralWorkspaceInner({ initialElements = [], projectName, buildingN
         <span style={{ color: designedCount > 0 ? 'var(--ws-ok)' : 'var(--ws-text-muted)' }}>
           {designedCount > 0 ? `● Designed (${designedCount})` : '○ Designed'}
         </span>
-        <span style={{ marginLeft: 'auto' }}>
+        <span className={styles.wsStatusSegmentOptional} style={{ marginLeft: 'auto' }}>
           Snap: {ws.gridSnap ? 'ON' : 'OFF'} · fp: {fpShort}
         </span>
       </footer>

@@ -483,6 +483,13 @@ const ChatInputWithLogic = ({
  * - The active tool name is always visible, so the user knows where they are,
  *   and a back control returns to the tool's registered parent route.
  */
+const IMMERSIVE_ROUTES = [
+  "/structural/workspace",
+  "/interop/cad-bim",
+  "/drawing",
+  "/visualise",
+];
+
 const AppLayout = ({ children, isDark, toggleTheme }) => {
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false);
@@ -513,6 +520,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
   const location = useLocation();
   const nav = useNavigationController();
   const isHomePage = location.pathname === "/";
+  const isImmersive = IMMERSIVE_ROUTES.some((r) => location.pathname.startsWith(r));
 
   useEffect(() => {
     saveArtifacts(artifacts);
@@ -834,13 +842,17 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             : "border-b border-gray-200 bg-white/95 backdrop-blur dark:border-[#1E305C] dark:bg-[#0B132B]/95"
         }`}
       >
-        <div className="flex items-center gap-1 px-2 py-1.5 sm:gap-2 sm:px-4">
+        <div
+          className={`flex items-center gap-1 px-2 sm:gap-2 sm:px-4 ${
+            isImmersive ? "h-10 py-0 md:h-auto md:py-1.5" : "py-1.5"
+          }`}
+        >
           {/* Left: navigation cluster */}
           <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
             <button
               type="button"
               onClick={() => setLeftSidebarOpen(true)}
-              className={action.icon}
+              className={`${action.icon} ${isImmersive ? "hidden md:inline-flex" : ""}`}
               aria-label="Open navigation and history"
               aria-expanded={leftSidebarOpen}
             >
@@ -861,7 +873,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             <button
               type="button"
               onClick={() => navigate("/")}
-              className={`${action.icon} ${isHomePage ? "hidden sm:inline-flex" : ""}`}
+              className={`${action.icon} ${isHomePage ? "hidden sm:inline-flex" : ""} ${isImmersive ? "hidden md:inline-flex" : ""}`}
               aria-label="Go to home"
             >
               <House size={20} aria-hidden="true" />
@@ -877,7 +889,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <div className="min-w-0 flex-1 px-1">
             {!isHomePage && (
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-bold leading-tight text-gray-900 dark:text-white sm:text-sm">
+                <p className={`truncate font-bold leading-tight text-gray-900 dark:text-white ${isImmersive ? "text-[13px] font-semibold" : "text-[13px] sm:text-sm"}`}>
                   {activeTool.title}
                 </p>
                 <p className="hidden truncate text-[10px] leading-tight text-gray-500 dark:text-slate-400 sm:block">
@@ -900,7 +912,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             <button
               type="button"
               onClick={() => setChatOpen(true)}
-              className={`${action.icon} md:hidden`}
+              className={`${action.icon} ${isImmersive ? "hidden" : "md:hidden"}`}
               aria-label="Open Fundi assistant"
             >
               <MessageSquare size={20} aria-hidden="true" />
@@ -1044,6 +1056,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
               <StructuralWorkspace
                 projectName="Standard Commercial Center"
                 buildingName="Building A (6 Storeys)"
+                isDark={isDark}
               />
             }
           />
@@ -1065,6 +1078,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
       <MobileBottomNav
         onOpenSettings={() => setRightSidebarOpen(true)}
         onOpenSidebar={() => setLeftSidebarOpen(true)}
+        isImmersive={isImmersive}
       />
 
       {/* ---------------------------------------------------------- footer (desktop) */}
@@ -1090,8 +1104,25 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
 
 // Main App Component with Providers
 const EngineeringApp = () => {
-  const [isDark, setIsDark] = useState(false);
-  const toggleTheme = () => setIsDark(!isDark);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem("fundi_theme") === "dark";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const mode = isDark ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", mode);
+    try {
+      localStorage.setItem("fundi_theme", mode);
+    } catch {
+      /* noop */
+    }
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark((prev) => !prev);
 
   return (
     <Router>

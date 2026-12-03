@@ -21,6 +21,24 @@
   --ws-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
+[data-theme="light"],
+.wsShell[data-theme="light"] {
+  --ws-bg: #f4f5f7;
+  --ws-surface: #ffffff;
+  --ws-surface-2: #f0f1f4;
+  --ws-border: #dde0e6;
+  --ws-border-hi: #c5c9d4;
+  --ws-text: #1a1f2e;
+  --ws-text-muted: #5a6278;
+  --ws-text-dim: #9ba3b8;
+  --ws-accent: #2563eb;
+  --ws-accent-hi: #1d4ed8;
+  --ws-accent-dim: #dbeafe;
+  --ws-warn: #d97706;
+  --ws-danger: #dc2626;
+  --ws-ok: #16a34a;
+}
+
 .wsShell {
   display: flex;
   flex-direction: column;
@@ -36,6 +54,24 @@
 }
 
 /* ── Stage Ribbon (48 px) ─────────────────────────────────────────────────── */
+.wsRibbonWrapper {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.wsRibbonWrapper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(to right, transparent, var(--ws-surface));
+  pointer-events: none;
+  z-index: 2;
+}
+
 .wsRibbon {
   display: flex;
   align-items: center;
@@ -46,6 +82,8 @@
   padding: 0 12px;
   gap: 8px;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 .wsRibbon::-webkit-scrollbar {
@@ -321,8 +359,9 @@
   padding: 3px;
   gap: 2px;
   border-radius: 6px;
-  background: rgba(19, 22, 27, 0.9);
+  background: color-mix(in srgb, var(--ws-surface) 90%, transparent);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--ws-border);
 }
 
@@ -357,8 +396,9 @@
   padding: 2px 6px;
   gap: 3px;
   border-radius: 14px;
-  background: rgba(19, 22, 27, 0.9);
+  background: color-mix(in srgb, var(--ws-surface) 90%, transparent);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--ws-border);
 }
 
@@ -408,8 +448,9 @@
   gap: 10px;
   padding: 6px 14px;
   border-radius: 6px;
-  background: rgba(19, 22, 27, 0.92);
+  background: color-mix(in srgb, var(--ws-surface) 92%, transparent);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--ws-border);
   font-family: var(--ws-mono);
   font-size: 11px;
@@ -752,18 +793,95 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: rgba(13, 15, 18, 0.65);
+  background: color-mix(in srgb, var(--ws-bg) 65%, transparent);
   pointer-events: auto;
   z-index: 15;
   text-align: center;
   padding: 20px;
 }
 
+.wsMobileOnly {
+  display: none;
+}
+
+.wsStatusSegmentOptional {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
 @media (max-width: 768px) {
   .wsBrand {
     display: none;
   }
+  .wsRibbon {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .wsRibbonStage {
+    padding: 5px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .wsRightDrawer {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .wsMobileOnly {
+    display: inline-flex;
+  }
+  .wsViewportPill {
+    top: 8px;
+    left: 6px;
+    height: 26px;
+    padding: 2px 5px;
+    gap: 2px;
+    max-width: calc(56% - 8px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wsViewportPill::-webkit-scrollbar {
+    display: none;
+  }
+  .wsPillBtn {
+    font-size: 10px;
+    padding: 0 4px;
+    height: 20px;
+    white-space: nowrap;
+  }
+  .wsViewSwitcher {
+    top: 8px;
+    right: 6px;
+    height: 26px;
+    padding: 2px;
+    gap: 1px;
+    max-width: calc(44% - 8px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wsViewSwitcher::-webkit-scrollbar {
+    display: none;
+  }
+  .wsViewBtn {
+    font-size: 10px;
+    padding: 0 5px;
+    height: 20px;
+    white-space: nowrap;
+  }
+  .wsStatusBar {
+    height: 24px;
+    min-height: 24px;
+    padding: 0 8px;
+    gap: 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .wsStatusSegmentOptional {
+    display: none;
   }
 }

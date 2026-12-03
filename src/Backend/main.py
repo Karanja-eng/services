@@ -27,6 +27,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+try:
+    from qs.response_normalizer import QSResponseNormalizerMiddleware
+    app.add_middleware(QSResponseNormalizerMiddleware)
+    print("✓ QSResponseNormalizerMiddleware mounted")
+except Exception as _qs_mw_err:
+    print(f"✗ QSResponseNormalizerMiddleware failed: {_qs_mw_err}")
+
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     import json
@@ -545,6 +552,51 @@ try:
 except Exception as _ei_err:
     print(f"[electrical_intelligence] router NOT mounted: {_ei_err}")
 ################### Drawing & Electrical Intelligence ########################
+
+################### CAD Intelligence (Fundi Pulse) ########################
+try:
+    from cad_intelligence.api.router import router as cad_intelligence_router
+    from cad_intelligence.api.job_store import JobStore
+    _cad_job_store = JobStore()
+    app.state.cad_job_store = _cad_job_store
+    app.include_router(cad_intelligence_router, prefix="/api/cad-intelligence", tags=["CAD Intelligence"])
+    print("✓ cad_intelligence router mounted")
+except Exception as e:
+    print(f"✗ cad_intelligence router failed: {e}")
+################### CAD Intelligence (Fundi Pulse) ########################
+
+################### QS Health & Auto-Takeoff ########################
+try:
+    from qs.health_checker import QSHealthChecker
+    from qs.dxf_takeoff_router import router as qs_takeoff_router
+
+    @app.get("/api/qs/health", tags=["QS Health"])
+    async def qs_health_check():
+        return QSHealthChecker().run_all()
+
+    app.include_router(qs_takeoff_router, prefix="/api/qs", tags=["QS Auto-Takeoff"])
+    print("✓ qs auto-takeoff & health mounted")
+except Exception as _qs_err:
+    print(f"✗ qs auto-takeoff failed: {_qs_err}")
+################### QS Health & Auto-Takeoff ########################
+
+################### Structure Builder Pipeline ########################
+try:
+    from structure.router import router as structure_router
+    app.include_router(structure_router, prefix="/api/structure", tags=["Structure Builder"])
+    print("✓ structure router mounted")
+except Exception as _struct_err:
+    print(f"✗ structure router failed: {_struct_err}")
+################### Structure Builder Pipeline ########################
+
+################### BIM Document Compiler ########################
+try:
+    from documents.router import router as documents_router
+    app.include_router(documents_router, prefix="/api/documents", tags=["BIM Documents"])
+    print("✓ documents router mounted")
+except Exception as _doc_err:
+    print(f"✗ documents router failed: {_doc_err}")
+################### BIM Document Compiler ########################
 
 
 if __name__ == "__main__":
