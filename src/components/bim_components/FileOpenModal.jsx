@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Upload, X, Loader2, AlertTriangle, CheckCircle2 } from 'lucide-react';
-import { useBIMViewer } from './useBIMViewer';
+import { useBIMContext } from '../../context/BIMViewerContext';
 import { useMLightCAD } from './useMLightCAD';
 import { useLibreDWG } from './useLibreDWG';
 import { mapEntitiesToCanonical } from './DrawingIntelligenceBridge';
@@ -16,10 +16,10 @@ export default function FileOpenModal({ isOpen, onClose, onCanonicalReady, bimCo
   const bimHostRef = useRef(null);
   const cadHostRef = useRef(null);
 
-  const localBim = useBIMViewer(bimHostRef);
-  const loadIFC = bimContext?.loadIFC || localBim.loadIFC;
-  const ifcLoading = bimContext?.isLoading ?? localBim.isLoading;
-  const ifcError = bimContext?.loadError ?? localBim.loadError;
+  const sharedBim = useBIMContext();
+  const loadIFC = bimContext?.loadIFC || sharedBim.loadIFC;
+  const ifcLoading = bimContext?.isLoading ?? sharedBim.isLoading;
+  const ifcError = bimContext?.loadError ?? sharedBim.loadError;
 
   const { openFile } = useMLightCAD(cadHostRef);
   const { parseDWG, parseError, isParsing } = useLibreDWG();

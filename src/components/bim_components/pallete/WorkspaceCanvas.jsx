@@ -400,7 +400,12 @@ export default function WorkspaceCanvas({
       ref={rootRef}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className={`relative h-full w-full overflow-hidden outline-none ${isDark ? 'bg-slate-950' : 'bg-white'} ${className}`}
+      style={isDark ? {
+        backgroundColor: '#0A0D14',
+        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      } : undefined}
+      className={`relative h-full w-full overflow-hidden outline-none ${isDark ? '' : 'bg-white'} ${className}`}
     >
       <svg
         ref={svgRef}
@@ -562,27 +567,79 @@ export default function WorkspaceCanvas({
         )}
       </div>
 
-      <div className="absolute bottom-2 right-2 flex items-center gap-1">
-        <button type="button" aria-label="Zoom out" title="Zoom out"
-          onClick={() => zoomAt({ x: size.w / 2, y: size.h / 2 }, 1 / 1.25)}
-          className={`h-8 w-8 rounded-md border text-base ${btn}`}>
-          {'\u2212'}
-        </button>
-        <span className={`w-14 rounded-md border px-1 py-1 text-center font-mono text-xs ${btn}`}>
-          {`${Math.round((scale / initialScale) * 100)}%`}
-        </span>
-        <button type="button" aria-label="Zoom in" title="Zoom in"
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 120,
+          right: 8,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 6,
+          zIndex: 25,
+        }}
+      >
+        <button
+          type="button"
+          aria-label="Zoom in"
+          title="Zoom in"
           onClick={() => zoomAt({ x: size.w / 2, y: size.h / 2 }, 1.25)}
-          className={`h-8 w-8 rounded-md border text-base ${btn}`}>
+          style={{
+            width: 36,
+            height: 36,
+            background: 'rgba(15,17,23,0.85)',
+            backdropFilter: 'blur(8px)',
+            border: '1px solid rgba(255,255,255,0.07)',
+            borderRadius: 8,
+            color: '#5A6080',
+            fontSize: 16,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           +
         </button>
-        <button type="button" aria-label="Fit view" title="Fit view (0)" onClick={fitAll}
-          className={`h-8 rounded-md border px-2 text-xs ${btn}`}>
+        <button
+          type="button"
+          aria-label="Fit view"
+          title="Fit view (0)"
+          onClick={fitAll}
+          style={{
+            width: 36,
+            height: 36,
+            background: 'rgba(15,17,23,0.85)',
+            backdropFilter: 'blur(8px)',
+            border: '1px solid rgba(255,255,255,0.07)',
+            borderRadius: 8,
+            color: '#5A6080',
+            fontSize: 11,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           Fit
         </button>
-        <button type="button" aria-label="Reset view" title="Reset view" onClick={reset}
-          className={`h-8 rounded-md border px-2 text-xs ${btn}`}>
-          Reset
+        <button
+          type="button"
+          aria-label="Zoom out"
+          title="Zoom out"
+          onClick={() => zoomAt({ x: size.w / 2, y: size.h / 2 }, 1 / 1.25)}
+          style={{
+            width: 36,
+            height: 36,
+            background: 'rgba(15,17,23,0.85)',
+            backdropFilter: 'blur(8px)',
+            border: '1px solid rgba(255,255,255,0.07)',
+            borderRadius: 8,
+            color: '#5A6080',
+            fontSize: 16,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {'\u2212'}
         </button>
       </div>
 

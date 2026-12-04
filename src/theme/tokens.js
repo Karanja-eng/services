@@ -78,3 +78,25 @@ export const touchTargets = {
   minHeightDesktop: '40px',
   iconButtonSize: '44px',
 };
+
+export const tokens = {
+  bgBase:       '#070A0F',
+  bgSurface:    '#0F1117',
+  bgElevated:   '#161B27',
+  bgCanvas:     '#0A0D14',
+  borderSubtle: 'rgba(255,255,255,0.07)',
+  borderActive: 'rgba(59,130,246,0.5)',
+  accentBlue:   '#3B82F6',
+  accentGlow:   'rgba(59,130,246,0.25)',
+  textPrimary:  '#F0F2F8',
+  textMuted:    '#5A6080',
+  textLabel:    '#3B82F6',
+  statusAmber:  '#F59E0B',
+  statusGreen:  '#22C55E',
+  colorColumn:  '#F97316',
+  colorBeam:    '#3B82F6',
+  colorSlab:    '#A855F7',
+  colorWall:    '#22C55E',
+  fontSans:     'Inter',
+  fontMono:     'JetBrains Mono',
+};

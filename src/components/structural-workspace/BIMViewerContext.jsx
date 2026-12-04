@@ -1,22 +1,14 @@
-import React, { createContext, useContext, useRef } from 'react';
-import { useBIMViewer } from '../bim_components/useBIMViewer';
+import React from 'react';
+import { useBIMContext } from '../../context/BIMViewerContext';
 
-const BIMViewerContext = createContext(null);
-
+// Re-export / passthrough so StructuralWorkspace uses the single app-wide
+// BIMViewerProvider without creating a second ThatOpen WebGLRenderer.
 export function BIMViewerProvider({ children }) {
-  const containerRef = useRef(null);
-  const bim = useBIMViewer(containerRef);
-
-  return (
-    <BIMViewerContext.Provider value={bim}>
-      {children}
-      <div ref={containerRef} className="hidden" aria-hidden="true" />
-    </BIMViewerContext.Provider>
-  );
+  return <>{children}</>;
 }
 
 export function useBIMViewerContext() {
-  return useContext(BIMViewerContext);
+  return useBIMContext();
 }
 
-export default BIMViewerContext;
+export default BIMViewerProvider;

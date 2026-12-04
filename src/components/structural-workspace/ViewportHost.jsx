@@ -4,6 +4,7 @@
  */
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Loader2, Play } from 'lucide-react';
+import { tokens } from '../../theme/tokens';
 import { useIsPhone } from '../../hooks/useMediaQuery';
 import { VIEW_MODES, ANALYSIS_RESULT_MODES } from './types';
 import { builderToCanonicalModel } from '../ReinforcedConcrete/FramedandTall/builderModelAdapter';
@@ -81,6 +82,7 @@ export default function ViewportHost({
   onOpenDesigner,
   dxfUrl = null,
   isDark = true,
+  isFullscreen = false,
 }) {
   const isPhone = useIsPhone();
   const [generatedDxf, setGeneratedDxf] = useState({ url: null, isBlob: false });
@@ -226,62 +228,129 @@ export default function ViewportHost({
         </div>
       )}
 
-      <div style={{ flex: 1, position: 'relative', minHeight: 0, overflow: 'hidden' }}>
-        {/* Top-Right View Switcher */}
-        {onViewChange && (
-          <div className={styles.wsViewSwitcher}>
-            {VIEW_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onViewChange(tab.id)}
-                className={`${styles.wsViewBtn} ${viewMode === tab.id ? styles.active : ''}`}
-              >
-                {isPhone ? tab.shortLabel : tab.label}
-              </button>
-            ))}
-          </div>
-        )}
+      <div style={{ flex: 1, position: 'relative', minHeight: 0, overflow: 'hidden', background: tokens.bgCanvas }}>
+        {/* Layer 4: Floating View Switcher Pill (bottom 72, horizontally centered) */}
+        {!isFullscreen && onViewChange && (
+          <div
+            style={{
+              position: 'absolute',
+              bottom: 72,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              zIndex: 30,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 4,
+              maxWidth: '94vw',
+              overflowX: 'auto',
+              background: 'rgba(15,17,23,0.92)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: 24,
+              padding: 4,
+            }}
+          >
+            {is3dOrResults && (
+              <>
+                {['front', 'top', 'iso'].map((vp) => {
+                  const active = viewPreset === vp;
+                  return (
+                    <button
+                      key={vp}
+                      type="button"
+                      onClick={() => onViewPresetChange?.(vp)}
+                      style={{
+                        height: 32,
+                        minWidth: 44,
+                        padding: '0 10px',
+                        borderRadius: 20,
+                        background: active ? tokens.accentBlue : 'transparent',
+                        color: active ? '#FFFFFF' : tokens.textMuted,
+                        fontSize: 12,
+                        fontWeight: active ? 600 : 400,
+                        textTransform: 'capitalize',
+                        border: 'none',
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {vp}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={onToggleWireframe}
+                  title="Wireframe (WF)"
+                  style={{
+                    height: 32,
+                    padding: '0 8px',
+                    borderRadius: 20,
+                    background: 'transparent',
+                    color: wireframeMode || isResultsView ? tokens.textPrimary : tokens.textMuted,
+                    fontSize: 11,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    border: 'none',
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
+                >
+                  <span>WF</span>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: wireframeMode || isResultsView ? tokens.accentBlue : tokens.textMuted }} />
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleAxes}
+                  title="Axes (AX)"
+                  style={{
+                    height: 32,
+                    padding: '0 8px',
+                    borderRadius: 20,
+                    background: 'transparent',
+                    color: showAxes ? tokens.textPrimary : tokens.textMuted,
+                    fontSize: 11,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    border: 'none',
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
+                >
+                  <span>AX</span>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: showAxes ? tokens.statusGreen : tokens.textMuted }} />
+                </button>
+                <span style={{ width: 1, height: 18, background: 'rgba(255,255,255,0.08)', flexShrink: 0 }} />
+              </>
+            )}
 
-        {/* Top-Left Viewport Overlay Controls (3D & Results) */}
-        {is3dOrResults && (
-          <div className={styles.wsViewportPill}>
-            {['front', 'top', 'iso'].map((vp) => (
-              <button
-                key={vp}
-                type="button"
-                onClick={() => onViewPresetChange?.(vp)}
-                className={`${styles.wsPillBtn} ${viewPreset === vp ? styles.active : ''}`}
-                style={{ textTransform: 'capitalize' }}
-              >
-                {vp}
-              </button>
-            ))}
-            <span className={styles.wsStripDivider} />
-            <button
-              type="button"
-              onClick={onToggleWireframe}
-              className={`${styles.wsPillBtn} ${wireframeMode || isResultsView ? styles.active : ''}`}
-              title="Toggle wireframe"
-            >
-              {isPhone ? 'WF' : 'Wireframe'} {wireframeMode || isResultsView ? '●' : '○'}
-            </button>
-            <button
-              type="button"
-              onClick={onToggleAxes}
-              className={`${styles.wsPillBtn} ${showAxes ? styles.active : ''}`}
-              title="Toggle axes"
-            >
-              {isPhone ? 'AX' : 'Axes'} {showAxes ? '●' : '○'}
-            </button>
-            <button
-              type="button"
-              onClick={onToggleGrid}
-              className={`${styles.wsPillBtn} ${showGrid ? styles.active : ''}`}
-              title="Toggle grid"
-            >
-              {isPhone ? 'GR' : 'Grid'} {showGrid ? '●' : '○'}
-            </button>
+            {VIEW_TABS.map((tab) => {
+              const active = viewMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onViewChange(tab.id)}
+                  style={{
+                    height: 32,
+                    minWidth: 44,
+                    padding: '0 10px',
+                    borderRadius: 20,
+                    background: active ? tokens.accentBlue : 'transparent',
+                    color: active ? '#FFFFFF' : tokens.textMuted,
+                    fontSize: 12,
+                    fontWeight: active ? 600 : 400,
+                    border: 'none',
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
+                >
+                  {isPhone ? tab.shortLabel : tab.label}
+                </button>
+              );
+            })}
           </div>
         )}
 

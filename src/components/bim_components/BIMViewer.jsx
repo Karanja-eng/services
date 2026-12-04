@@ -1,25 +1,44 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FolderOpen, Grid, Scissors, Loader2, AlertTriangle } from 'lucide-react';
 import * as OBC from '../interop/compat/thatOpenComponents';
-import { useBIMViewer } from './useBIMViewer';
+import { useBIMContext } from '../../context/BIMViewerContext';
 
 /**
- * Full-screen Three.js BIM Viewport powered by ThatOpen Components 3.3.3.
+ * Full-screen Three.js BIM Viewport consuming the single shared ThatOpen
+ * SimpleWorld from BIMViewerContext.
  */
 export default function BIMViewer({ onModelLoaded }) {
   const containerRef = useRef(null);
   const fileInputRef = useRef(null);
   const clipperRef = useRef(null);
 
-  const { world, components, fragments, loadIFC, isLoading, loadError } = useBIMViewer(containerRef);
+  const {
+    world,
+    components,
+    fragments,
+    ready,
+    error: contextError,
+    isLoading,
+    loadError,
+    attachContainer,
+    loadIFC,
+  } = useBIMContext();
+
   const [wireframe, setWireframe] = useState(false);
   const [sectionEnabled, setSectionEnabled] = useState(false);
 
   useEffect(() => {
-    if (!components || !world) return undefined;
+    if (!ready || !containerRef.current) return undefined;
+    return attachContainer(containerRef.current);
+  }, [ready, attachContainer]);
+
+  useEffect(() => {
+    const comps = components.current;
+    const w = world.current;
+    if (!ready || !comps || !w) return undefined;
     try {
-      const clipper = components.get(OBC.Clipper);
-      clipper.setup({ world });
+      const clipper = comps.get(OBC.Clipper);
+      clipper.setup({ world: w });
       clipper.enabled = false;
       clipperRef.current = clipper;
     } catch {
@@ -28,13 +47,14 @@ export default function BIMViewer({ onModelLoaded }) {
     return () => {
       clipperRef.current = null;
     };
-  }, [components, world]);
+  }, [ready, components, world]);
 
   const handleToggleWireframe = () => {
     const next = !wireframe;
     setWireframe(next);
-    if (!world?.scene?.three) return;
-    world.scene.three.traverse((obj) => {
+    const w = world.current;
+    if (!w?.scene?.three) return;
+    w.scene.three.traverse((obj) => {
       if (obj.isMesh && obj.material) {
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
@@ -51,10 +71,11 @@ export default function BIMViewer({ onModelLoaded }) {
     const next = !sectionEnabled;
     setSectionEnabled(next);
     const clipper = clipperRef.current;
+    const w = world.current;
     if (!clipper) return;
     clipper.enabled = next;
-    if (next && typeof clipper.create === 'function' && world) {
-      clipper.create(world);
+    if (next && typeof clipper.create === 'function' && w) {
+      clipper.create(w);
     } else if (!next && typeof clipper.deleteAll === 'function') {
       clipper.deleteAll();
     }
@@ -64,11 +85,17 @@ export default function BIMViewer({ onModelLoaded }) {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    const model = await loadIFC(file, file.name);
-    if (model && onModelLoaded) {
-      onModelLoaded({ model, fragments });
+    try {
+      const model = await loadIFC(file, file.name);
+      if (model && onModelLoaded) {
+        onModelLoaded({ model, fragments: fragments.current });
+      }
+    } catch (_) {
+      /* loadError state is surfaced by BIMViewerContext */
     }
   };
+
+  const displayError = loadError || contextError;
 
   return (
     <div className="relative flex h-full w-full flex-col bg-[#070D1E] text-white overflow-hidden">
@@ -76,8 +103,9 @@ export default function BIMViewer({ onModelLoaded }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            disabled={!ready}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
           >
             <FolderOpen size={14} />
             <span>Load IFC</span>
@@ -91,8 +119,9 @@ export default function BIMViewer({ onModelLoaded }) {
           />
           <button
             type="button"
+            disabled={!ready}
             onClick={handleToggleWireframe}
-            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 font-medium disabled:opacity-50 ${
               wireframe
                 ? 'border-blue-500 bg-blue-600/20 text-blue-300'
                 : 'border-[#1E305C] bg-[#111C38] text-slate-300 hover:bg-[#162344]'
@@ -103,8 +132,9 @@ export default function BIMViewer({ onModelLoaded }) {
           </button>
           <button
             type="button"
+            disabled={!ready}
             onClick={handleToggleSection}
-            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 font-medium disabled:opacity-50 ${
               sectionEnabled
                 ? 'border-blue-500 bg-blue-600/20 text-blue-300'
                 : 'border-[#1E305C] bg-[#111C38] text-slate-300 hover:bg-[#162344]'
@@ -117,19 +147,21 @@ export default function BIMViewer({ onModelLoaded }) {
         <span className="text-[11px] text-slate-400">ThatOpen BIM 3.3.3</span>
       </div>
 
-      {loadError && (
+      {displayError && (
         <div className="z-10 flex items-center gap-2 border-b border-red-800 bg-red-950/80 px-3 py-2 text-xs text-red-200">
           <AlertTriangle size={14} className="shrink-0" />
-          <span>{loadError}</span>
+          <span>{displayError}</span>
         </div>
       )}
 
       <div className="relative flex-1 min-h-0 w-full">
         <div ref={containerRef} className="h-full w-full" />
-        {isLoading && (
+        {(isLoading || (!ready && !displayError)) && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-[#070D1E]/75 backdrop-blur-sm">
             <Loader2 size={28} className="animate-spin text-blue-400" />
-            <span className="text-xs font-medium text-slate-200">Loading IFC model…</span>
+            <span className="text-xs font-medium text-slate-200">
+              {ready ? 'Loading IFC model…' : 'Initializing shared BIM engine…'}
+            </span>
           </div>
         )}
       </div>

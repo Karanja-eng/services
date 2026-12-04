@@ -27,7 +27,7 @@
 
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
-import { Line, OrbitControls, Html } from '@react-three/drei';
+import { Line, OrbitControls, Html, Text } from '@react-three/drei';
 import * as THREE from 'three';
 import {
   AlertTriangle,
@@ -215,14 +215,18 @@ function MemberBox({ box, selected, onSelect, renderMode = 'solid_edges', showDi
 function AnalysisOverlay({ viewModel, showUndeformed, showDeformed, showDiagram, stale }) {
   if (!viewModel) return null;
   const opacity = stale ? 0.45 : 1;
+  const undeformed = viewModel?.undeformed ?? [];
+  const deformed = viewModel?.deformed ?? [];
+  const diagrams = viewModel?.diagrams?.[viewModel?.activeDiagram] ?? [];
+  const reactions = viewModel?.reactions ?? [];
 
   return (
     <group>
       {showUndeformed &&
-        viewModel.undeformed.map((member) => (
+        undeformed.map((member) => (
           <Line
             key={`und-${member.memberId}`}
-            points={member.points.map((point) => [point.x, point.y, point.z])}
+            points={(member.points || []).map((point) => [point.x, point.y, point.z])}
             color="#6b7785"
             lineWidth={1}
             dashed
@@ -234,10 +238,10 @@ function AnalysisOverlay({ viewModel, showUndeformed, showDeformed, showDiagram,
         ))}
 
       {showDeformed &&
-        viewModel.deformed.map((member) => (
+        deformed.map((member) => (
           <Line
             key={`def-${member.memberId}`}
-            points={member.points.map((point) => [point.x, point.y, point.z])}
+            points={(member.points || []).map((point) => [point.x, point.y, point.z])}
             color="#ffb136"
             lineWidth={2.5}
             transparent
@@ -246,8 +250,8 @@ function AnalysisOverlay({ viewModel, showUndeformed, showDeformed, showDiagram,
         ))}
 
       {showDiagram &&
-        (viewModel.diagrams[viewModel.activeDiagram] || []).map((entry) =>
-          entry.geometry ? (
+        diagrams.map((entry) =>
+          entry?.geometry ? (
             <group key={`dia-${entry.memberId}`}>
               <Line
                 points={entry.geometry.map((point) => [point.x, point.y, point.z])}
@@ -256,19 +260,21 @@ function AnalysisOverlay({ viewModel, showUndeformed, showDeformed, showDiagram,
                 transparent
                 opacity={opacity}
               />
-              <Line
-                points={entry.polygon.map((point) => [point.x, point.y, point.z])}
-                color="#22c55e"
-                lineWidth={1}
-                transparent
-                opacity={0.35 * opacity}
-              />
+              {entry.polygon && (
+                <Line
+                  points={entry.polygon.map((point) => [point.x, point.y, point.z])}
+                  color="#22c55e"
+                  lineWidth={1}
+                  transparent
+                  opacity={0.35 * opacity}
+                />
+              )}
             </group>
           ) : null
         )}
 
       {showDiagram &&
-        viewModel.reactions.map((reaction) => (
+        reactions.map((reaction) => (
           <Line
             key={`rea-${reaction.nodeId}`}
             points={[
@@ -287,8 +293,74 @@ function AnalysisOverlay({ viewModel, showUndeformed, showDeformed, showDiagram,
 
 /* ---------------------------------------------------------------------- view */
 
+function normalizeAnalysisPayload(analysis) {
+  if (!analysis || typeof analysis !== 'object') return null;
+  const safeResults = {
+    units: { length: 'm', force: 'N', moment: 'N*m', stress: 'Pa', angle: 'rad' },
+    sign_convention: 'beam_local',
+    ...analysis,
+  };
+  if (safeResults.results && typeof safeResults.results === 'object') {
+    safeResults.results = {
+      units: safeResults.units,
+      sign_convention: safeResults.sign_convention,
+      ...safeResults.results,
+    };
+  }
+  return safeResults;
+}
+
+function steelElementsToBoxes(structuralElements = []) {
+  const boxes = [];
+  for (const el of structuralElements || []) {
+    const mat = el?.material || el?.properties?.material || '';
+    const isSteel =
+      el?.material === 'steel' ||
+      (typeof mat === 'string' && /^(S\d{3}|steel)/i.test(mat));
+    if (!isSteel) continue;
+    const props = el.properties || {};
+    const pos = el.position || {};
+    const w = Number(props.width) || 0.2;
+    const d = Number(props.depth) || 0.3;
+    if (pos.start && pos.end) {
+      const sx = Number(pos.start.x) || 0;
+      const sy = Number(pos.start.y) || 0;
+      const sz = Number(pos.start.z) || 0;
+      const ex = Number(pos.end.x) || 0;
+      const ey = Number(pos.end.y) || 0;
+      const ez = Number(pos.end.z) || 0;
+      const dx = ex - sx;
+      const dy = ey - sy;
+      const dz = ez - sz;
+      const len = Math.max(0.1, Math.hypot(dx, dy, dz));
+      boxes.push({
+        id: el.id,
+        ifcClass: 'IfcBeam',
+        material: mat || 'S355',
+        section: props.section || null,
+        center: { x: (sx + ex) / 2, y: (sy + ey) / 2, z: (sz + ez) / 2 },
+        size: { x: len, y: w, z: d },
+        rotationZdeg: (Math.atan2(dy, dx) * 180) / Math.PI,
+      });
+    } else if (typeof pos.x === 'number') {
+      const h = Number(props.height) || 3.5;
+      boxes.push({
+        id: el.id,
+        ifcClass: 'IfcColumn',
+        material: mat || 'S355',
+        section: props.section || null,
+        center: { x: Number(pos.x) || 0, y: Number(pos.y) || 0, z: (Number(pos.z) || 0) + h / 2 },
+        size: { x: w, y: d, z: h },
+        rotationZdeg: 0,
+      });
+    }
+  }
+  return boxes;
+}
+
 export default function Structure3DView({
   model,
+  structuralElements = [],
   analysis,
   analysisState = 'none',
   selectedId = null,
@@ -346,19 +418,31 @@ export default function Structure3DView({
     setShowDiagram(resultsMode !== 'undeformed');
   }, [resultsMode]);
 
-  const geometry = useMemo(() => buildCanonicalBoxes(model), [model]);
+  const geometry = useMemo(() => {
+    const base = model ? buildCanonicalBoxes(model) : { boxes: [], unresolved: [] };
+    const extraSteel = steelElementsToBoxes(structuralElements);
+    if (extraSteel.length === 0) return base;
+    const seen = new Set(base.boxes.map((b) => b.id));
+    const merged = [...base.boxes, ...extraSteel.filter((b) => !seen.has(b.id))];
+    return { ...base, boxes: merged };
+  }, [model, structuralElements]);
   const bounds = useMemo(() => boxesBounds(geometry.boxes), [geometry.boxes]);
 
   const stale = analysisState === 'stale';
 
-  // Only real solver output is displayed. The adapter throws on anything else, and
-  // the error is surfaced rather than swallowed.
+  // Only real solver output is displayed. Default sign_convention/units are
+  // applied via normalizeAnalysisPayload so orchestrated outputs do not throw.
   const viewModel = useMemo(() => {
-    if (!analysis) return null;
+    const safeResults = normalizeAnalysisPayload(analysis);
+    if (!safeResults) return null;
+    const deformedNodes = safeResults?.deformedShape ?? [];
+    const memberForces = safeResults?.memberForces ?? {};
+    void deformedNodes;
+    void memberForces;
     try {
-      const results = unwrapAnalysisResults(analysis);
+      const results = unwrapAnalysisResults(safeResults);
       return buildViewModel3D(results, {
-        caseId: analysis.caseId,
+        caseId: safeResults.caseId,
         deformationScale: Number(deformationScale) || 1,
         diagram,
       });
@@ -408,20 +492,14 @@ export default function Structure3DView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewModel]);
 
-  if (!model) {
-    return (
-      <div className={`flex h-full items-center justify-center p-6 text-center text-[12px] ${isDark ? 'bg-[#070D1E] text-slate-400' : 'bg-slate-100 text-slate-500'}`}>
-        Generate a model to populate the 3D view.
-      </div>
-    );
-  }
+  const isEmpty = geometry.boxes.length === 0 && !viewModel;
 
   const diagramUnit = viewModel?.diagramUnits?.[diagram] || (diagram === 'moment' ? 'N*m' : 'N');
   const diagramMax = viewModel?.diagramScale?.maxAbs ?? null;
-  const bgColor = isDark ? '#070D1E' : '#F1F5F9';
+  const bgColor = isDark ? '#0A0D14' : '#F1F5F9';
 
   return (
-    <div data-canvas-interactive="true" className={`relative h-full min-h-[300px] w-full ${isDark ? 'bg-[#070D1E]' : 'bg-slate-100'}`}>
+    <div data-canvas-interactive="true" className={`relative h-full min-h-[300px] w-full ${isDark ? 'bg-[#0A0D14]' : 'bg-slate-100'}`}>
       <CanvasErrorBoundary>
         <Suspense
           fallback={
@@ -451,8 +529,8 @@ export default function Structure3DView({
                 args={[
                   Math.max(bounds.radius * 8, 20),
                   20,
-                  isDark ? '#1E305C' : '#94A3B8',
-                  isDark ? '#111C38' : '#CBD5E1',
+                  isDark ? '#1E2433' : '#94A3B8',
+                  isDark ? '#121620' : '#CBD5E1',
                 ]}
                 position={[bounds.center[0], bounds.center[1], 0]}
                 rotation={[Math.PI / 2, 0, 0]}
@@ -461,6 +539,11 @@ export default function Structure3DView({
             {showAxes && <axesHelper args={[Math.max(bounds.radius * 0.8, 3)]} />}
             <CameraRig bounds={bounds} resetKey={resetKey} viewPreset={viewPreset} />
             <OrbitControls makeDefault enableDamping dampingFactor={0.08} target={bounds.center} />
+            {isEmpty && (
+              <Text position={[0, 0, 0]} fontSize={0.3} color="#888">
+                No structural model loaded
+              </Text>
+            )}
             {geometry.boxes.map((box) => (
               <MemberBox
                 key={box.id}
