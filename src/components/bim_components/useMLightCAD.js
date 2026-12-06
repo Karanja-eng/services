@@ -229,7 +229,7 @@ export function useMLightCAD(containerRef, initialFile = null) {
     ].join('\n');
   }, []);
 
-  return { openFile, currentView, zoomIn, zoomOut, fitToView, exportSVG, isReady, initError };
+  return { openFile, currentView, zoomIn, zoomOut, fitToView, exportSVG, isReady, initError, managerRef };
 }
 
 export default useMLightCAD;

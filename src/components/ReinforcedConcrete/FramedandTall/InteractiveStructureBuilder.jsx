@@ -34,6 +34,7 @@ import {
     builderToCanonicalModel,
 } from './builderModelAdapter';
 import { builderToAnalysis3D } from './builderToAnalysis3D';
+import { syncStructuralElementToMLight } from '../../../bim/mlightSync';
 
 const DxfStructureImportModal = React.lazy(() => import('./DxfStructureImportModal'));
 const Structure3DView = React.lazy(() => import('../../interop/Structure3DView'));
@@ -153,7 +154,7 @@ const InteractiveStructureBuilder = ({
     const [showPropertiesPanel, setShowPropertiesPanel] = useState(true);
     const [showLibrary, setShowLibrary] = useState(false);
     // isFullScreen is now handled via props or local state above
-    const [isSidebarVisible, setIsSidebarVisible] = useState(true);
+    const [isSidebarVisible, setIsSidebarVisible] = useState(false);
     const [collapsedSections, setCollapsedSections] = useState({
         layers: false,
         display: false
@@ -505,6 +506,7 @@ const InteractiveStructureBuilder = ({
         if (newConnections.length > 0) {
             setConnections(prev => [...prev, ...newConnections]);
         }
+        (newElements || []).forEach(el => syncStructuralElementToMLight(el, 'create'));
         setTool('select');
     }, [handleAutoAlignGrid]);
 
@@ -512,10 +514,12 @@ const InteractiveStructureBuilder = ({
         setElements(prev => {
             const updated = prev.map(el => {
                 if (el.id === elementId) {
-                    return {
+                    const nextEl = {
                         ...el,
                         position: newPosition
                     };
+                    syncStructuralElementToMLight(nextEl, 'modify');
+                    return nextEl;
                 }
                 return el;
             });
@@ -753,7 +757,10 @@ const InteractiveStructureBuilder = ({
     const handleAction = useCallback((action) => {
         switch (action) {
             case 'delete':
-                setElements(prev => prev.filter(el => !el.selected));
+                setElements(prev => {
+                    prev.filter(el => el.selected).forEach(el => syncStructuralElementToMLight(el, 'delete'));
+                    return prev.filter(el => !el.selected);
+                });
                 setSelectedElement(null);
                 break;
 
@@ -1074,16 +1081,55 @@ const InteractiveStructureBuilder = ({
             )}
 
             {/* Main content */}
-            <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
-                {/* Left sidebar - Layers */}
-                {isSidebarVisible && (
-                    <div style={{
-                        width: '250px',
-                        background: '#fff',
-                        borderRight: '1px solid #ddd',
+            <div style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
+                {/* Floating sidebar toggle button */}
+                <button
+                    type="button"
+                    onClick={() => setIsSidebarVisible((v) => !v)}
+                    aria-label={isSidebarVisible ? 'Hide sidebar' : 'Show sidebar'}
+                    style={{
+                        position: 'fixed',
+                        left: 0,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: '16px',
+                        height: '48px',
+                        background: '#3b82f6',
+                        color: '#fff',
+                        border: 'none',
+                        borderRadius: '0 4px 4px 0',
+                        cursor: 'pointer',
                         display: 'flex',
-                        flexDirection: 'column'
-                    }}>
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '14px',
+                        fontWeight: 'bold',
+                        zIndex: 50,
+                        boxShadow: '2px 0 6px rgba(0,0,0,0.18)',
+                    }}
+                >
+                    {isSidebarVisible ? '‹' : '›'}
+                </button>
+
+                {/* Left sidebar - Layers (overlays canvas) */}
+                <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    bottom: 0,
+                    left: 0,
+                    width: '220px',
+                    maxWidth: '220px',
+                    background: '#fff',
+                    borderRight: '1px solid #ddd',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    zIndex: 40,
+                    boxShadow: isSidebarVisible ? '4px 0 16px rgba(0,0,0,0.14)' : 'none',
+                    transform: isSidebarVisible ? 'translateX(0)' : 'translateX(-100%)',
+                    transition: 'transform 200ms ease',
+                    pointerEvents: isSidebarVisible ? 'auto' : 'none',
+                    overflowY: 'auto',
+                }}>
                         <div
                             onClick={() => setCollapsedSections(prev => ({ ...prev, layers: !prev.layers }))}
                             style={{
@@ -1464,10 +1510,12 @@ const InteractiveStructureBuilder = ({
                             </div>
                         )}
                     </div>
-                )}
 
                 {/* Canvas */}
-                <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+                <div
+                    onClick={() => { if (isSidebarVisible) setIsSidebarVisible(false); }}
+                    style={{ flex: 1, position: 'relative', overflow: 'hidden' }}
+                >
                     {view === '2d' ? (
                         <StructuralCanvas
                             elements={elements}

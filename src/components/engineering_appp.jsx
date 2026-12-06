@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo, lazy, Suspense } from "react";
+import { ACCEPTED_FILES } from "../utils/uploadConfig";
 import "./floatingPalette.css";
 import {
   BrowserRouter as Router,
@@ -263,27 +264,48 @@ const ApproximateQuantitiesWrapper = ({ takeoffData }) => {
   );
 };
 
-const BOQWrapper = ({ takeoffData }) => {
+const BOQWrapper = ({ takeoffData, setTakeoffData }) => {
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState("edit_takeoff");
+
   return (
     <DocumentShell
-      title="Bill of Quantities"
-      subtitle="Priced bill generated from the current takeoff"
+      title={
+        activeTab === "edit_takeoff"
+          ? "Edit Takeoff (Elemental Method)"
+          : activeTab === "sheet"
+          ? "Dimension Paper"
+          : "Bill of Quantities"
+      }
+      subtitle={
+        activeTab === "edit_takeoff"
+          ? "Timesing · dimensioning · squaring"
+          : activeTab === "sheet"
+          ? "Standard dimension paper derived from the current takeoff"
+          : "Priced bill generated from the current takeoff"
+      }
       actions={
         <>
           <button
             type="button"
-            onClick={() => navigate("/quantity/manual/taking-off")}
-            className={`${action.base} ${action.secondary}`}
+            onClick={() => setActiveTab("edit_takeoff")}
+            className={`${action.base} ${activeTab === "edit_takeoff" ? action.primary : action.secondary}`}
           >
-            Edit Takeoff
+            Edit Takeoff (Elemental Method)
           </button>
           <button
             type="button"
-            onClick={() => navigate("/quantity/manual/approximate")}
-            className={`${action.base} ${action.secondary}`}
+            onClick={() => setActiveTab("sheet")}
+            className={`${action.base} ${activeTab === "sheet" ? action.primary : action.secondary}`}
           >
             View Sheet
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("boq")}
+            className={`${action.base} ${activeTab === "boq" ? action.primary : action.secondary}`}
+          >
+            View BOQ
           </button>
           <button
             type="button"
@@ -295,7 +317,21 @@ const BOQWrapper = ({ takeoffData }) => {
         </>
       }
     >
-      <UniversalBOQ items={takeoffData} />
+      {activeTab === "edit_takeoff" ? (
+        <EnglishMethodTakeoffSheet
+          initialItems={takeoffData}
+          onChange={setTakeoffData}
+          projectInfo={{
+            projectName: "Manual Takeoff Project",
+            clientName: "Client Name",
+            projectDate: new Date().toLocaleDateString(),
+          }}
+        />
+      ) : activeTab === "sheet" ? (
+        <UniversalSheet items={takeoffData} />
+      ) : (
+        <UniversalBOQ items={takeoffData} />
+      )}
     </DocumentShell>
   );
 };
@@ -397,7 +433,7 @@ const ChatInputWithLogic = ({
                 <Send size={18} />
               </button>
             </div>
-            <input type="file" ref={fileInputRef} onChange={handleFileSelect} className="hidden" multiple />
+            <input type="file" ref={fileInputRef} accept={ACCEPTED_FILES.all} onChange={handleFileSelect} className="hidden" multiple />
           </div>
         </div>
         {attachments.length > 0 && (
@@ -1018,7 +1054,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             path="/quantity/manual/approximate"
             element={<ApproximateQuantitiesWrapper takeoffData={takeoffData} />}
           />
-          <Route path="/quantity/manual/boq" element={<BOQWrapper takeoffData={takeoffData} />} />
+          <Route path="/quantity/manual/boq" element={<BOQWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />} />
           <Route path="/quantity/manual/documents" element={<DocumentViewerWrapper />} />
 
           {/* // Taking Off ///////////////*/}

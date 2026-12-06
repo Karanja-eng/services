@@ -1,6 +1,7 @@
 import { Calculator, Plus, Trash2, Download, FileText, Box, Paintbrush, Upload, Loader2, Eye, Building, Layers, X } from "lucide-react";
 import axios from "axios";
 import React, { Suspense, useState } from "react";
+import { getAcceptForContext } from "../../../utils/uploadConfig";
 import { Canvas } from "@react-three/fiber";
 import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
@@ -288,7 +289,7 @@ const InternalFinishesTakeoff = () => {
                               <h3 className="font-bold text-gray-900 uppercase">Room Extractor</h3>
                               <p className="text-xs text-gray-500">Scan plan for automated finishes.</p>
                             </div>
-                            <input type="file" id="finishes-upload" className="hidden" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
+                            <input type="file" id="finishes-upload" className="hidden" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                             <label htmlFor="finishes-upload" className="cursor-pointer bg-amber-500 text-slate-950 font-semibold px-6 py-2 rounded-lg font-bold hover:bg-amber-600 transition-all text-sm">
                               Upload Plan (Img/CAD)
                             </label>

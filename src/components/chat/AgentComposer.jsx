@@ -6,6 +6,7 @@
  *   Row 2: Attachment previews + attach, mode toggle, expand, and Send controls
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { ACCEPTED_FILES } from '../../utils/uploadConfig';
 import {
   Loader2,
   Maximize2,
@@ -125,6 +126,7 @@ export default function AgentComposer({
             <input
               ref={fileInputRef}
               type="file"
+              accept={ACCEPTED_FILES.all}
               multiple
               onChange={handleFileChange}
               className="hidden"

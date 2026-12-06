@@ -1,4 +1,5 @@
 import { API_BASE } from "../../../config/runtime";
+import { ACCEPTED_FILES } from "../../../utils/uploadConfig";
 // frontend/src/App.js
 import React, { useState } from "react";
 import axios from "axios";
@@ -72,7 +73,7 @@ function YoloApp() {
         <h1 className="font-bold mb-10">Floor Plan Object Detection</h1>
 
         <div>
-          <input type="file" accept="image/*" onChange={handleUpload} />
+          <input type="file" accept={ACCEPTED_FILES.all} onChange={handleUpload} />
         </div>
 
         <div>

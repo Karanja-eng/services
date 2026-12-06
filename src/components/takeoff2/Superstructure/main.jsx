@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, Suspense } from 'react';
+import { getAcceptForContext } from '../../../utils/uploadConfig';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -687,7 +688,7 @@ export default function ArchitecturalCAD() {
                                         <input
                                             ref={fileInputRef}
                                             type="file"
-                                            accept=".png,.jpg,.jpeg,.dxf,.dwg"
+                                            accept={getAcceptForContext('qs_import')}
                                             onChange={handleFileUpload}
                                             className="hidden"
                                             disabled={processing}

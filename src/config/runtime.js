@@ -30,6 +30,8 @@
  * with an injected `location`/`env`.
  */
 
+import { isTauriDesktop } from './desktopBridge';
+
 /** Default port of `src/Backend/main.py` and `src/Backend/cad_ifc/standalone.py`. */
 export const DEFAULT_BACKEND_PORT = '8001';
 
@@ -149,6 +151,19 @@ export function resolveApiOrigin(options = {}) {
       detail:
         `Android app detected — using http://10.0.2.2:${port} (emulator host). ` +
         'For Termux on a physical phone use http://127.0.0.1:8001, or set your PC LAN IP in Settings -> Backend Server.',
+      sameOrigin: false,
+    };
+  }
+
+  // Windows Desktop (Tauri + WebView2) manages its own local FastAPI backend process
+  // unless an explicit remote REACT_APP_API_BASE or Settings override is configured.
+  if (isTauriDesktop(location)) {
+    return {
+      origin: `http://127.0.0.1:${port}`,
+      source: 'tauri-managed',
+      detail:
+        `Windows Desktop app detected — using managed local FastAPI backend at http://127.0.0.1:${port}. ` +
+        'You can also point to a remote server in Settings -> Backend Server.',
       sameOrigin: false,
     };
   }

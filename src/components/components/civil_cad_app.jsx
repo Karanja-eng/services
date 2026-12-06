@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { ACCEPTED_FILES } from "../../utils/uploadConfig";
 import {
   Download,
   Square,
@@ -1460,7 +1461,7 @@ const CivilCADApp = () => {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".dxf"
+              accept={ACCEPTED_FILES.all}
               onChange={handleImportDXF}
               className="hidden"
             />

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { ACCEPTED_FILES } from "../../../utils/uploadConfig";
 import { Upload, Loader2, Eye, Trash2, Box, Layers, MousePointer2 } from 'lucide-react';
 
 const API_BASE = `http://${window.location.hostname}:8001`;
@@ -67,7 +68,7 @@ export default function OpenCVApp() {
             <input
               type="file"
               id="file-upload"
-              accept="image/*"
+              accept={ACCEPTED_FILES.all}
               className="hidden"
               onChange={handleFileChange}
             />

@@ -25,6 +25,7 @@
 
 'use strict';
 
+const fs = require('fs');
 const { spawnSync } = require('child_process');
 const path = require('path');
 
@@ -32,7 +33,25 @@ const MAX_OLD_SPACE = process.env.FUNDI_BUILD_HEAP_MB || '4096';
 
 const buildArgs = process.argv.slice(2);
 const androidBuild = buildArgs.includes('--android');
-const craArgs = buildArgs.filter((arg) => arg !== '--android');
+const desktopBuild = buildArgs.includes('--desktop');
+const target = androidBuild ? 'android' : desktopBuild ? 'desktop' : 'web';
+const craArgs = buildArgs.filter((arg) => arg !== '--android' && arg !== '--desktop' && arg !== '--web');
+
+const envTargetFile = path.resolve(__dirname, '..', `.env.${target}.production`);
+const targetEnv = {};
+if (fs.existsSync(envTargetFile)) {
+  for (const line of fs.readFileSync(envTargetFile, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx === -1) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+    if (!(key in process.env)) {
+      targetEnv[key] = val;
+    }
+  }
+}
 
 const nodeOptions = [process.env.NODE_OPTIONS || '', `--max-old-space-size=${MAX_OLD_SPACE}`]
   .filter(Boolean)
@@ -50,13 +69,17 @@ if (verifyRes.status !== 0) {
   process.exit(verifyRes.status || 1);
 }
 
+console.log(`[build] Building Fundi Studio production bundle for target="${target}"`);
+
 // `stdio: 'inherit'` keeps the compiler output streaming straight through, which is
 // also what the Windows sandbox allows (it forbids capturing a child's piped stdio).
 const result = spawnSync(process.execPath, [reactScripts, 'build', ...craArgs], {
   stdio: 'inherit',
   env: {
     ...process.env,
-    ...(androidBuild ? { PUBLIC_URL: '/' } : {}),
+    ...targetEnv,
+    REACT_APP_TARGET: process.env.REACT_APP_TARGET || target,
+    ...((androidBuild || desktopBuild) ? { PUBLIC_URL: '/' } : {}),
     GENERATE_SOURCEMAP: process.env.GENERATE_SOURCEMAP || 'false',
     NODE_OPTIONS: nodeOptions,
   },

@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { FolderOpen, ZoomIn, ZoomOut, Maximize2, Download, AlertTriangle } from 'lucide-react';
 import { useMLightCAD } from './useMLightCAD';
+import { getAcceptForContext } from '../../utils/uploadConfig';
 
 /**
  * MLightCAD 2D DWG/DXF Viewport with zoom, fit, and SVG export controls.
@@ -49,7 +50,7 @@ export default function CADViewer({ initialFile = null }) {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".dwg,.dxf"
+            accept={getAcceptForContext('bim_import')}
             className="hidden"
             onChange={handleFileChange}
           />

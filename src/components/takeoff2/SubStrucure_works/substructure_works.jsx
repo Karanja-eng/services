@@ -13,6 +13,7 @@ import {
   Settings as SettingsIcon
 } from "lucide-react";
 import React, { Suspense, useState } from "react";
+import { getAcceptForContext } from "../../../utils/uploadConfig";
 import axios from "axios";
 import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
@@ -359,7 +360,7 @@ const SubstructureTakeoffApp = () => {
                           <h3 className="font-bold text-gray-900">AI Substructure Setup</h3>
                           <p className="text-xs text-gray-500">Auto-detect foundation walls, column bases, and excavation depths.</p>
                         </div>
-                        <input type="file" id="sub-upload" className="hidden" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
+                        <input type="file" id="sub-upload" className="hidden" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                         <label htmlFor="sub-upload" className="cursor-pointer bg-gray-800 text-white px-8 py-3 rounded-xl font-bold hover:bg-black transition-all shadow-lg">
                           Upload Plan (Img/CAD)
                         </label>

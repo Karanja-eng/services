@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { getAcceptForContext } from "../../utils/uploadConfig";
 import {
   Box,
   Calculator,
@@ -527,7 +528,7 @@ const RCCSuperstructureApp = () => {
                             <h3 className="text-sm font-bold text-gray-900">RC Analysis</h3>
                             <p className="text-[10px] text-gray-500">Upload plan (Image, DXF, IFC) to auto-detect elements.</p>
                           </div>
-                          <input type="file" id="rc-upload" className="hidden" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
+                          <input type="file" id="rc-upload" className="hidden" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                           <label htmlFor="rc-upload" className="cursor-pointer bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded-lg font-bold hover:bg-amber-600 transition-all text-xs">
                             Select Plan (Img/CAD)
                           </label>

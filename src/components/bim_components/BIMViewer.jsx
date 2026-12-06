@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FolderOpen, Grid, Scissors, Loader2, AlertTriangle } from 'lucide-react';
 import * as OBC from '../interop/compat/thatOpenComponents';
 import { useBIMContext } from '../../context/BIMViewerContext';
+import { getAcceptForContext } from '../../utils/uploadConfig';
 
 /**
  * Full-screen Three.js BIM Viewport consuming the single shared ThatOpen
@@ -113,7 +114,7 @@ export default function BIMViewer({ onModelLoaded }) {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".ifc"
+            accept={getAcceptForContext('bim_import')}
             className="hidden"
             onChange={handleFileChange}
           />

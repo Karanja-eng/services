@@ -30,6 +30,7 @@
 // generated DXF download. It never pretends an editor is available when it is not.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getAcceptForContext } from '../../utils/uploadConfig';
 import {
   AcApDocManager,
   AcEdOpenMode,
@@ -501,7 +502,7 @@ export default function CadDxfViewer({
             <Crosshair size={12} aria-hidden="true" />
             <span className="hidden sm:inline">Open DXF/DWG</span>
           </button>
-          <input ref={fileInputRef} type="file" accept=".dxf,.dwg" onChange={handleFileUpload} className="hidden" />
+          <input ref={fileInputRef} type="file" accept={getAcceptForContext('bim_import')} onChange={handleFileUpload} className="hidden" />
           <button type="button" onClick={retry} className={toolbarButton} title="Reload the generated drawing">
             <RefreshCcw size={12} aria-hidden="true" />
             <span className="hidden sm:inline">Reload</span>

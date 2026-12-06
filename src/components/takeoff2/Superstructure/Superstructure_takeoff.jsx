@@ -1,4 +1,5 @@
 import React, { useState, Suspense } from "react";
+import { getAcceptForContext } from "../../../utils/uploadConfig";
 import { Calculator, FileText, Plus, Trash2, Building, Upload, Loader2, Eye, Box, Settings as SettingsIcon, X, Layers } from "lucide-react";
 import axios from "axios";
 import { Canvas } from "@react-three/fiber";
@@ -419,7 +420,7 @@ const SuperstructureTakeoffApp = () => {
                         <h3 className="text-lg font-bold text-gray-900">AI Floorplan Extraction</h3>
                         <p className="text-sm text-gray-500 max-w-sm">Upload your floor plan (Images, DXF, IFC, DWG, ArchiCAD) to automatically extract project data.</p>
                       </div>
-                      <input type="file" id="takeoff-upload" className="hidden" accept="image/*,.dxf,.ifc,.dwg,.dwf,.pln,.bpn,.bat" onChange={handleUpload} />
+                      <input type="file" id="takeoff-upload" className="hidden" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                       <label htmlFor="takeoff-upload" className="cursor-pointer bg-amber-500 text-slate-950 font-semibold px-8 py-3 rounded-xl font-bold hover:bg-amber-600 transition-all shadow-lg hover:shadow-blue-200">
                         Select Plan (Image/CAD)
                       </label>

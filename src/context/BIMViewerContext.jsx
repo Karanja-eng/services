@@ -21,6 +21,9 @@ export function BIMViewerProvider({ children }) {
   const stagingRef = useRef(null);
   const hostElRef = useRef(null);
   const loadedUrlRef = useRef(null);
+  const initPromiseRef = useRef(null);
+  const unmountedRef = useRef(false);
+  const contextLostCleanupRef = useRef(null);
 
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(null);
@@ -29,24 +32,61 @@ export function BIMViewerProvider({ children }) {
 
   const engineStatus = bimEngineStatus();
 
-  useEffect(() => {
-    if (componentsRef.current) return undefined;
+  const disposeViewer = useCallback(() => {
+    initPromiseRef.current = null;
+    try {
+      contextLostCleanupRef.current?.();
+    } catch (_) {}
+    contextLostCleanupRef.current = null;
+    try {
+      if (modelRef.current && worldRef.current?.scene?.three) {
+        worldRef.current.scene.three.remove(modelRef.current.object);
+      }
+      modelRef.current?.dispose?.();
+    } catch (_) {}
+    try {
+      worldRef.current?.dispose?.();
+      componentsRef.current?.dispose?.();
+    } catch (_) {}
+    componentsRef.current = null;
+    worldRef.current = null;
+    fragmentsRef.current = null;
+    loaderRef.current = null;
+    modelRef.current = null;
+    canvasRef.current = null;
+    loadedUrlRef.current = null;
+    if (hostElRef.current && hostElRef.current.parentNode) {
+      hostElRef.current.parentNode.removeChild(hostElRef.current);
+    }
+    hostElRef.current = null;
+    if (!unmountedRef.current) {
+      setReady(false);
+    }
+  }, []);
+
+  const ensureInitialized = useCallback(async () => {
+    if (componentsRef.current && worldRef.current && loaderRef.current) {
+      return true;
+    }
     if (!engineStatus.available) {
-      setError(engineStatus.reason || 'ThatOpen Components engine is unavailable.');
-      return undefined;
+      const msg = engineStatus.reason || 'ThatOpen Components engine is unavailable.';
+      setError(msg);
+      return false;
+    }
+    if (initPromiseRef.current) {
+      return initPromiseRef.current;
     }
 
-    let cancelled = false;
-    const hostEl = document.createElement('div');
-    hostEl.style.width = '100%';
-    hostEl.style.height = '100%';
-    hostEl.style.position = 'relative';
-    hostElRef.current = hostEl;
-    if (stagingRef.current) {
-      stagingRef.current.appendChild(hostEl);
-    }
+    initPromiseRef.current = (async () => {
+      const hostEl = document.createElement('div');
+      hostEl.style.width = '100%';
+      hostEl.style.height = '100%';
+      hostEl.style.position = 'relative';
+      hostElRef.current = hostEl;
+      if (stagingRef.current) {
+        stagingRef.current.appendChild(hostEl);
+      }
 
-    async function init() {
       try {
         const components = new OBC.Components();
         if (!components.get) {
@@ -72,94 +112,121 @@ export function BIMViewerProvider({ children }) {
         loader.settings.wasm = { path: WASM_PATH, absolute: true };
         await loader.setup();
 
-        if (cancelled) {
+        if (unmountedRef.current) {
           try {
             world.dispose?.();
             components.dispose?.();
           } catch (_) {}
-          return;
+          return false;
+        }
+
+        const canvas = world.renderer?.three?.domElement || null;
+        if (canvas) {
+          const onLost = (ev) => {
+            ev.preventDefault();
+            if (!unmountedRef.current) {
+              setError('3D BIM WebGL context was lost due to GPU memory pressure. Re-open the viewer to recover.');
+            }
+          };
+          const onRestored = () => {
+            if (!unmountedRef.current) {
+              setError(null);
+            }
+          };
+          canvas.addEventListener('webglcontextlost', onLost, false);
+          canvas.addEventListener('webglcontextrestored', onRestored, false);
+          contextLostCleanupRef.current = () => {
+            canvas.removeEventListener('webglcontextlost', onLost, false);
+            canvas.removeEventListener('webglcontextrestored', onRestored, false);
+          };
         }
 
         componentsRef.current = components;
         worldRef.current = world;
         fragmentsRef.current = fragments;
         loaderRef.current = loader;
-        canvasRef.current = world.renderer?.three?.domElement || null;
+        canvasRef.current = canvas;
+        setError(null);
         setReady(true);
+        return true;
       } catch (e) {
-        if (!cancelled) {
+        if (!unmountedRef.current) {
           setError(e?.message || String(e));
         }
+        initPromiseRef.current = null;
+        return false;
       }
-    }
+    })();
 
-    init();
+    return initPromiseRef.current;
+  }, [engineStatus.available, engineStatus.reason]);
 
+  useEffect(() => {
+    unmountedRef.current = false;
     return () => {
-      cancelled = true;
-      try {
-        worldRef.current?.dispose?.();
-        componentsRef.current?.dispose?.();
-      } catch (_) {}
-      componentsRef.current = null;
-      worldRef.current = null;
-      fragmentsRef.current = null;
-      loaderRef.current = null;
-      modelRef.current = null;
-      canvasRef.current = null;
-      if (hostElRef.current && hostElRef.current.parentNode) {
-        hostElRef.current.parentNode.removeChild(hostElRef.current);
-      }
-      hostElRef.current = null;
+      unmountedRef.current = true;
+      disposeViewer();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [disposeViewer]);
 
   const attachContainer = useCallback((containerEl) => {
-    const hostEl = hostElRef.current;
-    if (!containerEl || !hostEl) return () => {};
+    if (!containerEl) return () => {};
+    let detached = false;
+    let ro = null;
 
-    containerEl.appendChild(hostEl);
+    const mountHost = () => {
+      const hostEl = hostElRef.current;
+      if (!hostEl || detached) return;
+      containerEl.appendChild(hostEl);
 
-    const syncSize = () => {
-      const world = worldRef.current;
-      if (!world) return;
-      const w = containerEl.clientWidth;
-      const h = containerEl.clientHeight;
-      if (w <= 0 || h <= 0) return;
-      try {
-        world.renderer?.resize?.(new THREE.Vector2(w, h));
-        world.camera?.updateAspect?.();
-      } catch (_) {
-        /* ignore resize race during teardown */
+      const syncSize = () => {
+        const world = worldRef.current;
+        if (!world) return;
+        const w = containerEl.clientWidth;
+        const h = containerEl.clientHeight;
+        if (w <= 0 || h <= 0) return;
+        try {
+          world.renderer?.resize?.(new THREE.Vector2(w, h));
+          world.camera?.updateAspect?.();
+        } catch (_) {
+          /* ignore resize race during teardown */
+        }
+      };
+
+      syncSize();
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver((entries) => {
+          const rect = entries[0]?.contentRect;
+          if (!rect || rect.width <= 0 || rect.height <= 0) return;
+          syncSize();
+        });
+        ro.observe(containerEl);
       }
     };
 
-    syncSize();
-    let ro = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver((entries) => {
-        const rect = entries[0]?.contentRect;
-        if (!rect || rect.width <= 0 || rect.height <= 0) return;
-        syncSize();
-      });
-      ro.observe(containerEl);
-    }
+    ensureInitialized().then((ok) => {
+      if (ok && !detached) {
+        mountHost();
+      }
+    });
 
     return () => {
+      detached = true;
       ro?.disconnect?.();
-      if (stagingRef.current && hostEl.parentNode === containerEl) {
+      const hostEl = hostElRef.current;
+      if (hostEl && stagingRef.current && hostEl.parentNode === containerEl) {
         stagingRef.current.appendChild(hostEl);
       }
     };
-  }, []);
+  }, [ensureInitialized]);
 
   const loadIFC = useCallback(async (source, name = 'model.ifc') => {
+    const ok = await ensureInitialized();
     const loader = loaderRef.current;
     const world = worldRef.current;
     const fragments = fragmentsRef.current;
-    if (!loader || !world) {
-      throw new Error('BIM engine is not initialized yet');
+    if (!ok || !loader || !world) {
+      throw new Error('BIM engine failed to initialize');
     }
 
     setIsLoading(true);
@@ -220,7 +287,7 @@ export function BIMViewerProvider({ children }) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [ensureInitialized]);
 
   return (
     <BIMViewerContext.Provider
@@ -239,6 +306,8 @@ export function BIMViewerProvider({ children }) {
         engineStatus,
         workerUrl: WORKER_URL,
         wasmPath: WASM_PATH,
+        ensureInitialized,
+        disposeViewer,
         attachContainer,
         loadIFC,
       }}

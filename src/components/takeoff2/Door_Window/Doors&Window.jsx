@@ -1,5 +1,6 @@
 import { Calculator, Download, Plus, Trash2, FileText, DoorOpen, Upload, Loader2, Eye, Box, X, Layers, Ruler } from 'lucide-react';
 import React, { Suspense, useState, useEffect } from "react";
+import { getAcceptForContext } from "../../../utils/uploadConfig";
 import descriptionsData from "../descriptions";
 
 import axios from "axios";
@@ -290,7 +291,7 @@ const DoorWindowTakeoff = () => {
                                                 <div className="flex flex-col items-center">
                                                     <Upload className="w-8 h-8 text-amber-400 mb-2" />
                                                     <p className="text-xs text-gray-500 mb-3">Upload plan to list all doors & windows</p>
-                                                    <input type="file" id="dw-upload" className="hidden" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
+                                                    <input type="file" id="dw-upload" className="hidden" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                                                     <label htmlFor="dw-upload" className="bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded text-xs font-bold cursor-pointer hover:bg-amber-600">Upload Plan (Img/CAD)</label>
                                                     {buildingData && (
                                                         <button

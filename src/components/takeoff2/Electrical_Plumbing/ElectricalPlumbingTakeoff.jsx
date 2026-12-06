@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getAcceptForContext } from "../../../utils/uploadConfig";
 import {
     FileText,
     Zap,
@@ -251,7 +252,7 @@ const ElectricalPlumbingTakeoff = () => {
                                         <p className={`mb-4 text-xs ${text.subtitle}`}>
                                             Upload a plan to calculate conduits and pipes.
                                         </p>
-                                        <input type="file" id="mep-upload" className="sr-only" accept="image/*,.dxf,.ifc" onChange={handleUpload} />
+                                        <input type="file" id="mep-upload" className="sr-only" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                                         <label
                                             htmlFor="mep-upload"
                                             className={`${action.base} ${action.primary} cursor-pointer`}

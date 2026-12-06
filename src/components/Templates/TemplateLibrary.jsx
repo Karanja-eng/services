@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { API_BASE } from '../../config/runtime';
-import { tokens } from '../../theme/tokens';
+import { tokens, colors } from '../../theme/tokens';
 import { fetchGenerators } from '../interop/cadIfcApi';
 import UnifiedCadBimPanel from '../interop/UnifiedCadBimPanel';
 import ResourcePreviewSvg from './ResourcePreviewSvg';
@@ -190,6 +190,24 @@ export const TemplateLibrary = ({ isDark = true }) => {
   }, []);
 
   const expanded = isExpanded && !document.fullscreenElement;
+  const theme = useMemo(
+    () =>
+      isDark
+        ? tokens
+        : {
+            ...tokens,
+            bgBase: colors.light.bg,
+            bgSurface: colors.light.surface,
+            bgElevated: colors.light.panel,
+            bgCanvas: '#F1F5F9',
+            borderSubtle: colors.light.border,
+            borderActive: 'rgba(59,130,246,0.6)',
+            textPrimary: colors.light.textPrimary,
+            textMuted: colors.light.textSecondary,
+            textLabel: '#2563EB',
+          },
+    [isDark]
+  );
   const disciplineLabel = (id) => DISCIPLINES.find((d) => d.id === id)?.label || id;
   const typeLabel = (id) => RESOURCE_TYPES.find((t) => t.id === id)?.label || id;
 
@@ -197,9 +215,9 @@ export const TemplateLibrary = ({ isDark = true }) => {
     <div
       ref={containerRef}
       style={{
-        backgroundColor: tokens.bgBase,
-        color: tokens.textPrimary,
-        fontFamily: tokens.fontSans,
+        backgroundColor: theme.bgBase,
+        color: theme.textPrimary,
+        fontFamily: theme.fontSans,
       }}
       className={[
         'flex flex-col h-full w-full min-w-0 overflow-hidden',
@@ -209,13 +227,13 @@ export const TemplateLibrary = ({ isDark = true }) => {
       {/* Header */}
       <header
         style={{
-          background: tokens.bgBase,
+          background: theme.bgBase,
           borderBottom: '1px solid rgba(255,255,255,0.05)',
         }}
         className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-3 shrink-0"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div style={{ color: tokens.textMuted }} className="shrink-0">
+          <div style={{ color: theme.textMuted }} className="shrink-0">
             <Layers size={20} />
           </div>
           <div className="min-w-0">
@@ -223,8 +241,8 @@ export const TemplateLibrary = ({ isDark = true }) => {
               style={{
                 fontSize: 16,
                 fontWeight: 600,
-                color: tokens.textPrimary,
-                fontFamily: tokens.fontSans,
+                color: theme.textPrimary,
+                fontFamily: theme.fontSans,
               }}
               className="truncate"
             >
@@ -237,7 +255,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
           {/* Online / Offline badge */}
           <span
             style={{
-              color: isOnline && syncState !== 'offline' ? tokens.statusGreen : tokens.textMuted,
+              color: isOnline && syncState !== 'offline' ? theme.statusGreen : theme.textMuted,
               fontSize: 11,
             }}
             className="inline-flex items-center gap-1.5 px-2 py-1"
@@ -247,15 +265,15 @@ export const TemplateLibrary = ({ isDark = true }) => {
           </span>
 
           <div
-            style={{ border: `1px solid ${tokens.borderSubtle}`, borderRadius: 6 }}
+            style={{ border: `1px solid ${theme.borderSubtle}`, borderRadius: 6 }}
             className="flex overflow-hidden"
           >
             <button
               type="button"
               onClick={() => setTab('library')}
               style={{
-                background: tab === 'library' ? tokens.accentBlue : tokens.bgElevated,
-                color: tab === 'library' ? '#FFFFFF' : tokens.textMuted,
+                background: tab === 'library' ? theme.accentBlue : theme.bgElevated,
+                color: tab === 'library' ? '#FFFFFF' : theme.textMuted,
               }}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium"
             >
@@ -265,8 +283,8 @@ export const TemplateLibrary = ({ isDark = true }) => {
               type="button"
               onClick={() => setTab('archive')}
               style={{
-                background: tab === 'archive' ? tokens.accentBlue : tokens.bgElevated,
-                color: tab === 'archive' ? '#FFFFFF' : tokens.textMuted,
+                background: tab === 'archive' ? theme.accentBlue : theme.bgElevated,
+                color: tab === 'archive' ? '#FFFFFF' : theme.textMuted,
               }}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium"
             >
@@ -278,7 +296,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
             type="button"
             onClick={toggleExpand}
             aria-label={isExpanded ? 'Exit fullscreen' : 'Enter fullscreen'}
-            style={{ color: tokens.textMuted }}
+            style={{ color: theme.textMuted }}
             className="hidden sm:inline-flex items-center justify-center p-1.5"
           >
             {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
@@ -300,7 +318,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
           {/* Search + Collection + Filters Bar */}
           <div
             style={{
-              background: tokens.bgBase,
+              background: theme.bgBase,
               borderBottom: '1px solid rgba(255,255,255,0.05)',
             }}
             className="px-3 sm:px-5 py-2.5 space-y-2.5 shrink-0"
@@ -309,7 +327,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
               <div className="relative flex-1 min-w-[180px]">
                 <Search
                   size={14}
-                  style={{ color: tokens.textMuted }}
+                  style={{ color: theme.textMuted }}
                   className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 />
                 <input
@@ -320,13 +338,13 @@ export const TemplateLibrary = ({ isDark = true }) => {
                   onBlur={() => setSearchFocused(false)}
                   placeholder="Search beams, CAD sheets, BOQ, IFC, surveying…"
                   style={{
-                    background: tokens.bgElevated,
-                    border: `1px solid ${searchFocused ? tokens.borderActive : tokens.borderSubtle}`,
+                    background: theme.bgElevated,
+                    border: `1px solid ${searchFocused ? theme.borderActive : theme.borderSubtle}`,
                     borderRadius: 8,
-                    color: tokens.textPrimary,
-                    boxShadow: searchFocused ? `0 0 10px ${tokens.accentGlow}` : 'none',
+                    color: theme.textPrimary,
+                    boxShadow: searchFocused ? `0 0 10px ${theme.accentGlow}` : 'none',
                   }}
-                  className="w-full h-8 pl-8 pr-3 text-xs focus:outline-none placeholder:text-[#5A6080]"
+                  className="w-full h-8 pl-8 pr-3 text-xs focus:outline-none placeholder:text-gray-400 dark:placeholder:text-slate-500"
                 />
               </div>
 
@@ -344,8 +362,8 @@ export const TemplateLibrary = ({ isDark = true }) => {
                       type="button"
                       onClick={() => setCollectionView(c.id)}
                       style={{
-                        borderBottom: active ? `2px solid ${tokens.accentBlue}` : '2px solid transparent',
-                        color: active ? tokens.textPrimary : tokens.textMuted,
+                        borderBottom: active ? `2px solid ${theme.accentBlue}` : '2px solid transparent',
+                        color: active ? theme.textPrimary : theme.textMuted,
                         fontSize: 13,
                         fontWeight: active ? 500 : 400,
                         background: 'transparent',
@@ -364,10 +382,10 @@ export const TemplateLibrary = ({ isDark = true }) => {
                 onChange={(e) => setResourceType(e.target.value)}
                 aria-label="Filter by resource type"
                 style={{
-                  background: tokens.bgElevated,
-                  border: `1px solid ${tokens.borderSubtle}`,
+                  background: theme.bgElevated,
+                  border: `1px solid ${theme.borderSubtle}`,
                   borderRadius: 8,
-                  color: tokens.textMuted,
+                  color: theme.textMuted,
                   fontSize: 13,
                 }}
                 className="h-8 px-2.5 focus:outline-none"
@@ -391,7 +409,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                       borderRadius: 6,
                       background: active ? 'rgba(59,130,246,0.15)' : 'transparent',
                       border: active ? '1px solid rgba(59,130,246,0.5)' : '1px solid rgba(255,255,255,0.1)',
-                      color: active ? tokens.accentBlue : tokens.textMuted,
+                      color: active ? theme.accentBlue : theme.textMuted,
                       boxShadow: active ? '0 0 10px rgba(59,130,246,0.2)' : 'none',
                     }}
                     className="shrink-0 px-2.5 py-1 text-[11px] font-medium"
@@ -407,7 +425,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
           <div className="flex-1 min-h-0 flex overflow-hidden">
             <div className="flex-1 overflow-y-auto p-3 sm:p-5 pb-24 md:pb-6">
               {filteredResources.length === 0 ? (
-                <div style={{ color: tokens.textMuted }} className="py-16 text-center text-xs">
+                <div style={{ color: theme.textMuted }} className="py-16 text-center text-xs">
                   No engineering resources match the current filters.
                 </div>
               ) : (
@@ -423,23 +441,23 @@ export const TemplateLibrary = ({ isDark = true }) => {
                         onClick={() => setSelectedResourceId(res.id)}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedResourceId(res.id); }}
                         style={{
-                          background: tokens.bgSurface,
-                          border: `1px solid ${isSelected ? tokens.borderActive : tokens.borderSubtle}`,
+                          background: theme.bgSurface,
+                          border: `1px solid ${isSelected ? theme.borderActive : theme.borderSubtle}`,
                           borderRadius: 10,
                           overflow: 'hidden',
-                          boxShadow: isSelected ? `0 0 12px ${tokens.accentGlow}` : 'none',
+                          boxShadow: isSelected ? `0 0 12px ${theme.accentGlow}` : 'none',
                         }}
                         className="group flex flex-col cursor-pointer"
                       >
                         {/* PREVIEW AREA (top 55%) */}
                         <div
                           style={{
-                            backgroundColor: tokens.bgCanvas,
+                            backgroundColor: theme.bgCanvas,
                             backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)',
                             backgroundSize: '20px 20px',
                             padding: 24,
                             borderBottom: '1px solid rgba(59,130,246,0.15)',
-                            color: tokens.accentBlue,
+                            color: theme.accentBlue,
                           }}
                           className="relative flex items-center justify-center"
                         >
@@ -452,14 +470,14 @@ export const TemplateLibrary = ({ isDark = true }) => {
                               background: 'rgba(0,0,0,0.5)',
                               backdropFilter: 'blur(6px)',
                               borderRadius: 6,
-                              color: isSaved ? tokens.accentBlue : tokens.textMuted,
+                              color: isSaved ? theme.accentBlue : theme.textMuted,
                             }}
                             className="absolute top-2.5 right-2.5 p-1.5"
                           >
                             <Bookmark
                               size={14}
-                              stroke={isSaved ? tokens.accentBlue : tokens.textMuted}
-                              fill={isSaved ? tokens.accentBlue : 'none'}
+                              stroke={isSaved ? theme.accentBlue : theme.textMuted}
+                              fill={isSaved ? theme.accentBlue : 'none'}
                             />
                           </button>
                         </div>
@@ -469,10 +487,10 @@ export const TemplateLibrary = ({ isDark = true }) => {
                           <div className="flex items-center justify-between gap-2">
                             <span
                               style={{
-                                fontFamily: tokens.fontMono,
+                                fontFamily: theme.fontMono,
                                 fontSize: 10,
                                 letterSpacing: '0.12em',
-                                color: tokens.textLabel,
+                                color: theme.textLabel,
                               }}
                               className="uppercase truncate"
                             >
@@ -480,10 +498,10 @@ export const TemplateLibrary = ({ isDark = true }) => {
                             </span>
                             <span
                               style={{
-                                fontFamily: tokens.fontMono,
+                                fontFamily: theme.fontMono,
                                 fontSize: 10,
                                 letterSpacing: '0.12em',
-                                color: tokens.textMuted,
+                                color: theme.textMuted,
                               }}
                               className="uppercase shrink-0"
                             >
@@ -495,7 +513,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                             style={{
                               fontSize: 15,
                               fontWeight: 600,
-                              color: tokens.textPrimary,
+                              color: theme.textPrimary,
                               marginTop: 6,
                             }}
                             className="line-clamp-1"
@@ -506,7 +524,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                           <p
                             style={{
                               fontSize: 12,
-                              color: tokens.textMuted,
+                              color: theme.textMuted,
                               lineHeight: 1.6,
                               marginTop: 4,
                             }}
@@ -517,7 +535,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
 
                           <div
                             style={{
-                              borderTop: `1px solid ${tokens.borderSubtle}`,
+                              borderTop: `1px solid ${theme.borderSubtle}`,
                               marginTop: 12,
                               paddingTop: 10,
                             }}
@@ -529,13 +547,13 @@ export const TemplateLibrary = ({ isDark = true }) => {
                                   width: 6,
                                   height: 6,
                                   borderRadius: '50%',
-                                  backgroundColor: res.offlineCapable ? tokens.statusGreen : tokens.statusAmber,
+                                  backgroundColor: res.offlineCapable ? theme.statusGreen : theme.statusAmber,
                                 }}
                               />
                               <span
                                 style={{
                                   fontSize: 10,
-                                  color: res.offlineCapable ? tokens.statusGreen : tokens.textMuted,
+                                  color: res.offlineCapable ? theme.statusGreen : theme.textMuted,
                                 }}
                               >
                                 {res.offlineCapable ? 'Offline Ready' : 'Requires Backend'}
@@ -544,7 +562,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                             <span
                               style={{
                                 fontSize: 11,
-                                color: tokens.accentBlue,
+                                color: theme.accentBlue,
                                 fontWeight: 500,
                               }}
                               className="group-hover:underline"
@@ -564,38 +582,38 @@ export const TemplateLibrary = ({ isDark = true }) => {
             {selectedResource && (
               <aside
                 style={{
-                  background: tokens.bgSurface,
-                  borderLeft: `1px solid ${tokens.borderSubtle}`,
+                  background: theme.bgSurface,
+                  borderLeft: `1px solid ${theme.borderSubtle}`,
                 }}
                 className="fixed inset-0 z-50 lg:static lg:z-auto lg:w-96 shrink-0 flex flex-col overflow-y-auto"
               >
                 <div
                   style={{
-                    background: tokens.bgBase,
-                    borderBottom: `1px solid ${tokens.borderSubtle}`,
+                    background: theme.bgBase,
+                    borderBottom: `1px solid ${theme.borderSubtle}`,
                   }}
                   className="flex items-center justify-between px-4 py-3"
                 >
                   <div className="min-w-0">
                     <div
                       style={{
-                        fontFamily: tokens.fontMono,
+                        fontFamily: theme.fontMono,
                         fontSize: 10,
                         letterSpacing: '0.12em',
-                        color: tokens.textLabel,
+                        color: theme.textLabel,
                       }}
                       className="uppercase"
                     >
                       {disciplineLabel(selectedResource.discipline)} · {typeLabel(selectedResource.resourceType)}
                     </div>
-                    <h2 style={{ color: tokens.textPrimary }} className="text-sm font-semibold truncate">
+                    <h2 style={{ color: theme.textPrimary }} className="text-sm font-semibold truncate">
                       {selectedResource.name}
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelectedResourceId(null)}
-                    style={{ color: tokens.textMuted }}
+                    style={{ color: theme.textMuted }}
                     className="p-1.5 rounded-md"
                     aria-label="Close detail view"
                   >
@@ -606,10 +624,10 @@ export const TemplateLibrary = ({ isDark = true }) => {
                 <div className="p-4 space-y-4 flex-1 pb-24 lg:pb-4">
                   <div
                     style={{
-                      backgroundColor: tokens.bgCanvas,
+                      backgroundColor: theme.bgCanvas,
                       backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)',
                       backgroundSize: '20px 20px',
-                      border: `1px solid ${tokens.borderSubtle}`,
+                      border: `1px solid ${theme.borderSubtle}`,
                       borderRadius: 8,
                       padding: 20,
                     }}
@@ -617,22 +635,22 @@ export const TemplateLibrary = ({ isDark = true }) => {
                     <ResourcePreviewSvg kind={selectedResource.previewKind} className="w-full h-32" />
                   </div>
 
-                  <p style={{ color: tokens.textMuted, fontSize: 12, lineHeight: 1.6 }}>
+                  <p style={{ color: theme.textMuted, fontSize: 12, lineHeight: 1.6 }}>
                     {selectedResource.description}
                   </p>
 
                   {selectedResource.included?.length > 0 && (
                     <div>
                       <h4
-                        style={{ color: tokens.textMuted, fontFamily: tokens.fontMono, fontSize: 10, letterSpacing: '0.12em' }}
+                        style={{ color: theme.textMuted, fontFamily: theme.fontMono, fontSize: 10, letterSpacing: '0.12em' }}
                         className="uppercase mb-1.5"
                       >
                         Included Capabilities
                       </h4>
-                      <ul style={{ color: tokens.textPrimary }} className="space-y-1 text-xs">
+                      <ul style={{ color: theme.textPrimary }} className="space-y-1 text-xs">
                         {selectedResource.included.map((item) => (
                           <li key={item} className="flex items-center gap-1.5">
-                            <span style={{ backgroundColor: tokens.accentBlue }} className="h-1.5 w-1.5 rounded-full shrink-0" />
+                            <span style={{ backgroundColor: theme.accentBlue }} className="h-1.5 w-1.5 rounded-full shrink-0" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -641,26 +659,26 @@ export const TemplateLibrary = ({ isDark = true }) => {
                   )}
 
                   {selectedResource.parameters?.length > 0 && (
-                    <div style={{ borderTop: `1px solid ${tokens.borderSubtle}` }} className="space-y-2.5 pt-3">
+                    <div style={{ borderTop: `1px solid ${theme.borderSubtle}` }} className="space-y-2.5 pt-3">
                       <h4
-                        style={{ color: tokens.textMuted, fontFamily: tokens.fontMono, fontSize: 10, letterSpacing: '0.12em' }}
+                        style={{ color: theme.textMuted, fontFamily: theme.fontMono, fontSize: 10, letterSpacing: '0.12em' }}
                         className="uppercase"
                       >
                         Parameters
                       </h4>
                       {selectedResource.parameters.map((p) => (
                         <div key={p.name}>
-                          <label style={{ color: tokens.textPrimary }} className="block text-[11px] font-medium mb-1">
-                            {p.label} {p.unit ? <span style={{ color: tokens.textMuted }}>({p.unit})</span> : null}
+                          <label style={{ color: theme.textPrimary }} className="block text-[11px] font-medium mb-1">
+                            {p.label} {p.unit ? <span style={{ color: theme.textMuted }}>({p.unit})</span> : null}
                           </label>
                           {p.type === 'select' ? (
                             <select
                               value={config[p.name] ?? p.default ?? ''}
                               onChange={(e) => setConfig((prev) => ({ ...prev, [p.name]: e.target.value }))}
                               style={{
-                                background: tokens.bgElevated,
-                                border: `1px solid ${tokens.borderSubtle}`,
-                                color: tokens.textPrimary,
+                                background: theme.bgElevated,
+                                border: `1px solid ${theme.borderSubtle}`,
+                                color: theme.textPrimary,
                                 borderRadius: 6,
                               }}
                               className="w-full h-8 px-2 text-xs"
@@ -683,10 +701,10 @@ export const TemplateLibrary = ({ isDark = true }) => {
                                 }))
                               }
                               style={{
-                                background: tokens.bgElevated,
-                                border: `1px solid ${tokens.borderSubtle}`,
-                                color: tokens.textPrimary,
-                                fontFamily: tokens.fontMono,
+                                background: theme.bgElevated,
+                                border: `1px solid ${theme.borderSubtle}`,
+                                color: theme.textPrimary,
+                                fontFamily: theme.fontMono,
                                 borderRadius: 6,
                               }}
                               className="w-full h-8 px-2 text-xs"
@@ -702,7 +720,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                       style={{
                         border: '1px solid rgba(245,158,11,0.3)',
                         background: 'rgba(245,158,11,0.1)',
-                        color: tokens.statusAmber,
+                        color: theme.statusAmber,
                       }}
                       className="rounded p-2.5 text-[11px]"
                     >
@@ -715,7 +733,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                       type="button"
                       onClick={() => handleOpenWorkspace(selectedResource)}
                       style={{
-                        background: tokens.accentBlue,
+                        background: theme.accentBlue,
                         color: '#FFFFFF',
                         borderRadius: 8,
                       }}
@@ -730,9 +748,9 @@ export const TemplateLibrary = ({ isDark = true }) => {
                         type="button"
                         onClick={() => setInlineGenCount((c) => c + 1)}
                         style={{
-                          background: tokens.bgElevated,
-                          border: `1px solid ${tokens.borderSubtle}`,
-                          color: tokens.textPrimary,
+                          background: theme.bgElevated,
+                          border: `1px solid ${theme.borderSubtle}`,
+                          color: theme.textPrimary,
                           borderRadius: 8,
                         }}
                         className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold"
@@ -744,7 +762,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                   </div>
 
                   {inlineGenCount > 0 && selectedResource.generatorKey && (
-                    <div style={{ border: `1px solid ${tokens.borderSubtle}`, borderRadius: 8 }} className="h-64 overflow-hidden">
+                    <div style={{ border: `1px solid ${theme.borderSubtle}`, borderRadius: 8 }} className="h-64 overflow-hidden">
                       <UnifiedCadBimPanel
                         key={`${selectedResource.generatorKey}-${inlineGenCount}`}
                         generator={selectedResource.generatorKey}

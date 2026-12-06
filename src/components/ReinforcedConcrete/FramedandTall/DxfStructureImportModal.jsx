@@ -22,6 +22,7 @@ import React, {
   useState, useEffect, useCallback, useRef, useMemo
 } from "react";
 import { API_BASE } from "../../../config/runtime";
+import { getAcceptForContext } from "../../../utils/uploadConfig";
 
 // ─── Design tokens ──────────────────────────────────────────
 // Fundi Studio: precision-engineering palette.
@@ -565,8 +566,9 @@ export default function DxfStructureImportModal({
   const acceptFile = useCallback(f => {
     if (!f) return;
     const ext = f.name.split(".").pop().toLowerCase();
-    if (!["dxf", "dwg"].includes(ext)) {
-      setError(`Unsupported format ".${ext}". Upload a .dxf or .dwg file.`);
+    const allowedExts = ["dxf", "dwg", "ifc", "pdf", "jpg", "jpeg", "png", "gif", "webp", "svg"];
+    if (!allowedExts.includes(ext)) {
+      setError(`Unsupported format ".${ext}". Upload a CAD (.dxf, .dwg, .ifc), PDF, or image file.`);
       return;
     }
     setError(null);
@@ -820,7 +822,7 @@ export default function DxfStructureImportModal({
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".dxf,.dwg"
+                  accept={getAcceptForContext('plan_import')}
                   style={{ display: "none" }}
                   onChange={handleFileChange}
                 />

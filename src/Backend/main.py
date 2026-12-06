@@ -589,6 +589,17 @@ except Exception as _struct_err:
     print(f"✗ structure router failed: {_struct_err}")
 ################### Structure Builder Pipeline ########################
 
+################### BIM Engine Routers (dxf_import + cad_gen_bim) ###########
+try:
+    from api.routers.dxf_import import router as dxf_import_router
+    from api.routers.cad_gen_bim import router as cad_gen_bim_router
+    app.include_router(dxf_import_router)
+    app.include_router(cad_gen_bim_router)
+    print("✓ dxf_import & cad_gen_bim routers mounted")
+except Exception as _bim_err:
+    print(f"✗ BIM routers failed: {_bim_err}")
+################### BIM Engine Routers ########################
+
 ################### BIM Document Compiler ########################
 try:
     from documents.router import router as documents_router
@@ -596,6 +607,17 @@ try:
     print("✓ documents router mounted")
 except Exception as _doc_err:
     print(f"✗ documents router failed: {_doc_err}")
+################### BIM Engine Routers (dxf_import + cad_gen_bim) ###########
+try:
+    from api.routers.dxf_import import router as dxf_import_router
+    from api.routers.cad_gen_bim import router as cad_gen_bim_router
+    app.include_router(dxf_import_router)
+    app.include_router(cad_gen_bim_router)
+    print("✓ dxf_import & cad_gen_bim routers mounted")
+except Exception as _bim_err:
+    print(f"✗ BIM routers failed: {_bim_err}")
+################### BIM Engine Routers ########################
+
 ################### BIM Document Compiler ########################
 
 

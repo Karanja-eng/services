@@ -4,6 +4,7 @@ import { useBIMContext } from '../../context/BIMViewerContext';
 import { useMLightCAD } from './useMLightCAD';
 import { useLibreDWG } from './useLibreDWG';
 import { mapEntitiesToCanonical } from './DrawingIntelligenceBridge';
+import { getAcceptForContext } from '../../utils/uploadConfig';
 
 /**
  * Dual-tab modal for opening IFC (ThatOpen) and DWG/DXF (LibreDWG + MLightCAD)
@@ -97,7 +98,7 @@ export default function FileOpenModal({ isOpen, onClose, onCanonicalReady, bimCo
             </span>
             <input
               type="file"
-              accept={activeTab === 'ifc' ? '.ifc' : '.dwg,.dxf'}
+              accept={getAcceptForContext('bim_import')}
               className="hidden"
               disabled={busy}
               onChange={(e) => {

@@ -1,4 +1,5 @@
 import { API_BASE } from "../../config/runtime";
+import { syncCadObjectToMLight } from "../../bim/mlightSync";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import * as THREE from "three";
 import {
@@ -184,10 +185,23 @@ export default function CadDrawer({
   const engine = React.useMemo(() => new CadEngine(), []);
   const [engineState, setEngineState] = useState(0); // Trigger re-renders on engine changes
 
+  const prevEngineIdsRef = useRef(new Set());
   useEffect(() => {
     const unsubscribe = engine.subscribe(() => {
       setEngineState(prev => prev + 1);
-      setObjects([...engine.objects]); // Keep local objects state in sync for rendering
+      const next = [...engine.objects];
+      setObjects(next); // Keep local objects state in sync for rendering
+
+      const nextIds = new Set();
+      for (const obj of next) {
+        const oid = obj.id;
+        if (oid != null) nextIds.add(oid);
+        syncCadObjectToMLight(obj, prevEngineIdsRef.current.has(oid) ? 'modify' : 'create');
+      }
+      prevEngineIdsRef.current.forEach((oldId) => {
+        if (!nextIds.has(oldId)) syncCadObjectToMLight({ id: oldId }, 'delete');
+      });
+      prevEngineIdsRef.current = nextIds;
     });
     return unsubscribe;
   }, [engine]);
@@ -195,7 +209,7 @@ export default function CadDrawer({
 
 
   // UI State
-  const [leftPanelVisible, setLeftPanelVisible] = useState(true);
+  const [leftPanelVisible, setLeftPanelVisible] = useState(false);
   const [copilotOpen, setCopilotOpen] = useState(true);
   const [copilotTab, setCopilotTab] = useState("ai"); // ai, properties, history, commands
   const [showProperties, setShowProperties] = useState(false);
@@ -1766,9 +1780,52 @@ export default function CadDrawer({
       )}
 
       <div className="flex flex-1 overflow-hidden relative">
-        {/* Left Panel - Layers */}
-        {leftPanelVisible && (
-          <div className={`w-64 ${isDark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-r flex flex-col overflow-hidden z-20`}>
+        {/* Floating sidebar toggle button */}
+        <button
+          type="button"
+          onClick={() => setLeftPanelVisible((v) => !v)}
+          aria-label={leftPanelVisible ? "Hide layers sidebar" : "Show layers sidebar"}
+          style={{
+            position: "fixed",
+            left: 0,
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: "16px",
+            height: "48px",
+            background: "#3b82f6",
+            color: "#fff",
+            border: "none",
+            borderRadius: "0 4px 4px 0",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "14px",
+            fontWeight: "bold",
+            zIndex: 50,
+            boxShadow: "2px 0 6px rgba(0,0,0,0.18)",
+          }}
+        >
+          {leftPanelVisible ? "‹" : "›"}
+        </button>
+
+        {/* Left Panel - Layers (overlays canvas) */}
+        <div
+          className={`${isDark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-r flex flex-col overflow-hidden`}
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: 0,
+            width: "220px",
+            maxWidth: "220px",
+            zIndex: 40,
+            boxShadow: leftPanelVisible ? "4px 0 16px rgba(0,0,0,0.18)" : "none",
+            transform: leftPanelVisible ? "translateX(0)" : "translateX(-100%)",
+            transition: "transform 200ms ease",
+            pointerEvents: leftPanelVisible ? "auto" : "none",
+          }}
+        >
             <div className={`p-3 border-b ${isDark ? "border-gray-700" : "border-gray-200"} flex items-center justify-between`}>
               <h3 className="font-bold text-sm flex items-center gap-2">
                 <Layers size={16} /> Layers
@@ -1833,7 +1890,6 @@ export default function CadDrawer({
               ))}
             </div>
           </div>
-        )}
 
         {/*        .....................Deletelayer Confirmation              */}
         {pendingDeleteLayerId && (
@@ -1864,11 +1920,14 @@ export default function CadDrawer({
         )}
 
         {/* Canvas */}
-        <div className="flex-1 flex flex-col relative z-0">
+        <div
+          onClick={() => { if (leftPanelVisible) setLeftPanelVisible(false); }}
+          className="flex-1 flex flex-col relative z-0"
+        >
           {mode === "2D" ? (
             <Stage
               ref={stageRef}
-              width={window.innerWidth - (copilotOpen ? 320 : 0) - (leftPanelVisible ? 256 : 0)}
+              width={window.innerWidth - (copilotOpen ? 320 : 0)}
               height={window.innerHeight - 48 - 40 - 32} // 48 (header) + 40 (sub) + 32 (bottom bar)
               scaleX={zoomLevel}
               scaleY={zoomLevel}

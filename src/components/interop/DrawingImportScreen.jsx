@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Upload, CheckCircle2, AlertTriangle, Loader2, X, Layers, Cpu } from 'lucide-react';
 import { API_BASE } from '../../config/runtime';
+import { getAcceptForContext } from '../../utils/uploadConfig';
 
 export default function DrawingImportScreen({
   isOpen,
@@ -133,7 +134,7 @@ export default function DrawingImportScreen({
               {busy ? <Loader2 size={28} className="animate-spin text-blue-500 mb-2" /> : <Upload size={28} className="text-blue-500 mb-2" />}
               <span className="font-semibold text-sm">{busy ? 'Ingesting drawing…' : 'Select DXF, PDF, or Plan Image'}</span>
               <span className="text-[11px] text-gray-400 mt-1">Supported: .dxf, .pdf, .png, .jpg, .tif</span>
-              <input type="file" accept=".dxf,.pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp" className="hidden" onChange={handleFileChange} disabled={busy} />
+              <input type="file" accept={getAcceptForContext('plan_import')} className="hidden" onChange={handleFileChange} disabled={busy} />
             </label>
           )}
 

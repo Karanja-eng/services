@@ -38,6 +38,16 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { getAcceptForContext, routeUploadedFile } from '../../utils/uploadConfig';
+import axios from 'axios';
+import { useBIMCore } from '../../bim/BIMCore';
+import { ProjectNavigator } from '../../bim/ProjectNavigator';
+import { ViewTabBar } from '../../bim/ViewTabBar';
+import { BIMViewport } from '../../bim/BIMViewport';
+import BIMToolbar from '../../bim/BIMToolbar';
+import BIMLibraryPanel from '../../bim/library/BIMLibraryPanel';
+import { DXFImporter } from '../../bim/importers/DXFImporter';
+import { useBIMContext } from '../../context/BIMViewerContext';
 import {
   Activity,
   AlertTriangle,
@@ -91,9 +101,6 @@ import { action, control, surface, text } from '../shared/ui/tokens';
 
 /* ----------------------------------------------------------------- lazy views */
 
-const CadDxfViewer = lazy(() => import('./CadDxfViewer'));
-const IfcBimViewer = lazy(() => import('./IfcBimViewer'));
-const ThatOpenBimViewer = lazy(() => import('./ThatOpenBimViewer'));
 const AnalysisDiagram2D = lazy(() => import('./AnalysisDiagram2D'));
 const Structure3DView = lazy(() => import('./Structure3DView'));
 // The existing Framed & Tall structure builder, unchanged. It owns its own R3F
@@ -148,16 +155,14 @@ function friendlyError(err, context = 'operation') {
 }
 
 const VIEWS = [
-  { id: 'cad', label: '2D CAD', title: '2D CAD editor (MLightCAD)', icon: PencilRuler },
-  { id: 'bim', label: 'BIM / IFC', title: 'BIM viewer (That Open)', icon: Box },
+  { id: 'bim', label: 'BIM / CAD', title: 'Unified 2D CAD & 3D BIM (MLightCAD + ThatOpen)', icon: Box },
   { id: 'structure', label: 'Structure 3D', title: 'Structure and results (R3F)', icon: Layers },
   { id: 'analysis', label: 'Analysis', title: 'Structural analysis (OpenSees)', icon: Activity },
-  { id: 'ifc', label: 'IFC check', title: 'IFC parse check (web-ifc)', icon: FileSearch },
   { id: 'builder', label: 'Tall builder', title: 'Framed & Tall Buildings builder', icon: Building2 },
 ];
 
 /** Views kept mounted once visited, so switching does not reload an engine. */
-const KEEP_ALIVE = new Set(['cad', 'bim']);
+const KEEP_ALIVE = new Set(['bim']);
 
 const STATUS_TONE = {
   ok: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',
@@ -671,7 +676,11 @@ function AnalysisPanel({ model, element, onResult, onStatus, analysisStatus }) {
 
 /* ------------------------------------------------------------------- workbench */
 
-function Workbench({ isDark = false, initialView = 'cad' }) {
+function Workbench({ isDark = false, initialView = 'bim' }) {
+  const bimCore = useBIMCore();
+  const { loadIFC } = useBIMContext();
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const bimUploadRef = useRef(null);
   const {
     model,
     selection,
@@ -693,8 +702,9 @@ function Workbench({ isDark = false, initialView = 'cad' }) {
 
   const isPhone = useIsPhone();
 
-  const [view, setView] = useState(initialView);
-  const [visited, setVisited] = useState(() => new Set([initialView]));
+  const normalizedInitialView = ['cad', 'ifc'].includes(initialView) ? 'bim' : initialView;
+  const [view, setView] = useState(normalizedInitialView);
+  const [visited, setVisited] = useState(() => new Set([normalizedInitialView]));
   const [health, setHealth] = useState(null);
   const [healthError, setHealthError] = useState(null);
   const [generators, setGenerators] = useState([]);
@@ -986,6 +996,74 @@ function Workbench({ isDark = false, initialView = 'cad' }) {
       }
     },
     [result]
+  );
+
+  const handleBimFileImport = useCallback(
+    async (file) => {
+      if (!file || !bimCore) return;
+      setBusy(true);
+      setError(null);
+      try {
+        const postFile = async (endpoint) => {
+          const form = new FormData();
+          form.append('file', file);
+          return axios.post(`${API_BASE}${endpoint}`, form, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          });
+        };
+
+        await new Promise((resolve, reject) => {
+          routeUploadedFile(file, bimCore, {
+            onDXF: async () => {
+              try {
+                const response = await postFile('/api/bim/import-dxf');
+                const importer = new DXFImporter();
+                await importer.import(response.data, bimCore);
+                setMessage(`Imported DXF: ${file.name}`);
+                resolve();
+              } catch (e) { reject(e); }
+            },
+            onDWG: async () => {
+              try {
+                const response = await postFile('/api/bim/import-dxf');
+                const importer = new DXFImporter();
+                await importer.import(response.data, bimCore);
+                setMessage(`Converted & imported DWG: ${file.name}`);
+                resolve();
+              } catch (e) { reject(e); }
+            },
+            onIFC: async () => {
+              try {
+                await postFile('/api/bim/import-ifc');
+                await loadIFC?.(file, file.name);
+                setMessage(`Loaded IFC: ${file.name}`);
+                resolve();
+              } catch (e) { reject(e); }
+            },
+            onPDF: async () => {
+              try {
+                const response = await postFile('/api/bim/import-pdf');
+                bimCore.emit?.('reference:image', { url: response.data?.imageUrl, name: file.name, locked: true });
+                setMessage(`Loaded PDF reference: ${file.name}`);
+                resolve();
+              } catch (e) { reject(e); }
+            },
+            onImage: async () => {
+              const url = URL.createObjectURL(file);
+              bimCore.emit?.('reference:image', { url, name: file.name, locked: true });
+              setMessage(`Loaded reference image: ${file.name}`);
+              resolve();
+            },
+          });
+        });
+        showView('bim');
+      } catch (err) {
+        setError(friendlyError(err, 'import'));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [bimCore, loadIFC, showView]
   );
 
   /* ----------------------------------------------------------------- linkage */
@@ -1315,7 +1393,7 @@ function Workbench({ isDark = false, initialView = 'cad' }) {
           <input
             ref={uploadRef}
             type="file"
-            accept=".dxf"
+            accept={getAcceptForContext('plan_import')}
             className="hidden"
             onChange={(event) => {
               const file = event.target.files?.[0];
@@ -1646,6 +1724,27 @@ function Workbench({ isDark = false, initialView = 'cad' }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
+            <input
+              ref={bimUploadRef}
+              type="file"
+              accept={getAcceptForContext('bim_import')}
+              className="hidden"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                if (file) handleBimFileImport(file);
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => bimUploadRef.current?.click()}
+              disabled={busy}
+              className={`${action.base} ${action.secondary} px-2 py-1 text-[11px]`}
+              title="Import DXF, DWG, IFC, PDF, or Image"
+            >
+              <Upload size={13} aria-hidden="true" />
+              <span className="hidden sm:inline">Import CAD/BIM</span>
+            </button>
             <button
               type="button"
               onClick={() => togglePanel('left')}
@@ -1753,63 +1852,64 @@ function Workbench({ isDark = false, initialView = 'cad' }) {
 
       {/* --------------------------------------------------------------- body */}
       <div className="relative flex min-h-0 flex-1">
-        {/* desktop: generator panel */}
+        {/* Left sidebar slot: ProjectNavigator + collapsible BIMLibraryPanel (collapsed by default) */}
         {leftOpen && (
           <aside
-            className="hidden min-h-0 shrink-0 overflow-y-auto border-r border-gray-200 bg-white dark:border-[#1E305C] dark:bg-[#0B132B] lg:block"
+            className="hidden min-h-0 shrink-0 flex-col overflow-hidden border-r border-[#262b34] bg-[#1a1d23] lg:flex"
             style={{ width: leftWidth }}
-            aria-label="Generator and model panel"
+            aria-label="Project Navigator and BIM Library"
           >
-            {generatorPanel}
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <ProjectNavigator />
+            </div>
+            <div className="border-t border-[#262b34] bg-[#1a1d23]">
+              <button
+                type="button"
+                onClick={() => setLibraryOpen((v) => !v)}
+                className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold text-gray-200 hover:bg-[#232832]"
+                aria-expanded={libraryOpen}
+              >
+                <span>BIM Object Library</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform ${libraryOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {libraryOpen && (
+                <div className="max-h-80 overflow-y-auto border-t border-[#262b34]">
+                  <BIMLibraryPanel bimCore={bimCore} />
+                </div>
+              )}
+            </div>
           </aside>
         )}
         {leftOpen && (
           <SplitHandle
             orientation="vertical"
-            label="Resize the generator panel"
+            label="Resize the project navigator panel"
             onDelta={(delta, reset) =>
-              setLeftWidth((width) => (reset ? 300 : Math.min(460, Math.max(240, width + delta))))
+              setLeftWidth((width) => (reset ? 260 : Math.min(460, Math.max(240, width + delta))))
             }
+          />
+        )}
+
+        {/* Toolbar slot (left vertical strip) */}
+        {view === 'bim' && (
+          <BIMToolbar
+            mlight={typeof window !== 'undefined' ? window.__FUNDI_MLIGHT__ : null}
+            bimCore={bimCore}
           />
         )}
 
         {/* viewport */}
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="relative min-h-0 flex-1">
-            {(KEEP_ALIVE.has('cad') || visited.has('cad')) && (
-              <div className={view === 'cad' ? 'absolute inset-0' : 'hidden'}>
-                <Suspense fallback={<ViewerFallback label="MLightCAD" />}>
-                  <CadDxfViewer
-                    dxfUrl={drawingUrl}
-                    focusHandle={focusRequest}
-                    onStatus={handleStatus}
-                    onSelectHandles={handleCadSelection}
-                    onLoaded={handleLoaded}
-                  />
-                </Suspense>
-              </div>
-            )}
+          {/* Above canvas: ViewTabBar */}
+          {view === 'bim' && <ViewTabBar />}
 
+          <div className="relative min-h-0 flex-1">
             {(KEEP_ALIVE.has('bim') || visited.has('bim')) && (
-              <div className={view === 'bim' ? 'absolute inset-0' : 'hidden'}>
-                <Suspense fallback={<ViewerFallback label="That Open Components" />}>
-                  <ThatOpenBimViewer
-                    ifcUrl={ifcUrl}
-                    elements={generatorElements}
-                    focusGuid={
-                      model?.identity?.byElementId?.[selectedId]?.globalId ||
-                      result?.ifc?.guids?.[selectedId] ||
-                      null
-                    }
-                    selectedGuid={
-                      model?.identity?.byElementId?.[selectedId]?.globalId ||
-                      result?.ifc?.guids?.[selectedId] ||
-                      null
-                    }
-                    onStatus={handleStatus}
-                    onSelect={handleBimSelection}
-                  />
-                </Suspense>
+              <div className={view === 'bim' ? 'absolute inset-0 flex' : 'hidden'}>
+                <BIMViewport />
               </div>
             )}
 
@@ -1837,17 +1937,6 @@ function Workbench({ isDark = false, initialView = 'cad' }) {
                   onResult={handleAnalysisResult}
                   onStatus={handleStatus}
                 />
-              </div>
-            )}
-
-            {view === 'ifc' && (
-              <div className="absolute inset-0">
-                <Suspense fallback={<ViewerFallback label="web-ifc" />}>
-                  <IfcBimViewer
-                    ifcUrl={ifcUrl}
-                    onStatus={handleStatus}
-                  />
-                </Suspense>
               </div>
             )}
 
