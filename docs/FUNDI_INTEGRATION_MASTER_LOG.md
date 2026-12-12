@@ -307,3 +307,26 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
 - **Cad_Generator Verification**:
   - Verified [text_scaling.py](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/Backend/Cad_Generator/engineering_system/core/text_scaling.py) and [label_guard.py](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/Backend/label_guard.py).
   - `python run_tests.py` (in `src/Backend/Cad_Generator`): **81 tests OK** (CRIT-01 geometry/label integrity + standalone template adapters).
+
+---
+
+## Checkpoint C7 Log (Electrical + Plumbing §6 Audit & Gap Fill)
+
+| # | Capability | Audit Status | Evidence / Outcome |
+|---|---|---|---|
+| E1 | Recognition from DXF | `EXISTS-OK` | `src/bim/engine/recog-structure.ts` (maps `elec.*`, `san.*`, `hvac.*`, `fire.*`) |
+| E2 | 2D symbols | `EXISTS-OK` | `src/bim/engine/symbols-2d.ts` (`buildSymbol2D`, `symbols-2d-test.ts`) |
+| E3 | 3D families | `EXISTS-OK` | `src/bim/engine/families-3d.ts` & `symbols-3d.ts` |
+| E4 | Circuits | `MISSING` → **FILLED** | `src/bim/engine/mep-engine.ts` (`buildCircuitSchedules`, editable `DEFAULT_CABLE_TABLE`, `"verify by engineer"`) |
+| E5 | Routing | `MISSING` → **FILLED** | `src/bim/engine/mep-engine.ts` (`routeOrthogonalConduit`) |
+| E6 | Schedules | `MISSING` → **FILLED** | `src/bim/engine/mep-engine.ts` (`DbSchedule`, `CircuitSummary`) |
+| P1 | Plumbing recognition | `EXISTS-ADAPT` → **FILLED** | `recog-structure.ts` + `mep-engine.ts` (`parseMepLayerTag`) |
+| P2 | Drainage gradient | `MISSING` → **FILLED** | `src/bim/engine/mep-engine.ts` (`applyDrainageGradient` 1:40 / 1:60) |
+| P3 | Sizing | `MISSING` → **FILLED** | `src/bim/engine/mep-engine.ts` (`sizeDrainagePipeMm`, `sizeWaterPipeMm`, `sizeDuctDiameterMm`) |
+| P4 | Overlays | `EXISTS-ADAPT` → **FILLED** | `plan-view.ts` (`showMEP`) + `src/bim/mepLayer.ts` (`createMepOverlayLayer` `mode:mep`) |
+| P5 | Clashes | `EXISTS-ADAPT` → **FILLED** | `project-engine.ts` + `mep-engine.ts` (`detectMepClashes`) |
+| Q1 | BOQ rules | `EXISTS-OK` | `src/bim/QuantityEngine.ts` (MEP pipes, sanitary & electrical points) |
+| I1 | IFC | `EXISTS-OK` | `src/bim/engine/ifc-detail.ts` (`IfcPipeSegment`, `IfcDuctSegment`, `IfcFlowTerminal`, etc.) |
+| S1 | Persistence | `EXISTS-OK` | `src/bim/engine/fundi-file.ts` & `bim-store.ts` |
+
+- **Verification**: `npx vitest run src/bim/__tests__/mepEngine.test.ts`: **4 passed (4)**.
