@@ -1,5 +1,8 @@
 import { useState, useCallback, useRef, Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import * as THREE from 'three';
 
 import MaterialPicker from './ui/MaterialPicker.jsx';
@@ -70,7 +73,7 @@ export default function App() {
 
       {/* 3D Viewport */}
       <div className="absolute inset-0">
-        <Canvas
+        <R3FViewport
           shadows={{ type: THREE.PCFSoftShadowMap }}
           camera={{ position:[8,5,10], fov:45, near:0.1, far:1000 }}
           gl={{ antialias:true, toneMapping:THREE.ACESFilmicToneMapping, toneMappingExposure:1.0 }}>
@@ -82,7 +85,7 @@ export default function App() {
             {renderMode==='realistic' && <PostProcessingStack />}
             <ScreenshotBridge triggerRef={screenshotRef} />
           </Suspense>
-        </Canvas>
+        </R3FViewport>
       </div>
 
       {/* Top bar */}

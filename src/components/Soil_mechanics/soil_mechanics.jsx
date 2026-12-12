@@ -1,7 +1,10 @@
 import React, { useState, useRef, Suspense } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ScatterChart, Scatter } from 'recharts';
 import { Calculator, Layers, Beaker, Mountain, Home, TrendingDown, Info, Download, FileText, Database, Cuboid, AlertCircle, CheckCircle, Loader } from 'lucide-react';
-import { Canvas } from '@react-three/fiber';
+import UnifiedViewportMount from '../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { NumberField, ErrorNotice } from '../shared/ui';
 
@@ -681,7 +684,7 @@ function SoilProfile3D() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 bg-gray-50 rounded-lg" style={{ height: '500px' }}>
-                        <Canvas camera={{ position: [8, 8, 8], fov: 50 }}>
+                        <R3FViewport camera={{ position: [8, 8, 8], fov: 50 }}>
                             <Suspense fallback={null}>
                                 <ambientLight intensity={0.5} />
                                 <directionalLight position={[10, 10, 5]} intensity={1} />
@@ -689,7 +692,7 @@ function SoilProfile3D() {
                                 <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
                                 <gridHelper args={[20, 20, '#e5e7eb', '#e5e7eb']} />
                             </Suspense>
-                        </Canvas>
+                        </R3FViewport>
                     </div>
 
                     <div className="space-y-4">

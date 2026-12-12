@@ -6,8 +6,7 @@
 //                              → Truss2D / Framing2D  (Konva)
 //                              → StructureInfoPanel
 //
-//  Install deps:
-//    npm install three @react-three/fiber @react-three/drei konva react-konva
+//  Uses shared ViewportHost (UnifiedViewportMount) + Konva 2D.
 //
 //  Usage (standalone page):
 //    import RoofStructureApp from './components/RoofStructureApp';
@@ -20,7 +19,10 @@
 // ─────────────────────────────────────────────────────────────
 
 import React, { Suspense, useRef, useState } from 'react';
-import { Canvas }          from '@react-three/fiber';
+import UnifiedViewportMount from '../../../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Grid } from '@react-three/drei';
 
 import { useRoofStructure }       from '../hooks/useRoofStructure.js';
@@ -300,7 +302,7 @@ export default function RoofStructureApp({ initialSpec = {}, isDark = false }) {
         <div ref={canvasAreaRef} style={{ flex: 1, position: 'relative', background: '#0f1117', overflow: 'hidden' }}>
           {/* 3D R3F canvas */}
           {state.view === '3d' && (
-            <Canvas
+            <R3FViewport
               shadows
               camera={{ position: [8, 6, 14], fov: 45, near: 0.05, far: 200 }}
               style={{ width: '100%', height: '100%' }}
@@ -317,7 +319,7 @@ export default function RoofStructureApp({ initialSpec = {}, isDark = false }) {
                   maxPolarAngle={Math.PI / 2.05}
                 />
               </Suspense>
-            </Canvas>
+            </R3FViewport>
           )}
 
           {/* 2D Konva view */}

@@ -1,6 +1,9 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { Stage, Layer, Line, Circle, Text, Group } from 'react-konva';
-import { Canvas } from '@react-three/fiber';
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { Upload, Download, Settings, Mountain, Map, Ruler, Printer, Plus, Trash2 } from 'lucide-react';
@@ -643,7 +646,7 @@ const TerrainModeler = ({ isDark }) => {
                             </Layer>
                         </Stage>
                     ) : (
-                        <Canvas>
+                        <R3FViewport>
                             <PerspectiveCamera makeDefault position={[0, 80, 120]} />
                             <OrbitControls enableDamping dampingFactor={0.05} />
                             <ambientLight intensity={0.6} />
@@ -660,7 +663,7 @@ const TerrainModeler = ({ isDark }) => {
                             )}
 
                             <gridHelper args={[mapDimensions.width, 20, '#444', '#222']} />
-                        </Canvas>
+                        </R3FViewport>
                     )}
                 </div>
 

@@ -4,7 +4,10 @@ import { getAcceptForContext } from "../../../utils/uploadConfig";
 import descriptionsData from "../descriptions";
 
 import axios from "axios";
-import { Canvas } from "@react-three/fiber";
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
 import StructuralVisualizationComponent from '../../Drawings/visualise_component';

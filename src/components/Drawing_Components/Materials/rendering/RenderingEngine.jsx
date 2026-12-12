@@ -1,5 +1,8 @@
 import { useEffect, useCallback } from 'react';
-import { useThree } from '@react-three/fiber';
+import UnifiedViewportMount from '../../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls } from '@react-three/drei';
 import {
   EffectComposer, SSAO, Bloom, FXAA, ToneMapping,

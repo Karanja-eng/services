@@ -27,7 +27,10 @@ import {
     Area,
     ReferenceLine,
 } from "recharts";
-import { Canvas } from "@react-three/fiber";
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Stage } from "@react-three/drei";
 import { MultiSpanBeam3D } from "./Beam_THree";
 import { API_BASE } from "../../../config/runtime";
@@ -400,13 +403,13 @@ const EurocodeBeamDesign = () => {
 
             {activeTab === "3d" && results && (
                 <div className="h-[600px] w-full bg-[#070D1E] rounded-2xl overflow-hidden shadow-2xl border border-[#1E305C] relative">
-                    <Canvas shadows camera={{ position: [5, 5, 5], fov: 50 }}>
+                    <R3FViewport shadows camera={{ position: [5, 5, 5], fov: 50 }}>
                         <color attach="background" args={["#070D1E"]} />
                         <Stage environment="city" intensity={0.6}>
                             <MultiSpanBeam3D beamData={get3DData()} isDark={true} />
                         </Stage>
                         <OrbitControls makeDefault />
-                    </Canvas>
+                    </R3FViewport>
                     <div className="absolute top-4 left-4 bg-black/60 text-amber-400 p-2 rounded backdrop-blur-sm border border-[#1E305C]">
                         <p className="text-xs font-mono">Use mouse to rotate/zoom</p>
                     </div>

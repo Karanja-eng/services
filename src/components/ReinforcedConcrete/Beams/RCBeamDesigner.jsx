@@ -10,7 +10,10 @@ import {
   FileText,
   Ruler,
 } from "lucide-react";
-import { Canvas } from "@react-three/fiber";
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Stage } from "@react-three/drei";
 import CadGeneratorDxfView from "../../interop/CadGeneratorDxfView";
 import { MultiSpanBeam3D } from "./Beam_THree";
@@ -563,7 +566,7 @@ const RCBeamDesigner = ({
         }
       >
         <div className="h-full min-h-[45vh] w-full">
-          <Canvas camera={{ position: [5, 5, 5], fov: 50 }} shadows>
+          <R3FViewport camera={{ position: [5, 5, 5], fov: 50 }} shadows>
             <color attach="background" args={[isDark ? "#070D1E" : "#f0f0f0"]} />
             <ambientLight intensity={0.5} />
             <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
@@ -575,7 +578,7 @@ const RCBeamDesigner = ({
             <Stage intensity={0.5}>
               <MultiSpanBeam3D spans={get3DSpans()} />
             </Stage>
-          </Canvas>
+          </R3FViewport>
         </div>
       </ViewerModal>
     </WorkspacePage>

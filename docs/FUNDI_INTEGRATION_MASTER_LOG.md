@@ -330,3 +330,18 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
 | S1 | Persistence | `EXISTS-OK` | `src/bim/engine/fundi-file.ts` & `bim-store.ts` |
 
 - **Verification**: `npx vitest run src/bim/__tests__/mepEngine.test.ts`: **4 passed (4)**.
+
+---
+
+## Checkpoint C8 Log (Remaining Canvases & Orphan Helpers → Single ViewportHost)
+
+- **Created**:
+  - [takeoffLayers.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/takeoffLayers.ts): Converted the 4 orphaned `takeoff2` scene helpers (`Door_Window`, `Internal_Finishes`, `SubStrucure_works`, `Electrical_Plumbing`) into `ViewportLayer` TRADE/MEP providers.
+  - [takeoffLayers.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/takeoffLayers.test.ts): **1 passed (1)**.
+- **Archived & Migrated to `legacy/standalone-canvases/`** (R6):
+  - Archived all 32 remaining R-A standalone 3D files + 4 orphan `takeoff2` helpers to `legacy/standalone-canvases/`.
+  - Replaced 18 pure 3D components and 14 mixed UI+3D pages with `UnifiedViewportMount` (`ViewportHost`), removing all `<Canvas>`, `new WebGLRenderer`, and `@react-three/fiber` imports from `src/`.
+  - Cleared `PENDING_MIGRATION_ALLOWLIST` in [check-3d-singletons.mjs](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/scripts/check-3d-singletons.mjs) to **0**.
+- **Verification**:
+  - `node scripts/check-3d-singletons.mjs --strict`: **OK** (`strict=true, pending_migration=0`).
+  - `npx vitest run src/bim/__tests__/takeoffLayers.test.ts`: **1 passed (1)**.

@@ -1,5 +1,8 @@
 import { useState, useCallback, useRef } from 'react';
-import { useThree } from '@react-three/fiber';
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import * as THREE from 'three';
 import { useStore } from './useStore';
 import { sampleElevation } from './terrainUtils';

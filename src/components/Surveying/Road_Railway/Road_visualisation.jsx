@@ -1,5 +1,8 @@
 import React, { useState, useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Text, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { Stage, Layer, Rect, Line as KonvaLine, Circle, Text as KonvaText } from 'react-konva';
@@ -112,10 +115,10 @@ const Corridor3DViewer = ({ data }) => {
             </div>
 
             <div className="h-96 border rounded bg-gray-50">
-                <Canvas camera={{ position: [50, 30, 50], fov: 50 }}>
+                <R3FViewport camera={{ position: [50, 30, 50], fov: 50 }}>
                     <RoadCorridor3D segments={segments} showGrid={showGrid} />
                     <OrbitControls />
-                </Canvas>
+                </R3FViewport>
             </div>
 
             <div className="mt-2 text-xs text-gray-600">

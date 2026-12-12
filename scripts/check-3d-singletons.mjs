@@ -20,42 +20,8 @@ const ALLOWED_SINGLETON_HOSTS = new Set([
   'src/bim/engine/scene-manager.ts',
 ]);
 
-// Pending R-A migration allowlist (to be burned down to 0 in Checkpoints C5, C6, C8).
-// BIM/IFC duplicate canvases are ALREADY retired and NOT in this allowlist.
-const PENDING_MIGRATION_ALLOWLIST = new Set([
-  'src/components/Drawing_Components/Columns_Beams/Column3d.jsx',
-  'src/components/Drawing_Components/Columns_Beams/Scene3D.jsx',
-  'src/components/Drawing_Components/Materials/App.jsx',
-  'src/components/Drawing_Components/Materials/lighting/LightingSystem.jsx',
-  'src/components/Drawing_Components/Materials/rendering/RenderingEngine.jsx',
-  'src/components/Drawing_Components/Roads/Fence3D.jsx',
-  'src/components/Drawing_Components/Roads/Terrain3D.jsx',
-  'src/components/Drawing_Components/Roads/Viewport3D.jsx',
-  'src/components/Drawing_Components/Roads/useRoadTool.js',
-  'src/components/Drawing_Components/roof-structure/src/components/3d/RoofTruss3D.jsx',
-  'src/components/Drawing_Components/roof-structure/src/components/RoofStructureApp.jsx',
-  'src/components/Drawing_Components/slabs/Slab3D.jsx',
-  'src/components/Drawings/visualise_component.jsx',
-  'src/components/ReinforcedConcrete/Beams/Eurocode_beam.jsx',
-  'src/components/ReinforcedConcrete/Beams/RCBeamDesigner.jsx',
-  'src/components/ReinforcedConcrete/Rwall/Retaining_Three.jsx',
-  'src/components/Soil_mechanics/soil_mechanics.jsx',
-  'src/components/SteelDesign/AdvancedSteelDesignResults.jsx',
-  'src/components/SteelDesign/SteelBIM.jsx',
-  'src/components/SteelDesign/Steelsystemrenderer.jsx',
-  'src/components/Surveying/Contouring/Contouring_terrain.jsx',
-  'src/components/Surveying/Hydrographic/Bathymetry3D.jsx',
-  'src/components/Surveying/Road_Railway/Road_visualisation.jsx',
-  'src/components/Surveying/Setting_&_construction/Alignment3D.jsx',
-  'src/components/electrical/components/3D/Electrical3DView.jsx',
-  'src/components/plumbing/components/3D/Plumbing3DView.jsx',
-  'src/components/takeoff2/Door_Window/Doors&Window.jsx',
-  'src/components/takeoff2/Internal_Finishes/internal_finishes.jsx',
-  'src/components/takeoff2/Stairs/3DViewer.jsx',
-  'src/components/takeoff2/Superstructure/Superstructure_takeoff.jsx',
-  'src/components/takeoff2/Superstructure/main.jsx',
-  'src/components/takeoff2/septik/ThreeD.jsx',
-]);
+// Pending R-A migration allowlist — burned down to 0 in Checkpoint C8.
+const PENDING_MIGRATION_ALLOWLIST = new Set([]);
 
 const PATTERNS = [
   { name: 'R3F <Canvas>', re: /<Canvas\b/ },

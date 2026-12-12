@@ -13,7 +13,10 @@ import {
     Box,
     Database
 } from 'lucide-react';
-import { Canvas } from '@react-three/fiber';
+import UnifiedViewportMount from '../../bim/UnifiedViewportMount';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Stage } from '@react-three/drei';
 import SteelStructure3D from './SteelStructure3D';
 import SteelStructure2D from './SteelStructure2D';
@@ -39,7 +42,7 @@ const BIMVisualizer = ({ data, type, onClose }) => {
                 </div>
                 <div className="flex-1 bg-gray-950 flex items-center justify-center overflow-hidden relative">
                     {type === '3d' ? (
-                        <Canvas camera={{ position: [5, 5, 5], fov: 45 }}>
+                        <R3FViewport camera={{ position: [5, 5, 5], fov: 45 }}>
                             <Stage intensity={0.5} environment="city" adjustCamera={1.2}>
                                 <SteelStructure3D
                                     structure={{ members: data?.filter(d => d.type === 'member') || [], connections: data?.filter(d => d.type === 'connection') || [] }}
@@ -48,7 +51,7 @@ const BIMVisualizer = ({ data, type, onClose }) => {
                                 />
                             </Stage>
                             <OrbitControls makeDefault />
-                        </Canvas>
+                        </R3FViewport>
                     ) : (
                         <div className="w-full h-full bg-slate-900 flex items-center justify-center p-4">
                             {/* Assuming SteelStructure2D can handle the primitive data or a standard structure object */}
