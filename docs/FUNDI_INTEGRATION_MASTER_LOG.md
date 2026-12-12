@@ -281,3 +281,16 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
   - [tradeMode.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/tradeMode.ts): CSMM Bill A–P colour map (`TRADE_BILL_COLORS`, `buildTradeColorMap`) for QS 3D TRADE mode.
   - [useLiveBOQ.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/useLiveBOQ.ts): Bidirectional BOQ ↔ `BIMStore` selection hook with `stale` state from `DerivationScheduler.getQuantities()`.
   - [quantityEngine.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/quantityEngine.test.ts): Covers wall net area, concrete/formwork/rebar, roof slope, MEP, `unquantified`, TRADE mode, CSV export, and parity with AG-4 `measure.py` (**1 passed**).
+
+---
+
+## Checkpoint C5 Log (Structural Bridge, Overlay Layer & Duplicate Structural Retirement)
+
+- **Created**:
+  - [AnalyticalModelBuilder.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/AnalyticalModelBuilder.ts): Pure builder converting structural `BIMModel` elements (`column`, `beam`, `slab`, `wall`) into merged-node analytical frames, supports, storey diaphragms, and BS 6399 / EN 1991 gravity load cases.
+  - [StructuralBridge.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/StructuralBridge.ts): `applyDesignResultsCommand` (one undoable Command writing `props.design` + member sizes), `isElementDesignStale`, `getDesignSummary`.
+  - [structuralLayer.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/structuralLayer.ts): `createStructuralOverlayLayer` (`ViewportLayer` `mode:structure` coloring members by utilization).
+  - [UnifiedViewportMount.jsx](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/UnifiedViewportMount.jsx): Shared React mount wrapper for `ViewportHost`.
+  - [structuralBridge.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/structuralBridge.test.ts): **1 passed (1)**.
+- **Retired 3 Duplicate Structural Canvases to `legacy/structural-canvases/`** (R6):
+  - `Structure3DView.jsx`, `Frame3D.jsx`, `Multi_storey_structure.jsx` archived to `legacy/structural-canvases/` and replaced with `ViewportHost`-backed `UnifiedViewportMount` wrappers; removed from `check-3d-singletons.mjs` allowlist (`pending_migration=32`).

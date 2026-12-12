@@ -14,6 +14,7 @@ import { generateSection } from './engine/section-engine';
 import { generateElevation, type ElevationOpts } from './engine/elevation-engine';
 import { generateDetail } from './engine/detail-engine';
 import { computeQuantities, type QuantityReport, type QuantityRule } from './QuantityEngine';
+import { buildAnalyticalModel, type AnalyticalModel } from './AnalyticalModelBuilder';
 
 export type DerivationDomain =
   | 'plan'
@@ -152,6 +153,17 @@ export class DerivationScheduler {
       this.cache.set(key, { version: ver, value, stale: false });
       this.dirty.delete(key);
     }
+    return value;
+  }
+
+  getAnalyticalModel(): AnalyticalModel {
+    const key = 'analytical:all';
+    const ver = this.store.getVersion();
+    const hit = this.cache.get(key) as CacheEntry<AnalyticalModel> | undefined;
+    if (hit && !hit.stale && hit.version === ver) return hit.value;
+    const value = buildAnalyticalModel(this.store.getModel());
+    this.cache.set(key, { version: ver, value, stale: false });
+    this.dirty.delete(key);
     return value;
   }
 
