@@ -29,3 +29,12 @@ matplotlib>=3.8.0
 # Structural Analysis Solvers
 PyNiteFEA>=3.2.1
 anastruct>=1.7.1
+
+# BIM BOQ & Model Checker (merged from requirements-boq.txt & requirements-model-checker.txt)
+pydantic>=2
+openpyxl
+reportlab
+shapely>=2
+pyproj>=3.6.0
+pytest
+httpx

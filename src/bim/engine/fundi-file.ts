@@ -1,4 +1,4 @@
-import type { BIMElement, BIMModel, Box2, DrawingDoc, ElementKind, ProjectMeta, Storey, UnresolvedItem, Vec2, ViewsState } from './bim-contract';
+import type { BIMElement, BIMModel, Box2, DrawingDoc, ElementKind, ProjectMeta, SiteModel, Storey, UnresolvedItem, Vec2, ViewsState } from './bim-contract';
 import { emptyModel } from './bim-store';
 import { defaultMaterials } from './materials';
 import { ensureCCW, ensureCW } from './geom-poly';
@@ -275,10 +275,16 @@ export function repair(model: BIMModel): { model: BIMModel; fixes: string[] } {
   }
   let materials = src.materials as BIMModel['materials'];
   if (!isRec(materials)) { materials = defaultMaterials(); fixes.push('default materials restored'); }
+  let site: SiteModel | undefined;
+  if (src.site !== undefined) {
+    if (isRec(src.site) && finite(src.site)) site = src.site as unknown as SiteModel;
+    else fixes.push('dropped invalid site');
+  }
   return {
     model: {
       schema: 'fundi.bim.v1', id: typeof src.id === 'string' ? src.id : 'model_recovered', meta: normaliseMeta(src.meta).meta, storeys,
       elements: kept as unknown as BIMElement[], grids: clean('grids'), sourceFiles: clean('sourceFiles'), materials, unresolved,
+      ...(site !== undefined ? { site } : {}),
     },
     fixes,
   };

@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "version": "2024.1",
+    "currency": "KES",
+    "market": "Nairobi, Kenya",
+    "effective_year": 2024,
+    "basis": "Indicative all-in 2024 Nairobi market rates (materials, labour, plant, overheads and profit; excl. VAT). Review against current supplier quotations and the tender's rate build-ups before use in a priced tender.",
+    "preliminaries_pct": 8.0
+  },
+  "rates": {
+    "demolish_masonry_wall": {"section": "B", "description": "Demolish masonry wall and cart away rubble", "unit": "m³", "rate": 1800},
+    "demolish_concrete": {"section": "B", "description": "Demolish reinforced concrete and cart away", "unit": "m³", "rate": 6500},
+
+    "excavate_topsoil": {"section": "C", "description": "Excavate vegetable soil average 150mm deep and cart away", "unit": "m²", "rate": 180},
+    "excavate_foundation_trench": {"section": "C", "description": "Excavate trench / pit for foundations not exceeding 1.5m deep", "unit": "m³", "rate": 1100},
+    "backfill_selected": {"section": "C", "description": "Backfill with selected excavated material in 150mm layers, compacted", "unit": "m³", "rate": 450},
+    "hardcore_filling": {"section": "C", "description": "Hard core filling 150mm thick, blinded and compacted", "unit": "m³", "rate": 3200},
+    "anti_termite": {"section": "C", "description": "Anti-termite treatment to filling and trenches", "unit": "m²", "rate": 220},
+
+    "concrete_blinding_g10": {"section": "D", "description": "Plain concrete grade 10 blinding 50mm thick", "unit": "m²", "rate": 750},
+    "concrete_grade20": {"section": "D", "description": "Reinforced concrete grade 20 in situ", "unit": "m³", "rate": 17200},
+    "concrete_grade25": {"section": "D", "description": "Reinforced concrete grade 25 in situ", "unit": "m³", "rate": 18500},
+    "concrete_grade30": {"section": "D", "description": "Reinforced concrete grade 30 in situ", "unit": "m³", "rate": 20300},
+    "reinforcement_y8": {"section": "D", "description": "High yield steel bar reinforcement Y8", "unit": "kg", "rate": 140},
+    "reinforcement_y10": {"section": "D", "description": "High yield steel bar reinforcement Y10", "unit": "kg", "rate": 135},
+    "reinforcement_y12": {"section": "D", "description": "High yield steel bar reinforcement Y12", "unit": "kg", "rate": 130},
+    "reinforcement_y16": {"section": "D", "description": "High yield steel bar reinforcement Y16", "unit": "kg", "rate": 125},
+    "reinforcement_y20": {"section": "D", "description": "High yield steel bar reinforcement Y20", "unit": "kg", "rate": 122},
+    "formwork_soffit": {"section": "D", "description": "Formwork to soffits of slabs and beams", "unit": "m²", "rate": 850},
+    "formwork_sides": {"section": "D", "description": "Formwork to sides of beams, walls and foundations", "unit": "m²", "rate": 780},
+    "formwork_columns": {"section": "D", "description": "Formwork to columns", "unit": "m²", "rate": 900},
+    "dpm_1000g": {"section": "D", "description": "Damp proof membrane 1000 gauge polythene under slab", "unit": "m²", "rate": 150},
+
+    "blockwork_100": {"section": "E", "description": "Machine cut block walling 100mm thick in cement mortar", "unit": "m²", "rate": 1000},
+    "blockwork_150": {"section": "E", "description": "Machine cut block walling 150mm thick in cement mortar", "unit": "m²", "rate": 1200},
+    "blockwork_200": {"section": "E", "description": "Machine cut block walling 200mm thick in cement mortar", "unit": "m²", "rate": 1450},
+
+    "underpinning_excavation": {"section": "F", "description": "Excavate in underpinning pits in short lengths, including strutting", "unit": "m³", "rate": 2800},
+    "underpinning_concrete": {"section": "F", "description": "Concrete grade 20 in underpinning pits", "unit": "m³", "rate": 24500},
+
+    "rubble_walling": {"section": "G", "description": "Natural stone rubble walling in cement mortar", "unit": "m³", "rate": 9800},
+
+    "asphalt_50mm": {"section": "H", "description": "Asphalt wearing course 50mm thick", "unit": "m²", "rate": 1650},
+    "asphalt_tack_coat": {"section": "H", "description": "Bituminous tack coat to base", "unit": "m²", "rate": 90},
+
+    "door_internal_flush": {"section": "J", "description": "Flush door 900 x 2100mm complete with frame and ironmongery", "unit": "no", "rate": 18500},
+    "door_external_hardwood": {"section": "J", "description": "Hardwood panelled external door complete with frame and ironmongery", "unit": "no", "rate": 38000},
+    "roof_timber_truss": {"section": "J", "description": "Treated cypress roof structure (trusses, purlins, bracing), measured on plan", "unit": "m²", "rate": 2400},
+
+    "structural_steel": {"section": "K", "description": "Supply, fabricate, prime and erect structural steelwork", "unit": "kg", "rate": 310},
+
+    "window_aluminium": {"section": "L", "description": "Aluminium framed window glazed with 6mm clear glass", "unit": "m²", "rate": 16000},
+    "window_steel": {"section": "L", "description": "Steel casement window glazed with 4mm clear glass", "unit": "m²", "rate": 14500},
+    "door_steel_security": {"section": "L", "description": "Steel security door complete with frame and lock", "unit": "no", "rate": 42000},
+
+    "pipe_upvc_50": {"section": "M", "description": "50mm UPVC waste pipe including fittings and supports", "unit": "m", "rate": 650},
+    "pipe_upvc_110": {"section": "M", "description": "110mm UPVC soil pipe including fittings and supports", "unit": "m", "rate": 1450},
+    "pipe_ppr_20": {"section": "M", "description": "20mm PPR water pipe including fittings and supports", "unit": "m", "rate": 520},
+    "pipe_ppr_25": {"section": "M", "description": "25mm PPR water pipe including fittings and supports", "unit": "m", "rate": 680},
+    "wc_suite": {"section": "M", "description": "WC suite complete with cistern, seat and connections", "unit": "no", "rate": 14500},
+    "wash_hand_basin": {"section": "M", "description": "Wash hand basin complete with taps and waste", "unit": "no", "rate": 8500},
+    "kitchen_sink": {"section": "M", "description": "Stainless steel kitchen sink single bowl and drainer with taps", "unit": "no", "rate": 12500},
+    "manhole_900x600": {"section": "M", "description": "Brick inspection chamber 900 x 600mm internal, with cover", "unit": "no", "rate": 24000},
+
+    "elec_socket_13a": {"section": "N", "description": "13A twin switched socket outlet including conduit and wiring", "unit": "no", "rate": 2800},
+    "elec_light_point": {"section": "N", "description": "Lighting point including conduit, wiring and fitting", "unit": "no", "rate": 3200},
+    "elec_switch_1g": {"section": "N", "description": "1-gang switch including conduit and wiring", "unit": "no", "rate": 1100},
+    "elec_db_8way": {"section": "N", "description": "8-way distribution board complete with MCBs", "unit": "no", "rate": 28000},
+
+    "plaster_and_paint": {"section": "P", "description": "Cement sand plaster and emulsion paint, three coats", "unit": "m²", "rate": 450},
+    "floor_screed_25": {"section": "P", "description": "Cement sand screed 25mm thick to floors", "unit": "m²", "rate": 520},
+    "floor_tiles_ceramic": {"section": "P", "description": "Ceramic floor tiles bedded and pointed", "unit": "m²", "rate": 2200}
+  }
+}

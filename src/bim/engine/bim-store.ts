@@ -7,6 +7,14 @@ import type {
   GridLine,
   Id,
   ProjectMeta,
+  SiteBorehole,
+  SiteCrs,
+  SiteFootprint,
+  SiteModel,
+  SitePlot,
+  SitePlotVertex,
+  SiteStation,
+  SiteTerrain,
   SourceFile,
   Storey,
   UnresolvedItem,
@@ -77,7 +85,14 @@ function mergeChanges(a: ChangeSet, b: ChangeSet): ChangeSet {
     storeysChanged: Boolean(a.storeysChanged || b.storeysChanged),
     metaChanged: Boolean(a.metaChanged || b.metaChanged),
     gridsChanged: Boolean(a.gridsChanged || b.gridsChanged),
+    siteChanged: Boolean(a.siteChanged || b.siteChanged),
   };
+}
+
+function ensureSite(model: BIMModel): SiteModel {
+  return model.site
+    ? clone(model.site)
+    : { crs: { horizontalEpsg: 32737, verticalDatum: 'EGM96' }, stations: [], boreholes: [] };
 }
 
 export const Commands = {
@@ -236,6 +251,173 @@ export const Commands = {
     };
   },
 
+  setSiteCrs(crs: SiteCrs, label = 'Set site CRS'): Command {
+    const c = clone(crs);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        site.crs = clone(c);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  setPlot(plot: SitePlot | undefined, label = 'Set site plot'): Command {
+    const p = plot ? clone(plot) : undefined;
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        if (p) site.plot = clone(p);
+        else delete site.plot;
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  editPlotVertex(
+    vertexId: Id,
+    patch: Partial<Omit<SitePlotVertex, 'id'>>,
+    label = 'Edit plot vertex',
+  ): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        if (site.plot) {
+          site.plot = {
+            ...site.plot,
+            vertices: site.plot.vertices.map(v => (v.id === vertexId ? { ...v, ...clone(p), id: v.id } : v)),
+          };
+        }
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addStation(station: SiteStation, label = 'Add survey station'): Command {
+    const s = clone(station);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        if (!site.stations.some(x => x.id === s.id)) site.stations.push(clone(s));
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateStation(id: Id, patch: Partial<Omit<SiteStation, 'id'>>, label = 'Update survey station'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        site.stations = site.stations.map(s => (s.id === id ? { ...s, ...clone(p), id } : s));
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeStation(id: Id, label = 'Remove survey station'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        site.stations = site.stations.filter(s => s.id !== id);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addBorehole(borehole: SiteBorehole, label = 'Add borehole'): Command {
+    const b = clone(borehole);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        if (!site.boreholes.some(x => x.id === b.id)) site.boreholes.push(clone(b));
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateBorehole(id: Id, patch: Partial<Omit<SiteBorehole, 'id'>>, label = 'Update borehole'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        site.boreholes = site.boreholes.map(b => (b.id === id ? { ...b, ...clone(p), id } : b));
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeBorehole(id: Id, label = 'Remove borehole'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        site.boreholes = site.boreholes.filter(b => b.id !== id);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  placeFootprint(footprint: SiteFootprint, label = 'Place building footprint'): Command {
+    const fp = clone(footprint);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const list = site.footprints ?? [];
+        const idx = list.findIndex(x => x.id === fp.id);
+        if (idx >= 0) list[idx] = clone(fp);
+        else list.push(clone(fp));
+        site.footprints = list;
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  setSiteTerrain(terrain: SiteTerrain | undefined, label = 'Set site terrain'): Command {
+    const t = terrain ? clone(terrain) : undefined;
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        if (t) site.terrain = clone(t);
+        else delete site.terrain;
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
   composite(a: Command[] | string, b?: string | Command[]): Command {
     const cmds = Array.isArray(a) ? [...a] : Array.isArray(b) ? [...b] : [];
     const label = typeof a === 'string' ? a : typeof b === 'string' ? b : 'Composite command';
@@ -323,6 +505,7 @@ export function createBIMStore(initial: BIMModel = emptyModel()): BIMStoreAPI {
           storeysChanged: entry.changes.storeysChanged,
           metaChanged: entry.changes.metaChanged,
           gridsChanged: entry.changes.gridsChanged,
+          siteChanged: entry.changes.siteChanged,
         },
         'undo',
       );

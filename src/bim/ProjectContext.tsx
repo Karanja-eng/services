@@ -13,6 +13,7 @@ import type {
   BIMStoreAPI,
   DwgToDxf,
   Id,
+  SiteModel,
   UnresolvedItem,
   ViewsState,
 } from './engine/bim-contract';
@@ -323,4 +324,31 @@ export function useProjectDiagnostics(): {
     unresolved: model.unresolved,
     clearDiagnostics: ctx.clearDiagnostics,
   };
+}
+
+export interface SiteDiagnostics {
+  hasPreliminaryGeometry: boolean;
+  warnings: string[];
+}
+
+export function getSiteDiagnostics(site?: SiteModel): SiteDiagnostics {
+  if (!site) return { hasPreliminaryGeometry: false, warnings: [] };
+  const hasMapDerived =
+    site.plot?.provenance === 'map-derived' ||
+    (site.plot?.vertices ?? []).some(v => v.provenance === 'map-derived') ||
+    site.stations.some(s => s.provenance === 'map-derived') ||
+    site.boreholes.some(b => b.provenance === 'map-derived');
+  return {
+    hasPreliminaryGeometry: hasMapDerived,
+    warnings: hasMapDerived ? ['PRELIMINARY – not a verified survey'] : [],
+  };
+}
+
+export function useSite(): SiteModel | undefined {
+  return useBIMModel().site;
+}
+
+export function useSiteDiagnostics(): SiteDiagnostics {
+  const site = useSite();
+  return useMemo(() => getSiteDiagnostics(site), [site]);
 }

@@ -1,0 +1,22 @@
+.boq-panel { display: flex; flex-direction: column; width: 440px; flex: 0 0 440px; height: 100%; min-height: 0;
+  border-left: 1px solid #d0d5dd; background: #fff; color: #101828; font-size: 12px; }
+.boq-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; }
+.boq-header h2 { margin: 0; font-size: 14px; }
+.boq-scroll { flex: 1; overflow: auto; }
+.boq-panel table { width: 100%; border-collapse: collapse; }
+.boq-panel th, .boq-panel td { padding: 4px 6px; text-align: left; border-bottom: 1px solid #eaecf0; }
+.boq-panel thead th { position: sticky; top: 0; background: #f9fafb; }
+.boq-section th { background: #f2f4f7; }
+.boq-panel .boq-num { text-align: right; font-variant-numeric: tabular-nums; }
+.boq-total { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 10px 12px; border-top: 2px solid #101828; }
+.boq-total small { width: 100%; color: #b54708; }
+.boq-error { margin: 0; padding: 6px 12px; background: #fef3f2; color: #b42318; }
+.boq-empty { padding: 12px; color: #667085; }
+.boq-row--flash-add { animation: boq-add 800ms ease-out; }
+.boq-row--flash-delete { animation: boq-delete 800ms ease-out; }
+@keyframes boq-add { from { background: #a6f4c5; } to { background: transparent; } }
+@keyframes boq-delete { from { background: #fecdca; } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .boq-row--flash-add { animation: none; background: #d1fadf; }
+  .boq-row--flash-delete { animation: none; background: #fee4e2; }
+}

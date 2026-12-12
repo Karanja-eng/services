@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 import uvicorn
 import os
 from pathlib import Path
@@ -187,7 +188,8 @@ app.include_router(masonry_router, prefix="/masonry_router", tags=["masonry_rout
 
 from calculations.surveying.surveying_backend import router as surveying_backend_router
 from calculations.surveying.Erathworks.eartworks_backend import router as earthworks_router
-# from calculations.surveying.setting_out_construction.router import router as setting_out_router  # TODO: Fix module structure
+from calculations.surveying.setting_out_construction.router import router as setting_out_router
+from calculations.surveying.Contouring import router as contouring_router
 from calculations.surveying.Monitoring_Deformation.monitoring_backend import router as monitoring_router
 
 app.include_router(
@@ -196,9 +198,12 @@ app.include_router(
 app.include_router(
     earthworks_router, prefix="/earthworks", tags=["earthworks"]
 )
-# app.include_router(
-#     setting_out_router, prefix="/surveying_alignment", tags=["Surveying & Setting Out"]
-# )  # TODO: Fix module structure
+app.include_router(
+    setting_out_router, prefix="/surveying_alignment", tags=["Surveying & Setting Out"]
+)
+app.include_router(
+    contouring_router, prefix="/surveying_terrain", tags=["Terrain Modeler"]
+)
 app.include_router(
     monitoring_router, prefix="/monitoring_router", tags=["Deformation & Monitoring"]
 )
@@ -590,6 +595,14 @@ except Exception as _struct_err:
 ################### Structure Builder Pipeline ########################
 
 ################### BIM Engine Routers (dxf_import + cad_gen_bim) ###########
+import sys as _sys
+import api as _api_pkg
+if str(BASE_DIR) not in _sys.path or _sys.path[0] != str(BASE_DIR):
+    _sys.path.insert(0, str(BASE_DIR))
+_backend_api_dir = str(BASE_DIR / "api")
+if _backend_api_dir not in _api_pkg.__path__:
+    _api_pkg.__path__.insert(0, _backend_api_dir)
+
 try:
     from api.routers.dxf_import import router as dxf_import_router
     from api.routers.cad_gen_bim import router as cad_gen_bim_router
@@ -607,18 +620,41 @@ try:
     print("✓ documents router mounted")
 except Exception as _doc_err:
     print(f"✗ documents router failed: {_doc_err}")
-################### BIM Engine Routers (dxf_import + cad_gen_bim) ###########
-try:
-    from api.routers.dxf_import import router as dxf_import_router
-    from api.routers.cad_gen_bim import router as cad_gen_bim_router
-    app.include_router(dxf_import_router)
-    app.include_router(cad_gen_bim_router)
-    print("✓ dxf_import & cad_gen_bim routers mounted")
-except Exception as _bim_err:
-    print(f"✗ BIM routers failed: {_bim_err}")
-################### BIM Engine Routers ########################
 
-################### BIM Document Compiler ########################
+################### BIM Views & Engineering Routers (fail loud) #############
+from api.routers.bim_import import router as bim_import_router
+from api.routers.sync_canvas import router as sync_canvas_router
+from api.routers.place_block import router as place_block_router
+from api.routers.check_model import router as check_model_router
+from api.routers.bim_assistant import router as bim_assistant_router
+from api.routers.bim_structural_sync import router as bim_structural_sync_router
+from api.routers.bim_view_svg import router as bim_view_svg_router
+from api.routers.export_layout import router as export_layout_router
+from api.routers.qs_sync import router as qs_sync_router
+from bim.elevation_route import router as elevation_router
+from bim.interior_elevation_route import router as interior_elevation_router
+from bim.details.routes import router as details_router
+from bim.routes_cut_section import build_router as build_cut_section_router
+from bim.boq.router import create_full_boq_router
+from bim_collab import install as install_bim_collab
+
+app.include_router(bim_import_router)
+app.include_router(sync_canvas_router)
+app.include_router(place_block_router)
+app.include_router(check_model_router)
+app.include_router(bim_assistant_router)
+app.include_router(bim_structural_sync_router)
+app.include_router(bim_view_svg_router)
+app.include_router(export_layout_router)
+app.include_router(qs_sync_router)
+app.include_router(elevation_router)
+app.include_router(interior_elevation_router)
+app.include_router(details_router)
+app.include_router(build_cut_section_router(load_entities=lambda _project_id: []))
+app.include_router(create_full_boq_router(get_repo=lambda: {}))
+install_bim_collab(app)
+print("✓ All BIM ENG 1-20 routers mounted")
+################### BIM Views & Engineering Routers ########################
 
 
 if __name__ == "__main__":

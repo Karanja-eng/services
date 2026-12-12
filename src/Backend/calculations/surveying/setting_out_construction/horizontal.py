@@ -12,8 +12,8 @@ M = Middle ordinate
 C = Long chord
 """
 import math
-from ..constants import DEG_TO_RAD, RAD_TO_DEG, PI
-from ..schemas import HorizontalCurveResponse
+from .constants import DEG_TO_RAD, RAD_TO_DEG, PI
+from .schemas import HorizontalCurveResponse
 
 def calculate_simple_circular_curve(radius: float,
                                     intersection_angle_deg: float,
@@ -97,7 +97,7 @@ def calculate_curve_coordinates(radius: float,
     Returns:
         List of (chainage, x, y, deflection_angle) tuples
     """
-    from ..utils import deg_to_rad, polar_to_cartesian
+    from .utils import deg_to_rad, polar_to_cartesian
     
     delta_rad = abs(intersection_angle_deg) * DEG_TO_RAD
     curve_length = radius * delta_rad

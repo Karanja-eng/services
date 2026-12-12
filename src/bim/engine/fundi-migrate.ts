@@ -1,5 +1,5 @@
 export type Rec = Record<string, unknown>;
-export const CURRENT_FORMAT = 1;
+export const CURRENT_FORMAT = 3;
 export const isRec = (v: unknown): v is Rec => typeof v === 'object' && v !== null && !Array.isArray(v);
 export interface Migration { from: number; to: number; run(raw: Rec): Rec }
 export interface LegacyV0 {
@@ -37,7 +37,19 @@ const v0to1 = (raw: Rec): Rec => {
     views: isRec(raw.views) ? raw.views : {}, extras: isRec(raw.extras) ? raw.extras : {},
   };
 };
-export const migrations: Migration[] = [{ from: 0, to: 1, run: v0to1 }];
+const v1to2 = (raw: Rec): Rec => {
+  const model = isRec(raw.model) ? { ...raw.model } : raw.model;
+  return { ...raw, format: 2, model };
+};
+const v2to3 = (raw: Rec): Rec => {
+  const model = isRec(raw.model) ? { ...raw.model } : raw.model;
+  return { ...raw, format: 3, model };
+};
+export const migrations: Migration[] = [
+  { from: 0, to: 1, run: v0to1 },
+  { from: 1, to: 2, run: v1to2 },
+  { from: 2, to: 3, run: v2to3 },
+];
 export function migrate(raw: unknown): { data: Rec; applied: number[]; future: boolean } {
   let data: Rec = isRec(raw) ? raw : {};
   let v = typeof data.format === 'number' && Number.isFinite(data.format) ? data.format : 0;

@@ -15,6 +15,7 @@ import { generateElevation, type ElevationOpts } from './engine/elevation-engine
 import { generateDetail } from './engine/detail-engine';
 import { computeQuantities, type QuantityReport, type QuantityRule } from './QuantityEngine';
 import { buildAnalyticalModel, type AnalyticalModel } from './AnalyticalModelBuilder';
+import { buildSiteTerrain, type TerrainSurfaceResult } from './engine/site-terrain';
 
 export type DerivationDomain =
   | 'plan'
@@ -24,6 +25,7 @@ export type DerivationDomain =
   | 'meshes'
   | 'quantities'
   | 'analytical'
+  | 'terrain'
   | 'ifc';
 
 interface CacheEntry<T> {
@@ -153,6 +155,19 @@ export class DerivationScheduler {
       this.cache.set(key, { version: ver, value, stale: false });
       this.dirty.delete(key);
     }
+    return value;
+  }
+
+  getTerrain(surfaceId: Id): TerrainSurfaceResult | null {
+    const key = `terrain:${surfaceId}`;
+    const ver = this.store.getVersion();
+    const hit = this.cache.get(key) as CacheEntry<TerrainSurfaceResult | null> | undefined;
+    if (hit && !hit.stale && hit.version === ver) return hit.value;
+    const model = this.store.getModel();
+    const surface = model.site?.terrain?.surfaces?.find(s => s.id === surfaceId);
+    const value = surface && model.site ? buildSiteTerrain(model.site.stations, surface, model.site.plot) : null;
+    this.cache.set(key, { version: ver, value, stale: false });
+    this.dirty.delete(key);
     return value;
   }
 

@@ -1,4 +1,5 @@
-// Fundi Studio BIM Engine Contract — v1.0 + v1.1 (ProxyElement additive amendment)
+// Fundi Studio BIM Engine Contract — v1.0 + v1.1 (ProxyElement) + v1.2 (SiteModel) + v1.3 (SiteSurface)
+export const BIM_CONTRACT_VERSION = '1.3';
 
 export type Id = string;
 
@@ -326,6 +327,91 @@ export interface ProjectMeta {
   custom: Record<string, PropValue>;
 }
 
+export type SiteProvenance = 'map-derived' | 'imported' | 'field-verified' | 'cadastral';
+
+export interface SiteCrs {
+  horizontalEpsg: number;
+  verticalDatum: string;
+  originLatLon?: [number, number];
+}
+
+export interface SitePlotVertex {
+  id: Id;
+  e: number;
+  n: number;
+  provenance: SiteProvenance;
+}
+
+export interface SitePlot {
+  id: Id;
+  vertices: SitePlotVertex[];
+  provenance: SiteProvenance;
+}
+
+export type SiteStationKind = 'control' | 'benchmark' | 'grid' | 'spot' | 'observed';
+
+export interface SiteStation {
+  id: Id;
+  name: string;
+  e: number;
+  n: number;
+  rl?: number;
+  kind: SiteStationKind;
+  provenance: SiteProvenance;
+}
+
+export type SiteBoreholeKind = 'borehole' | 'trialPit' | 'sample';
+
+export interface SiteBorehole {
+  id: Id;
+  kind: SiteBoreholeKind;
+  e: number;
+  n: number;
+  rl?: number;
+  depth?: number;
+  gwtDepth?: number;
+  logRef?: string;
+  provenance: SiteProvenance;
+}
+
+export interface SiteBreakline {
+  id: Id;
+  stationIds: Id[];
+}
+
+export interface SiteSurface {
+  id: Id;
+  name: string;
+  kind: 'EG' | 'FG';
+  stationIds: Id[];
+  breaklines?: SiteBreakline[];
+  boundaryPlotId?: Id;
+  provenance: SiteProvenance;
+  contourIntervalM: number;
+}
+
+export interface SiteTerrain {
+  egSurfaceId?: Id;
+  fgSurfaceId?: Id;
+  surfaces?: SiteSurface[];
+}
+
+export interface SiteFootprint {
+  id: Id;
+  polygon: Vec2[];
+  rotationDeg: number;
+  elementId?: Id;
+}
+
+export interface SiteModel {
+  crs: SiteCrs;
+  plot?: SitePlot;
+  stations: SiteStation[];
+  boreholes: SiteBorehole[];
+  terrain?: SiteTerrain;
+  footprints?: SiteFootprint[];
+}
+
 export interface BIMModel {
   schema: 'fundi.bim.v1';
   id: Id;
@@ -336,6 +422,7 @@ export interface BIMModel {
   sourceFiles: SourceFile[];
   materials: Record<MaterialId, MaterialDef>;
   unresolved: UnresolvedItem[];
+  site?: SiteModel;
 }
 
 export interface ValidationIssue {
@@ -354,6 +441,7 @@ export interface ChangeSet {
   storeysChanged?: boolean;
   metaChanged?: boolean;
   gridsChanged?: boolean;
+  siteChanged?: boolean;
 }
 
 export interface Command {

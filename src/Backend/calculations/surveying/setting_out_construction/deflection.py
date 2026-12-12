@@ -6,8 +6,8 @@ Deflection angle method is standard practice for setting out curves with theodol
 """
 import math
 from typing import List
-from ..constants import RAD_TO_DEG, DEG_TO_RAD
-from ..schemas import DeflectionTableResponse, DeflectionAngle
+from .constants import RAD_TO_DEG, DEG_TO_RAD
+from .schemas import DeflectionTableResponse, DeflectionAngle
 
 def calculate_deflection_table(radius: float,
                                curve_length: float,
@@ -124,8 +124,8 @@ def calculate_incremental_deflections(radius: float,
 Superelevation (banking) calculations for horizontal curves
 """
 import math
-from ..constants import MAX_SUPERELEVATION_RATE, NORMAL_CROWN_SLOPE
-from ..schemas import SuperelevationResponse
+from .constants import MAX_SUPERELEVATION_RATE, NORMAL_CROWN_SLOPE
+from .schemas import SuperelevationResponse
 
 def calculate_superelevation(design_speed_kmh: float,
                              radius: float,
@@ -192,7 +192,7 @@ def calculate_superelevation(design_speed_kmh: float,
 Curve widening calculations
 """
 import math
-from ..schemas import WideningResponse
+from .schemas import WideningResponse
 
 def calculate_curve_widening(radius: float,
                             design_speed_kmh: float,

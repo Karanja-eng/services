@@ -4,8 +4,8 @@ Grid generation for building and structure setting-out
 """
 import math
 from typing import List
-from ..schemas import Point2D, GridPoint, GridResponse
-from ..utils import deg_to_rad
+from .schemas import Point2D, GridPoint, GridResponse
+from .utils import deg_to_rad
 
 def generate_rectangular_grid(origin: Point2D,
                               spacing_x: float,
@@ -95,7 +95,7 @@ def generate_radial_grid(center: Point2D,
     Returns:
         List of grid points with polar references
     """
-    from ..utils import polar_to_cartesian
+    from .utils import polar_to_cartesian
     
     grid_points = []
     angle_increment = 360.0 / num_radials
@@ -131,7 +131,7 @@ def generate_radial_grid(center: Point2D,
 Profile board and batter board calculations for excavation setting-out
 """
 from typing import Tuple
-from ..schemas import Point3D
+from .schemas import Point3D
 
 def calculate_profile_board(design_rl: float,
                            existing_rl: float,

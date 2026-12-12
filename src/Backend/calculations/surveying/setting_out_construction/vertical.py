@@ -10,7 +10,7 @@ Where:
 - x = distance from curve start
 """
 import math
-from ..schemas import (VerticalCurveResponse, VerticalCurveType, 
+from .schemas import (VerticalCurveResponse, VerticalCurveType, 
                        ChainageRLResponse, VerticalCurveRequest)
 
 def calculate_vertical_curve(grade_in: float,

@@ -4,8 +4,8 @@ Coordinate transformation and setting-out calculations
 """
 import math
 from typing import List, Tuple
-from ..schemas import Point2D, Point3D, TransformationParams
-from ..utils import deg_to_rad, polar_to_cartesian, calculate_bearing, calculate_distance
+from .schemas import Point2D, Point3D, TransformationParams
+from .utils import deg_to_rad, polar_to_cartesian, calculate_bearing, calculate_distance
 
 def transform_coordinates(points: List[Point2D],
                          transformation: TransformationParams) -> List[Point2D]:
@@ -79,8 +79,8 @@ Offset calculations for setting-out
 """
 import math
 from typing import Tuple
-from ..schemas import Point2D
-from ..utils import (calculate_bearing, calculate_distance, 
+from .schemas import Point2D
+from .utils import (calculate_bearing, calculate_distance, 
                      polar_to_cartesian, perpendicular_bearing)
 
 def calculate_right_angle_offset(baseline_start: Point2D,

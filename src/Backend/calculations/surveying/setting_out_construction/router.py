@@ -18,27 +18,45 @@ from .schemas import (
     Point2D, Point3D
 )
 
-from .setting_out.coordinates import transform_coordinates, grid_to_site_transform
-from .setting_out.offsets import calculate_right_angle_offset, calculate_oblique_offset
-from .setting_out.grids import generate_rectangular_grid, generate_radial_grid
-from .setting_out.profiles import calculate_profile_board, calculate_batter_board
+from .coordinates import transform_coordinates, grid_to_site_transform
+from .grids import generate_rectangular_grid, generate_radial_grid
 
-from .alignment.horizontal import (
+try:
+    from .offsets import calculate_right_angle_offset, calculate_oblique_offset
+except ImportError:  # optional submodule not present in repo
+    calculate_right_angle_offset = None
+    calculate_oblique_offset = None
+
+try:
+    from .profiles import calculate_profile_board, calculate_batter_board
+except ImportError:
+    calculate_profile_board = None
+    calculate_batter_board = None
+
+from .horizontal import (
     calculate_simple_circular_curve,
     calculate_minimum_radius,
     calculate_curve_coordinates
 )
-from .alignment.vertical import (
+from .vertical import (
     calculate_vertical_curve,
     calculate_rl_at_chainage,
     calculate_highest_lowest_point
 )
-from .alignment.deflection import calculate_deflection_table, calculate_incremental_deflections
-from .alignment.superelevation import calculate_superelevation
-from .alignment.widening import calculate_curve_widening
+from .deflection import calculate_deflection_table, calculate_incremental_deflections
 
-# Create router
-router = APIRouter(prefix="/surveying", tags=["Surveying"])
+try:
+    from .superelevation import calculate_superelevation
+except ImportError:
+    calculate_superelevation = None
+
+try:
+    from .widening import calculate_curve_widening
+except ImportError:
+    calculate_curve_widening = None
+
+# Create router (mounted at /surveying_alignment in main.py)
+router = APIRouter(tags=["Surveying"])
 
 # ==================== COORDINATE TRANSFORMATION ====================
 
