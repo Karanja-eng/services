@@ -294,3 +294,16 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
   - [structuralBridge.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/structuralBridge.test.ts): **1 passed (1)**.
 - **Retired 3 Duplicate Structural Canvases to `legacy/structural-canvases/`** (R6):
   - `Structure3DView.jsx`, `Frame3D.jsx`, `Multi_storey_structure.jsx` archived to `legacy/structural-canvases/` and replaced with `ViewportHost`-backed `UnifiedViewportMount` wrappers; removed from `check-3d-singletons.mjs` allowlist (`pending_migration=32`).
+
+---
+
+## Checkpoint C6 Log (Assemblies Framework & Drawing-from-Model)
+
+- **Created**:
+  - [AssemblyRegistry.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/assemblies/AssemblyRegistry.ts): `registerAssembly`, `applyAssembly` (1-transaction ID-preserving re-parameterisation, `props.assemblyDetached` skip & reporting), `buildAssemblyMeshes`, `getAssemblyQuantityRules`.
+  - [coreAssemblies.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/assemblies/coreAssemblies.ts): Registered `slab_designer`, `columns_beams`, `roof_structure`, `staircase`, `septic_tank`, `underground_tank`, `basement`, `swimming_pool`, `road_site`, `drainage_manhole`.
+  - [drawingFromModel.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/drawingFromModel.ts): `deriveTemplateParamsFromElement()` deriving `Cad_Generator` template params directly from BIM elements / assembly instances.
+  - [assemblies.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/assemblies.test.ts): **3 passed (3)**.
+- **Cad_Generator Verification**:
+  - Verified [text_scaling.py](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/Backend/Cad_Generator/engineering_system/core/text_scaling.py) and [label_guard.py](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/Backend/label_guard.py).
+  - `python run_tests.py` (in `src/Backend/Cad_Generator`): **81 tests OK** (CRIT-01 geometry/label integrity + standalone template adapters).
