@@ -9,8 +9,8 @@
 
 | Checkpoint | Name | Status | Commit | Notes |
 |---|---|---|---|---|
-| **C0** | Discovery (R-A, R-B, R-C, R-D, ADRs) | **DONE** | pending | All 4 registries + ADR-001 & ADR-002 recorded from code |
-| **C1** | Land P01–P33 in `src/BIM/engine/`, contract v1.1, wire unwired slices/routers | PENDING | — | Blocked on reconstructing missing `bim-contract.ts`, `bim-store.ts`, `auto-dim.ts` |
+| **C0** | Discovery (R-A, R-B, R-C, R-D, ADRs) | **DONE** | `add1058` | All 4 registries + ADR-001 & ADR-002 recorded from code |
+| **C1** | Land P01–P33 in `src/BIM/engine/`, contract v1.1, wire unwired slices/routers | **DONE** | pending | 81 engine files landed; `bim-contract.ts` + `ProxyElement` v1.1, `bim-store.ts`, `auto-dim.ts` created; `proxy.test.ts` 2/2; `pytest` 366 passed |
 | **C2** | `ViewportHost` + `ViewportLayer` + `PreviewSurface`, CI guards, retire 3 duplicate BIM/IFC canvases | PENDING | — | |
 | **C3** | Importers + store wiring (DXF/DWG, `.fundi`, autosave, plan/section/elevation/detail tabs) | PENDING | — | |
 | **C4** | `QuantityEngine` + BOQ link + TRADE mode + dashboard/Excel + QS parity tests | PENDING | — | |
@@ -223,4 +223,22 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
   - `bim-assistant/` & `fundi-master-boq/` subfolders (already landed in `src/components/BIM/` & `src/Backend/bim/boq/` — verify diff before retiring).
 - **Backend router check (`src/Backend/main.py`)**:
   - Mounted: `bim_import_router`, `sync_canvas_router`, `place_block_router`, `check_model_router`, `bim_assistant_router`, `bim_structural_sync_router`, `bim_view_svg_router`, `export_layout_router`, `qs_sync_router`, `elevation_router`, `interior_elevation_router`, `details_router`, `build_cut_section_router` (stub `load_entities=lambda _project_id: []`), `create_full_boq_router` (stub `get_repo=lambda: {}`).
-  - **Unmounted**: `Backend/bim_collab/routes.py` & `ws.py`, `electrical_plumbing_takeoff_router` (commented out).
+  - **Unmounted**: `electrical_plumbing_takeoff_router` (commented out). `install_bim_collab(app)` and all BIM ENG 1–20 routers ARE mounted in `src/Backend/main.py` (though `build_cut_section_router` and `create_full_boq_router` use stub lambdas).
+  - **Frontend Redux**: `src/index.js` already wraps `<App />` in `<Provider store={store}>` (`src/store/index.ts`).
+
+---
+
+## Checkpoint C1 Log (Engine Landing, Contract v1.1, Baseline Tests)
+
+- **Engine Landing (`src/BIM/engine/`)**:
+  - Copied 81 deduplicated P01–P33 TS/TSX files from `src/components/bim_components/New folder/` into `src/BIM/engine/` (skipping `bim-assistant/`, `fundi-master-boq/`, `p03-geom-mesh/`, and `(1)` byte-identical duplicates).
+  - Reconstructed missing [bim-contract.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/BIM/engine/bim-contract.ts), [bim-store.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/BIM/engine/bim-store.ts) (`createBIMStore`, `Commands`, `emptyModel`, `newId`, `historyLabels`), and [auto-dim.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/BIM/engine/auto-dim.ts).
+- **Contract Amendment v1.1 (`ProxyElement`)**:
+  - Added `'proxy'` to `ElementKind`, `ProxyElement` interface, and `BIMElement` union in `bim-contract.ts`.
+  - Updated handlers in `property-schema.ts`, `quantities.ts`, `transforms.ts`, `ifc-detail.ts` (`IfcBuildingElementProxy`), `fundi-file.ts`, `plan-view.ts`, and `solids.ts` (extruded footprint fallback).
+  - Added `src/BIM/engine/proxy.test.ts` (2/2 passed).
+- **Baseline Test Results**:
+  - `npx vitest run src/BIM/engine`: **200 passed, 3 failed** across 21 files (`materials.test.ts` passed **9/9** in 971ms standalone; remaining 2 open engine gaps: `recog-structure.test.ts` 3 rooms vs 2 expected, `recog-walls.test.ts` 10k entities perf 24s vs <1s).
+  - `npx vitest run src/BIM/engine/proxy.test.ts`: **2 passed (2)**.
+  - `npx vitest run src/components/BIM --environment jsdom`: **118 passed, 6 failed** (124 total; `StructuralPanel.test.tsx` waitFor timeout).
+  - `PYTHONPATH=src/Backend pytest src/Backend/tests src/Backend/bim src/Backend/bim_collab -q`: **366 passed, 2 skipped**.
