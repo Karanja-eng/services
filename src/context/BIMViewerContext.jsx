@@ -2,8 +2,8 @@
 // All consumers get the same initialized world — no second WebGLRenderer ever created.
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import * as OBC from '../components/interop/compat/thatOpenComponents';
 import { bimEngineStatus } from '../components/interop/compat/thatOpenComponents';
+import { getViewportHost } from '../bim/ViewportHost';
 
 const PUBLIC_URL = (typeof process !== 'undefined' && process.env && process.env.PUBLIC_URL) || '';
 const WORKER_URL = `${PUBLIC_URL}/thatopen/thatopen-fragments-worker.mjs`;
@@ -38,16 +38,7 @@ export function BIMViewerProvider({ children }) {
       contextLostCleanupRef.current?.();
     } catch (_) {}
     contextLostCleanupRef.current = null;
-    try {
-      if (modelRef.current && worldRef.current?.scene?.three) {
-        worldRef.current.scene.three.remove(modelRef.current.object);
-      }
-      modelRef.current?.dispose?.();
-    } catch (_) {}
-    try {
-      worldRef.current?.dispose?.();
-      componentsRef.current?.dispose?.();
-    } catch (_) {}
+    // KEEP_ALIVE: ViewportHost owns the single WebGLRenderer; never dispose it on component unmount.
     componentsRef.current = null;
     worldRef.current = null;
     fragmentsRef.current = null;
@@ -55,9 +46,6 @@ export function BIMViewerProvider({ children }) {
     modelRef.current = null;
     canvasRef.current = null;
     loadedUrlRef.current = null;
-    if (hostElRef.current && hostElRef.current.parentNode) {
-      hostElRef.current.parentNode.removeChild(hostElRef.current);
-    }
     hostElRef.current = null;
     if (!unmountedRef.current) {
       setReady(false);
@@ -78,74 +66,27 @@ export function BIMViewerProvider({ children }) {
     }
 
     initPromiseRef.current = (async () => {
-      const hostEl = document.createElement('div');
-      hostEl.style.width = '100%';
-      hostEl.style.height = '100%';
-      hostEl.style.position = 'relative';
-      hostElRef.current = hostEl;
-      if (stagingRef.current) {
-        stagingRef.current.appendChild(hostEl);
-      }
-
       try {
-        const components = new OBC.Components();
-        if (!components.get) {
-          throw new Error('@thatopen/components returned no component container');
-        }
+        const host = getViewportHost();
+        const v = host.viewer;
+        hostElRef.current = v.container;
+        componentsRef.current = v.components;
+        worldRef.current = v.world;
+        fragmentsRef.current = v.fragments;
+        loaderRef.current = v.ifcLoader;
+        canvasRef.current = v.world.renderer?.three?.domElement || null;
 
-        const worlds = components.get(OBC.Worlds);
-        const world = worlds.create();
-        world.scene = new OBC.SimpleScene(components);
-        world.renderer = new OBC.SimpleRenderer(components, hostEl);
-        world.camera = new OBC.SimpleCamera(components);
+        try {
+          if (!v.fragments.initialized) v.fragments.init(WORKER_URL);
+        } catch (_) {}
 
-        components.init();
-        world.scene.setup?.();
+        try {
+          v.ifcLoader.settings.autoSetWasm = false;
+          v.ifcLoader.settings.wasm = { path: WASM_PATH, absolute: true };
+          await v.ifcLoader.setup?.();
+        } catch (_) {}
 
-        await world.camera.controls?.setLookAt?.(8, 6, 8, 0, 0, 0);
-
-        const fragments = components.get(OBC.FragmentsManager);
-        fragments.init(WORKER_URL);
-
-        const loader = components.get(OBC.IfcLoader);
-        loader.settings.autoSetWasm = false;
-        loader.settings.wasm = { path: WASM_PATH, absolute: true };
-        await loader.setup();
-
-        if (unmountedRef.current) {
-          try {
-            world.dispose?.();
-            components.dispose?.();
-          } catch (_) {}
-          return false;
-        }
-
-        const canvas = world.renderer?.three?.domElement || null;
-        if (canvas) {
-          const onLost = (ev) => {
-            ev.preventDefault();
-            if (!unmountedRef.current) {
-              setError('3D BIM WebGL context was lost due to GPU memory pressure. Re-open the viewer to recover.');
-            }
-          };
-          const onRestored = () => {
-            if (!unmountedRef.current) {
-              setError(null);
-            }
-          };
-          canvas.addEventListener('webglcontextlost', onLost, false);
-          canvas.addEventListener('webglcontextrestored', onRestored, false);
-          contextLostCleanupRef.current = () => {
-            canvas.removeEventListener('webglcontextlost', onLost, false);
-            canvas.removeEventListener('webglcontextrestored', onRestored, false);
-          };
-        }
-
-        componentsRef.current = components;
-        worldRef.current = world;
-        fragmentsRef.current = fragments;
-        loaderRef.current = loader;
-        canvasRef.current = canvas;
+        if (unmountedRef.current) return false;
         setError(null);
         setReady(true);
         return true;
@@ -172,51 +113,18 @@ export function BIMViewerProvider({ children }) {
   const attachContainer = useCallback((containerEl) => {
     if (!containerEl) return () => {};
     let detached = false;
-    let ro = null;
-
-    const mountHost = () => {
-      const hostEl = hostElRef.current;
-      if (!hostEl || detached) return;
-      containerEl.appendChild(hostEl);
-
-      const syncSize = () => {
-        const world = worldRef.current;
-        if (!world) return;
-        const w = containerEl.clientWidth;
-        const h = containerEl.clientHeight;
-        if (w <= 0 || h <= 0) return;
-        try {
-          world.renderer?.resize?.(new THREE.Vector2(w, h));
-          world.camera?.updateAspect?.();
-        } catch (_) {
-          /* ignore resize race during teardown */
-        }
-      };
-
-      syncSize();
-      if (typeof ResizeObserver !== 'undefined') {
-        ro = new ResizeObserver((entries) => {
-          const rect = entries[0]?.contentRect;
-          if (!rect || rect.width <= 0 || rect.height <= 0) return;
-          syncSize();
-        });
-        ro.observe(containerEl);
-      }
-    };
+    let unmountHost = null;
 
     ensureInitialized().then((ok) => {
       if (ok && !detached) {
-        mountHost();
+        unmountHost = getViewportHost().mount(containerEl);
       }
     });
 
     return () => {
       detached = true;
-      ro?.disconnect?.();
-      const hostEl = hostElRef.current;
-      if (hostEl && stagingRef.current && hostEl.parentNode === containerEl) {
-        stagingRef.current.appendChild(hostEl);
-      }
+      unmountHost?.();
+      unmountHost = null;
     };
   }, [ensureInitialized]);
 

@@ -10,8 +10,8 @@
 | Checkpoint | Name | Status | Commit | Notes |
 |---|---|---|---|---|
 | **C0** | Discovery (R-A, R-B, R-C, R-D, ADRs) | **DONE** | `add1058` | All 4 registries + ADR-001 & ADR-002 recorded from code |
-| **C1** | Land P01–P33 in `src/BIM/engine/`, contract v1.1, wire unwired slices/routers | **DONE** | pending | 81 engine files landed; `bim-contract.ts` + `ProxyElement` v1.1, `bim-store.ts`, `auto-dim.ts` created; `proxy.test.ts` 2/2; `pytest` 366 passed |
-| **C2** | `ViewportHost` + `ViewportLayer` + `PreviewSurface`, CI guards, retire 3 duplicate BIM/IFC canvases | PENDING | — | |
+| **C1** | Land P01–P33 in `src/BIM/engine/`, contract v1.1, wire unwired slices/routers | **DONE** | `78d1e25` | 81 engine files landed; `bim-contract.ts` + `ProxyElement` v1.1, `bim-store.ts`, `auto-dim.ts` created; `proxy.test.ts` 2/2; `pytest` 366 passed |
+| **C2** | `ViewportHost` + `ViewportLayer` + `PreviewSurface`, CI guards, retire 3 duplicate BIM/IFC canvases | **DONE** | pending | `ViewportHost.ts`, `ThreeDView.tsx` & `BIMViewerContext.jsx` unified, `check:3d-singletons` + `viewportHost.test.ts` pass, 3 BIM/IFC duplicates moved to `legacy/bim-canvases/` |
 | **C3** | Importers + store wiring (DXF/DWG, `.fundi`, autosave, plan/section/elevation/detail tabs) | PENDING | — | |
 | **C4** | `QuantityEngine` + BOQ link + TRADE mode + dashboard/Excel + QS parity tests | PENDING | — | |
 | **C5** | Structural bridge + Structure Builder/RC routers on store + retire 3 duplicate structural canvases | PENDING | — | |
@@ -242,3 +242,21 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
   - `npx vitest run src/BIM/engine/proxy.test.ts`: **2 passed (2)**.
   - `npx vitest run src/components/BIM --environment jsdom`: **118 passed, 6 failed** (124 total; `StructuralPanel.test.tsx` waitFor timeout).
   - `PYTHONPATH=src/Backend pytest src/Backend/tests src/Backend/bim src/Backend/bim_collab -q`: **366 passed, 2 skipped**.
+
+---
+
+## Checkpoint C2 Log (Single ViewportHost & CI Guards)
+
+- **Created**:
+  - [ViewportHost.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/ViewportHost.ts): Single `ViewportHost` wrapping `ThatOpenSingleton`, implementing `mount()`, `setMode()`, `addLayer()`, `removeLayer()`, `setLayerVisible()`, `attachSceneManager()`, `createPreviewSurface()` (2D snapshot via single renderer, zero extra WebGL contexts), `invalidate()`, `dispose()`, `visibilitychange` pause, and Android DPR cap `<= 1.5`.
+  - [check-3d-singletons.mjs](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/scripts/check-3d-singletons.mjs) + `"check:3d-singletons"` script in `package.json`.
+  - [viewportHost.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/viewportHost.test.ts): runtime WebGL context guard test (`getContext` instrumented; asserts context count `<= 1`).
+- **Unified Callers**:
+  - [ThreeDView.tsx](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/components/BIM/Views/ThreeDView.tsx), [BIMViewerContext.jsx](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/context/BIMViewerContext.jsx), and [BIMViewport.jsx](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/BIMViewport.jsx) now delegate to `getViewportHost()`.
+- **Retired to `legacy/bim-canvases/`** (R6 no-loss rule):
+  - `src/components/BIM/Canvas/BIMCanvasController.tsx` (+ `BIMCanvasController.test.tsx`) → `legacy/bim-canvases/` (duplicate ThatOpen/MLightCAD controller; superseded by `ViewportHost`).
+  - `src/bim/ThatOpenAdapter.js` → `legacy/bim-canvases/ThatOpenAdapter.js` (duplicate ThatOpen scene adapter; superseded by `ViewportHost` + `SceneManager`).
+  - `src/components/bim_components/BIM_COMPONENTS/ThatOpenAdapter.js` → `legacy/bim-canvases/BIM_COMPONENTS_ThatOpenAdapter.js` (unmounted duplicate).
+- **Verification**:
+  - `npm run check:3d-singletons`: **OK** (`strict=false, pending_migration=35`).
+  - `npx vitest run src/bim/__tests__/viewportHost.test.ts --environment jsdom`: **1 passed (1)**.

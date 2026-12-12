@@ -18,7 +18,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useBIMEvent, uuid } from './BIMCore';
 import { MLightCADAdapter } from './MLightCADAdapter';
-import { ThatOpenAdapter } from './ThatOpenAdapter';
+import { getViewportHost } from './ViewportHost';
 
 import MLightCADCanvas from '../components/canvas/MLightCADCanvas';
 import ThatOpenCanvas from '../components/canvas/ThatOpenCanvas';
@@ -290,12 +290,10 @@ export function BIMViewport({ className, style }) {
     mlightAdapterRef.current = adapter;
   }, [core]);
 
-  const handleThatOpenReady = useCallback(async (components) => {
-    if (!components || toAdapterRef.current) return;
-    const toAdapter = new ThatOpenAdapter(components, core);
-    await toAdapter.init();
-    toAdapterRef.current = toAdapter;
-  }, [core]);
+  const handleThatOpenReady = useCallback(() => {
+    // ViewportHost owns the single shared Three.js scene and renderer.
+    getViewportHost().invalidate();
+  }, []);
 
   useEffect(() => () => {
     mlightAdapterRef.current?.stop();
