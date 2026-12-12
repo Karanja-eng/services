@@ -345,3 +345,16 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
 - **Verification**:
   - `node scripts/check-3d-singletons.mjs --strict`: **OK** (`strict=true, pending_migration=0`).
   - `npx vitest run src/bim/__tests__/takeoffLayers.test.ts`: **1 passed (1)**.
+
+---
+
+## Checkpoint C9 Log (Layouts/PDF, Revisions, Compliance/Clash, PWA/Mobile, Read-only AI)
+
+- **Created**:
+  - [revisions.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/revisions.ts): `diffModels` (element-level added/removed/modified diff for Rev A → Rev B).
+  - [complianceEngine.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/complianceEngine.ts): `runComplianceAndClashes` (MEP clashes + Kenya Building Code checks) + `createClashOverlayLayer` (`mode:clash`).
+  - [layoutExport.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/layoutExport.ts): `exportLayoutPdfBytes` (NCA Title Block + view frames + vector linework via `jsPDF`).
+  - [assistantContext.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/assistantContext.ts): `buildReadOnlyAssistantSnapshot` (R5 deterministic read-only snapshot).
+  - [c9Features.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/c9Features.test.ts): **1 passed (1)**.
+- **Mobile & PWA Verification**:
+  - `npx vitest run src/components/BIM/Mobile --environment jsdom`: **9 passed (9)** (`service-worker.test.ts` 3/3, `BIMMobileView.test.tsx` 6/6).
