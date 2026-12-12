@@ -11,8 +11,8 @@
 |---|---|---|---|---|
 | **C0** | Discovery (R-A, R-B, R-C, R-D, ADRs) | **DONE** | `add1058` | All 4 registries + ADR-001 & ADR-002 recorded from code |
 | **C1** | Land P01–P33 in `src/BIM/engine/`, contract v1.1, wire unwired slices/routers | **DONE** | `78d1e25` | 81 engine files landed; `bim-contract.ts` + `ProxyElement` v1.1, `bim-store.ts`, `auto-dim.ts` created; `proxy.test.ts` 2/2; `pytest` 366 passed |
-| **C2** | `ViewportHost` + `ViewportLayer` + `PreviewSurface`, CI guards, retire 3 duplicate BIM/IFC canvases | **DONE** | pending | `ViewportHost.ts`, `ThreeDView.tsx` & `BIMViewerContext.jsx` unified, `check:3d-singletons` + `viewportHost.test.ts` pass, 3 BIM/IFC duplicates moved to `legacy/bim-canvases/` |
-| **C3** | Importers + store wiring (DXF/DWG, `.fundi`, autosave, plan/section/elevation/detail tabs) | PENDING | — | |
+| **C2** | `ViewportHost` + `ViewportLayer` + `PreviewSurface`, CI guards, retire 3 duplicate BIM/IFC canvases | **DONE** | `8ca45e5` | `ViewportHost.ts`, `ThreeDView.tsx` & `BIMViewerContext.jsx` unified, `check:3d-singletons` + `viewportHost.test.ts` pass, 3 BIM/IFC duplicates moved to `legacy/bim-canvases/` |
+| **C3** | Importers + store wiring (DXF/DWG, `.fundi`, autosave, plan/section/elevation/detail tabs) | **DONE** | pending | `ProjectContext.tsx`, `DerivationScheduler.ts`, `App.js` wired, `c3Pipeline.test.ts` 1/1 passed |
 | **C4** | `QuantityEngine` + BOQ link + TRADE mode + dashboard/Excel + QS parity tests | PENDING | — | |
 | **C5** | Structural bridge + Structure Builder/RC routers on store + retire 3 duplicate structural canvases | PENDING | — | |
 | **C6** | Assemblies framework + convert parametric tools + `Cad_Generator` drawing-from-model | PENDING | — | |
@@ -260,3 +260,14 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
 - **Verification**:
   - `npm run check:3d-singletons`: **OK** (`strict=false, pending_migration=35`).
   - `npx vitest run src/bim/__tests__/viewportHost.test.ts --environment jsdom`: **1 passed (1)**.
+
+---
+
+## Checkpoint C3 Log (ProjectContext, DerivationScheduler & Importers)
+
+- **Created**:
+  - [DerivationScheduler.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/DerivationScheduler.ts): Microtask-coalesced dirty tracking, version-keyed caching, `isStale()`, and pure derivers for `getMeshes`, `getPlan`, `getSection`, `getElevation`, and `getDetail`.
+  - [ProjectContext.tsx](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/ProjectContext.tsx): Single `ProjectProvider` + hooks (`useBIMStore`, `useBIMModel`, `useModelVersion`, `useSelection`, `useActiveStorey`, `useProjectDiagnostics`), DXF/DWG importers (`importDxfText`, `importDxfFile`, `importDwgBytes`), `.fundi` persistence (`exportFundiBytes`, `importFundiBytes`), and offline-safe `createAutosave` (`flushAutosave`, `recoverAutosave`).
+  - [c3Pipeline.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/c3Pipeline.test.ts): End-to-end test for DXF import → `BIMStore` → Plan/Section/Elevation/Detail derivation → edit staleness → selection → `.fundi` & autosave round-trip (**1 passed**).
+- **Wired**:
+  - [App.js](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/App.js): Wrapped root app in `<ProjectProvider>`.
