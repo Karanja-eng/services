@@ -13,6 +13,7 @@ import { generatePlanView, type PlanDoc, type PlanViewOptions } from './engine/p
 import { generateSection } from './engine/section-engine';
 import { generateElevation, type ElevationOpts } from './engine/elevation-engine';
 import { generateDetail } from './engine/detail-engine';
+import { computeQuantities, type QuantityReport, type QuantityRule } from './QuantityEngine';
 
 export type DerivationDomain =
   | 'plan'
@@ -138,6 +139,19 @@ export class DerivationScheduler {
     const value = generateDetail(source, def);
     this.cache.set(key, { version: ver, value, stale: false });
     this.dirty.delete(key);
+    return value;
+  }
+
+  getQuantities(extraRules: QuantityRule[] = []): QuantityReport {
+    const key = 'quantities:all';
+    const ver = this.store.getVersion();
+    const hit = this.cache.get(key) as CacheEntry<QuantityReport> | undefined;
+    if (hit && !hit.stale && hit.version === ver && extraRules.length === 0) return hit.value;
+    const value = computeQuantities(this.store.getModel(), extraRules);
+    if (extraRules.length === 0) {
+      this.cache.set(key, { version: ver, value, stale: false });
+      this.dirty.delete(key);
+    }
     return value;
   }
 

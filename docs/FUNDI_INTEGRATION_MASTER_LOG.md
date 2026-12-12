@@ -271,3 +271,13 @@ Found **52** 3D-related source files: **25** own a WebGL context (`<Canvas>`, `n
   - [c3Pipeline.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/c3Pipeline.test.ts): End-to-end test for DXF import → `BIMStore` → Plan/Section/Elevation/Detail derivation → edit staleness → selection → `.fundi` & autosave round-trip (**1 passed**).
 - **Wired**:
   - [App.js](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/App.js): Wrapped root app in `<ProjectProvider>`.
+
+---
+
+## Checkpoint C4 Log (QuantityEngine, BOQ Link & TRADE Mode)
+
+- **Created**:
+  - [QuantityEngine.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/QuantityEngine.ts): Pure CSMM A–P quantity engine reusing AG-4 [rate_table.json](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/Backend/bim/boq/data/rate_table.json) and `boqMath.ts` (`toCents`/`fromCents`). Computes wall net-of-openings, slab/column/beam concrete/formwork/rebar (with `props.design.steelKg` BBS link), roof slope, openings, MEP, `sourceElementIds` provenance, `unquantified` list, and `exportBoqCsv()`.
+  - [tradeMode.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/tradeMode.ts): CSMM Bill A–P colour map (`TRADE_BILL_COLORS`, `buildTradeColorMap`) for QS 3D TRADE mode.
+  - [useLiveBOQ.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/useLiveBOQ.ts): Bidirectional BOQ ↔ `BIMStore` selection hook with `stale` state from `DerivationScheduler.getQuantities()`.
+  - [quantityEngine.test.ts](file:///c:/Users/HP/Documents/programming/Java%20script/ReactApps/Services/src/bim/__tests__/quantityEngine.test.ts): Covers wall net area, concrete/formwork/rebar, roof slope, MEP, `unquantified`, TRADE mode, CSV export, and parity with AG-4 `measure.py` (**1 passed**).
