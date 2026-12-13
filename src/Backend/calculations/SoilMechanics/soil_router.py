@@ -498,11 +498,111 @@ async def get_project_tests(project_id: int, test_type: str = None):
         return [
             {
                 "id": t.id,
+                "sample_id": t.sample_id,
                 "test_type": t.test_type.value,
+                "test_standard": t.test_standard,
                 "test_date": t.test_date.isoformat() if t.test_date else None,
                 "results": t.results
             }
             for t in tests
+        ]
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/database/project/{project_id}/borings")
+async def get_project_borings(project_id: int):
+    """List all borings/trial pits for a project"""
+    try:
+        borings = db.get_project_borings(project_id)
+        return [
+            {
+                "id": b.id,
+                "project_id": b.project_id,
+                "boring_number": b.boring_number,
+                "boring_type": b.boring_type,
+                "northing": b.northing,
+                "easting": b.easting,
+                "elevation": b.elevation,
+                "total_depth": b.total_depth,
+                "water_table_depth": b.water_table_depth,
+                "boring_date": b.boring_date.isoformat() if b.boring_date else None,
+                "driller": b.driller,
+                "field_notes": b.field_notes,
+            }
+            for b in borings
+        ]
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/database/boring/{boring_id}")
+async def get_boring(boring_id: int):
+    """Get a single boring record by ID"""
+    b = db.get_boring(boring_id)
+    if not b:
+        raise HTTPException(status_code=404, detail="Boring not found")
+    return {
+        "id": b.id,
+        "project_id": b.project_id,
+        "boring_number": b.boring_number,
+        "boring_type": b.boring_type,
+        "northing": b.northing,
+        "easting": b.easting,
+        "elevation": b.elevation,
+        "total_depth": b.total_depth,
+        "water_table_depth": b.water_table_depth,
+        "boring_date": b.boring_date.isoformat() if b.boring_date else None,
+        "driller": b.driller,
+        "field_notes": b.field_notes,
+    }
+
+
+@router.get("/database/project/{project_id}/samples")
+async def get_project_samples(project_id: int):
+    """List all soil samples for a project"""
+    try:
+        samples = db.get_project_samples(project_id)
+        return [
+            {
+                "id": s.id,
+                "project_id": s.project_id,
+                "boring_id": s.boring_id,
+                "sample_number": s.sample_number,
+                "depth_from": s.depth_from,
+                "depth_to": s.depth_to,
+                "recovery_percent": s.recovery_percent,
+                "uscs_classification": s.uscs_classification.value if s.uscs_classification else None,
+                "visual_description": s.visual_description,
+                "moisture_content": s.moisture_content,
+                "spt_n_value": s.spt_n_value,
+            }
+            for s in samples
+        ]
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/database/boring/{boring_id}/samples")
+async def get_boring_samples(boring_id: int):
+    """List all soil samples for a boring"""
+    try:
+        samples = db.get_boring_samples(boring_id)
+        return [
+            {
+                "id": s.id,
+                "project_id": s.project_id,
+                "boring_id": s.boring_id,
+                "sample_number": s.sample_number,
+                "depth_from": s.depth_from,
+                "depth_to": s.depth_to,
+                "recovery_percent": s.recovery_percent,
+                "uscs_classification": s.uscs_classification.value if s.uscs_classification else None,
+                "visual_description": s.visual_description,
+                "moisture_content": s.moisture_content,
+                "spt_n_value": s.spt_n_value,
+            }
+            for s in samples
         ]
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

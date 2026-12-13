@@ -222,7 +222,7 @@ describe('BIMStore site commands, scheduler, diagnostics, and .fundi persistence
     });
     const migrated = await loadFundi(legacyV1);
     expect(migrated.report.ok).toBe(true);
-    expect(migrated.report.applied).toEqual([1]);
+    expect(migrated.report.applied).toEqual([1, 2, 3, 4]);
     expect(migrated.model.site).toBeUndefined();
   });
 });

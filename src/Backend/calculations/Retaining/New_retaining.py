@@ -182,6 +182,19 @@ class DesignInput(BaseModel):
     custom_phi: Optional[float] = Field(None, ge=0, le=90, description="Internal friction angle (deg)")
     custom_gamma: Optional[float] = Field(None, ge=10, le=30, description="Unit weight (kN/m³)")
     custom_cohesion: Optional[float] = Field(None, ge=0, description="Cohesion (kN/m²)")
+    soil_override: Optional[Dict[str, float]] = Field(None, description="Optional site soil parameter override")
+
+    def model_post_init(self, __context):
+        if self.soil_override:
+            if "phi_prime" in self.soil_override:
+                self.custom_phi = float(self.soil_override["phi_prime"])
+            if "gamma" in self.soil_override:
+                self.custom_gamma = float(self.soil_override["gamma"])
+            if "c_prime" in self.soil_override:
+                self.custom_cohesion = float(self.soil_override["c_prime"])
+            if "gwt_depth_m" in self.soil_override:
+                self.water_table_depth = float(self.soil_override["gwt_depth_m"])
+            self.soil_type = "Custom"
 
     @validator("concrete_grade")
     def validate_concrete(cls, v):

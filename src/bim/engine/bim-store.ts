@@ -2,20 +2,31 @@ import type {
   BIMElement,
   BIMModel,
   BIMStoreAPI,
+  BoreholeLabTest,
+  BoreholeLayer,
+  BoreholeLog,
+  BoreholeSample,
   ChangeSet,
   Command,
   GridLine,
+  GroundwaterObs,
   Id,
   ProjectMeta,
+  SiteAttestation,
   SiteBorehole,
+  SiteCalibration,
   SiteCrs,
   SiteFootprint,
+  SiteGeotech,
   SiteModel,
   SitePlot,
   SitePlotVertex,
+  SiteProvenance,
   SiteStation,
   SiteTerrain,
+  SoilParamSet,
   SourceFile,
+  SptReading,
   Storey,
   UnresolvedItem,
 } from './bim-contract';
@@ -93,6 +104,48 @@ function ensureSite(model: BIMModel): SiteModel {
   return model.site
     ? clone(model.site)
     : { crs: { horizontalEpsg: 32737, verticalDatum: 'EGM96' }, stations: [], boreholes: [] };
+}
+
+function ensureGeotech(site: SiteModel): SiteGeotech {
+  if (!site.geotech) site.geotech = { logs: [], paramSets: [] };
+  return site.geotech;
+}
+
+/** Deterministic FNV-1a hash of geotech source logs + paramSet values for staleness checks. */
+export function computeGeotechSourceHash(logs: ReadonlyArray<BoreholeLog>, ps: Omit<SoilParamSet, 'version'>): string {
+  const relevantLogs = ps.source.boreholeIds.length
+    ? logs.filter(l => ps.source.boreholeIds.includes(l.boreholeId))
+    : logs;
+  const payload = JSON.stringify({
+    logs: relevantLogs,
+    source: ps.source,
+    gamma: ps.gamma,
+    gammaSat: ps.gammaSat,
+    cPrime: ps.cPrime,
+    phiPrime: ps.phiPrime,
+    cu: ps.cu,
+    allowableBearingKpa: ps.allowableBearingKpa ?? null,
+    gwtDepthM: ps.gwtDepthM,
+  });
+  let h = 0x811c9dc5;
+  for (let i = 0; i < payload.length; i++) {
+    h ^= payload.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+function refreshParamSetHashes(geotech: SiteGeotech, affectedBoreholeId?: Id): void {
+  geotech.paramSets = geotech.paramSets.map(ps => {
+    if (
+      affectedBoreholeId &&
+      ps.source.boreholeIds.length > 0 &&
+      !ps.source.boreholeIds.includes(affectedBoreholeId)
+    ) {
+      return ps;
+    }
+    return { ...ps, version: computeGeotechSourceHash(geotech.logs, ps) };
+  });
 }
 
 export const Commands = {
@@ -412,6 +465,495 @@ export const Commands = {
         const site = ensureSite(next);
         if (t) site.terrain = clone(t);
         else delete site.terrain;
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  setSiteCalibration(calibration: SiteCalibration, label = 'Set site calibration'): Command {
+    const cal = clone(calibration);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        site.crs = { ...site.crs, calibration: clone(cal) };
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  clearSiteCalibration(label = 'Clear site calibration'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const { calibration: _removed, ...restCrs } = site.crs;
+        site.crs = restCrs;
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  upgradeProvenance(
+    ids: Id[],
+    to: 'field-verified' | 'cadastral',
+    attestation: SiteAttestation,
+    label = 'Upgrade site provenance',
+  ): Command {
+    const idSet = new Set(ids);
+    const att = clone(attestation);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const fromSet: SiteProvenance[] = [];
+        const matchedIds: Id[] = [];
+
+        if (site.plot) {
+          if (idSet.has(site.plot.id)) {
+            fromSet.push(site.plot.provenance);
+            matchedIds.push(site.plot.id);
+          }
+          for (const v of site.plot.vertices) {
+            if (idSet.has(v.id)) {
+              fromSet.push(v.provenance);
+              matchedIds.push(v.id);
+            }
+          }
+        }
+        for (const s of site.stations) {
+          if (idSet.has(s.id)) {
+            fromSet.push(s.provenance);
+            matchedIds.push(s.id);
+          }
+        }
+        for (const b of site.boreholes) {
+          if (idSet.has(b.id)) {
+            fromSet.push(b.provenance);
+            matchedIds.push(b.id);
+          }
+        }
+        for (const sf of site.terrain?.surfaces ?? []) {
+          if (idSet.has(sf.id)) {
+            fromSet.push(sf.provenance);
+            matchedIds.push(sf.id);
+          }
+        }
+
+        const hasMapDerived = fromSet.includes('map-derived');
+        const hasValidAttestation =
+          Boolean(att?.by?.trim()) && Boolean(att?.date?.trim()) && Boolean(att?.ref?.trim());
+        if (hasMapDerived && !hasValidAttestation) {
+          throw new Error('Attestation (by, date, ref) is required to upgrade map-derived geometry');
+        }
+        if (!hasValidAttestation) {
+          throw new Error('Attestation (by, date, ref) is required');
+        }
+
+        if (site.plot) {
+          if (idSet.has(site.plot.id)) {
+            site.plot = { ...site.plot, provenance: to, attestation: clone(att) };
+          }
+          site.plot = {
+            ...site.plot,
+            vertices: site.plot.vertices.map(v => (idSet.has(v.id) ? { ...v, provenance: to } : v)),
+          };
+        }
+        site.stations = site.stations.map(s => (idSet.has(s.id) ? { ...s, provenance: to } : s));
+        site.boreholes = site.boreholes.map(b => (idSet.has(b.id) ? { ...b, provenance: to } : b));
+        if (site.terrain?.surfaces) {
+          site.terrain = {
+            ...site.terrain,
+            surfaces: site.terrain.surfaces.map(sf => (idSet.has(sf.id) ? { ...sf, provenance: to } : sf)),
+          };
+        }
+
+        const audit = site.audit ? [...site.audit] : [];
+        audit.push({
+          id: newId('audit'),
+          timestamp: new Date().toISOString(),
+          action: 'upgrade_provenance',
+          targetIds: matchedIds,
+          fromProvenances: [...new Set(fromSet)],
+          toProvenance: to,
+          attestation: clone(att),
+        });
+        site.audit = audit;
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addBoreholeLog(log: BoreholeLog, label = 'Add borehole log'): Command {
+    const l = clone(log);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        if (!geo.logs.some(x => x.boreholeId === l.boreholeId)) geo.logs.push(clone(l));
+        refreshParamSetHashes(geo, l.boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateBoreholeLog(boreholeId: Id, patch: Partial<Omit<BoreholeLog, 'boreholeId'>>, label = 'Update borehole log'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l => (l.boreholeId === boreholeId ? { ...l, ...clone(p), boreholeId } : l));
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeBoreholeLog(boreholeId: Id, label = 'Remove borehole log'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.filter(l => l.boreholeId !== boreholeId);
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addBoreholeLayer(boreholeId: Id, layer: BoreholeLayer, label = 'Add borehole layer'): Command {
+    const lay = clone(layer);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, layers: [...l.layers, clone(lay)] } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateBoreholeLayer(boreholeId: Id, layerId: Id, patch: Partial<Omit<BoreholeLayer, 'id'>>, label = 'Update borehole layer'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId
+            ? { ...l, layers: l.layers.map(x => (x.id === layerId ? { ...x, ...clone(p), id: layerId } : x)) }
+            : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeBoreholeLayer(boreholeId: Id, layerId: Id, label = 'Remove borehole layer'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, layers: l.layers.filter(x => x.id !== layerId) } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addSptReading(boreholeId: Id, spt: SptReading, label = 'Add SPT reading'): Command {
+    const item = clone(spt);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l => (l.boreholeId === boreholeId ? { ...l, spt: [...l.spt, clone(item)] } : l));
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateSptReading(boreholeId: Id, index: number, patch: Partial<SptReading>, label = 'Update SPT reading'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId
+            ? { ...l, spt: l.spt.map((x, i) => (i === index ? { ...x, ...clone(p) } : x)) }
+            : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeSptReading(boreholeId: Id, index: number, label = 'Remove SPT reading'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, spt: l.spt.filter((_, i) => i !== index) } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addBoreholeSample(boreholeId: Id, sample: BoreholeSample, label = 'Add sample'): Command {
+    const item = clone(sample);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, samples: [...l.samples, clone(item)] } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateBoreholeSample(boreholeId: Id, sampleId: Id, patch: Partial<Omit<BoreholeSample, 'id'>>, label = 'Update sample'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId
+            ? { ...l, samples: l.samples.map(x => (x.id === sampleId ? { ...x, ...clone(p), id: sampleId } : x)) }
+            : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeBoreholeSample(boreholeId: Id, sampleId: Id, label = 'Remove sample'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, samples: l.samples.filter(x => x.id !== sampleId) } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addLabTest(boreholeId: Id, test: BoreholeLabTest, label = 'Add lab test'): Command {
+    const item = clone(test);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, labTests: [...l.labTests, clone(item)] } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateLabTest(boreholeId: Id, testId: Id, patch: Partial<Omit<BoreholeLabTest, 'id'>>, label = 'Update lab test'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId
+            ? { ...l, labTests: l.labTests.map(x => (x.id === testId ? { ...x, ...clone(p), id: testId } : x)) }
+            : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeLabTest(boreholeId: Id, testId: Id, label = 'Remove lab test'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, labTests: l.labTests.filter(x => x.id !== testId) } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  addGwObs(boreholeId: Id, obs: GroundwaterObs, label = 'Add GW observation'): Command {
+    const item = clone(obs);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, gwObs: [...l.gwObs, clone(item)] } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateGwObs(boreholeId: Id, index: number, patch: Partial<GroundwaterObs>, label = 'Update GW observation'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId
+            ? { ...l, gwObs: l.gwObs.map((x, i) => (i === index ? { ...x, ...clone(p) } : x)) }
+            : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeGwObs(boreholeId: Id, index: number, label = 'Remove GW observation'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.logs = geo.logs.map(l =>
+          l.boreholeId === boreholeId ? { ...l, gwObs: l.gwObs.filter((_, i) => i !== index) } : l,
+        );
+        refreshParamSetHashes(geo, boreholeId);
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  createSoilParamSet(paramSet: Omit<SoilParamSet, 'version'> & { version?: string }, label = 'Create soil param set'): Command {
+    const ps = clone(paramSet);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        const version = computeGeotechSourceHash(geo.logs, ps);
+        geo.paramSets = [...geo.paramSets.filter(x => x.id !== ps.id), { ...clone(ps), version }];
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  updateSoilParamSet(id: Id, patch: Partial<Omit<SoilParamSet, 'id'>>, label = 'Update soil param set'): Command {
+    const p = clone(patch);
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.paramSets = geo.paramSets.map(x => {
+          if (x.id !== id) return x;
+          const merged = { ...x, ...clone(p), id };
+          return { ...merged, version: computeGeotechSourceHash(geo.logs, merged) };
+        });
+        next.site = site;
+        return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
+      },
+    };
+  },
+
+  removeSoilParamSet(id: Id, label = 'Remove soil param set'): Command {
+    return {
+      label,
+      apply(model) {
+        const next = clone(model);
+        const site = ensureSite(next);
+        const geo = ensureGeotech(site);
+        geo.paramSets = geo.paramSets.filter(x => x.id !== id);
         next.site = site;
         return { model: next, changes: { ...emptyChanges(), siteChanged: true } };
       },

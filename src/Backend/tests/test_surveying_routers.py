@@ -74,3 +74,26 @@ def test_pyproj_crs_roundtrip_matches_site_crs():
     assert math.hypot(e_back - e_21037, n_back - n_21037) < 0.001
     assert math.isclose(lon, 36.8219, abs_tol=1e-8)
     assert math.isclose(lat, -1.2921, abs_tol=1e-8)
+
+
+def test_helmert_reference_matches_control_survey():
+    from calculations.surveying.control_survey import Coordinate, transform_local_to_national
+
+    local_pts = [
+        Coordinate(easting=0.0, northing=0.0),
+        Coordinate(easting=100.0, northing=0.0),
+        Coordinate(easting=100.0, northing=50.0),
+        Coordinate(easting=0.0, northing=50.0),
+    ]
+    # Known 4-parameter Helmert: tE=257500, tN=9857350, rotation=15 deg, scale=1.0002
+    national = transform_local_to_national(
+        local_pts, translation_e=257500.0, translation_n=9857350.0, rotation_deg=15.0, scale=1.0002
+    )
+    assert len(national) == 4
+    assert math.isclose(national[0].easting, 257500.0, abs_tol=1e-3)
+    assert math.isclose(national[0].northing, 9857350.0, abs_tol=1e-3)
+    # Exact analytical check at (100, 0) -> (257500 + 100*1.0002*cos15, 9857350 + 100*1.0002*sin15)
+    exp_e1 = 257500.0 + 100.0 * 1.0002 * math.cos(math.radians(15.0))
+    exp_n1 = 9857350.0 + 100.0 * 1.0002 * math.sin(math.radians(15.0))
+    assert math.isclose(national[1].easting, exp_e1, abs_tol=1e-3)
+    assert math.isclose(national[1].northing, exp_n1, abs_tol=1e-3)

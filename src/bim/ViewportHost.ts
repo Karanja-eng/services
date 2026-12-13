@@ -45,6 +45,9 @@ export interface ViewportHostAPI {
   ): SceneManager;
   createPreviewSurface(el: HTMLElement, opts?: PreviewSurfaceOptions): PreviewSurface;
   invalidate(): void;
+  suspend(): void;
+  resume(): void;
+  isSuspended(): boolean;
   dispose(): void;
 }
 
@@ -83,6 +86,7 @@ class ViewportHostImpl implements ViewportHostAPI {
   private _visibilityCleanup: (() => void) | null = null;
   private _contextListenersAttached = false;
   private _paused = false;
+  private _suspended = false;
 
   get viewer(): ThatOpenViewer {
     if (!this._viewer) {
@@ -305,6 +309,51 @@ class ViewportHostImpl implements ViewportHostAPI {
         // Ignore if context lost or headless mock
       }
     }
+  }
+
+  suspend(): void {
+    this._paused = true;
+    this._suspended = true;
+    const v = this._viewer;
+    if (!v) return;
+    if (v.world.renderer) v.world.renderer.enabled = false;
+    try {
+      const gl = v.world.renderer?.three?.getContext?.();
+      const loseExt = gl?.getExtension?.('WEBGL_lose_context');
+      if (loseExt) {
+        loseExt.loseContext();
+      } else {
+        this.dispose();
+      }
+    } catch {
+      this.dispose();
+    }
+  }
+
+  resume(): void {
+    this._suspended = false;
+    this._paused = false;
+    const v = this._viewer;
+    if (!v) return;
+    try {
+      const gl = v.world.renderer?.three?.getContext?.();
+      const loseExt = gl?.getExtension?.('WEBGL_lose_context');
+      if (gl?.isContextLost?.() && loseExt) {
+        loseExt.restoreContext();
+      }
+    } catch {
+      // Recreate cleanly if restore failed
+      this.dispose();
+      return;
+    }
+    if (v.world.renderer && this._activeHost) {
+      v.world.renderer.enabled = true;
+      this.invalidate();
+    }
+  }
+
+  isSuspended(): boolean {
+    return this._suspended;
   }
 
   dispose(): void {

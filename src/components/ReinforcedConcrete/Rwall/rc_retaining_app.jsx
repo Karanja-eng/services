@@ -23,9 +23,22 @@ import StructuralVisualizationComponent from "../../Drawings/visualise_component
 // API Configuration
 const API_BASE_URL = "${API_BASE}/retaining_bs";
 
-function Retaining({ isDark }) {
+function Retaining({ isDark, siteSoil = null }) {
   const navigate = useNavigate();
   const [wallType, setWallType] = useState("cantilever");
+
+  useEffect(() => {
+    if (!siteSoil) return;
+    setInputs((prev) => ({
+      ...prev,
+      soil_type: "Custom",
+      custom_phi: siteSoil.phiPrime ?? prev.custom_phi,
+      custom_gamma: siteSoil.gamma ?? prev.custom_gamma,
+      custom_cohesion: siteSoil.cPrime ?? prev.custom_cohesion,
+      safe_bearing_capacity: siteSoil.allowableBearingKpa ?? prev.safe_bearing_capacity,
+      water_table_depth: siteSoil.gwtDepthM ?? prev.water_table_depth,
+    }));
+  }, [siteSoil]);
   const [inputs, setInputs] = useState({
     height: 4.0,
     length: 10.0,

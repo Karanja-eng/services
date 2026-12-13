@@ -42,7 +42,7 @@ describe('fundi file', () => {
   });
   it('migrates legacy v0 and opens future versions read-only', async () => {
     const r = await loadFundi(JSON.stringify({ meta: { projectName: ' Old ', ncaNumber: 'X', plot: 7 }, levels: [{ id: 'L0', elev: 0 }], elements: [{ id: 'a', type: 'wall', level: 'L0', path: [{ x: 0, y: 0 }, { x: 1, y: 0 }] }] }));
-    expect(r.report).toMatchObject({ ok: true, applied: [0, 1, 2], tampered: false });
+    expect(r.report).toMatchObject({ ok: true, applied: [0, 1, 2, 3, 4], tampered: false });
     expect(r.model.meta).toMatchObject({ name: 'Old', ncaProjectNumber: 'X', custom: { plot: 7 } });
     expect(r.model.elements[0]).toMatchObject({ kind: 'wall', storeyId: 'L0', ifcClass: 'IfcWall' });
     const future = JSON.parse(new TextDecoder().decode(await saveFundi(make(1), views))) as { format: number };

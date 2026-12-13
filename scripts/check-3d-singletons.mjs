@@ -18,6 +18,7 @@ const ALLOWED_SINGLETON_HOSTS = new Set([
   'src/lib/ThatOpenSingleton.ts',
   'src/bim/ViewportHost.ts',
   'src/bim/engine/scene-manager.ts',
+  'src/components/Surveying/Site/SiteMapSurface.jsx',
 ]);
 
 // Pending R-A migration allowlist — burned down to 0 in Checkpoint C8.

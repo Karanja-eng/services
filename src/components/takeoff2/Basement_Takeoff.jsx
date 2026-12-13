@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Calculator, Ruler, Layers, Droplets, Box, TrendingUp, Grid3x3 } from 'lucide-react';
 import axios from 'axios';
 import EnglishMethodTakeoffSheet from './ExternalWorks/EnglishMethodTakeoffSheet';
+import SiteSoilSelector from '../shared/SiteSoilSelector';
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from './universal_component';
 import {
   WorkspacePage,
@@ -34,6 +35,8 @@ import {
  */
 const BasementTakeoffApp = () => {
     const [activeTab, setActiveTab] = useState("calculator");
+    const [siteSoilId, setSiteSoilId] = useState("");
+    const [soilSource, setSoilSource] = useState("manual");
     const [inputs, setInputs] = useState({
         ext_L: 3.91,
         ext_W: 3.41,

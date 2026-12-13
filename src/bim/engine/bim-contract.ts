@@ -1,5 +1,5 @@
-// Fundi Studio BIM Engine Contract — v1.0 + v1.1 (ProxyElement) + v1.2 (SiteModel) + v1.3 (SiteSurface)
-export const BIM_CONTRACT_VERSION = '1.3';
+// Fundi Studio BIM Engine Contract — v1.0 + v1.1 (ProxyElement) + v1.2 (SiteModel) + v1.3 (SiteSurface) + v1.4 (Calibration & Attestation) + v1.5 (SiteGeotech)
+export const BIM_CONTRACT_VERSION = '1.5';
 
 export type Id = string;
 
@@ -329,10 +329,47 @@ export interface ProjectMeta {
 
 export type SiteProvenance = 'map-derived' | 'imported' | 'field-verified' | 'cadastral';
 
+export interface SiteAttestation {
+  by: string;
+  date: string;
+  ref: string;
+  note?: string;
+}
+
+export interface SiteAuditEntry {
+  id: Id;
+  timestamp: string;
+  action: 'upgrade_provenance';
+  targetIds: Id[];
+  fromProvenances: SiteProvenance[];
+  toProvenance: 'field-verified' | 'cadastral';
+  attestation: SiteAttestation;
+}
+
+export interface SiteHorizontalCalibration {
+  params: { a: number; b: number; tE: number; tN: number; scale: number; rotationDeg: number };
+  residuals: Array<{ id: string; dE: number; dN: number; dist: number }>;
+  rms: number;
+  controlIds: string[];
+}
+
+export interface SiteVerticalCalibration {
+  params: { mode: 'shift' | 'plane'; originE: number; originN: number; shift: number; slopeE: number; slopeN: number };
+  residuals: Array<{ id: string; residual: number }>;
+  rms: number;
+  controlIds: string[];
+}
+
+export interface SiteCalibration {
+  horizontal?: SiteHorizontalCalibration;
+  vertical?: SiteVerticalCalibration;
+}
+
 export interface SiteCrs {
   horizontalEpsg: number;
   verticalDatum: string;
   originLatLon?: [number, number];
+  calibration?: SiteCalibration;
 }
 
 export interface SitePlotVertex {
@@ -346,6 +383,7 @@ export interface SitePlot {
   id: Id;
   vertices: SitePlotVertex[];
   provenance: SiteProvenance;
+  attestation?: SiteAttestation;
 }
 
 export type SiteStationKind = 'control' | 'benchmark' | 'grid' | 'spot' | 'observed';
@@ -399,8 +437,98 @@ export interface SiteTerrain {
 export interface SiteFootprint {
   id: Id;
   polygon: Vec2[];
+  origin?: { e: number; n: number };
   rotationDeg: number;
+  modelOrigin?: Vec2;
   elementId?: Id;
+}
+
+export interface BoreholeLayerParams {
+  gamma?: number;
+  gammaSat?: number;
+  cu?: number;
+  cPrime?: number;
+  phiPrime?: number;
+  E?: number;
+}
+
+export interface BoreholeLayer {
+  id: Id;
+  fromM: number;
+  toM: number;
+  description: string;
+  uscs?: string;
+  aashto?: string;
+  moisture?: number;
+  consistencyOrDensity?: string;
+  params?: BoreholeLayerParams;
+}
+
+export interface SptReading {
+  depthM: number;
+  N: number;
+  n60?: number;
+}
+
+export interface BoreholeSample {
+  id: Id;
+  depthM: number;
+  kind: string;
+}
+
+export interface BoreholeLabTest {
+  id: Id;
+  sampleId: Id;
+  type: string;
+  values: Record<string, number | string>;
+  standard?: string;
+}
+
+export interface GroundwaterObs {
+  date: string;
+  depthM: number;
+  note?: string;
+}
+
+export interface BoreholeLog {
+  boreholeId: Id;
+  method: string;
+  date: string;
+  loggedBy: string;
+  termDepth: number;
+  layers: BoreholeLayer[];
+  spt: SptReading[];
+  samples: BoreholeSample[];
+  labTests: BoreholeLabTest[];
+  gwObs: GroundwaterObs[];
+  provenance: SiteProvenance;
+}
+
+export interface SoilParamSet {
+  id: Id;
+  name: string;
+  source: {
+    boreholeIds: Id[];
+    layerIds: Id[];
+    manual: boolean;
+  };
+  gamma: number;
+  gammaSat: number;
+  cPrime: number;
+  phiPrime: number;
+  cu: number;
+  allowableBearingKpa?: number;
+  settlementMm?: number;
+  gwtDepthM: number;
+  bearingInputs?: Record<string, PropValue>;
+  assumptions: string[];
+  verifyByEngineer: true;
+  version: string;
+}
+
+export interface SiteGeotech {
+  logs: BoreholeLog[];
+  paramSets: SoilParamSet[];
 }
 
 export interface SiteModel {
@@ -410,6 +538,8 @@ export interface SiteModel {
   boreholes: SiteBorehole[];
   terrain?: SiteTerrain;
   footprints?: SiteFootprint[];
+  geotech?: SiteGeotech;
+  audit?: SiteAuditEntry[];
 }
 
 export interface BIMModel {

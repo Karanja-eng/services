@@ -9,6 +9,7 @@ import { OrbitControls, Text, Box } from '@react-three/drei';
 import { NumberField, ErrorNotice } from '../shared/ui';
 
 import { API_BASE } from '../../config/runtime';
+import { useSite } from '../../bim/ProjectContext';
 
 const API_BASE_URL =
     process.env.REACT_APP_SOIL_API_URL || `${API_BASE}/soil`;
@@ -670,17 +671,43 @@ function SlopeStabilityModule() {
 
 // ==================== 3D SOIL PROFILE ====================
 function SoilProfile3D() {
-    const [soilLayers] = useState([
-        { name: 'Fill', depth: 2, color: '#d4a373', description: 'Brown sandy fill' },
-        { name: 'Silty Clay (CL)', depth: 6, color: '#8b7355', description: 'Brown silty clay, medium stiff' },
-        { name: 'Sandy Silt (ML)', depth: 5, color: '#c4a484', description: 'Gray sandy silt, dense' },
-        { name: 'Clayey Sand (SC)', depth: 7, color: '#b8956a', description: 'Brown clayey sand, very dense' },
-    ]);
+    const site = useSite();
+    const logs = site?.geotech?.logs ?? [];
+    const [selectedBhId, setSelectedBhId] = useState('');
+    const activeLog = logs.find((l) => l.boreholeId === selectedBhId) ?? logs[0];
+    const activeBh = site?.boreholes?.find((b) => b.id === activeLog?.boreholeId);
+    const LAYER_PALETTE = ['#d4a373', '#8b7355', '#c4a484', '#b8956a', '#9ca3af', '#6b7280'];
+    const soilLayers = (activeLog?.layers ?? []).map((lay, i) => ({
+        name: lay.uscs ? `${lay.description} (${lay.uscs})` : lay.description,
+        depth: Math.max(0.1, lay.toM - lay.fromM),
+        color: LAYER_PALETTE[i % LAYER_PALETTE.length],
+        description: `${lay.fromM}m–${lay.toM}m${lay.consistencyOrDensity ? `, ${lay.consistencyOrDensity}` : ''}`,
+    }));
+    const gwtDepth = activeLog?.gwObs?.[0]?.depthM ?? activeBh?.gwtDepth ?? null;
+
+    if (!soilLayers.length) {
+        return (
+            <div className="bg-white dark:bg-[#0B132B] rounded-lg border border-gray-200 dark:border-[#1E305C] p-6 text-sm text-gray-600 dark:text-slate-300">
+                No borehole logs in the active Site Model yet. Add a borehole and layers in the Site Workspace Investigation tab to view the 3D subsurface profile.
+            </div>
+        );
+    }
 
     return (
         <div className="space-y-6">
             <div className="bg-white rounded-lg border border-gray-200 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">3D Subsurface Profile</h2>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 className="text-lg font-semibold text-gray-900">3D Subsurface Profile ({activeLog?.boreholeId})</h2>
+                    <select
+                        value={activeLog?.boreholeId ?? ''}
+                        onChange={(e) => setSelectedBhId(e.target.value)}
+                        className="px-2 py-1 border rounded text-xs text-gray-900"
+                    >
+                        {logs.map((l) => (
+                            <option key={l.boreholeId} value={l.boreholeId}>{l.boreholeId}</option>
+                        ))}
+                    </select>
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 bg-gray-50 rounded-lg" style={{ height: '500px' }}>

@@ -319,9 +319,25 @@ class SoilDatabase:
             return boring
         finally:
             session.close()
-    
+
+    def get_project_borings(self, project_id: int) -> List[Boring]:
+        """Get all borings for a project"""
+        session = self.get_session()
+        try:
+            return session.query(Boring).filter(Boring.project_id == project_id).all()
+        finally:
+            session.close()
+
+    def get_boring(self, boring_id: int) -> Optional[Boring]:
+        """Get single boring by ID"""
+        session = self.get_session()
+        try:
+            return session.query(Boring).filter(Boring.id == boring_id).first()
+        finally:
+            session.close()
+
     # ========== SAMPLE OPERATIONS ==========
-    
+
     def create_sample(self, project_id: int, boring_id: int, **kwargs) -> SoilSample:
         """Create soil sample"""
         session = self.get_session()
@@ -331,6 +347,22 @@ class SoilDatabase:
             session.commit()
             session.refresh(sample)
             return sample
+        finally:
+            session.close()
+
+    def get_project_samples(self, project_id: int) -> List[SoilSample]:
+        """Get all samples for a project"""
+        session = self.get_session()
+        try:
+            return session.query(SoilSample).filter(SoilSample.project_id == project_id).all()
+        finally:
+            session.close()
+
+    def get_boring_samples(self, boring_id: int) -> List[SoilSample]:
+        """Get all samples for a boring"""
+        session = self.get_session()
+        try:
+            return session.query(SoilSample).filter(SoilSample.boring_id == boring_id).all()
         finally:
             session.close()
     

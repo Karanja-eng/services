@@ -10,6 +10,9 @@ export interface StructuralDesignResult {
   depth?: number;
   rebarSummary?: string;
   maxDeflectionMm?: number;
+  soilParamSetId?: Id;
+  soilParamSetVersion?: string;
+  soilSource?: 'site' | 'manual';
 }
 
 export function applyDesignResultsCommand(
@@ -32,6 +35,9 @@ export function applyDesignResultsCommand(
       ...(r.steelKg !== undefined ? { steelKg: r.steelKg } : {}),
       ...(r.rebarSummary !== undefined ? { rebarSummary: r.rebarSummary } : {}),
       ...(r.maxDeflectionMm !== undefined ? { maxDeflectionMm: r.maxDeflectionMm } : {}),
+      ...(r.soilParamSetId !== undefined ? { soilParamSetId: r.soilParamSetId } : {}),
+      ...(r.soilParamSetVersion !== undefined ? { soilParamSetVersion: r.soilParamSetVersion } : {}),
+      ...(r.soilSource !== undefined ? { soilSource: r.soilSource } : {}),
     };
     const patch: Record<string, unknown> = {
       props: { ...el.props, design: designProp },
@@ -48,11 +54,19 @@ export function applyDesignResultsCommand(
   return Commands.updateElements(patches, label);
 }
 
-export function isElementDesignStale(el: BIMElement, currentModelVersion: number): boolean {
+export function isElementDesignStale(
+  el: BIMElement,
+  currentModelVersion: number,
+  currentModel?: BIMModel,
+): boolean {
   const d = el.props?.design as Record<string, unknown> | undefined;
   if (!d) return false;
   if (d.stale === true) return true;
   if (typeof d.modelVersion === 'number' && d.modelVersion !== currentModelVersion) return true;
+  if (currentModel && typeof d.soilParamSetId === 'string') {
+    const ps = currentModel.site?.geotech?.paramSets?.find((p) => p.id === d.soilParamSetId);
+    if (!ps || ps.version !== d.soilParamSetVersion) return true;
+  }
   return false;
 }
 

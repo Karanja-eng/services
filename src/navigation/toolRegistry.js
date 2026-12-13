@@ -174,6 +174,7 @@ export const TOOLS = [
 
   // ---------------------------------------------------- surveying & geotechnics
   { path: "/surveying", title: "Civil Surveying Suite", group: "survey", parent: "/" },
+  { path: "/surveying/site", title: "Site & Map Workspace", group: "survey", parent: "/surveying" },
   { path: "/surveying/earthworks", title: "Earthworks", group: "survey", parent: "/surveying" },
   { path: "/surveying/contouring", title: "Contouring & Terrain", group: "survey", parent: "/surveying" },
   { path: "/surveying/road-railway", title: "Road & Railway Alignment", group: "survey", parent: "/surveying" },

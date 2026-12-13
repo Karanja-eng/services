@@ -6,9 +6,13 @@ const useFrame = () => {};
 const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
-import { Upload, Download, Settings, Mountain, Map, Ruler, Printer, Plus, Trash2 } from 'lucide-react';
+import { Upload, Download, Settings, Mountain, Map, Ruler, Printer, Plus, Trash2, AlertTriangle, CheckCircle } from 'lucide-react';
 
 import { API_BASE } from '../../../config/runtime';
+import { useProjectContext, useSite, useSiteDiagnostics } from '../../../bim/ProjectContext';
+import { Commands, newId } from '../../../bim/engine/bim-store';
+import { buildSiteTerrain } from '../../../bim/engine/site-terrain';
+import { commitSiteImport, importSiteFromCsv, importSiteFromDxf } from '../../../bim/engine/site-import';
 
 // Configuration
 const API_URL = process.env.REACT_APP_API_URL || API_BASE;
@@ -20,11 +24,17 @@ const PAPER_SIZES = {
 };
 
 const TerrainModeler = ({ isDark }) => {
-    const [rlData, setRlData] = useState([]);
-    const [contourLines, setContourLines] = useState([]);
-    const [terrainVertices, setTerrainVertices] = useState(null);
-    const [minRl, setMinRl] = useState(null);
-    const [maxRl, setMaxRl] = useState(null);
+    const { store, scheduler } = useProjectContext();
+    const site = useSite();
+    const siteDiagnostics = useSiteDiagnostics();
+
+    const [useLegacyRbf, setUseLegacyRbf] = useState(false);
+    const [legacyContourLines, setLegacyContourLines] = useState([]);
+    const [legacyTerrainVertices, setLegacyTerrainVertices] = useState(null);
+    const [legacyMinRl, setLegacyMinRl] = useState(null);
+    const [legacyMaxRl, setLegacyMaxRl] = useState(null);
+    const [pendingImport, setPendingImport] = useState(null);
+    const [importEpsg, setImportEpsg] = useState(32737);
     const [contourInterval, setContourInterval] = useState(1);
     const [mapDimensions, setMapDimensions] = useState({ width: 100, height: 100 });
     const [gridResolution, setGridResolution] = useState(50);
@@ -37,6 +47,62 @@ const TerrainModeler = ({ isDark }) => {
     const [error, setError] = useState(null);
     const [manualPoint, setManualPoint] = useState({ x: '', y: '', rl: '' });
     const canvasRef = useRef(null);
+
+    const rlData = useMemo(
+        () =>
+            (site?.stations ?? [])
+                .filter((s) => typeof s.rl === 'number' && Number.isFinite(s.rl))
+                .map((s) => ({ id: s.id, x: s.e, y: s.n, rl: s.rl })),
+        [site],
+    );
+
+    const tinResult = useMemo(() => {
+        if (useLegacyRbf || !site || rlData.length < 3) return null;
+        const egId = site.terrain?.egSurfaceId;
+        if (egId) {
+            const cached = scheduler.getTerrain(egId);
+            if (cached && cached.triangleCount > 0) return cached;
+        }
+        return buildSiteTerrain(
+            site.stations,
+            {
+                id: egId ?? 'eg_preview',
+                name: 'Existing Ground (EG)',
+                kind: 'EG',
+                stationIds: rlData.map((p) => p.id),
+                ...(site.plot ? { boundaryPlotId: site.plot.id } : {}),
+                provenance: site.stations[0]?.provenance ?? 'imported',
+                contourIntervalM: contourInterval,
+            },
+            site.plot,
+        );
+    }, [useLegacyRbf, site, rlData, scheduler, contourInterval]);
+
+    const contourLines = useMemo(() => {
+        if (useLegacyRbf) return legacyContourLines;
+        if (!tinResult) return [];
+        return tinResult.contours.map((c) => ({
+            rl: c.rl,
+            isIndex: c.isIndex,
+            points: c.points.map((p) => [p.e - tinResult.origin.e + mapDimensions.width / 2, p.n - tinResult.origin.n + mapDimensions.height / 2]),
+        }));
+    }, [useLegacyRbf, legacyContourLines, tinResult, mapDimensions]);
+
+    const terrainVertices = useLegacyRbf ? legacyTerrainVertices : null;
+    const minRl = useLegacyRbf
+        ? legacyMinRl
+        : tinResult
+          ? tinResult.stats.minRl
+          : rlData.length
+            ? Math.min(...rlData.map((d) => d.rl))
+            : null;
+    const maxRl = useLegacyRbf
+        ? legacyMaxRl
+        : tinResult
+          ? tinResult.stats.maxRl
+          : rlData.length
+            ? Math.max(...rlData.map((d) => d.rl))
+            : null;
 
     // Calculate scale for printing
     const calculatePrintScale = () => {
@@ -54,7 +120,7 @@ const TerrainModeler = ({ isDark }) => {
         };
     };
 
-    // Handle CSV file upload
+    // Handle CSV/TXT/DXF file upload -> verification report before commit
     const handleFileUpload = (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -62,33 +128,33 @@ const TerrainModeler = ({ isDark }) => {
         const reader = new FileReader();
         reader.onload = (event) => {
             try {
-                const text = event.target.result;
-                const lines = text.split('\n').filter(line => line.trim());
-                const data = lines.slice(1).map(line => {
-                    const [x, y, rl] = line.split(',').map(v => v.trim());
-                    return { x: parseFloat(x), y: parseFloat(y), rl: parseFloat(rl) };
-                }).filter(d => !isNaN(d.x) && !isNaN(d.y) && !isNaN(d.rl));
+                const text = String(event.target.result || '');
+                const targetEpsg = site?.crs?.horizontalEpsg ?? importEpsg;
+                const parsed = file.name.toLowerCase().endsWith('.dxf')
+                    ? importSiteFromDxf(text, { targetEpsg })
+                    : importSiteFromCsv(text, { sourceEpsg: importEpsg, targetEpsg, plot: site?.plot });
 
-                if (data.length < 3) {
-                    setError('CSV must contain at least 3 valid data points');
+                if (parsed.stations.length < 3 && !parsed.plot) {
+                    setError('File must contain at least 3 valid survey points or a plot boundary');
                     return;
                 }
-
-                setRlData(data);
+                setPendingImport(parsed);
                 setError(null);
-
-                const rls = data.map(d => d.rl);
-                setMinRl(Math.min(...rls));
-                setMaxRl(Math.max(...rls));
             } catch (err) {
-                setError('Failed to parse CSV file. Check format.');
+                setError('Failed to parse survey file. Check CSV/DXF format.');
                 console.error(err);
             }
         };
         reader.readAsText(file);
     };
 
-    // Add point manually
+    const handleCommitImport = () => {
+        if (!pendingImport) return;
+        commitSiteImport(store, pendingImport, { createEgSurface: true, contourIntervalM: contourInterval });
+        setPendingImport(null);
+    };
+
+    // Add point manually into SiteModel
     const handleAddPoint = () => {
         const x = parseFloat(manualPoint.x);
         const y = parseFloat(manualPoint.y);
@@ -99,35 +165,56 @@ const TerrainModeler = ({ isDark }) => {
             return;
         }
 
-        const newPoint = { x, y, rl };
-        const newData = [...rlData, newPoint];
-        setRlData(newData);
+        store.execute(
+            Commands.addStation({
+                id: newId('st'),
+                name: `PT_${(site?.stations?.length ?? 0) + 1}`,
+                e: x,
+                n: y,
+                rl,
+                kind: 'spot',
+                provenance: 'imported',
+            }),
+        );
         setManualPoint({ x: '', y: '', rl: '' });
         setError(null);
-
-        const rls = newData.map(d => d.rl);
-        setMinRl(Math.min(...rls));
-        setMaxRl(Math.max(...rls));
     };
 
-    // Delete a point
+    // Delete a point from SiteModel
     const handleDeletePoint = (index) => {
-        const newData = rlData.filter((_, i) => i !== index);
-        setRlData(newData);
-        if (newData.length > 0) {
-            const rls = newData.map(d => d.rl);
-            setMinRl(Math.min(...rls));
-            setMaxRl(Math.max(...rls));
-        } else {
-            setMinRl(null);
-            setMaxRl(null);
-        }
+        const pt = rlData[index];
+        if (pt?.id) store.execute(Commands.removeStation(pt.id));
     };
 
-    // Generate terrain using FastAPI backend
+    // Generate terrain (TIN by default; legacy FastAPI RBF behind useLegacyRbf flag)
     const generateTerrain = async () => {
-        if (rlData.length === 0) {
-            setError('Please upload survey data first');
+        if (rlData.length < 3) {
+            setError('Please add or import at least 3 survey points first');
+            return;
+        }
+
+        if (!useLegacyRbf) {
+            const egId = site?.terrain?.egSurfaceId ?? newId('surf_eg');
+            const stationIds = (site?.stations ?? []).filter((s) => typeof s.rl === 'number').map((s) => s.id);
+            store.execute(
+                Commands.setSiteTerrain({
+                    ...(site?.terrain ?? {}),
+                    egSurfaceId: egId,
+                    surfaces: [
+                        ...(site?.terrain?.surfaces ?? []).filter((s) => s.id !== egId),
+                        {
+                            id: egId,
+                            name: 'Existing Ground (EG)',
+                            kind: 'EG',
+                            stationIds,
+                            ...(site?.plot ? { boundaryPlotId: site.plot.id } : {}),
+                            provenance: site?.stations[0]?.provenance ?? 'imported',
+                            contourIntervalM: contourInterval,
+                        },
+                    ],
+                }),
+            );
+            setError(null);
             return;
         }
 
@@ -153,10 +240,10 @@ const TerrainModeler = ({ isDark }) => {
 
             const data = await response.json();
 
-            setContourLines(data.contour_lines || []);
-            setTerrainVertices(data.terrain_vertices || []);
-            setMinRl(data.min_rl);
-            setMaxRl(data.max_rl);
+            setLegacyContourLines(data.contour_lines || []);
+            setLegacyTerrainVertices(data.terrain_vertices || []);
+            setLegacyMinRl(data.min_rl);
+            setLegacyMaxRl(data.max_rl);
 
         } catch (err) {
             setError(err.message);
@@ -284,6 +371,46 @@ const TerrainModeler = ({ isDark }) => {
                     <p className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Generate contours and visualize terrain from survey data</p>
                 </header>
 
+                {siteDiagnostics.hasPreliminaryGeometry && (
+                    <div className="mb-6 bg-amber-500/15 border border-amber-500 rounded-lg p-4 flex items-center gap-3">
+                        <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+                        <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
+                            {siteDiagnostics.warnings.join(' | ')}
+                        </p>
+                    </div>
+                )}
+
+                {pendingImport && (
+                    <div className={`mb-6 rounded-lg border p-4 ${isDark ? 'bg-gray-800 border-blue-500/40' : 'bg-blue-50 border-blue-200'}`}>
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                            <div className="flex items-center gap-2 font-semibold text-sm">
+                                <CheckCircle className="w-4 h-4 text-blue-500" />
+                                Import Verification Report ({pendingImport.verification.summary.stationCount} stations, {pendingImport.verification.summary.plotVertexCount} plot vertices)
+                            </div>
+                            <div className="flex gap-2">
+                                <button
+                                    onClick={handleCommitImport}
+                                    className="px-3 py-1.5 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white"
+                                >
+                                    Commit to Site Model
+                                </button>
+                                <button
+                                    onClick={() => setPendingImport(null)}
+                                    className="px-3 py-1.5 text-xs font-semibold rounded bg-gray-200 dark:bg-gray-700"
+                                >
+                                    Discard
+                                </button>
+                            </div>
+                        </div>
+                        <div className="text-xs space-y-1 opacity-90">
+                            <div>Duplicates: {pendingImport.verification.summary.duplicateCount} | RL Outliers: {pendingImport.verification.summary.outlierCount} | Outside Plot: {pendingImport.verification.summary.outsidePlotCount} | CRS Plausible: {String(pendingImport.verification.crsPlausible)}</div>
+                            {pendingImport.verification.warnings.map((w, i) => (
+                                <div key={i} className="text-amber-600 dark:text-amber-400">• {w}</div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
                 {error && (
                     <div className="mb-6 bg-red-900/50 border border-red-500 rounded-lg p-4">
                         <p className="text-red-200">{error}</p>
@@ -309,10 +436,19 @@ const TerrainModeler = ({ isDark }) => {
 
                         <input
                             type="file"
-                            accept=".csv"
+                            accept=".csv,.txt,.dxf"
                             onChange={handleFileUpload}
-                            className={`mb-6 w-full text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'} file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-amber-500 file:text-white hover:file:bg-blue-700 cursor-pointer`}
+                            className={`mb-3 w-full text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'} file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-amber-500 file:text-white hover:file:bg-blue-700 cursor-pointer`}
                         />
+
+                        <label className="flex items-center gap-2 text-xs mb-6 cursor-pointer opacity-80">
+                            <input
+                                type="checkbox"
+                                checked={useLegacyRbf}
+                                onChange={(e) => setUseLegacyRbf(e.target.checked)}
+                            />
+                            Legacy backend RBF interpolation (instead of client TIN)
+                        </label>
 
                         {/* Manual Entry Form */}
                         <div className={`border-t ${isDark ? 'border-gray-700' : 'border-gray-100'} pt-4 mb-6`}>
@@ -653,14 +789,16 @@ const TerrainModeler = ({ isDark }) => {
                             <directionalLight position={[50, 50, 25]} intensity={1.2} castShadow />
                             <directionalLight position={[-50, 20, -25]} intensity={0.4} />
 
-                            {terrainVertices && terrainVertices.length > 0 && (
+                            {(useLegacyRbf && terrainVertices && terrainVertices.length > 0) ? (
                                 <TerrainMesh
                                     vertices={terrainVertices}
                                     minRl={minRl}
                                     maxRl={maxRl}
                                     resolution={gridResolution}
                                 />
-                            )}
+                            ) : tinResult && tinResult.triangleCount > 0 ? (
+                                <TinTerrainMesh tin={tinResult} />
+                            ) : null}
 
                             <gridHelper args={[mapDimensions.width, 20, '#444', '#222']} />
                         </R3FViewport>
@@ -741,6 +879,36 @@ const TerrainMesh = ({ vertices, minRl, maxRl, resolution }) => {
                 roughness={0.8}
                 metalness={0.2}
             />
+        </mesh>
+    );
+};
+
+const TinTerrainMesh = ({ tin }) => {
+    const geometry = useMemo(() => {
+        const geo = new THREE.BufferGeometry();
+        const positions = new Float32Array(tin.vertices.length * 3);
+        const colors = new Float32Array(tin.vertices.length * 3);
+        const span = Math.max(1e-6, tin.stats.maxRl - tin.stats.minRl);
+        for (let i = 0; i < tin.vertices.length; i++) {
+            const v = tin.vertices[i];
+            positions[i * 3] = v.localE;
+            positions[i * 3 + 1] = v.rl;
+            positions[i * 3 + 2] = -v.localN;
+            const t = (v.rl - tin.stats.minRl) / span;
+            colors[i * 3] = 1 - t;
+            colors[i * 3 + 1] = 0.5 * t;
+            colors[i * 3 + 2] = t;
+        }
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        geo.setIndex(new THREE.BufferAttribute(tin.triangles, 1));
+        geo.computeVertexNormals();
+        return geo;
+    }, [tin]);
+
+    return (
+        <mesh geometry={geometry} castShadow receiveShadow>
+            <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.8} metalness={0.2} />
         </mesh>
     );
 };

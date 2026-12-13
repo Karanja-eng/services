@@ -1,6 +1,7 @@
 import type { Polygon, SiteFootprint, SiteModel, SitePlot, SitePlotVertex, SiteProvenance, SiteStation, Vec2 } from './bim-contract';
 import { dist2, polylineLength } from './geom-core';
 import { ensureCCW, offsetPolygon, pointInPolygon, polyArea, polygonBoolean, polygonCentroid } from './geom-poly';
+import { footprintSitePolygon } from './site-transform';
 
 export interface SitePointLike {
   e: number;
@@ -119,7 +120,7 @@ export function siteCoveragePercent(
   const plotArea = sitePolygonArea(plotPts);
   if (plotArea <= 0 || footprints.length === 0) return 0;
   const polys: Polygon[] = footprints
-    .map(fp => (Array.isArray(fp) ? fp : (fp as SiteFootprint).polygon))
+    .map(fp => (Array.isArray(fp) ? fp : footprintSitePolygon(fp as SiteFootprint)))
     .filter(ring => ring.length >= 3)
     .map(ring => ({ outer: ensureCCW(ring), holes: [] }));
   if (polys.length === 0) return 0;

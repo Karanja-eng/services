@@ -3,6 +3,7 @@ import { Book, FileText, Ruler } from 'lucide-react';
 import BSFoundationApp from './BsCodes';
 import EurocodeFoundationApp from './eurocode_foundation_app';
 import DesignCodeToggle from '../../shared/primitives/DesignCodeToggle';
+import SiteSoilSelector from '../../shared/SiteSoilSelector';
 import {
   WorkspacePage,
   PageHeader,
@@ -21,6 +22,8 @@ import {
  */
 const FoundationMainApp = ({ isDark = false }) => {
   const [activeStandard, setActiveStandard] = useState('bs');
+  const [siteSoil, setSiteSoil] = useState(null);
+  const [soilSource, setSoilSource] = useState('manual');
 
   const standards =
     activeStandard === 'bs'
@@ -74,6 +77,14 @@ const FoundationMainApp = ({ isDark = false }) => {
       />
 
       <div className="space-y-4 sm:space-y-6">
+        <SiteSoilSelector
+          selectedId={siteSoil?.id ?? ''}
+          soilSource={soilSource}
+          onSelectParamSet={(ps) => {
+            setSiteSoil(ps);
+            setSoilSource('site');
+          }}
+        />
         <Section
           title={
             activeStandard === 'bs'
@@ -95,9 +106,9 @@ const FoundationMainApp = ({ isDark = false }) => {
         >
           <div className="pt-1">
             {activeStandard === 'bs' ? (
-              <BSFoundationApp isDark={isDark} />
+              <BSFoundationApp isDark={isDark} siteSoil={siteSoil} onManualSoilOverride={() => setSoilSource('manual')} />
             ) : (
-              <EurocodeFoundationApp isDark={isDark} />
+              <EurocodeFoundationApp isDark={isDark} siteSoil={siteSoil} onManualSoilOverride={() => setSoilSource('manual')} />
             )}
           </div>
         </Section>

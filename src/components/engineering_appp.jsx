@@ -36,6 +36,7 @@ import RouteSurveyingModule from "./Surveying/Road_Railway/main_road";
 import UtilitiesInfrastructureModule from "./Surveying/Utilities/Utilities_infrastructure";
 import SurveyingDashboard from "./Surveying/Setting_&_construction/surveying_dashboard";
 import TerrainModeler from "./Surveying/Contouring/Contouring_terrain";
+import SiteWorkspace from "./Surveying/Site/SiteWorkspace";
 import MonitoringDashboard from "./Surveying/Deformation_&_Monitoring/monitoring_deformation";
 import SoilMechanicsModule from "./Soil_mechanics/soil_mechanics";
 
@@ -1010,6 +1011,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <Route path="/surveying/earthworks" element={<EarthworksQSModule isDark={isDark} />} />
           <Route path="/surveying/setting-out" element={<SurveyingDashboard isDark={isDark} />} />
           <Route path="/surveying/contouring" element={<TerrainModeler isDark={isDark} />} />
+          <Route path="/surveying/site" element={<SiteWorkspace isDark={isDark} />} />
           <Route path="/surveying/monitoring" element={<MonitoringDashboard isDark={isDark} />} />
           <Route path="/surveying/soil-mechanics" element={<SoilMechanicsModule isDark={isDark} />} />
           <Route path="/visualise" element={

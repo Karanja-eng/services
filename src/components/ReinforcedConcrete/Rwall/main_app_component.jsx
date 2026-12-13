@@ -3,6 +3,7 @@ import { BookOpen, Globe, Ruler } from 'lucide-react';
 import Retaining from './rc_retaining_app';
 import EurocodeDesigner from './eurocode_component';
 import DesignCodeToggle from '../../shared/primitives/DesignCodeToggle';
+import SiteSoilSelector from '../../shared/SiteSoilSelector';
 import { WorkspacePage, PageHeader, MetaChip } from '../../shared/ui';
 
 /**
@@ -14,6 +15,8 @@ import { WorkspacePage, PageHeader, MetaChip } from '../../shared/ui';
  */
 const MainRetainingApp = ({ isDark = false }) => {
   const [activeStandard, setActiveStandard] = useState('eurocode');
+  const [siteSoil, setSiteSoil] = useState(null);
+  const [soilSource, setSoilSource] = useState('manual');
 
   return (
     <WorkspacePage width="wide">
@@ -55,11 +58,22 @@ const MainRetainingApp = ({ isDark = false }) => {
         }
       />
 
+      <div className="mb-4">
+        <SiteSoilSelector
+          selectedId={siteSoil?.id ?? ''}
+          soilSource={soilSource}
+          onSelectParamSet={(ps) => {
+            setSiteSoil(ps);
+            setSoilSource('site');
+          }}
+        />
+      </div>
+
       <div className="transition-all duration-500">
         {activeStandard === 'bs' ? (
-          <Retaining isDark={isDark} />
+          <Retaining isDark={isDark} siteSoil={siteSoil} onManualSoilOverride={() => setSoilSource('manual')} />
         ) : (
-          <EurocodeDesigner isDark={isDark} />
+          <EurocodeDesigner isDark={isDark} siteSoil={siteSoil} onManualSoilOverride={() => setSoilSource('manual')} />
         )}
       </div>
     </WorkspacePage>

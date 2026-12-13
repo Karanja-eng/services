@@ -9,6 +9,7 @@ import {
   sitePolygonArea,
   type SitePointLike,
 } from './site-math';
+import { footprintSitePolygon } from './site-transform';
 
 export interface SetbackRulesConfig {
   front?: number;
@@ -92,7 +93,7 @@ export function validateFootprint(
   opts: { storeys?: number; allFootprints?: ReadonlyArray<SiteFootprint> } = {},
 ): FootprintValidationResult {
   const disclaimer = rules.label ?? DEFAULT_RULES_DISCLAIMER;
-  const fpRing = Array.isArray(footprint) ? footprint : (footprint as SiteFootprint).polygon;
+  const fpRing = Array.isArray(footprint) ? footprint : footprintSitePolygon(footprint as SiteFootprint);
   const setbackPolygon = computeSetbackPolygon(plot, rules);
   const violations: string[] = [];
 

@@ -1,4 +1,4 @@
-import React, { useState, Suspense, lazy } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import {
   Calculator,
   FileText,
@@ -19,11 +19,17 @@ import { API_BASE } from "../../../config/runtime";
 const CadDrawer = lazy(() => import("../../Drawings/cad_drawing"));
 const StructuralVisualizationComponent = lazy(() => import("../../Drawings/visualise_component"));
 
-const BSCodesFoundation = ({ isDark = false }) => {
+const BSCodesFoundation = ({ isDark = false, siteSoil = null }) => {
   const [foundationType, setFoundationType] = useState("pad");
   const [columnShape, setColumnShape] = useState("square");
   const [columnPosition, setColumnPosition] = useState("centre");
   const [activeTab, setActiveTab] = useState("input");
+
+  useEffect(() => {
+    if (siteSoil?.allowableBearingKpa) {
+      setInputs((prev) => ({ ...prev, soilBearing: String(siteSoil.allowableBearingKpa) }));
+    }
+  }, [siteSoil]);
 
   // Input States
   const [inputs, setInputs] = useState({
