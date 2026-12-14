@@ -20,9 +20,6 @@
 
 import React, { Suspense, useRef, useState } from 'react';
 import UnifiedViewportMount from '../../../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Grid } from '@react-three/drei';
 
 import { useRoofStructure }       from '../hooks/useRoofStructure.js';
@@ -34,6 +31,10 @@ import Framing2D                  from './2d/Framing2D.jsx';
 import StructureControlPanel      from './ui/StructureControlPanel.jsx';
 import StructureInfoPanel         from './ui/StructureInfoPanel.jsx';
 import FloatingPalette            from '../../../../FloatingPalette.jsx';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 // ── Scene helper: floor + ambient environment ─────────────────
 function SceneSetup() {

@@ -11,9 +11,6 @@ import {
   Ruler,
 } from "lucide-react";
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Stage } from "@react-three/drei";
 import CadGeneratorDxfView from "../../interop/CadGeneratorDxfView";
 import { MultiSpanBeam3D } from "./Beam_THree";
@@ -32,6 +29,10 @@ import {
   action,
   text,
 } from "../../shared/ui";
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 /**
  * RCBeamDesigner - A unified component for BS 8110 Beam Design

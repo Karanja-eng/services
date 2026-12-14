@@ -2,14 +2,15 @@ import React, { useState, useRef, Suspense } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ScatterChart, Scatter } from 'recharts';
 import { Calculator, Layers, Beaker, Mountain, Home, TrendingDown, Info, Download, FileText, Database, Cuboid, AlertCircle, CheckCircle, Loader } from 'lucide-react';
 import UnifiedViewportMount from '../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { NumberField, ErrorNotice } from '../shared/ui';
 
 import { API_BASE } from '../../config/runtime';
 import { useSite } from '../../bim/ProjectContext';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 const API_BASE_URL =
     process.env.REACT_APP_SOIL_API_URL || `${API_BASE}/soil`;

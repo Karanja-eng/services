@@ -3,14 +3,15 @@ import { getAcceptForContext } from "../../../utils/uploadConfig";
 import { Calculator, FileText, Plus, Trash2, Building, Upload, Loader2, Eye, Box, Settings as SettingsIcon, X, Layers } from "lucide-react";
 import axios from "axios";
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
 import StructuralVisualizationComponent from '../../Drawings/visualise_component';
 import { PageHeader, MetaChip, ErrorNotice, text } from '../../shared/ui';
 import { API_BASE } from '../../../config/runtime';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 const SuperstructureTakeoffApp = () => {
   // Main UI Tabs (Calculator, Takeoff, Sheet, BOQ)

@@ -3,9 +3,6 @@ import axios from "axios";
 import React, { Suspense, useState } from "react";
 import { getAcceptForContext } from "../../../utils/uploadConfig";
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import EnglishMethodTakeoffSheet from "../ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalTabs, UniversalSheet, UniversalBOQ } from '../universal_component';
 import StructuralVisualizationComponent from '../../Drawings/visualise_component';
@@ -20,6 +17,10 @@ import {
   action,
   layout,
 } from '../../shared/ui';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 const API_BASE = `http://${window.location.hostname}:8001`;
 

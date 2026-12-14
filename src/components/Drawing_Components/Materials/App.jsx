@@ -1,8 +1,5 @@
 import { useState, useCallback, useRef, Suspense } from 'react';
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import * as THREE from 'three';
 
 import MaterialPicker from './ui/MaterialPicker.jsx';
@@ -15,6 +12,10 @@ import {
   useScreenshot, useRenderStore,
 } from './rendering/RenderingEngine.jsx';
 import FloatingPalette from '../../FloatingPalette.jsx';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 function ScreenshotBridge({ triggerRef }) {
   const capture = useScreenshot();

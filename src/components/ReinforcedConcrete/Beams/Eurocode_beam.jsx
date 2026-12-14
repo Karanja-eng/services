@@ -28,12 +28,13 @@ import {
     ReferenceLine,
 } from "recharts";
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Stage } from "@react-three/drei";
 import { MultiSpanBeam3D } from "./Beam_THree";
 import { API_BASE } from "../../../config/runtime";
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 // API Configuration
 const API_BASE_URL = `${API_BASE}/eurocode_beam`;

@@ -14,12 +14,13 @@ import {
     Database
 } from 'lucide-react';
 import UnifiedViewportMount from '../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Stage } from '@react-three/drei';
 import SteelStructure3D from './SteelStructure3D';
 import SteelStructure2D from './SteelStructure2D';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 /**
  * Advanced Steel Design Results Viewer

@@ -1,8 +1,5 @@
 import { useEffect, useCallback } from 'react';
 import UnifiedViewportMount from '../../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls } from '@react-three/drei';
 import {
   EffectComposer, SSAO, Bloom, FXAA, ToneMapping,
@@ -10,6 +7,10 @@ import {
 import { ToneMappingMode, BlendFunction } from 'postprocessing';
 import * as THREE from 'three';
 import { create } from 'zustand';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 export const useRenderStore = create((set) => ({
   renderMode: 'realistic',

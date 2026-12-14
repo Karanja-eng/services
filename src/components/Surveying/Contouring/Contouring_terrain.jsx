@@ -1,9 +1,6 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { Stage, Layer, Line, Circle, Text, Group } from 'react-konva';
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { Upload, Download, Settings, Mountain, Map, Ruler, Printer, Plus, Trash2, AlertTriangle, CheckCircle } from 'lucide-react';
@@ -13,6 +10,10 @@ import { useProjectContext, useSite, useSiteDiagnostics } from '../../../bim/Pro
 import { Commands, newId } from '../../../bim/engine/bim-store';
 import { buildSiteTerrain } from '../../../bim/engine/site-terrain';
 import { commitSiteImport, importSiteFromCsv, importSiteFromDxf } from '../../../bim/engine/site-import';
+
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 // Configuration
 const API_URL = process.env.REACT_APP_API_URL || API_BASE;
@@ -543,7 +544,7 @@ const TerrainModeler = ({ isDark }) => {
                                 <div className="flex justify-between items-center mb-2">
                                     <h3 className="text-sm font-semibold">Survey Points ({rlData.length})</h3>
                                     <button
-                                        onClick={() => setRlData([])}
+                                        onClick={() => rlData.forEach((pt) => pt?.id && store.execute(Commands.removeStation(pt.id)))}
                                         className={`text-[10px] ${isDark ? 'text-red-400 hover:text-red-300' : 'text-red-600 hover:text-red-700'} font-medium transition-colors`}
                                     >
                                         Clear All
