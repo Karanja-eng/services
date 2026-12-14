@@ -5,6 +5,7 @@
 import React from 'react';
 import { Undo2, Redo2, Settings, Building2, CheckCircle2, AlertCircle, RefreshCw, FileUp, FolderOpen, Save } from 'lucide-react';
 import { SAVE_STATUSES } from './types';
+import BrandLogo from '../shared/BrandLogo';
 
 function renderSaveBadge(status) {
   switch (status) {
@@ -38,10 +39,7 @@ export default function TopAppBar({
   return (
     <header className="flex h-11 w-full items-center justify-between border-b border-gray-200 bg-white px-3 dark:border-[#1E305C] dark:bg-[#0B132B] select-none">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex items-center gap-1.5 font-bold text-gray-900 dark:text-white text-sm tracking-tight">
-          <div className="flex h-6 w-6 items-center justify-center rounded bg-blue-600 text-white font-semibold font-mono text-xs">FS</div>
-          <span className="hidden sm:inline">Fundi Studio</span>
-        </div>
+        <BrandLogo variant="lockup" size={24} className="shrink-0" />
         <span className="text-gray-300 dark:text-slate-700">|</span>
         <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-300 min-w-0 truncate">
           <Building2 size={13} className="text-blue-600 dark:text-blue-400 shrink-0" />

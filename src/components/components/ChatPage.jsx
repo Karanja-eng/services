@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import bgImage from "../Gemini_Generated_Image_nwcnzmnwcnzmnwcn (1).png";
 import { useNavigate } from "react-router-dom";
+import BrandLogo from "../shared/BrandLogo";
 
 /**
  * Home data.
@@ -657,13 +658,15 @@ const ChatPage = ({ renderSearch, isDark }) => {
       <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
         {/* Agent input is the primary interaction. */}
         <section aria-labelledby="home-heading" className="text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/20/70 bg-white/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-500 backdrop-blur dark:border-blue-900/60 dark:bg-[#0B132B]/60 dark:text-blue-300">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-amber-500"
-              aria-hidden="true"
-            />
-            Fundi Studio · Agent workspace
-          </p>
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#087BFF]/25 bg-white/80 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#061633] shadow-sm backdrop-blur dark:border-[#08C8ED]/30 dark:bg-[#061633]/80 dark:text-[#AFC2DF]">
+            <BrandLogo variant="symbol" size={18} className="rounded" />
+            <span>
+              <span className="text-[#061633] dark:text-white">Fundi </span>
+              <span className="text-[#0891B2] dark:text-[#08C8ED]">Studio</span>
+              <span className="mx-1.5 text-slate-400 dark:text-[#AFC2DF]/50">·</span>
+              <span className="text-slate-600 dark:text-[#AFC2DF]">Precision at Speed<span className="text-[#08C8ED]">.</span></span>
+            </span>
+          </div>
           <h1
             id="home-heading"
             className="mt-4 text-2xl font-bold tracking-tight text-gray-900 drop-shadow-sm dark:text-white sm:text-4xl"

@@ -1,22 +1,30 @@
 /**
  * Fundi Studio — Centralized Design Tokens
  * 
- * Official Brand Identity:
- * - Brand symbol: Precision Structural Geometry & Engineering Monogram
- * - Primary Background: Dark Navy (#0B132B / #0F172A)
- * - Primary Action / Accent: Precision Blue & Sky Blue (#2563EB / #38BDF8)
- * - Secondary / Technical Accents: Cyan / Navy (#0284C7 / #1E3A5F)
+ * Official Brand Identity ("PRECISION AT SPEED. — DESIGN . ANALYSE . BUILD"):
+ * - Brand symbol: White Hammer Head + Flowing Cyan-to-Electric-Blue S Ribbon
+ * - Primary Background: Deep Navy (#061633 / #04112B)
+ * - Primary Cyan: #08C8ED
+ * - Electric Blue: #087BFF / #0645D8
+ * - Muted Supporting Text: #AFC2DF
  * - Light Mode: Clean High-Contrast Technical Grey/White (#F8FAFC / #FFFFFF)
  */
 
 export const colors = {
   // Brand
   brand: {
-    navy: '#0B132B',
-    deepNavy: '#070D1E',
-    surfaceNavy: '#111C38',
-    panelNavy: '#162344',
-    borderNavy: '#1E305C',
+    navy: '#061633',
+    deepNavy: '#04112B',
+    surfaceNavy: '#0B1D3F',
+    panelNavy: '#11254D',
+    borderNavy: '#1A3466',
+    white: '#FFFFFF',
+    cyan: '#08C8ED',
+    blue: '#087BFF',
+    blueDeep: '#0645D8',
+    muted: '#AFC2DF',
+    cyanGlow: 'rgba(8, 200, 237, 0.25)',
+    cyanMuted: 'rgba(8, 200, 237, 0.12)',
     yellow: '#F59E0B',
     yellowHover: '#D97706',
     yellowGlow: 'rgba(245, 158, 11, 0.25)',

@@ -80,7 +80,7 @@ export default function ColumnsBeamsApp({ isDark }) {
           <span>Mode: <span className="text-[#4a9eff] uppercase">{activeTool}</span></span>
           <span>View: <span className="text-[#4a9eff] uppercase">{activeView}</span></span>
         </div>
-        <span>Fundi Engineering Suite · 2026</span>
+        <span>Fundi Studio · 2026</span>
       </footer>
     </div>
   );

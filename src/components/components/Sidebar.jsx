@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getToolMeta } from "../../navigation/toolRegistry";
 import { readRecentTools, clearRecentTools } from "../../state/recentTools";
+import BrandLogo from "../shared/BrandLogo";
 
 // Navigation destinations owned by the sidebar. Each path exists in the route
 // table in engineering_appp.jsx.
@@ -139,10 +140,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
           } shadow-2xl flex flex-col`}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-[#1E305C]">
-          <h2 className="text-lg font-semibold text-gray-800 dark:text-white flex items-center gap-2">
-            <LayoutGrid size={20} className="text-blue-600 dark:text-blue-400" />
-            Workspace
-          </h2>
+          <BrandLogo variant="lockup" size={24} />
           <button
             type="button"
             onClick={onClose}

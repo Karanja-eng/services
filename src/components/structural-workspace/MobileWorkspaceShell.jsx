@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Menu, X, ChevronUp } from 'lucide-react';
 import { WORKSPACE_STAGES } from './types';
+import BrandLogo from '../shared/BrandLogo';
 
 export default function MobileWorkspaceShell({
   activeStage,
@@ -25,7 +26,7 @@ export default function MobileWorkspaceShell({
       {/* Compact Header */}
       <header className="flex h-11 items-center justify-between px-3 bg-gray-900 border-b border-slate-800 select-none">
         <div className="flex items-center gap-2 min-w-0 truncate">
-          <div className="h-5 w-5 rounded bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white shrink-0">FS</div>
+          <BrandLogo variant="symbol" size={20} className="rounded shrink-0" />
           <span className="text-xs font-semibold truncate">{buildingName}</span>
           {isStale && <span className="h-2 w-2 rounded-full bg-blue-400 shrink-0" title="Results stale" />}
         </div>

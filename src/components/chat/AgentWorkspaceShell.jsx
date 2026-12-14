@@ -22,6 +22,7 @@ import AgentComposer from './AgentComposer';
 import ArtifactWorkspaceRenderer from './ArtifactWorkspaceRenderer';
 import { useNavigationController } from '../../navigation/NavigationContext';
 import { createArtifactRecord } from '../../agent/artifactRegistry';
+import BrandLogo from '../shared/BrandLogo';
 
 export default function AgentWorkspaceShell({
   open,
@@ -96,13 +97,11 @@ export default function AgentWorkspaceShell({
               <ArrowLeft size={14} /> Chat
             </button>
           ) : (
-            <div className="rounded-lg bg-blue-600/10 p-1.5 text-blue-600 dark:text-blue-400">
-              <MessageSquare size={16} />
-            </div>
+            <BrandLogo variant="symbol" size={26} className="rounded-md" />
           )}
           <div className="min-w-0">
             <h2 className="truncate text-sm font-bold text-gray-900 dark:text-white">
-              Fundi Engineering Workspace
+              Fundi Studio Workspace
             </h2>
             <p className="truncate text-[10px] text-gray-500 dark:text-slate-400">
               {artifacts.length} artifact(s) · {agentMode === 'development' ? 'Deterministic Dev Agent' : 'Fundi AI Model'}

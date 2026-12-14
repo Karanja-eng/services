@@ -1,36 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Fundi Studio">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B132B" />
-      <stop offset="100%" stop-color="#1E3A5F" />
+    <radialGradient id="fundi-bg-navy" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#061633" />
+      <stop offset="100%" stop-color="#04112B" />
+    </radialGradient>
+    <linearGradient id="fundi-s-main" x1="18%" y1="45%" x2="88%" y2="55%">
+      <stop offset="0%" stop-color="#08E0FF" />
+      <stop offset="38%" stop-color="#08C8ED" />
+      <stop offset="72%" stop-color="#087BFF" />
+      <stop offset="100%" stop-color="#0645D8" />
     </linearGradient>
-    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#2563EB" />
+    <linearGradient id="fundi-s-top-facet" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#08C8ED" />
+      <stop offset="55%" stop-color="#087BFF" />
+      <stop offset="100%" stop-color="#0645D8" />
+    </linearGradient>
+    <linearGradient id="fundi-s-leg" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#08E0FF" />
+      <stop offset="45%" stop-color="#08A6F7" />
+      <stop offset="100%" stop-color="#0645D8" />
     </linearGradient>
   </defs>
-  <!-- Background Shield/Tile with rounded corners -->
-  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
-  
-  <!-- Subtle Blueprint Grid -->
-  <path d="M28,28 L100,28 M28,64 L100,64 M28,100 L100,100 M28,28 L28,100 M64,28 L64,100 M100,28 L100,100" 
-        stroke="#1E305C" stroke-width="1" />
-  
-  <!-- Structural Portal Frame -->
-  <path d="M36,96 L36,36 L92,36 L92,96" 
-        fill="none" stroke="url(#skyGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-  
-  <!-- Internal Cross Truss Brace -->
-  <path d="M36,96 L92,36" 
-        fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3,3" />
-  
-  <!-- Precision Engineering 'F' Monogram -->
-  <path d="M48,46 L80,46 L80,54 L58,54 L58,62 L74,62 L74,70 L58,70 L58,86 L48,86 Z" 
-        fill="#FFFFFF" />
-  
-  <!-- Corner Engineering Dimension Nodes -->
-  <circle cx="36" cy="36" r="3.5" fill="#38BDF8" />
-  <circle cx="92" cy="36" r="3.5" fill="#38BDF8" />
-  <circle cx="36" cy="96" r="3.5" fill="#38BDF8" />
-  <circle cx="92" cy="96" r="3.5" fill="#38BDF8" />
+
+  <rect width="200" height="200" rx="40" fill="url(#fundi-bg-navy)" />
+
+  <g transform="translate(22, 22) scale(0.78)">
+    <path
+      fill="#FFFFFF"
+      d="M 60 32
+         C 82 14, 114 14, 134 32
+         L 139 37
+         A 7 7 0 0 0 149 47
+         L 154 42
+         L 175 63
+         L 146 92
+         L 141 87
+         A 7 7 0 0 0 131 77
+         L 126 72
+         C 118 52, 95 36, 60 32 Z"
+    />
+    <path
+      fill="url(#fundi-s-main)"
+      d="M 107 52
+         L 124 69
+         L 86 101
+         L 126 101
+         C 151 101, 161 124, 146 147
+         C 134 166, 110 179, 86 183
+         L 109 156
+         C 120 144, 118 127, 102 127
+         L 66 127
+         C 43 127, 34 106, 51 89
+         Z"
+    />
+    <path
+      fill="url(#fundi-s-top-facet)"
+      opacity="0.72"
+      d="M 107 52 L 124 69 L 86 101 L 78 93 Z"
+    />
+    <path
+      fill="url(#fundi-s-leg)"
+      d="M 67 136
+         L 106 136
+         L 67 183
+         L 28 183 Z"
+    />
+  </g>
 </svg>

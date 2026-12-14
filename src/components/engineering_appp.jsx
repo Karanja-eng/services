@@ -118,6 +118,7 @@ import { action } from "./shared/ui/tokens";
 import { API_BASE } from "../config/runtime";
 import { TakeoffBridgeProvider } from "../state/TakeoffBridgeContext";
 import { rememberToolVisit } from "../state/recentTools";
+import BrandLogo from "./shared/BrandLogo";
 
 // Lazy-loaded heavy CAD, BIM & 3D visualization engines (loaded on-demand to protect V8 heap memory)
 const CadDrawer = lazy(() => import("./Drawings/cad_drawing"));
@@ -126,14 +127,15 @@ const InteropWorkbench = lazy(() => import("./interop/InteropWorkbench"));
 const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
 
 const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
-  <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#070D1E] text-slate-400">
+  <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#04112B] text-slate-400">
     <div className="flex flex-col items-center gap-3">
-      <Loader2 className="animate-spin text-amber-500" size={32} />
-      <span className="text-sm font-semibold tracking-wide text-gray-800 dark:text-slate-200">
+      <BrandLogo variant="symbol" size={44} />
+      <Loader2 className="animate-spin text-[#08C8ED]" size={24} />
+      <span className="text-sm font-semibold tracking-wide text-gray-800 dark:text-white">
         Loading {title}...
       </span>
-      <span className="text-xs text-slate-500">
-        Initializing workspace
+      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-[#AFC2DF]">
+        Precision at Speed<span className="text-[#08C8ED]">.</span>
       </span>
     </div>
   </div>
@@ -916,10 +918,14 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
               <House size={20} aria-hidden="true" />
             </button>
 
-            <span className="hidden items-center gap-1 pl-1 sm:flex">
-              <Building2 size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              <span className="text-sm font-bold text-blue-600 dark:text-blue-400">Fundi</span>
-            </span>
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="hidden items-center pl-1 sm:inline-flex rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08C8ED]"
+              aria-label="Fundi Studio Home"
+            >
+              <BrandLogo variant="lockup" size={24} />
+            </button>
           </div>
 
           {/* Middle: active tool identity (and the inline chat input on ≥md) */}
@@ -1120,10 +1126,14 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
       />
 
       {/* ---------------------------------------------------------- footer (desktop) */}
-      <footer className="relative z-30 hidden md:block shrink-0 border-t border-gray-200 bg-white/90 px-3 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] text-[10px] text-gray-500 dark:border-[#1E305C] dark:bg-[#0B132B]/95 dark:text-slate-400 sm:px-4">
+      <footer className="relative z-30 hidden md:block shrink-0 border-t border-gray-200 bg-white/90 px-3 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] text-[10px] text-gray-500 dark:border-[#1E305C] dark:bg-[#061633]/95 dark:text-[#AFC2DF] sm:px-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate">Fundi Engineering Suite v2.0</span>
-          <span className="hidden sm:inline">&copy; 2025 All Rights Reserved</span>
+          <span className="truncate font-medium">
+            Fundi Studio · <span className="tracking-wider uppercase">Precision at Speed.</span>
+          </span>
+          <span className="hidden sm:inline tracking-wider uppercase text-gray-400 dark:text-[#AFC2DF]/80">
+            Design · Analyse · Build
+          </span>
         </div>
       </footer>
 
