@@ -29,13 +29,13 @@ abstract class AnnTool implements Tool {
   protected snapP(c: ToolContext, p: Vec2): Vec2 { const s = c.snap(p, this.last())?.point; return s && finP(s) ? s : p; }
   protected add(c: ToolContext, p: Vec2): void { this.pts.push(p); this.cur = null; if (this.pts.length >= this.need() && this.ready()) this.commit(c); }
   protected commit(c: ToolContext): void { const es = this.build(this.pts, true); if (es.length) { c.commit(es); this.seq++; } this.cancel(); }
-  pointerMove(c: ToolContext, p: Vec2): void { this.st = c.style; if (finP(p)) this.cur = this.snapP(c, p); }
-  pointerDown(c: ToolContext, p: Vec2, button: 0 | 1 | 2): void { this.st = c.style; if (button === 2) this.finish(c); else if (button === 0 && finP(p)) this.add(c, this.snapP(c, p)); }
+  pointerMove(c: ToolContext, p: Vec2): void { this.st = c.style ?? this.st; if (finP(p)) this.cur = this.snapP(c, p); }
+  pointerDown(c: ToolContext, p: Vec2, button: 0 | 1 | 2): void { this.st = c.style ?? this.st; if (button === 2) this.finish(c); else if (button === 0 && finP(p)) this.add(c, this.snapP(c, p)); }
   key(c: ToolContext, key: string): void {
     if (key === 'Escape') this.cancel(); else if (key === 'Enter') this.finish(c);
     else if (key === 'Backspace') { if (this.txt) this.txt = this.txt.slice(0, -1); else this.pts.pop(); }
   }
-  text(c: ToolContext, input: string): void { this.st = c.style; const p = parseCoord(input, this.last()); if (p) this.add(c, p); else this.onText(c, input.trim()); }
+  text(c: ToolContext, input: string): void { this.st = c.style ?? this.st; const p = parseCoord(input, this.last()); if (p) this.add(c, p); else this.onText(c, input.trim()); }
   cancel(): void { this.pts = []; this.cur = null; this.txt = ''; this.reset(); }
   finish(c: ToolContext): void { if (this.ready()) this.commit(c); else this.cancel(); }
   preview(): E[] { const l = this.last(), p = this.cur && !(l && eq2(l, this.cur, 1e-12)) ? [...this.pts, this.cur] : this.pts; return p.length ? this.build(p, false) : []; }
