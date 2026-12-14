@@ -26,7 +26,7 @@ abstract class AnnTool implements Tool {
   protected extra(): F { return []; }
   protected reset(): void {}
   protected last(): Vec2 | undefined { return this.pts[this.pts.length - 1]; }
-  protected snapP(c: ToolContext, p: Vec2): Vec2 { const s = c.snap(p, this.last()).point; return finP(s) ? s : p; }
+  protected snapP(c: ToolContext, p: Vec2): Vec2 { const s = c.snap(p, this.last())?.point; return s && finP(s) ? s : p; }
   protected add(c: ToolContext, p: Vec2): void { this.pts.push(p); this.cur = null; if (this.pts.length >= this.need() && this.ready()) this.commit(c); }
   protected commit(c: ToolContext): void { const es = this.build(this.pts, true); if (es.length) { c.commit(es); this.seq++; } this.cancel(); }
   pointerMove(c: ToolContext, p: Vec2): void { this.st = c.style; if (finP(p)) this.cur = this.snapP(c, p); }
