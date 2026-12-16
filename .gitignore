@@ -161,3 +161,12 @@
 !/public/step/
 !/public/step/*.step
 !/public/step/*.json
+
+# --- Tauri desktop application source ---
+!/src-tauri/
+!/src-tauri/Cargo.toml
+!/src-tauri/Cargo.lock
+!/src-tauri/build.rs
+!/src-tauri/src/
+!/src-tauri/src/**
+/src-tauri/target/

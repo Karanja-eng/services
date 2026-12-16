@@ -93,7 +93,7 @@ export class SectionMarkTool extends AnnTool {
   protected build(p: Vec2[]): E[] {
     if (p.length < 2 || dist2(p[0], p[1]) < 1e-9) return [];
     const side: 1 | -1 = p.length > 2 && cross2(sub2(p[1], p[0]), sub2(p[2], p[0])) < 0 ? -1 : 1;
-    return sectionMark({ id: `${this.name}-${this.seq}`, name: this.label, a: p[0], b: p[1], lookSide: side, depth: 0, scale: this.k }, this.o('s'));
+    return sectionMark({ id: `${this.name}-${this.seq}`, name: this.label, a: p[0], b: p[1], lookSide: side, depth: 0, bottom: 0, top: 0, scale: this.k }, this.o('s'));
   }
   protected stage(): string { return ['Pick section start', 'Pick section end', 'Pick look side'][Math.min(2, this.pts.length)]; }
   protected extra(): F { return [{ name: 'Label', value: this.label }]; }

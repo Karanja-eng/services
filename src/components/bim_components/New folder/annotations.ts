@@ -122,10 +122,21 @@ export function sectionMark(def: SectionDef, o?: AnnCtx): E[] {
   return out;
 }
 
+function resolveElevDir(dir: ElevationDef['direction']): Vec2 | null {
+  if (typeof dir === 'number') return fin(dir) ? { x: Math.cos(dir), y: Math.sin(dir) } : null;
+  if (dir === 'N') return { x: 0, y: 1 };
+  if (dir === 'S') return { x: 0, y: -1 };
+  if (dir === 'E') return { x: 1, y: 0 };
+  if (dir === 'W') return { x: -1, y: 0 };
+  if (dir && typeof dir === 'object' && finP(dir) && len2(dir) > 1e-12) return norm2(dir);
+  return null;
+}
+
 export function elevationMarker(def: ElevationDef, o?: AnnCtx): E[] {
-  if (!fin(def.direction)) return [];
+  const d = resolveElevDir(def.direction);
+  if (!d) return [];
   const c = finP(def.origin) ? def.origin : def.bounds && finP(def.bounds.min) && finP(def.bounds.max) ? mul2(add2(def.bounds.min, def.bounds.max), 0.5) : { x: 0, y: 0 };
-  const b = bld(o, ['em', def.id]), r = mm(5, b.k), h = mm(3, b.k), d = { x: Math.cos(def.direction), y: Math.sin(def.direction) }, n = perp2(d);
+  const b = bld(o, ['em', def.id]), r = mm(5, b.k), h = mm(3, b.k), n = perp2(d);
   return [eCirc(b, c, r), eSolid(b, [add2(c, mul2(n, r)), add2(c, mul2(d, 1.8 * r)), add2(c, mul2(n, -r))]), eText(b, { x: c.x, y: c.y - h / 2 }, h, def.name, 'center')];
 }
 

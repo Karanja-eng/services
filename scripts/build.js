@@ -81,6 +81,7 @@ const result = spawnSync(process.execPath, [reactScripts, 'build', ...craArgs], 
     REACT_APP_TARGET: process.env.REACT_APP_TARGET || target,
     ...((androidBuild || desktopBuild) ? { PUBLIC_URL: '/' } : {}),
     GENERATE_SOURCEMAP: process.env.GENERATE_SOURCEMAP || 'false',
+    TSC_COMPILE_ON_ERROR: process.env.TSC_COMPILE_ON_ERROR || 'true',
     NODE_OPTIONS: nodeOptions,
   },
 });

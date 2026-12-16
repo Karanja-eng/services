@@ -6,11 +6,12 @@ import { type E, sc, mm, fin, finP, bld, eLine, eCirc, eText, breakPath, textWid
 export function regionRing(def: DetailDef, tolPaperMm = 0.2): Vec2[] {
   const c = def.center; if (!finP(c)) return [];
   if (def.shape === 'rect') {
-    const s = finP(def.size) ? def.size : { x: 2 * def.radius, y: 2 * def.radius }, hx = Math.abs(s.x) / 2, hy = Math.abs(s.y) / 2;
+    const rad = def.radius ?? 0;
+    const s = finP(def.size) ? def.size : { x: 2 * rad, y: 2 * rad }, hx = Math.abs(s.x) / 2, hy = Math.abs(s.y) / 2;
     if (!(hx > 0 && hy > 0) || !fin(hx) || !fin(hy)) return [];
     return [{ x: c.x - hx, y: c.y - hy }, { x: c.x + hx, y: c.y - hy }, { x: c.x + hx, y: c.y + hy }, { x: c.x - hx, y: c.y + hy }];
   }
-  const r = def.radius; if (!fin(r) || r <= 0) return [];
+  const r = def.radius; if (r === undefined || !fin(r) || r <= 0) return [];
   const tol = Math.min(r * 0.25, mm(tolPaperMm, sc(def.scale))), m = Math.min(512, Math.max(24, Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - tol / r))))), n = m + (m % 2);
   return Array.from({ length: n }, (_, i) => ({ x: c.x + r * Math.cos((2 * Math.PI * i) / n), y: c.y + r * Math.sin((2 * Math.PI * i) / n) }));
 }
@@ -31,7 +32,7 @@ export function entityBounds(e: E): Box2 | null {
     case 'spline': return bx(e.controlPoints);
     case 'text': return sq(e.position, Math.max(e.width ?? 0, textWidth(e.content, e.height)) + e.height);
     case 'hatch': return bx(e.polygons.flatMap((p) => p.outer));
-    case 'dimension': return bx([...e.defPoints, e.textPosition]);
+    case 'dimension': return bx([...e.defPoints, ...(e.textPosition ? [e.textPosition] : [])]);
     case 'insert': return bx([e.position]);
     case 'leader': return bx(e.points);
     default: return null;

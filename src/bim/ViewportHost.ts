@@ -207,7 +207,7 @@ class ViewportHostImpl implements ViewportHostAPI {
     meshBuilder: (el: BIMElement, m: BIMModel) => MeshData[] = (el, m) =>
       buildModelMeshes({ ...m, elements: [el] }),
     materialFactory: (id: MaterialId) => THREE.Material = (id) =>
-      createThreeMaterial({ id, name: id, color: '#bbbbbb' }),
+      createThreeMaterial({ id, name: id, color: '#bbbbbb' }, THREE),
   ): SceneManager {
     if (this._sceneManager) {
       this._sceneManager.dispose();
