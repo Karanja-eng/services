@@ -288,7 +288,7 @@ const IndividualMembers = ({ onViewDiagram, onGoToBOQ, onGoToApproximate }) => {
               <ArrowLeft className="w-5 h-5" />
             </button>
           ) : (
-            <Calculator className="w-8 h-8 text-amber-500" />
+            <Calculator className="w-8 h-8 text-blue-600" />
           )}
           <div>
             <h1 className="text-2xl font-bold text-gray-900">

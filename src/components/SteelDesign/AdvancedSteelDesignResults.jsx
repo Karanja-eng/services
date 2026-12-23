@@ -403,7 +403,7 @@ const AdvancedSteelDesignResults = ({ results, onClose }) => {
                                                 <p className="text-blue-700 italic text-sm">BS 5950-1: Clause 6.8 (Elastic Method)</p>
                                             </div>
                                             <div className="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 text-center">
-                                                <div className="text-xs font-bold text-amber-400 uppercase mb-1">Weld Capacity (Pw)</div>
+                                                <div className="text-xs font-bold text-blue-600 uppercase mb-1">Weld Capacity (Pw)</div>
                                                 <div className="text-2xl font-black text-blue-600">{(selectedElement?.capacity_kN || 0).toFixed(1)} kN</div>
                                             </div>
                                         </div>

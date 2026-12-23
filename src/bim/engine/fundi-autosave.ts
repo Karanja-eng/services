@@ -7,7 +7,7 @@ export interface AutosaveOptions { intervalMs?: number; keepGenerations?: number
 export interface Autosave { flush(): Promise<boolean>; recover(): Promise<{ model: BIMModel; views: ViewsState } | null>; lastError(): string | null; dispose(): void }
 interface Head { seq: number; gen: number; n: number }
 interface Diff { remove: Id[]; add: BIMElement[]; modify: BIMElement[]; order?: Id[]; parts: Partial<Omit<BIMModel, 'elements'>>; views?: ViewsState }
-const PARTS = ['id', 'meta', 'storeys', 'grids', 'sourceFiles', 'materials', 'unresolved'] as const;
+const PARTS = ['id', 'meta', 'storeys', 'grids', 'sourceFiles', 'materials', 'unresolved', 'site'] as const;
 
 function applyDiff(els: BIMElement[], d: Diff): BIMElement[] {
   const gone = new Set(d.remove);

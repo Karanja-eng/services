@@ -153,7 +153,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
         {/* Header */}
         <div className={`${bgCard} rounded-lg shadow-md p-6 mb-6`}>
           <div className="flex items-center gap-3 mb-2">
-            <Euro className="w-8 h-8 text-amber-500" />
+            <Euro className="w-8 h-8 text-blue-600" />
             <h1 className={`text-3xl font-bold ${textPrimary}`}>
               Eurocode RC Wall Design
             </h1>
@@ -702,7 +702,7 @@ const EurocodeWallCalculator = ({ isDark = false }) => {
                     } rounded-lg p-6 border-l-4`}
                 >
                   <div className="flex items-start gap-3">
-                    <FileText className="w-5 h-5 text-amber-500 mt-1 flex-shrink-0" />
+                    <FileText className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
                     <div>
                       <h3 className={`font-semibold ${textPrimary} mb-2`}>
                         Applied Standards

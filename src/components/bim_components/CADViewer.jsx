@@ -95,8 +95,8 @@ export default function CADViewer({ initialFile = null }) {
       </div>
 
       {initError ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center text-xs text-amber-300">
-          <AlertTriangle size={24} className="text-amber-400" />
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center text-xs text-blue-600">
+          <AlertTriangle size={24} className="text-blue-600" />
           <div className="font-semibold">CAD Viewer Unavailable</div>
           <p className="max-w-md text-slate-400">{initError}</p>
         </div>

@@ -652,7 +652,7 @@ const ExternalWorksDesigner = () => {
                         <div className="space-y-2 text-sm">
                             <div className="flex justify-between p-2 bg-amber-500/10 rounded">
                                 <span className="text-slate-600">Drainage Elements</span>
-                                <span className="font-bold text-amber-500">{infrastructure.drainage.length}</span>
+                                <span className="font-bold text-blue-600">{infrastructure.drainage.length}</span>
                             </div>
                             <div className="flex justify-between p-2 bg-slate-50 rounded">
                                 <span className="text-slate-600">Roads</span>
@@ -742,10 +742,10 @@ const ExternalWorksDesigner = () => {
 
                                 {validationResults.warnings.length > 0 && (
                                     <div>
-                                        <h3 className="font-semibold text-amber-700 mb-2 text-sm">Warnings ({validationResults.warnings.length})</h3>
+                                        <h3 className="font-semibold text-blue-600 mb-2 text-sm">Warnings ({validationResults.warnings.length})</h3>
                                         <div className="space-y-1">
                                             {validationResults.warnings.map((warning, idx) => (
-                                                <div key={idx} className="p-2 bg-amber-50 border border-amber-200 rounded text-xs text-amber-800">
+                                                <div key={idx} className="p-2 bg-amber-50 border border-amber-200 rounded text-xs text-blue-600">
                                                     {warning}
                                                 </div>
                                             ))}

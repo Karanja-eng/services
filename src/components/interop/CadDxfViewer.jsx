@@ -467,7 +467,7 @@ export default function CadDxfViewer({
 
   const statusTone = useMemo(() => {
     if (phase === 'error' || phase === 'unavailable') return 'text-rose-300';
-    if (phase === 'loading') return 'text-amber-300';
+    if (phase === 'loading') return 'text-blue-600';
     return 'text-[#909399]';
   }, [phase]);
 
@@ -526,7 +526,7 @@ export default function CadDxfViewer({
           <div className="absolute inset-0 z-20 flex items-center justify-center overflow-auto bg-[#141414] p-4 text-[#cdd3dd]">
             <div className="w-full max-w-md space-y-3 rounded-xl border border-[#4c4d4f] bg-[#1f2022] p-4 shadow-xl">
               <div className="flex items-start gap-2">
-                <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+                <AlertTriangle size={18} className="mt-0.5 shrink-0 text-blue-600" aria-hidden="true" />
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-[#e5eaf3]">
                     {phase === 'unavailable' ? '2D CAD engine unavailable' : 'The drawing could not be opened'}

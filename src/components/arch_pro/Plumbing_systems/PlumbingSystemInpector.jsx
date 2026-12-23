@@ -70,7 +70,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
         }
         if (status === 'warning') {
             return (
-                <svg className="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                 </svg>
             );
@@ -94,7 +94,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
         }
         if (validation.systemHealth === 'warning') {
             return (
-                <span className="px-2 py-1 bg-amber-100 text-amber-800 text-xs font-medium rounded">
+                <span className="px-2 py-1 bg-amber-100 text-blue-600 text-xs font-medium rounded">
                     ⚠ Warnings Present
                 </span>
             );
@@ -131,7 +131,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                         key={tab}
                         onClick={() => setActiveTab(tab)}
                         className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${activeTab === tab
-                            ? 'text-amber-500 border-b-2 border-amber-500'
+                            ? 'text-blue-600 border-b-2 border-amber-500'
                             : 'text-gray-600 hover:text-gray-900'
                             }`}
                     >
@@ -161,7 +161,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                                     </div>
                                 </div>
                                 {fixture.warning && (
-                                    <div className="mt-2 px-2 py-1 bg-amber-50 rounded text-xs text-amber-700 border border-amber-200">
+                                    <div className="mt-2 px-2 py-1 bg-amber-50 rounded text-xs text-blue-600 border border-amber-200">
                                         {fixture.warning}
                                     </div>
                                 )}
@@ -270,7 +270,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                                                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                             </svg>
                                         ) : (
-                                            <svg className="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                                                 <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                                             </svg>
                                         )}
@@ -281,7 +281,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                                     </div>
                                 </div>
                                 {point.warning && (
-                                    <div className="mt-2 px-2 py-1 bg-amber-50 rounded text-xs text-amber-700 border border-amber-200">
+                                    <div className="mt-2 px-2 py-1 bg-amber-50 rounded text-xs text-blue-600 border border-amber-200">
                                         {point.warning}
                                     </div>
                                 )}
@@ -320,7 +320,7 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
 
                             {validation.warnings.length > 0 && (
                                 <div className="mb-3">
-                                    <div className="text-xs font-medium text-amber-700 mb-2">
+                                    <div className="text-xs font-medium text-blue-600 mb-2">
                                         Warnings ({validation.warnings.length})
                                     </div>
                                     <div className="space-y-1">
@@ -329,10 +329,10 @@ export default function PlumbingSystemInspector({ isOpen, onClose, onGenerate, s
                                                 key={i}
                                                 className="px-3 py-2 bg-amber-50 rounded border border-amber-200 flex items-start gap-2"
                                             >
-                                                <svg className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                <svg className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                                     <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                                                 </svg>
-                                                <span className="text-xs text-amber-700">{warning}</span>
+                                                <span className="text-xs text-blue-600">{warning}</span>
                                             </div>
                                         ))}
                                     </div>

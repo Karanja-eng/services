@@ -626,3 +626,24 @@ export function buildSiteTerrain(
     sampleProfile,
   };
 }
+
+export interface TinSurfaceInput {
+  id: Id;
+  name: string;
+  kind: 'EG' | 'FG';
+  stations: ReadonlyArray<SiteStation>;
+  contourIntervalM: number;
+}
+
+export function buildTinSurface(input: TinSurfaceInput): TerrainSurfaceResult {
+  const surface: SiteSurface = {
+    id: input.id,
+    name: input.name,
+    kind: input.kind,
+    stationIds: input.stations.map((station) => station.id),
+    provenance: worstProvenance(input.stations.map((station) => station.provenance), 'imported'),
+    contourIntervalM: input.contourIntervalM,
+  };
+
+  return buildSiteTerrain(input.stations, surface);
+}

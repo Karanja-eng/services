@@ -40,7 +40,7 @@ const EurocodeBeamDesign = ({ theme = 'light' }) => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Calculator className="text-amber-500" size={32} />
+        <Calculator className="text-blue-600" size={32} />
         <div>
           <h2 className={`text-2xl font-bold ${textColor}`}>Eurocode 3 - Beam Design</h2>
           <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>EN 1993-1-1:2005</p>
@@ -233,7 +233,7 @@ const EurocodeBeamDesign = ({ theme = 'light' }) => {
       {results && (
         <div className={`${bgColor} rounded-lg shadow-xl p-6 border-2 ${borderColor}`}>
           <div className="flex items-center gap-3 mb-6">
-            <Info className="text-amber-500" size={28} />
+            <Info className="text-blue-600" size={28} />
             <h3 className={`text-2xl font-bold ${textColor}`}>Design Results - EN 1993-1-1</h3>
           </div>
 
@@ -252,7 +252,7 @@ const EurocodeBeamDesign = ({ theme = 'light' }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className={`font-bold text-lg text-amber-500 border-b-2 ${isDark ? 'border-amber-500' : 'border-amber-500/20'} pb-2`}>
+              <h4 className={`font-bold text-lg text-blue-600 border-b-2 ${isDark ? 'border-amber-500' : 'border-amber-500/20'} pb-2`}>
                 Section Properties
               </h4>
               <div className="space-y-2">
@@ -275,7 +275,7 @@ const EurocodeBeamDesign = ({ theme = 'light' }) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className={`font-bold text-lg text-amber-500 border-b-2 ${isDark ? 'border-amber-500' : 'border-amber-500/20'} pb-2`}>
+              <h4 className={`font-bold text-lg text-blue-600 border-b-2 ${isDark ? 'border-amber-500' : 'border-amber-500/20'} pb-2`}>
                 Resistances
               </h4>
               <div className="space-y-2">

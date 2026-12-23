@@ -24,7 +24,7 @@ export default function LightingPanel({ className='' }) {
     <div className={`flex flex-col bg-zinc-900 text-zinc-200 rounded-xl overflow-hidden border border-zinc-700/50 shadow-2xl ${className}`}
       style={{fontFamily:"'DM Mono','Courier New',monospace"}}>
       <div className="px-4 py-3 border-b border-zinc-800 bg-zinc-950/80">
-        <p className="text-[10px] text-amber-400 tracking-[0.2em] uppercase font-semibold">Lighting</p>
+        <p className="text-[10px] text-blue-600 tracking-[0.2em] uppercase font-semibold">Lighting</p>
       </div>
       <div className="overflow-y-auto p-3 space-y-4" style={{maxHeight:520}}>
         <div>

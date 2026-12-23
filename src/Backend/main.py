@@ -31,9 +31,9 @@ app.add_middleware(
 try:
     from qs.response_normalizer import QSResponseNormalizerMiddleware
     app.add_middleware(QSResponseNormalizerMiddleware)
-    print("✓ QSResponseNormalizerMiddleware mounted")
+    print("[OK] QSResponseNormalizerMiddleware mounted")
 except Exception as _qs_mw_err:
-    print(f"✗ QSResponseNormalizerMiddleware failed: {_qs_mw_err}")
+    print(f"[ERROR] QSResponseNormalizerMiddleware failed: {_qs_mw_err}")
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
@@ -57,11 +57,14 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         content={"detail": exc.errors(), "body": body_json},
     )
 
-# Static files paths
+# Static files and generated artefacts belong in the writable user data directory
+# when running from an installed desktop bundle.
 BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(os.getenv("FUNDI_DATA_DIR", BASE_DIR / "data")).expanduser()
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 ARCH_PRO_DIR = BASE_DIR / "calculations" / "Atomationmodels" / "arch_pro"
-UPLOADS_DIR = ARCH_PRO_DIR / "uploads"
-GENERATED_DIR = ARCH_PRO_DIR / "generated"
+UPLOADS_DIR = DATA_DIR / "uploads"
+GENERATED_DIR = DATA_DIR / "generated"
 
 # Ensure directories exist
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -113,6 +116,15 @@ async def startup_event():
             print(f"DB: Database initialization warning: {str(e)}")
     else:
         print(f"DB: {message}")
+
+    try:
+        from models.database import engine as template_engine
+        from models.template import run_migrations as migrate_template_tables
+
+        migrate_template_tables(template_engine)
+        print("[OK] Template library database initialized")
+    except Exception as template_db_error:
+        print(f"[ERROR] Template library database initialization failed: {template_db_error}")
     
     # Preload AI Models (Optional/Background)
     # print("Preloading AI Models in background...")
@@ -293,13 +305,13 @@ except Exception as _cad_ifc_import_error:  # pragma: no cover - environment spe
 # from calculations.Atomationmodels.yolomodel import router as yolo_model_router
 #from calculations.Atomationmodels.arch_pro.opencvmodel import router as open_cv_model_router
 # from calculations.Atomationmodels.phi_vision import router as phi_model_router
-#from calculations.Atomationmodels.qwen_3_vl_4B import router as qwen_model_router, preload_model
+from calculations.Atomationmodels.qwen_3_vl_4B import router as qwen_model_router
 #from calculations.Atomationmodels.arch_pro.yolo_cv import router as architectural_automation_router
-#from calculations.takeoff.electrical_plumbing_takeoff import router as electrical_plumbing_takeoff_router
+from calculations.takeoff.electrical_plumbing_takeoff import router as electrical_plumbing_takeoff_router
 
-#app.include_router(qwen_model_router, prefix="/qwen_model", tags=["qwen_model_router"])
+app.include_router(qwen_model_router, prefix="/qwen_model", tags=["qwen_model_router"])
 #app.include_router(architectural_automation_router, prefix="/arch_pro", tags=["architectural_automation"])
-#app.include_router(electrical_plumbing_takeoff_router, prefix="/electrical_plumbing_takeoff", tags=["electrical_plumbing_takeoff"])
+app.include_router(electrical_plumbing_takeoff_router, prefix="/electrical_plumbing_takeoff", tags=["electrical_plumbing_takeoff"])
 
 # app.include_router(yolo_model_router, prefix="/yolo", tags=["Yolo_model"])
 #app.include_router(open_cv_model_router, prefix="/opencv", tags=["OpenCv_model"])
@@ -565,9 +577,9 @@ try:
     _cad_job_store = JobStore()
     app.state.cad_job_store = _cad_job_store
     app.include_router(cad_intelligence_router, prefix="/api/cad-intelligence", tags=["CAD Intelligence"])
-    print("✓ cad_intelligence router mounted")
+    print("[OK] cad_intelligence router mounted")
 except Exception as e:
-    print(f"✗ cad_intelligence router failed: {e}")
+    print(f"[ERROR] cad_intelligence router failed: {e}")
 ################### CAD Intelligence (Fundi Pulse) ########################
 
 ################### QS Health & Auto-Takeoff ########################
@@ -580,18 +592,18 @@ try:
         return QSHealthChecker().run_all()
 
     app.include_router(qs_takeoff_router, prefix="/api/qs", tags=["QS Auto-Takeoff"])
-    print("✓ qs auto-takeoff & health mounted")
+    print("[OK] qs auto-takeoff & health mounted")
 except Exception as _qs_err:
-    print(f"✗ qs auto-takeoff failed: {_qs_err}")
+    print(f"[ERROR] qs auto-takeoff failed: {_qs_err}")
 ################### QS Health & Auto-Takeoff ########################
 
 ################### Structure Builder Pipeline ########################
 try:
     from structure.router import router as structure_router
     app.include_router(structure_router, prefix="/api/structure", tags=["Structure Builder"])
-    print("✓ structure router mounted")
+    print("[OK] structure router mounted")
 except Exception as _struct_err:
-    print(f"✗ structure router failed: {_struct_err}")
+    print(f"[ERROR] structure router failed: {_struct_err}")
 ################### Structure Builder Pipeline ########################
 
 ################### BIM Engine Routers (dxf_import + cad_gen_bim) ###########
@@ -608,18 +620,18 @@ try:
     from api.routers.cad_gen_bim import router as cad_gen_bim_router
     app.include_router(dxf_import_router)
     app.include_router(cad_gen_bim_router)
-    print("✓ dxf_import & cad_gen_bim routers mounted")
+    print("[OK] dxf_import & cad_gen_bim routers mounted")
 except Exception as _bim_err:
-    print(f"✗ BIM routers failed: {_bim_err}")
+    print(f"[ERROR] BIM routers failed: {_bim_err}")
 ################### BIM Engine Routers ########################
 
 ################### BIM Document Compiler ########################
 try:
     from documents.router import router as documents_router
     app.include_router(documents_router, prefix="/api/documents", tags=["BIM Documents"])
-    print("✓ documents router mounted")
+    print("[OK] documents router mounted")
 except Exception as _doc_err:
-    print(f"✗ documents router failed: {_doc_err}")
+    print(f"[ERROR] documents router failed: {_doc_err}")
 
 ################### BIM Views & Engineering Routers (fail loud) #############
 from api.routers.bim_import import router as bim_import_router
@@ -643,6 +655,71 @@ app.include_router(sync_canvas_router)
 app.include_router(place_block_router)
 app.include_router(check_model_router)
 app.include_router(bim_assistant_router)
+
+# Wire BIM assistant model source to project persistence (returns empty data if project has no revision yet)
+try:
+    from api.routers.bim_assistant import configure_model_source as _configure_bim_source
+    from Databases.config import SessionLocal as _BimSessionLocal
+    from Databases.project_models import EngineeringModelRevision as _EngRev, QsTakeoffRecord as _QsRec
+
+    class _SqlBimModelSource:
+        def _latest_doc(self, project_id: str) -> dict:
+            db = _BimSessionLocal()
+            try:
+                rev = (
+                    db.query(_EngRev)
+                    .filter(_EngRev.project_id == project_id)
+                    .order_by(_EngRev.revision_index.desc())
+                    .first()
+                )
+                return dict(rev.document_json or {}) if rev and isinstance(rev.document_json, dict) else {}
+            finally:
+                db.close()
+
+        async def entities(self, project_id: str) -> list[dict]:
+            return list(self._latest_doc(project_id).get("entities", []))
+
+        async def rebar_schedule(self, project_id: str) -> list[dict]:
+            return list(self._latest_doc(project_id).get("rebar_schedule", []))
+
+        async def rooms(self, project_id: str) -> list[dict]:
+            return list(self._latest_doc(project_id).get("rooms", []))
+
+        async def check_model(self, project_id: str) -> dict:
+            return dict(self._latest_doc(project_id).get("check_model", {}))
+
+        async def full_boq(self, project_id: str) -> dict:
+            return await self.cached_boq(project_id) or {"sections": []}
+
+        async def cached_boq(self, project_id: str) -> dict | None:
+            db = _BimSessionLocal()
+            try:
+                rec = (
+                    db.query(_QsRec)
+                    .filter(_QsRec.project_id == project_id)
+                    .order_by(_QsRec.created_at.desc())
+                    .first()
+                )
+                if rec and isinstance(rec.boq_json, dict):
+                    return rec.boq_json
+                return None
+            finally:
+                db.close()
+
+    _configure_bim_source(lambda _project_id, _req: _SqlBimModelSource())
+    print("[OK] BIM assistant model source configured")
+except Exception as _bim_src_err:
+    print(f"[ERROR] BIM assistant model source config failed: {_bim_src_err}")
+
+# Remote AI Model Discovery, Local RAG Knowledge, and Authenticated Template Ingestion
+from api.routers.model_discovery import router as model_discovery_router
+from api.routers.rag import router as rag_router
+from api.routers.template_ingest import router as template_ingest_router
+
+app.include_router(model_discovery_router)
+app.include_router(rag_router)
+app.include_router(template_ingest_router)
+print("[OK] model_discovery, rag, and template_ingest routers mounted")
 app.include_router(bim_structural_sync_router)
 app.include_router(bim_view_svg_router)
 app.include_router(export_layout_router)
@@ -650,10 +727,20 @@ app.include_router(qs_sync_router)
 app.include_router(elevation_router)
 app.include_router(interior_elevation_router)
 app.include_router(details_router)
-app.include_router(build_cut_section_router(load_entities=lambda _project_id: []))
-app.include_router(create_full_boq_router(get_repo=lambda: {}))
+def _unwired_cut_section_entities(_project_id: str):
+    from fastapi import HTTPException
+    raise HTTPException(status_code=501, detail="Project entity store is not wired to /api/bim/cut-section yet")
+
+
+def _unwired_boq_repo():
+    from fastapi import HTTPException
+    raise HTTPException(status_code=501, detail="Project entity repository is not wired to /api/bim/full-boq yet")
+
+
+app.include_router(build_cut_section_router(load_entities=_unwired_cut_section_entities))
+app.include_router(create_full_boq_router(get_repo=_unwired_boq_repo))
 install_bim_collab(app)
-print("✓ All BIM ENG 1-20 routers mounted")
+print("[OK] All BIM ENG 1-20 routers mounted")
 ################### BIM Views & Engineering Routers ########################
 
 

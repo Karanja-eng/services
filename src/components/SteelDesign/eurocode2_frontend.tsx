@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import axios from 'axios';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { Wrench, Award, CheckCircle, AlertTriangle, Shield, FileText, DollarSign } from 'lucide-react';
@@ -162,13 +162,8 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                     value={designParams.imposed_load}
                     onChange={(e) => updateDesignParam('imposed_load', parseFloat(e.target.value))}
                     className={`w-full ${themeClasses.input} rounded-md px-3 py-2 border`}
-                  >
-                    <option value="60">R60</option>
-                    <option value="90">R90</option>
-                    <option value="120">R120</option>
-                    <option value="180">R180</option>
-                    <option value="240">R240</option>
-                  </select>
+                    step="0.1"
+                  />
                 </div>
                 <div>
                   <label className={`block text-sm font-medium ${themeClasses.textSecondary} mb-2`}>
@@ -371,7 +366,7 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                 <div className={`text-lg font-semibold ${designResults.summary.all_designs_ok ?
                   (isDarkMode ? 'text-green-100' : 'text-green-700') :
                   (isDarkMode ? 'text-red-100' : 'text-red-700')}`}>
-                  {designResults.summary.all_designs_ok ? '✓ All Compliant' : '✗ Issues Found'}
+                  {designResults.summary.all_designs_ok ? 'âœ“ All Compliant' : 'âœ— Issues Found'}
                 </div>
               </div>
             </div>
@@ -397,7 +392,7 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                         ))}
                       </div>
                       <div className={`text-sm ${themeClasses.textSecondary}`}>
-                        As = {memberDesign.reinforcement.main_bars_area.toFixed(0)} mm²
+                        As = {memberDesign.reinforcement.main_bars_area.toFixed(0)} mmÂ²
                       </div>
                       <div className={`text-sm ${themeClasses.textSecondary}`}>
                         {memberDesign.reinforcement.bar_arrangement}
@@ -414,7 +409,7 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                     <div className={`${themeClasses.table} p-3 rounded`}>
                       <div className={`text-sm ${themeClasses.textSecondary}`}>Steel Ratio</div>
                       <div className={`font-medium ${themeClasses.text}`}>
-                        ρ = {memberDesign.reinforcement.steel_ratio.toFixed(3)}%
+                        Ï = {memberDesign.reinforcement.steel_ratio.toFixed(3)}%
                       </div>
                     </div>
                   </div>
@@ -437,7 +432,7 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                       <div key={idx} className="flex items-center justify-between">
                         <span className={`text-sm ${themeClasses.textSecondary}`}>{check.name}</span>
                         <span className={`text-sm font-medium ${check.ok ? 'text-green-600' : 'text-red-600'}`}>
-                          {check.ok ? '✓ OK' : '✗ FAIL'}
+                          {check.ok ? 'âœ“ OK' : 'âœ— FAIL'}
                           {check.util > 0 && ` (${(check.util * 100).toFixed(1)}%)`}
                         </span>
                       </div>
@@ -489,7 +484,7 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                     <div className={`${themeClasses.table} p-3 rounded`}>
                       <div className={themeClasses.textSecondary}>Concrete</div>
-                      <div className={`font-medium ${themeClasses.text}`}>{memberDesign.cost_estimate.concrete_volume_per_meter.toFixed(3)} m³</div>
+                      <div className={`font-medium ${themeClasses.text}`}>{memberDesign.cost_estimate.concrete_volume_per_meter.toFixed(3)} mÂ³</div>
                     </div>
                     <div className={`${themeClasses.table} p-3 rounded`}>
                       <div className={themeClasses.textSecondary}>Steel</div>
@@ -497,12 +492,12 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
                     </div>
                     <div className={`${themeClasses.table} p-3 rounded`}>
                       <div className={themeClasses.textSecondary}>Material Cost</div>
-                      <div className={`font-medium ${themeClasses.text}`}>€{memberDesign.cost_estimate.total_cost_per_meter.toFixed(2)}</div>
+                      <div className={`font-medium ${themeClasses.text}`}>â‚¬{memberDesign.cost_estimate.total_cost_per_meter.toFixed(2)}</div>
                     </div>
                     <div className={`${isDarkMode ? 'bg-blue-900' : 'bg-blue-50'} p-3 rounded`}>
                       <div className={`${isDarkMode ? 'text-blue-200' : 'text-blue-600'}`}>Total Cost</div>
                       <div className={`text-lg font-semibold ${isDarkMode ? 'text-blue-100' : 'text-blue-700'}`}>
-                        €{(memberDesign.cost_estimate.total_cost_per_meter * (memberDesign.span_length || 6)).toFixed(2)}
+                        â‚¬{(memberDesign.cost_estimate.total_cost_per_meter * (memberDesign.span_length || 6)).toFixed(2)}
                       </div>
                     </div>
                   </div>
@@ -539,30 +534,5 @@ const Eurocode2DesignCalculator = ({ analysisResults, isDarkMode = false }) => {
   );
 };
 
-export default Eurocode2DesignCalculator; ${themeClasses.input} rounded-md px-3 py-2 border`}
-                    step="0.1"
-                  />
-                </div>
-                <div>
-                  <label className={`block text-sm font-medium ${themeClasses.textSecondary} mb-2`}>
-                    Permanent Load (kN/m)
-                  </label>
-                  <input
-                    type="number"
-                    value={designParams.permanent_load}
-                    onChange={(e) => updateDesignParam('permanent_load', parseFloat(e.target.value))}
-                    className={`w-full ${themeClasses.input} rounded-md px-3 py-2 border`}
-                    step="0.1"
-                  />
-                </div>
-              </div>
+export default Eurocode2DesignCalculator;
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className={`block text-sm font-medium ${themeClasses.textSecondary} mb-2`}>
-                    Fire Resistance (min)
-                  </label>
-                  <select
-                    value={designParams.fire_resistance}
-                    onChange={(e) => updateDesignParam('fire_resistance', parseInt(e.target.value))}
-                    className={`w-full

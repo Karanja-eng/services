@@ -16,6 +16,7 @@ import { pickUtmZone, transform } from '../../../bim/engine/site-crs';
 import { exportGeoJsonWgs84 } from '../../../bim/engine/site-export';
 import { sitePolygonArea, sitePolygonPerimeter } from '../../../bim/engine/site-math';
 import { validateFootprint } from '../../../bim/engine/site-rules';
+import { footprintFromModel } from '../../../bim/engine/site-transform';
 import {
   getImageryProvider,
   listImageryProviders,
@@ -23,6 +24,10 @@ import {
   registerCustomXyzProvider,
 } from '../../../bim/map/imageryProviders';
 import { getViewportHost } from '../../../bim/ViewportHost';
+
+maplibregl.setWorkerUrl(
+  `${(process.env.PUBLIC_URL || '').replace(/\/$/, '')}/maplibre-gl-worker.mjs`,
+);
 
 /** Pluggable geocoder interface; default handles coordinate entry (lat, lon). */
 export const DEFAULT_COORDINATE_GEOCODER = {
@@ -44,13 +49,14 @@ export default function SiteMapSurface({
   isDark = false,
   geocoder = DEFAULT_COORDINATE_GEOCODER,
 }) {
-  const { store, scheduler } = useProjectContext();
+  const { store } = useProjectContext();
   const site = useSite();
   const diagnostics = useSiteDiagnostics();
 
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const drawRef = useRef(null);
+  const drawModeRef = useRef('select');
   const [drawMode, setDrawMode] = useState('select');
   const [providerId, setProviderId] = useState('osm-standard');
   const [customUrl, setCustomUrl] = useState('');
@@ -64,7 +70,12 @@ export default function SiteMapSurface({
     note: '',
     to: 'field-verified',
   });
-  const [setbackRules] = useState({ default: 2.0, label: 'verify against county/planning rules' });
+  const [setbackRules, setSetbackRules] = useState({ default: 2.0, label: 'verify against county/planning rules' });
+  const [footprintWidth, setFootprintWidth] = useState(20);
+  const [footprintDepth, setFootprintDepth] = useState(12);
+  const [footprintRotation, setFootprintRotation] = useState(0);
+  const [footprintOrigin, setFootprintOrigin] = useState({ e: '', n: '' });
+  const [footprintMessage, setFootprintMessage] = useState('');
 
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
   const targetEpsg = site?.crs?.horizontalEpsg ?? 32737;
@@ -113,6 +124,23 @@ export default function SiteMapSurface({
       pixelRatio: isAndroid ? Math.min(window.devicePixelRatio || 1, 1.5) : undefined,
     });
     mapRef.current = map;
+
+    map.on('click', (event) => {
+      if (drawModeRef.current !== 'move-footprint') return;
+      const currentSite = store.getModel().site;
+      const footprint = currentSite?.footprints?.[0];
+      if (!footprint) {
+        setFootprintMessage('Place a footprint before moving it.');
+        return;
+      }
+      const epsg = currentSite.crs?.horizontalEpsg ?? 32737;
+      const p = transform({ e: event.lngLat.lng, n: event.lngLat.lat }, 4326, epsg);
+      store.execute(Commands.placeFootprint({ ...footprint, origin: { e: p.e, n: p.n } }));
+      setFootprintOrigin({ e: p.e.toFixed(2), n: p.n.toFixed(2) });
+      setFootprintMessage('Footprint moved to the selected map location.');
+      drawModeRef.current = 'select';
+      setDrawMode('select');
+    });
 
     map.on('load', () => {
       map.addSource('site-overlay', {
@@ -279,7 +307,16 @@ export default function SiteMapSurface({
   }, [site]);
 
   const handleModeChange = (mode, terraMode) => {
+    drawModeRef.current = mode;
     setDrawMode(mode);
+    if (mode === 'move-footprint') {
+      try {
+        drawRef.current?.setMode('select');
+      } catch {
+        // Map still initializing
+      }
+      return;
+    }
     try {
       drawRef.current?.setMode(terraMode);
     } catch {
@@ -339,14 +376,103 @@ export default function SiteMapSurface({
     return { area, perimeter, coveragePct };
   }, [site, setbackRules]);
 
+  const handlePlaceFootprint = () => {
+    if (!site?.plot || site.plot.vertices.length < 3) {
+      setFootprintMessage('Draw or import a plot before placing a footprint.');
+      return;
+    }
+    const center = site.plot.vertices.reduce(
+      (acc, vertex) => ({ e: acc.e + vertex.e / site.plot.vertices.length, n: acc.n + vertex.n / site.plot.vertices.length }),
+      { e: 0, n: 0 },
+    );
+    const origin = {
+      e: Number.isFinite(Number(footprintOrigin.e)) && footprintOrigin.e !== '' ? Number(footprintOrigin.e) : center.e,
+      n: Number.isFinite(Number(footprintOrigin.n)) && footprintOrigin.n !== '' ? Number(footprintOrigin.n) : center.n,
+    };
+    const halfWidth = Math.max(0.5, Number(footprintWidth) || 20) / 2;
+    const halfDepth = Math.max(0.5, Number(footprintDepth) || 12) / 2;
+    const polygon = [
+      { x: -halfWidth, y: -halfDepth },
+      { x: halfWidth, y: -halfDepth },
+      { x: halfWidth, y: halfDepth },
+      { x: -halfWidth, y: halfDepth },
+    ];
+    const current = site.footprints?.[0];
+    store.execute(Commands.placeFootprint({
+      id: current?.id ?? newId('footprint'),
+      polygon,
+      origin,
+      modelOrigin: { x: 0, y: 0 },
+      rotationDeg: Number(footprintRotation) || 0,
+    }));
+    setFootprintOrigin({ e: origin.e.toFixed(2), n: origin.n.toFixed(2) });
+    setFootprintMessage('Footprint placed. Adjust its centre or rotation, then update it.');
+  };
+
+  const handleFootprintFromBim = () => {
+    if (!site?.plot) {
+      setFootprintMessage('Draw a plot before deriving a georeferenced building footprint.');
+      return;
+    }
+    const polygon = footprintFromModel(store.getModel());
+    if (polygon.length < 3) {
+      setFootprintMessage('No ground-floor slab or wall geometry is available in the BIM model.');
+      return;
+    }
+    const center = site.plot.vertices.reduce(
+      (acc, vertex) => ({ e: acc.e + vertex.e / site.plot.vertices.length, n: acc.n + vertex.n / site.plot.vertices.length }),
+      { e: 0, n: 0 },
+    );
+    const modelOrigin = polygon.reduce(
+      (acc, point) => ({ x: acc.x + point.x / polygon.length, y: acc.y + point.y / polygon.length }),
+      { x: 0, y: 0 },
+    );
+    store.execute(Commands.placeFootprint({
+      id: site.footprints?.[0]?.id ?? newId('footprint'),
+      polygon,
+      origin: center,
+      modelOrigin,
+      rotationDeg: Number(footprintRotation) || 0,
+    }));
+    setFootprintOrigin({ e: center.e.toFixed(2), n: center.n.toFixed(2) });
+    setFootprintMessage('Ground-floor BIM geometry georeferenced to the site plot.');
+  };
+
+  const footprintValidation = useMemo(() => {
+    const footprint = site?.footprints?.[0];
+    if (!footprint || !site?.plot) return null;
+    return validateFootprint(footprint, site.plot, setbackRules, { allFootprints: site.footprints });
+  }, [site, setbackRules]);
+
   const providers = listImageryProviders();
   const activeProvider = getImageryProvider(providerId);
+  const epsgOptions = [...new Set([32636, 32637, 32638, 32736, 32737, 32738, targetEpsg])].sort((a, b) => a - b);
+  const [selectedEpsg, setSelectedEpsg] = useState(String(targetEpsg));
+  const [crsMessage, setCrsMessage] = useState('');
+
+  useEffect(() => {
+    setSelectedEpsg(String(targetEpsg));
+  }, [targetEpsg]);
+
+  const handleSetCrs = () => {
+    const horizontalEpsg = Number(selectedEpsg);
+    if (!epsgOptions.includes(horizontalEpsg)) {
+      setCrsMessage(`Unsupported project CRS: EPSG:${selectedEpsg}`);
+      return;
+    }
+    store.execute(Commands.setSiteCrs({
+      ...(site?.crs ?? {}),
+      horizontalEpsg,
+      verticalDatum: site?.crs?.verticalDatum ?? 'EGM96',
+    }));
+    setCrsMessage(`Project CRS set to EPSG:${horizontalEpsg}.`);
+  };
 
   return (
     <div className="space-y-4">
       {(diagnostics.hasPreliminaryGeometry || !site?.plot) && (
         <div className="bg-amber-500/15 border border-amber-500 rounded-lg p-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-amber-700 dark:text-amber-300">
+          <div className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{MAP_PRELIMINARY_BANNER}</span>
           </div>
@@ -363,6 +489,21 @@ export default function SiteMapSurface({
       )}
 
       <div className="flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-1.5 text-xs">
+          Project CRS
+          <select
+            aria-label="Project CRS"
+            value={selectedEpsg}
+            onChange={(event) => setSelectedEpsg(event.target.value)}
+            className={`rounded border px-2 py-1.5 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-300'}`}
+          >
+            {epsgOptions.map((epsg) => <option key={epsg} value={epsg}>EPSG:{epsg}</option>)}
+          </select>
+        </label>
+        <button type="button" onClick={handleSetCrs} className="rounded border border-gray-300 px-2 py-1.5 text-xs dark:border-gray-700">
+          Set CRS
+        </button>
+        {crsMessage && <span role="status" className="text-[11px] text-blue-600 dark:text-blue-400">{crsMessage}</span>}
         <input
           type="text"
           value={searchQuery}
@@ -422,6 +563,14 @@ export default function SiteMapSurface({
             {t.label}
           </button>
         ))}
+        <button
+            type="button"
+            onClick={() => handleModeChange('move-footprint', 'select')}
+            disabled={!site?.footprints?.length}
+            className={`px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1 ${drawMode === 'move-footprint' ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700'} disabled:opacity-50`}
+        >
+            Move Footprint
+        </button>
         {measureText && <span className="text-xs font-medium self-center ml-2 text-blue-500">{measureText}</span>}
       </div>
 
@@ -446,6 +595,53 @@ export default function SiteMapSurface({
               <div className="opacity-70">Coverage</div>
               <div className="font-bold">{plotStats.coveragePct.toFixed(1)}%</div>
             </div>
+          </div>
+          <div className="border-t border-gray-200 pt-2 text-[11px] dark:border-gray-700">
+            <div className="font-semibold">Survey audit log ({site?.audit?.length ?? 0})</div>
+            {(site?.audit ?? []).slice(-3).reverse().map((entry) => (
+              <div key={entry.id} className="mt-1 text-gray-600 dark:text-gray-300">
+                {entry.action.replaceAll('_', ' ')} — {entry.attestation.by} · {entry.attestation.ref} · {entry.timestamp}
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-2 border-t border-gray-200 pt-3 dark:border-gray-700">
+            <div className="text-xs font-semibold">Setbacks &amp; Building Footprint</div>
+            <label className="flex items-center justify-between gap-2 text-xs">
+              <span>Default setback (m)</span>
+              <input
+                type="number"
+                min="0"
+                step="0.5"
+                value={setbackRules.default}
+                onChange={(event) => setSetbackRules((current) => ({ ...current, default: Math.max(0, Number(event.target.value) || 0) }))}
+                className="w-20 rounded border bg-transparent px-2 py-1"
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-1.5">
+              <label className="text-[11px]">Width (m)<input type="number" min="1" value={footprintWidth} onChange={(event) => setFootprintWidth(event.target.value)} className="mt-0.5 w-full rounded border bg-transparent px-2 py-1" /></label>
+              <label className="text-[11px]">Depth (m)<input type="number" min="1" value={footprintDepth} onChange={(event) => setFootprintDepth(event.target.value)} className="mt-0.5 w-full rounded border bg-transparent px-2 py-1" /></label>
+              <label className="text-[11px]">Centre E<input type="number" value={footprintOrigin.e} onChange={(event) => setFootprintOrigin((current) => ({ ...current, e: event.target.value }))} className="mt-0.5 w-full rounded border bg-transparent px-2 py-1" /></label>
+              <label className="text-[11px]">Centre N<input type="number" value={footprintOrigin.n} onChange={(event) => setFootprintOrigin((current) => ({ ...current, n: event.target.value }))} className="mt-0.5 w-full rounded border bg-transparent px-2 py-1" /></label>
+              <label className="text-[11px] col-span-2">Rotation (deg)<input type="number" value={footprintRotation} onChange={(event) => setFootprintRotation(event.target.value)} className="mt-0.5 w-full rounded border bg-transparent px-2 py-1" /></label>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button type="button" onClick={handlePlaceFootprint} disabled={!site?.plot} className="rounded bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white disabled:opacity-50">
+                {site?.footprints?.length ? 'Update Footprint' : 'Place Footprint'}
+              </button>
+              <button type="button" onClick={handleFootprintFromBim} disabled={!site?.plot} className="rounded border border-gray-300 px-2.5 py-1.5 text-xs dark:border-gray-600 disabled:opacity-50">
+                From BIM Model
+              </button>
+            </div>
+            {footprintValidation && (
+              <div role="status" className="space-y-1 text-[11px]">
+                <div>Coverage: {footprintValidation.coveragePct.toFixed(1)}%</div>
+                {footprintValidation.violations.length > 0
+                  ? <ul className="list-disc pl-4 text-red-600 dark:text-red-400">{footprintValidation.violations.map((violation) => <li key={violation}>{violation}</li>)}</ul>
+                  : <div className="text-green-700 dark:text-green-400">Footprint satisfies the configured setbacks.</div>}
+              </div>
+            )}
+            {footprintMessage && <p role="status" className="text-[11px] text-blue-600 dark:text-blue-400">{footprintMessage}</p>}
           </div>
 
           <div className="text-xs font-semibold">Plot Vertices (editable → imported)</div>

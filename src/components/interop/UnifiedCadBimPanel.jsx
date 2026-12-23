@@ -13,8 +13,7 @@ import { artefactUrl, fetchModel, generate } from './cadIfcApi';
 import { fromCanonicalDocument } from '../../state/engineeringModel/core';
 
 const CadDxfViewer = lazy(() => import('./CadDxfViewer'));
-const ThatOpenBimViewer = lazy(() => import('./ThatOpenBimViewer'));
-const Structure3DView = lazy(() => import('./Structure3DView'));
+const BIM3DViewport = lazy(() => import('../bim_studio/BIM3DViewport'));
 
 function ViewFallback({ label = 'Loading engine…' }) {
   return (
@@ -218,22 +217,8 @@ export default function UnifiedCadBimPanel({
               height="100%"
             />
           )}
-          {view === 'bim' && (
-            <ThatOpenBimViewer
-              ifcUrl={ifcUrl}
-              elements={elements}
-              focusGuid={focusGuid}
-              selectedGuid={focusGuid}
-              onSelect={(el) => setSelectedId(el?.id || null)}
-            />
-          )}
-          {view === '3d' && (
-            <Structure3DView
-              model={engineeringModel}
-              analysis={analysisResults}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-            />
+          {(view === 'bim' || view === '3d') && (
+            <BIM3DViewport isDark />
           )}
         </Suspense>
       </div>

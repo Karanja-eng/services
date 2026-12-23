@@ -111,7 +111,7 @@ export const EngineeringField = ({
       {warning && !error && (
         <p
           id={warningId}
-          className="mt-1 flex items-start gap-1 text-[11px] leading-snug text-amber-700 dark:text-amber-300"
+          className="mt-1 flex items-start gap-1 text-[11px] leading-snug text-blue-600 dark:text-blue-400"
         >
           <AlertTriangle size={13} className="mt-[1px] shrink-0" aria-hidden="true" />
           <span>{warning}</span>
@@ -373,7 +373,7 @@ export const CheckboxField = ({
           checked={Boolean(checked)}
           disabled={disabled}
           onChange={(e) => onChange?.(e.target.checked, e)}
-          className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-300 dark:border-[#1E305C] text-amber-500 focus:ring-2 focus:ring-amber-500"
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-300 dark:border-[#1E305C] text-blue-600 focus:ring-2 focus:ring-amber-500"
         />
         <span className={`text-sm ${text.label}`}>
           {label}
@@ -410,7 +410,7 @@ export const SegmentedField = ({ label, value, onChange, options = [], className
             onClick={() => onChange?.(opt.value)}
             className={`flex-1 min-w-[80px] min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
               isActive
-                ? "bg-white text-amber-500 shadow-sm dark:bg-[#1E305C] dark:text-blue-300"
+                ? "bg-white text-blue-600 shadow-sm dark:bg-[#1E305C] dark:text-blue-300"
                 : "text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200"
             }`}
           >
@@ -427,7 +427,7 @@ export const SegmentedField = ({ label, value, onChange, options = [], className
 export const FieldHint = ({ children, tone = "info", className = "" }) => {
   const toneClass =
     tone === "warn"
-      ? "text-amber-700 dark:text-amber-300"
+      ? "text-blue-600 dark:text-blue-400"
       : tone === "error"
       ? "text-red-700 dark:text-red-300"
       : text.helper;

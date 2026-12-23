@@ -79,7 +79,7 @@ const CodeToggleApp = () => {
         {/* Standard Information Banner */}
         <div className={`${bgSecondary} rounded-lg p-6 mb-6 border-2 ${borderColor} shadow-lg`}>
           <div className="flex items-start gap-4">
-            <FileText className={`${isDark ? 'text-amber-400' : 'text-amber-500'} mt-1`} size={28} />
+            <FileText className={`${isDark ? 'text-blue-600' : 'text-blue-600'} mt-1`} size={28} />
             <div>
               <h2 className={`text-xl font-bold ${textPrimary} mb-2`}>
                 {codeStandard === 'bs' ? 'BS 5950:2000 - British Standard' : 'EN 1993-1-1:2005 - Eurocode 3'}

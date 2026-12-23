@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildAnalyticalModel } from '../AnalyticalModelBuilder';
 import { applyDesignResultsCommand, isElementDesignStale, getDesignSummary } from '../StructuralBridge';
-import { createStructuralOverlayLayer } from '../structuralLayer';
+import { createBuilderStructuralLayer, createStructuralOverlayLayer } from '../structuralLayer';
 import { computeQuantities } from '../QuantityEngine';
 import { createBIMStore, emptyModel, Commands } from '../engine/bim-store';
 import type { BeamElement, ColumnElement, SlabElement, SpaceElement } from '../engine/bim-contract';
@@ -51,6 +51,29 @@ const mkBeam = (id: string, x0: number, y0: number, x1: number, y1: number): Bea
 });
 
 describe('Checkpoint C5: Structural Bridge + AnalyticalModelBuilder + Overlay Layer', () => {
+  it('renders Structure Builder members in its shared 3D layer', () => {
+    const layer = createBuilderStructuralLayer([
+      {
+        id: 'column-1',
+        type: 'column',
+        position: { x: 0, y: 0, z: 0 },
+        properties: { width: 0.3, depth: 0.3, height: 3 },
+      },
+      {
+        id: 'beam-1',
+        type: 'beam',
+        position: { start: { x: 0, y: 0, z: 3 }, end: { x: 5, y: 0, z: 3 } },
+        properties: { width: 0.3, depth: 0.5 },
+      },
+    ]);
+
+    expect(layer.group.children.map((child) => child.userData.elementId)).toEqual([
+      'column-1',
+      'beam-1',
+    ]);
+    layer.dispose();
+  });
+
   it('builds analytical model, writes back design via Command, marks stale on edit, and feeds BOQ kg', () => {
     const slab: SlabElement = {
       ...base,

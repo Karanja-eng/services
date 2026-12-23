@@ -133,7 +133,7 @@ const QuantityTakeoff = ({
         ))}
         <button
           onClick={addDimension}
-          className="text-amber-500 hover:text-amber-500 text-sm font-bold px-2 py-1 rounded hover:bg-amber-500/10"
+          className="text-blue-600 hover:text-blue-600 text-sm font-bold px-2 py-1 rounded hover:bg-amber-500/10"
           type="button"
         >
           +

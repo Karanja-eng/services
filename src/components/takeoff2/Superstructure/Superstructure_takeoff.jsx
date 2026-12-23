@@ -399,7 +399,7 @@ const SuperstructureTakeoffApp = () => {
                   type="button"
                   onClick={() => setCalcSubTab(tab)}
                   aria-current={calcSubTab === tab ? 'page' : undefined}
-                  className={`min-h-[44px] shrink-0 px-4 py-3 text-xs font-bold transition-colors sm:px-6 sm:text-sm ${calcSubTab === tab ? 'border-b-2 border-amber-500 bg-white text-amber-500 dark:bg-[#0B132B] dark:text-blue-300' : 'text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700'}`}
+                  className={`min-h-[44px] shrink-0 px-4 py-3 text-xs font-bold transition-colors sm:px-6 sm:text-sm ${calcSubTab === tab ? 'border-b-2 border-amber-500 bg-white text-blue-600 dark:bg-[#0B132B] dark:text-blue-300' : 'text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-700'}`}
                 >
                   {tab === "automation" ? "Auto-takeoff" : tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </button>
@@ -412,13 +412,13 @@ const SuperstructureTakeoffApp = () => {
                 <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-gray-200 rounded-xl space-y-4">
                   {processing ? (
                     <div className="flex flex-col items-center space-y-3">
-                      <Loader2 className="w-12 h-12 text-amber-500 animate-spin" />
+                      <Loader2 className="w-12 h-12 text-blue-600 animate-spin" />
                       <p className="font-medium text-gray-700">Analyzing Architecture with AI...</p>
                     </div>
                   ) : (
                     <>
                       <div className="p-4 bg-amber-500/10 rounded-full">
-                        <Upload className="w-12 h-12 text-amber-500" />
+                        <Upload className="w-12 h-12 text-blue-600" />
                       </div>
                       <div className="text-center">
                         <h3 className="text-lg font-bold text-gray-900">AI Floorplan Extraction</h3>
@@ -681,7 +681,7 @@ const SuperstructureTakeoffApp = () => {
                 <>
                   <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                     <div className="bg-slate-800/80 backdrop-blur px-3 py-2 rounded-lg border border-slate-700 flex items-center gap-2 shadow-lg">
-                      <Box className="w-4 h-4 text-amber-400" />
+                      <Box className="w-4 h-4 text-blue-600" />
                       <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">Superstructure Model</span>
                     </div>
                     <div className="bg-slate-800/80 backdrop-blur px-3 py-2 rounded-lg border border-slate-700 flex items-center gap-2 shadow-lg">
@@ -750,7 +750,7 @@ const SuperstructureTakeoffApp = () => {
                 <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                   {uploadedImageUrl === "cad_placeholder" ? (
                     <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                      <Box size={64} className="text-amber-400" />
+                      <Box size={64} className="text-blue-600" />
                       <h3 className="text-xl font-bold">CAD File Render</h3>
                       <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                     </div>

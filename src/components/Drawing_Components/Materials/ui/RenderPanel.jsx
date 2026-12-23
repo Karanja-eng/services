@@ -15,7 +15,7 @@ export default function RenderPanel({ onScreenshot, className='' }) {
     <div className={`flex flex-col bg-zinc-900 text-zinc-200 rounded-xl overflow-hidden border border-zinc-700/50 shadow-2xl ${className}`}
       style={{fontFamily:"'DM Mono','Courier New',monospace"}}>
       <div className="px-4 py-3 border-b border-zinc-800 bg-zinc-950/80">
-        <p className="text-[10px] text-amber-400 tracking-[0.2em] uppercase font-semibold">Render Settings</p>
+        <p className="text-[10px] text-blue-600 tracking-[0.2em] uppercase font-semibold">Render Settings</p>
       </div>
       <div className="overflow-y-auto p-3 space-y-4" style={{maxHeight:480}}>
         <div>
@@ -24,7 +24,7 @@ export default function RenderPanel({ onScreenshot, className='' }) {
             {MODES.map(m=>(
               <button key={m.id} onClick={()=>setRenderMode(m.id)}
                 className={`w-full flex items-start gap-2.5 px-3 py-2 rounded-lg text-left transition-all
-                  ${renderMode===m.id?'bg-amber-500/15 border border-amber-500/40 text-amber-300':'bg-zinc-800/50 border border-transparent text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'}`}>
+                  ${renderMode===m.id?'bg-amber-500/15 border border-amber-500/40 text-blue-600':'bg-zinc-800/50 border border-transparent text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'}`}>
                 <span className="text-base leading-none mt-0.5 flex-shrink-0">{m.icon}</span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-wide">{m.label}</p>

@@ -105,7 +105,7 @@ function BOQTableBlock({ lines }) {
     <div className="my-3 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-[#1E305C] dark:bg-[#0B132B]/90">
       <div className="flex items-center justify-between border-b border-gray-150 bg-gray-50/80 px-3 py-1.5 text-xs text-gray-700 dark:border-[#1E305C] dark:bg-[#0B132B]/60 dark:text-slate-300">
         <div className="flex items-center gap-1.5 font-medium">
-          <TableIcon size={14} className="text-amber-500" />
+          <TableIcon size={14} className="text-blue-600" />
           <span>BOQ / Engineering Table</span>
           <span className="text-[10px] text-gray-400 dark:text-slate-500">
             ({rows.length} {rows.length === 1 ? "entry" : "entries"})
@@ -228,7 +228,7 @@ function CADPreviewBlock({ language, code }) {
     <div className="my-3 overflow-hidden rounded-xl border border-amber-500/20 bg-white shadow-sm dark:border-blue-900/50 dark:bg-[#0B132B]">
       <div className="flex items-center justify-between border-b border-blue-100 bg-amber-500/10/70 px-3 py-2 dark:border-blue-900/40 dark:bg-blue-950/40">
         <div className="flex items-center gap-2">
-          <Box size={16} className="text-amber-500" />
+          <Box size={16} className="text-blue-600" />
           <span className="text-xs font-semibold text-blue-900 dark:text-blue-200">
             {isSvg ? "2D Drawing Graphic" : isDxf ? "2D CAD DXF Drawing" : "CAD / BIM Model Output"}
           </span>
@@ -270,7 +270,7 @@ function CADPreviewBlock({ language, code }) {
             <button
               type="button"
               onClick={() => setShowRaw(!showRaw)}
-              className="text-amber-500 hover:underline dark:text-amber-400"
+              className="text-blue-600 hover:underline dark:text-blue-400"
             >
               {showRaw ? "Hide raw CAD code" : "Inspect raw CAD code"}
             </button>
@@ -314,7 +314,7 @@ function CodeBlock({ language, filename, code }) {
             <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
           </span>
-          <span className="rounded bg-gray-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-amber-400">
+          <span className="rounded bg-gray-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-blue-600">
             {displayLanguage}
           </span>
           {filename && (
@@ -385,7 +385,7 @@ function CodeBlock({ language, filename, code }) {
             <button
               type="button"
               onClick={() => setIsExpanded(true)}
-              className="rounded-full border border-gray-700 bg-gray-900 px-3 py-0.5 text-[11px] text-amber-400 hover:bg-gray-800"
+              className="rounded-full border border-gray-700 bg-gray-900 px-3 py-0.5 text-[11px] text-blue-600 hover:bg-gray-800"
             >
               Show all {lines.length} lines
             </button>
@@ -431,7 +431,7 @@ function renderInlineMarkdown(text) {
       parts.push(
         <code
           key={key++}
-          className="rounded bg-gray-100 px-1 py-0.5 font-mono text-[11px] text-amber-500 dark:bg-[#111C38] dark:text-blue-300"
+          className="rounded bg-gray-100 px-1 py-0.5 font-mono text-[11px] text-blue-600 dark:bg-[#111C38] dark:text-blue-300"
         >
           {token.slice(1, -1)}
         </code>
@@ -458,7 +458,7 @@ function renderInlineMarkdown(text) {
       parts.push(
         <span
           key={key++}
-          className="inline-flex items-center rounded px-1.5 py-0.2 font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300/60"
+          className="inline-flex items-center rounded px-1.5 py-0.2 font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-blue-600 dark:bg-amber-950/60 dark:text-blue-400 border border-amber-300/60"
         >
           {token}
         </span>
@@ -631,7 +631,7 @@ export function EngineeringMessageRenderer({ content, isUser = false }) {
           case "ordered":
             return (
               <div key={idx} className="flex items-start gap-2 pl-2 font-mono">
-                <span className="shrink-0 text-amber-500 font-bold">
+                <span className="shrink-0 text-blue-600 font-bold">
                   {block.num}.
                 </span>
                 <div className="flex-1 font-sans">{renderInlineMarkdown(block.text)}</div>
@@ -643,7 +643,7 @@ export function EngineeringMessageRenderer({ content, isUser = false }) {
                 key={idx}
                 className="my-2 flex items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10/60 p-2.5 text-xs text-blue-900 dark:border-blue-900/40 dark:bg-blue-950/30 dark:text-blue-200"
               >
-                <AlertCircle size={16} className="mt-0.5 shrink-0 text-amber-500" />
+                <AlertCircle size={16} className="mt-0.5 shrink-0 text-blue-600" />
                 <div>{renderInlineMarkdown(block.text)}</div>
               </div>
             );

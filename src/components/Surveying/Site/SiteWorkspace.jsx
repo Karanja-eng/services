@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useState } from 'react';
-import { Compass, Grid3x3, Layers, Map as MapIcon, Mountain } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Compass, Download, Grid3x3, Layers, Map as MapIcon, Mountain, Upload } from 'lucide-react';
 import TerrainModeler from '../Contouring/Contouring_terrain';
 import BoreholeLogEditor from './BoreholeLogEditor';
 import { useProjectContext, useSite } from '../../../bim/ProjectContext';
@@ -18,8 +18,11 @@ const SiteMapSurface = lazy(() => import('./SiteMapSurface'));
 
 export default function SiteWorkspace({ isDark = false }) {
   const [activeTab, setActiveTab] = useState('map');
-  const { store } = useProjectContext();
+  const { store, exportFundiBytes, importFundiBytes, flushAutosave, recoverAutosave } = useProjectContext();
   const site = useSite();
+  const projectFileRef = useRef(null);
+  const autosaveTimer = useRef(null);
+  const [persistenceMessage, setPersistenceMessage] = useState('');
 
   const [spacingE, setSpacingE] = useState(10);
   const [spacingN, setSpacingN] = useState(10);
@@ -29,6 +32,50 @@ export default function SiteWorkspace({ isDark = false }) {
   const [vCalText, setVCalText] = useState('BM1,0,0,100.0,1650.0');
   const [vCalMsg, setVCalMsg] = useState('');
   const [rlImportMsg, setRlImportMsg] = useState('');
+
+  useEffect(() => {
+    const calibration = site?.crs?.calibration;
+    if (calibration?.horizontal) {
+      setCalMsg(`Saved horizontal calibration: RMS=${calibration.horizontal.rms.toFixed(4)} m`);
+    }
+    if (calibration?.vertical) {
+      setVCalMsg(`Saved vertical calibration (${calibration.vertical.params.mode}): RMS=${calibration.vertical.rms.toFixed(4)} m`);
+    }
+  }, [site?.crs?.calibration]);
+
+  useEffect(() => {
+    let active = true;
+    recoverAutosave()
+      .then((recovered) => {
+        if (active && recovered) setPersistenceMessage('Recovered the latest autosaved site project.');
+      })
+      .catch((error) => {
+        if (active) setPersistenceMessage(`Autosave recovery failed: ${error.message}`);
+      });
+
+    const unsubscribe = store.subscribe((_changes, source) => {
+      if (source === 'selection') return;
+      clearTimeout(autosaveTimer.current);
+      autosaveTimer.current = setTimeout(() => {
+        flushAutosave()
+          .then((saved) => {
+            if (active) setPersistenceMessage(saved ? 'Site project autosaved.' : 'Site autosave failed.');
+          })
+          .catch((error) => {
+            if (active) setPersistenceMessage(`Site autosave failed: ${error.message}`);
+          });
+      }, 750);
+    });
+
+    return () => {
+      active = false;
+      clearTimeout(autosaveTimer.current);
+      unsubscribe();
+      flushAutosave().catch((error) => {
+        console.error('Final site autosave failed:', error);
+      });
+    };
+  }, [store, flushAutosave, recoverAutosave]);
 
   const handleGenerateGrid = () => {
     if (!site?.plot) return;
@@ -50,7 +97,30 @@ export default function SiteWorkspace({ isDark = false }) {
     a.href = url;
     a.download = filename;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleSaveProject = async () => {
+    try {
+      const bytes = await exportFundiBytes();
+      downloadBlob(bytes, `${store.getModel().meta.name || 'site-project'}.fundi`, 'application/octet-stream');
+      setPersistenceMessage('Site project exported as .fundi.');
+    } catch (error) {
+      setPersistenceMessage(`Project export failed: ${error.message}`);
+    }
+  };
+
+  const handleImportProject = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const report = await importFundiBytes(new Uint8Array(await file.arrayBuffer()));
+      if (!report.ok) throw new Error(report.error?.message || 'Invalid .fundi project file');
+      setPersistenceMessage(`Loaded site project: ${file.name}`);
+    } catch (error) {
+      setPersistenceMessage(`Project import failed: ${error.message}`);
+    }
   };
 
   const handleRunCalibration = () => {
@@ -134,6 +204,25 @@ export default function SiteWorkspace({ isDark = false }) {
   return (
     <div className={`min-h-screen p-4 sm:p-6 ${isDark ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
       <div className="max-w-7xl mx-auto space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 className="text-lg font-semibold">Site &amp; Surveying</h1>
+            <p className="text-xs opacity-70">Shared project site model, terrain, survey grid, and calibration</p>
+            {persistenceMessage && <p role="status" className="mt-1 text-[11px] text-blue-600 dark:text-blue-400">{persistenceMessage}</p>}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button type="button" onClick={handleSaveProject} className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">
+              <Download className="h-3.5 w-3.5" /> Save .fundi
+            </button>
+            <button type="button" onClick={() => projectFileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold dark:border-gray-700 dark:bg-gray-800">
+              <Upload className="h-3.5 w-3.5" /> Import .fundi
+            </button>
+            <input ref={projectFileRef} type="file" accept=".fundi" className="hidden" onChange={handleImportProject} />
+            <button type="button" onClick={() => recoverAutosave().then((restored) => setPersistenceMessage(restored ? 'Recovered the latest autosaved project.' : 'No autosaved project was found.')).catch((error) => setPersistenceMessage(`Autosave recovery failed: ${error.message}`))} className="rounded border border-gray-300 px-2.5 py-1.5 text-xs dark:border-gray-700">
+              Recover draft
+            </button>
+          </div>
+        </div>
         <div className="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700 pb-2">
           {tabs.map(({ id, label, icon: Icon }) => (
             <button

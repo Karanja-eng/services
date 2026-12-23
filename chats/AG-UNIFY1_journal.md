@@ -77,5 +77,24 @@
 
 ---
 
-## NEXT STEPS
-- Proceed to **PHASE 1 — PLATFORM CONTRACT**: Implement `ModuleRegistry` (`src/bim/ModuleRegistry.ts`), update `FundiStudioShell.tsx` with docked/resizable/collapsible panels (ribbon, left tree+layers, centre tabbed viewport, right inspector, bottom command line + results/tables dock + status bar), and route all presets through the single shell.
+---
+
+## PHASE 1–5 — CONSOLIDATION & VERIFICATION COMPLETE
+
+### Implemented
+- **Platform Contract (`src/bim/ModuleRegistry.ts`):** Registered all 21 workspace presets (`core`, `drawing`, `visualise`, `structure`, `steel`, `concrete_*`, `timber`, `masonry`, `soil`, `site`, `roads`, `pool`, `mep`, `qs`). Every route in `src/components/engineering_appp.jsx` now opens `FundiStudioShell` with that preset's ribbon tab, viewport tab, and docked panels.
+- **Unified Shell (`src/components/bim_studio/FundiStudioShell.tsx`):** Added slim left tool strip, resizable/collapsible left/right/bottom docks, `BackendStatusChip` (amber offline indicator + diagnostics popover), `createSampleBuildingModel()` (`src/bim/sampleModel.ts`) + empty-state action card in `BIM3DViewport.tsx`.
+- **ETABS-Style Structure Module (`src/components/bim_studio/StructureModuleDock.tsx` + `src/bim/structuralLayer.ts`):** Merged structural workflow into the shared shell with Define, Assign, Analyze & Display, ETABS Tables (selection-linked), Reports, and 3D overlays (analytical nodes/members/supports, deformed shape, M/V/N diagrams, utilisation colour).
+- **Sibling Modules (`src/components/bim_studio/SiblingModuleDock.tsx`):** Adapted Soil, Site, Pool (parametric BIM generator), MEP, QS, Steel, Concrete, Timber, Masonry, and Roads to read/write the shared `BIMModel` and `ViewportHost` without private canvases.
+- **Bug Fixes:** Fixed `SceneManager.onChange` (`updated` vs `modified` `ChangeSet` field), replaced nonexistent `sm.fitTo()` with `fitCameraToScene` using `sm.frameInfo()`, guarded `ScheduleBoqView` `money()`, and defaulted `EngineeringApp` theme to dark CAD (`#0b1120` / `#0f172a`).
+
+### Deleted Duplicates
+- `src/components/structural-workspace/` (entire directory)
+- `src/components/interop/InteropWorkbench.jsx`, `ThatOpenBimViewer.jsx`, `IfcBimViewer.jsx`
+- `src/bim/BIMCore.js`, `BIMViewport.jsx`, `ProjectNavigator.jsx`, `ViewTabBar.jsx`, `BIMToolbar.jsx`, `MLightCADAdapter.js`
+- `src/components/bim_components/BIM_COMPONENTS/`
+
+### Evidence Gate (`tests/e2e/unify_evidence_gate.spec.ts`)
+- **PASS** (1 passed in 3.8m, 0 console errors, 0 page errors) against production build.
+- Screenshots saved in `chats/AG-UNIFY1_evidence/`: `gate_04_3d_sample.png`, `gate_06_structure_etabs.png`, `gate_09_boq.png`, `gate_13_1440x900.png`, `gate_13_1920x1080.png`, plus `roundtrip_test.ifc`.
+- `npm run check:3d-singletons -- --strict`: **PASS**.

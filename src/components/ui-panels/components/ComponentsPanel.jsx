@@ -128,7 +128,7 @@ export default function ComponentsPanel({ isOpen, onClose }) {
                 <div className="flex items-center space-x-1">
                     <button
                         onClick={() => layerController.setLayerVisibility(group.id, layer.id, !state.visible)}
-                        className={`p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ${!state.visible ? 'text-gray-400' : 'text-amber-500'}`}
+                        className={`p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ${!state.visible ? 'text-gray-400' : 'text-blue-600'}`}
                     >
                         {state.visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                     </button>
@@ -140,7 +140,7 @@ export default function ComponentsPanel({ isOpen, onClose }) {
                     </button>
                     <button
                         onClick={() => layerController.toggleIsolation(group.id, layer.id)}
-                        className={`p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ${state.isolated ? 'text-amber-500' : 'text-gray-400'}`}
+                        className={`p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ${state.isolated ? 'text-blue-600' : 'text-gray-400'}`}
                     >
                         <Target className="w-3 h-3" />
                     </button>
@@ -154,7 +154,7 @@ export default function ComponentsPanel({ isOpen, onClose }) {
             {/* Header */}
             <div className="flex items-center justify-between p-3 border-b border-gray-300 dark:border-[#1E305C] bg-gray-50 dark:bg-[#111C38] rounded-t-lg">
                 <div className="flex items-center space-x-2 font-bold text-sm uppercase tracking-wider">
-                    <LayoutGrid className="w-4 h-4 text-amber-500" />
+                    <LayoutGrid className="w-4 h-4 text-blue-600" />
                     <span>Components</span>
                 </div>
                 <button onClick={onClose} className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
@@ -166,13 +166,13 @@ export default function ComponentsPanel({ isOpen, onClose }) {
             <div className="flex border-b border-gray-300 dark:border-[#1E305C]">
                 <button
                     onClick={() => setActiveTab('components')}
-                    className={`flex-1 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${activeTab === 'components' ? 'bg-white dark:bg-[#0B132B] text-amber-500' : 'bg-gray-50 dark:bg-[#111C38] text-gray-500'}`}
+                    className={`flex-1 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${activeTab === 'components' ? 'bg-white dark:bg-[#0B132B] text-blue-600' : 'bg-gray-50 dark:bg-[#111C38] text-gray-500'}`}
                 >
                     Editors
                 </button>
                 <button
                     onClick={() => setActiveTab('layers')}
-                    className={`flex-1 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${activeTab === 'layers' ? 'bg-white dark:bg-[#0B132B] text-amber-500' : 'bg-gray-50 dark:bg-[#111C38] text-gray-500'}`}
+                    className={`flex-1 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${activeTab === 'layers' ? 'bg-white dark:bg-[#0B132B] text-blue-600' : 'bg-gray-50 dark:bg-[#111C38] text-gray-500'}`}
                 >
                     Visibility
                 </button>

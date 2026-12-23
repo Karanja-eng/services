@@ -277,7 +277,7 @@ const EurocodeBeamDesign = () => {
                 <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="bg-white dark:bg-[#0B132B] p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-[#1E305C]">
-                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Ruler className="text-amber-500" /> Geometry</h3>
+                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Ruler className="text-blue-600" /> Geometry</h3>
                             <div className="space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
@@ -315,7 +315,7 @@ const EurocodeBeamDesign = () => {
                         </div>
 
                         <div className="bg-white dark:bg-[#0B132B] p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-[#1E305C]">
-                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Layers className="text-amber-500" /> Loads</h3>
+                            <h3 className="text-xl font-bold mb-4 flex items-center gap-2"><Layers className="text-blue-600" /> Loads</h3>
                             {loads.map((load, index) => (
                                 <div key={load.id} className="mb-4 p-4 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded-xl relative">
                                     <button onClick={() => removeLoad(load.id)} className="absolute top-2 right-2 text-red-500 hover:text-red-700 text-xs font-bold">Remove</button>
@@ -331,7 +331,7 @@ const EurocodeBeamDesign = () => {
                                     )}
                                 </div>
                             ))}
-                            <button onClick={addLoad} className="w-full py-2 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 font-bold text-sm">+ Add Load</button>
+                            <button onClick={addLoad} className="w-full py-2 bg-amber-500/10 text-blue-600 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 font-bold text-sm">+ Add Load</button>
                         </div>
                     </div>
 
@@ -364,7 +364,7 @@ const EurocodeBeamDesign = () => {
                                 <div className="space-y-2">
                                     <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Bottom Steel</span>
-                                        <span className="font-bold text-amber-500">{results.detailing.main_steel.bottom_bars.count} H{results.detailing.main_steel.bottom_bars.size}</span>
+                                        <span className="font-bold text-blue-600">{results.detailing.main_steel.bottom_bars.count} H{results.detailing.main_steel.bottom_bars.size}</span>
                                     </div>
                                     <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Method</span>
@@ -377,7 +377,7 @@ const EurocodeBeamDesign = () => {
                                 <div className="space-y-2">
                                     <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Links</span>
-                                        <span className="font-bold text-amber-500">H{results.detailing.shear_links.size} @ {results.detailing.shear_links.spacing}mm</span>
+                                        <span className="font-bold text-blue-600">H{results.detailing.shear_links.size} @ {results.detailing.shear_links.spacing}mm</span>
                                     </div>
                                     <div className="flex justify-between p-2 bg-gray-50 dark:bg-[#0D1730] border border-gray-200 dark:border-[#1E305C] rounded">
                                         <span>Legs</span>
@@ -411,7 +411,7 @@ const EurocodeBeamDesign = () => {
                         </Stage>
                         <OrbitControls makeDefault />
                     </R3FViewport>
-                    <div className="absolute top-4 left-4 bg-black/60 text-amber-400 p-2 rounded backdrop-blur-sm border border-[#1E305C]">
+                    <div className="absolute top-4 left-4 bg-black/60 text-blue-600 p-2 rounded backdrop-blur-sm border border-[#1E305C]">
                         <p className="text-xs font-mono">Use mouse to rotate/zoom</p>
                     </div>
                 </div>

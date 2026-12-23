@@ -66,7 +66,37 @@ function createViewer(profile: RenderProfile) {
   world.scene = new OBC.SimpleScene(components);
   world.renderer = new OBC.SimpleRenderer(components, container, profile.rendererOptions);
   world.camera = new OBC.OrthoPerspectiveCamera(components);
-  world.scene.setup();
+  world.scene.setup({
+    backgroundColor: new THREE.Color(0xf1f3f5),
+    ambientLight: { color: new THREE.Color(0xffffff), intensity: 1.2 },
+    directionalLight: {
+      color: new THREE.Color(0xffffff),
+      intensity: 1.6,
+      position: new THREE.Vector3(8, 12, 10),
+    },
+  });
+  const grid = new THREE.GridHelper(100, 100, 0xc3cbd3, 0xd9dee3);
+  grid.name = 'engineering-reference-grid';
+  const gridMaterial = grid.material;
+  if (Array.isArray(gridMaterial)) {
+    gridMaterial.forEach((material) => {
+      material.transparent = true;
+      material.opacity = 0.38;
+    });
+  } else {
+    gridMaterial.transparent = true;
+    gridMaterial.opacity = 0.38;
+  }
+  world.scene.three.add(grid);
+  for (const light of world.scene.directionalLights.values()) {
+    light.castShadow = profile.shadows;
+    if (profile.shadows) {
+      light.shadow.mapSize.set(1024, 1024);
+      light.shadow.camera.near = 0.1;
+      light.shadow.camera.far = 150;
+      light.shadow.bias = -0.00015;
+    }
+  }
 
   const gl = world.renderer.three;
   gl.shadowMap.enabled = profile.shadows;

@@ -120,7 +120,7 @@ export interface ColumnElement extends BaseElement {
   polygon?: Vec2[];
   height: number;
   baseOffset: number;
-  structural: boolean;
+  structural?: boolean;
   flangeThickness: number;
   webThickness: number;
 }
@@ -131,9 +131,9 @@ export interface BeamElement extends BaseElement {
   end: Vec2;
   width: number;
   depth: number;
-  elevation: number;
+  elevation?: number;
   topZ: number;
-  structural: boolean;
+  structural?: boolean;
   profile: string;
   flangeWidth: number;
   flangeThickness: number;
@@ -145,9 +145,9 @@ export interface SlabElement extends BaseElement {
   boundary: Vec2[];
   holes: Vec2[][];
   thickness: number;
-  elevation: number;
+  elevation?: number;
   topZ: number;
-  structural: boolean;
+  structural?: boolean;
   slope?: number;
   slabType?: string;
   spanDirection?: number;
@@ -608,7 +608,7 @@ export interface MeshGeo {
 
 export interface MeshData {
   elementId: Id;
-  part: string;
+  part?: string;
   material?: MaterialId;
   materialId: MaterialId;
   positions: Float32Array;
@@ -684,7 +684,7 @@ export interface Symbol2DParams {
 
 export interface DimStyle {
   name: string;
-  layer: string;
+  layer?: string;
   color?: string;
   lineweight?: number;
   textHeight?: number;
@@ -755,12 +755,16 @@ export interface SavedView3D {
   projection: 'perspective' | 'orthographic';
   fov?: number;
   zoom?: number;
+  hiddenStoreys?: Id[];
+  hiddenDisciplines?: Discipline[];
+  ghost?: boolean;
 }
 
 export interface TabState {
   id: Id;
   kind: 'plan' | 'section' | 'elevation' | 'detail' | '3d' | 'layout';
   label: string;
+  title?: string;
   refId?: Id;
 }
 
@@ -805,9 +809,9 @@ export type RawEntity =
   | (RawEntityBase & { type: 'SPLINE'; controlPoints: Vec3[]; fitPoints: Vec3[]; degree: number; knots: number[]; weights: number[]; closed: boolean })
   | (RawEntityBase & { type: 'HATCH'; loops: Array<{ points: Vec2[]; bulges: number[]; external: boolean }>; pattern: string; angle: number; scale: number; solid: boolean })
   | (RawEntityBase & { type: 'TEXT' | 'MTEXT'; position: Vec2; content: string; text?: string; height: number; width: number; rotation: number })
-  | (RawEntityBase & { type: 'DIMENSION'; defPoints: Vec2[]; content: string; text?: string; dimKind?: string })
-  | (RawEntityBase & { type: 'INSERT'; blockName: string; position: Vec3; rotation: number; scale: Vec3; attribs: Record<string, string> })
-  | (RawEntityBase & { type: 'LEADER'; points: Vec2[]; content?: string });
+  | (RawEntityBase & { type: 'DIMENSION'; defPoints: Vec2[]; content?: string; text?: string; dimType?: number; measurement?: number; blockName?: string; dimKind?: string })
+  | (RawEntityBase & { type: 'INSERT'; blockName: string; position: Vec3; rotation: number; scale: Vec3; attribs?: Record<string, string>; attributes?: Record<string, string>; columns?: number; rows?: number; colSpacing?: number; rowSpacing?: number })
+  | (RawEntityBase & { type: 'LEADER'; points: Vec2[]; content?: string; text?: string });
 
 export interface DxfBlockDef {
   name?: string;
@@ -816,12 +820,15 @@ export interface DxfBlockDef {
 }
 
 export interface DxfDocument {
+  version: string;
   units: 'mm' | 'cm' | 'm' | 'in' | 'ft' | 'unitless' | 'other';
   insunits: number;
-  unitScaleToMetres?: number;
-  unitsGuessed?: boolean;
-  bounds: Box2;
-  layers: DxfLayer[];
+  unitScaleToMetres: number;
+  unitsGuessed: boolean;
+  bounds?: Box2;
+  extents: Box2 | null;
+  layouts: string[];
+  layers: Record<string, DxfLayer>;
   blocks: Record<string, RawEntity[] | DxfBlockDef>;
   entities: RawEntity[];
 }

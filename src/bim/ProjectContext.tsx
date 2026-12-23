@@ -17,11 +17,10 @@ import type {
   UnresolvedItem,
   ViewsState,
 } from './engine/bim-contract';
+import type { DxfDocument } from './engine/dxf-reader';
+import type { LoadReport } from './engine/fundi-file';
+import type { Autosave, AutosaveSink } from './engine/fundi-autosave';
 import { createBIMStore, emptyModel, newId } from './engine/bim-store';
-import { parseDxf } from './engine/dxf-reader';
-import { importDxfToModel } from './engine/import-dxf';
-import { saveFundi, loadFundi, type LoadReport } from './engine/fundi-file';
-import { createAutosave, type Autosave, type AutosaveSink } from './engine/fundi-autosave';
 import { DerivationScheduler } from './DerivationScheduler';
 
 export interface ProjectDiagnostic {
@@ -129,11 +128,15 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
   const [diagnostics, setDiagnostics] = useState<ProjectDiagnostic[]>([]);
 
   const autosaveRef = useRef<Autosave | null>(null);
-  if (!autosaveRef.current) {
-    autosaveRef.current = createAutosave(store, autosaveSink ?? createLocalAutosaveSink(), {
-      getViews: () => viewsRef.current,
-    });
-  }
+  const ensureAutosave = useCallback(async (): Promise<Autosave> => {
+    if (!autosaveRef.current) {
+      const { createAutosave } = await import('./engine/fundi-autosave');
+      autosaveRef.current = createAutosave(store, autosaveSink ?? createLocalAutosaveSink(), {
+        getViews: () => viewsRef.current,
+      });
+    }
+    return autosaveRef.current;
+  }, [store, autosaveSink]);
 
   useEffect(() => {
     return () => {
@@ -150,7 +153,8 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
   const clearDiagnostics = useCallback(() => setDiagnostics([]), []);
 
   const applyImportedDxfDoc = useCallback(
-    (doc: ReturnType<typeof parseDxf>['doc'], parseWarnings: string[], fileName: string) => {
+    async (doc: DxfDocument, parseWarnings: string[], fileName: string) => {
+      const { importDxfToModel } = await import('./engine/import-dxf');
       const res = importDxfToModel([{ fileId: newId('src'), name: fileName, doc }]);
       store.setModel(res.model, 'import:dxf');
       if (res.model.storeys[0]?.id) {
@@ -174,6 +178,7 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
 
   const importDxfText = useCallback(
     async (dxfText: string, fileName = 'drawing.dxf') => {
+      const { parseDxf } = await import('./engine/dxf-reader');
       const parsed = parseDxf(dxfText);
       return applyImportedDxfDoc(parsed.doc, parsed.warnings, fileName);
     },
@@ -200,11 +205,13 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
   );
 
   const exportFundiBytes = useCallback(async () => {
+    const { saveFundi } = await import('./engine/fundi-file');
     return saveFundi(store.getModel(), viewsRef.current);
   }, [store]);
 
   const importFundiBytes = useCallback(
     async (bytes: Uint8Array) => {
+      const { loadFundi } = await import('./engine/fundi-file');
       const res = await loadFundi(bytes);
       if (res.report.ok) {
         store.setModel(res.model, 'import:fundi');
@@ -227,17 +234,19 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
   );
 
   const flushAutosave = useCallback(async () => {
-    return (await autosaveRef.current?.flush()) ?? false;
-  }, []);
+    const as = await ensureAutosave();
+    return as.flush();
+  }, [ensureAutosave]);
 
   const recoverAutosave = useCallback(async () => {
-    const rec = await autosaveRef.current?.recover();
+    const as = await ensureAutosave();
+    const rec = await as.recover();
     if (!rec) return false;
     store.setModel(rec.model, 'recover:autosave');
     setViews(rec.views);
     if (rec.model.storeys[0]?.id) setActiveStoreyId(rec.model.storeys[0].id);
     return true;
-  }, [store]);
+  }, [store, ensureAutosave]);
 
   const modelVersion = useSyncExternalStore(
     useCallback((cb) => store.subscribe(() => cb()), [store]),

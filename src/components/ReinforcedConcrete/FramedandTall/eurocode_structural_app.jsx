@@ -540,7 +540,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
       <header className={`${cardBg} border-b ${borderColor} px-3 py-2 sm:px-6 sm:py-3`}>
         <div className="flex items-center justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <Code2 size={24} className="shrink-0 text-amber-500" aria-hidden="true" />
+            <Code2 size={24} className="shrink-0 text-blue-600" aria-hidden="true" />
             <div className="min-w-0">
               <h1 className="text-base font-bold sm:text-xl">Eurocode Structural Design</h1>
               <p className="truncate text-[11px] opacity-70 sm:text-sm">
@@ -566,7 +566,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                 onClick={() => setActiveModule(module.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors text-sm ${activeModule === module.id
                   ? 'bg-amber-500 text-slate-950 font-semibold'
-                  : `${inputBg} hover:bg-amber-500/10 hover:text-amber-500 dark:hover:bg-[#1E305C]`
+                  : `${inputBg} hover:bg-amber-500/10 hover:text-blue-600 dark:hover:bg-[#1E305C]`
                   }`}
               >
                 <module.icon size={20} />
@@ -606,7 +606,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'actions' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Calculator size={24} className="text-amber-500" />
+                  <Calculator size={24} className="text-blue-600" />
                   Actions & Combinations (EN 1990)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -664,7 +664,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'flexure' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Layers size={24} className="text-amber-500" />
+                  <Layers size={24} className="text-blue-600" />
                   Flexural Design (EN 1992-1-1)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -746,7 +746,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'shear' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Frame size={24} className="text-amber-500" />
+                  <Frame size={24} className="text-blue-600" />
                   Shear Design (EN 1992-1-1 Section 6.2)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -794,7 +794,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'wind' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Wind size={24} className="text-amber-500" />
+                  <Wind size={24} className="text-blue-600" />
                   Wind Actions (EN 1991-1-4)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -855,7 +855,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'seismic' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Building2 size={24} className="text-amber-500" />
+                  <Building2 size={24} className="text-blue-600" />
                   Seismic Design (EN 1998-1)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -929,7 +929,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
             {activeModule === 'sls' && (
               <div className={`${cardBg} rounded-lg p-6 border ${borderColor}`}>
                 <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Ruler size={24} className="text-amber-500" />
+                  <Ruler size={24} className="text-blue-600" />
                   Serviceability Limit State Checks (EN 1992-1-1 Section 7)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
@@ -1014,7 +1014,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                     <div key={key} className={`p-4 ${inputBg} rounded-lg`}>
                       {typeof value === 'object' && value !== null ? (
                         <>
-                          <p className="text-sm font-bold mb-2 text-amber-500">
+                          <p className="text-sm font-bold mb-2 text-blue-600">
                             {key.replace(/_/g, ' ').toUpperCase()}
                           </p>
                           <div className="grid md:grid-cols-2 gap-2">
@@ -1029,7 +1029,7 @@ const EurocodeComponent = ({ theme, onThemeChange }) => {
                       ) : (
                         <div className="flex justify-between">
                           <span className="text-sm opacity-70">{key.replace(/_/g, ' ')}:</span>
-                          <span className="text-lg font-bold text-amber-500">{value}</span>
+                          <span className="text-lg font-bold text-blue-600">{value}</span>
                         </div>
                       )}
                     </div>

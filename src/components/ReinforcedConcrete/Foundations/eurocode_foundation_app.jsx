@@ -280,7 +280,7 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
                 key={type.id}
                 onClick={() => setFoundationType(type.id)}
                 className={`p-3 rounded border-2 transition-all ${textPrimary} ${foundationType === type.id
-                  ? "border-amber-500 bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 dark:text-amber-400"
+                  ? "border-amber-500 bg-amber-500/10 dark:bg-amber-500/20 text-blue-600 dark:text-blue-400"
                   : `${border} ${borderHover}`
                   }`}
               >
@@ -1112,7 +1112,7 @@ const EurocodeFoundationApp = ({ theme = "light" }) => {
                 key={idx}
                 className={`text-sm ${textSecondary} flex items-start gap-2`}
               >
-                <span className="text-amber-500 mt-1">•</span>
+                <span className="text-blue-600 mt-1">•</span>
                 <span>{ref}</span>
               </li>
             ))}
@@ -1304,7 +1304,7 @@ const InputField = ({
 const TabButton = ({ active, onClick, children, icon, disabled, theme }) => {
   const isDark = theme === "dark";
   const activeClasses = active
-    ? "text-amber-500 border-b-2 border-amber-500 dark:border-blue-400 bg-amber-500/10 dark:bg-blue-900/20"
+    ? "text-blue-600 border-b-2 border-amber-500 dark:border-blue-400 bg-amber-500/10 dark:bg-blue-900/20"
     : isDark
       ? "text-gray-300 hover:text-gray-100 hover:bg-gray-700"
       : "text-gray-600 hover:text-gray-800 hover:bg-gray-50";

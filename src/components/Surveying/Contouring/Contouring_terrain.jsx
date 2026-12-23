@@ -366,7 +366,7 @@ const TerrainModeler = ({ isDark }) => {
             <div className="max-w-7xl mx-auto">
                 <header className="mb-8">
                     <h1 className="text-4xl font-bold mb-2 flex items-center gap-3">
-                        <Mountain className={`w-10 h-10 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
+                        <Mountain className={`w-10 h-10 ${isDark ? 'text-blue-600' : 'text-blue-600'}`} />
                         Automated Terrain Modeler
                     </h1>
                     <p className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Generate contours and visualize terrain from survey data</p>
@@ -374,8 +374,8 @@ const TerrainModeler = ({ isDark }) => {
 
                 {siteDiagnostics.hasPreliminaryGeometry && (
                     <div className="mb-6 bg-amber-500/15 border border-amber-500 rounded-lg p-4 flex items-center gap-3">
-                        <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
-                        <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
+                        <AlertTriangle className="w-5 h-5 text-blue-600 shrink-0" />
+                        <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
                             {siteDiagnostics.warnings.join(' | ')}
                         </p>
                     </div>
@@ -406,7 +406,7 @@ const TerrainModeler = ({ isDark }) => {
                         <div className="text-xs space-y-1 opacity-90">
                             <div>Duplicates: {pendingImport.verification.summary.duplicateCount} | RL Outliers: {pendingImport.verification.summary.outlierCount} | Outside Plot: {pendingImport.verification.summary.outsidePlotCount} | CRS Plausible: {String(pendingImport.verification.crsPlausible)}</div>
                             {pendingImport.verification.warnings.map((w, i) => (
-                                <div key={i} className="text-amber-600 dark:text-amber-400">• {w}</div>
+                                <div key={i} className="text-blue-600 dark:text-blue-400">• {w}</div>
                             ))}
                         </div>
                     </div>
@@ -423,7 +423,7 @@ const TerrainModeler = ({ isDark }) => {
                     {/* Data Input */}
                     <div className={`${isDark ? 'bg-gray-800' : 'bg-white shadow-sm border border-gray-200'} rounded-lg p-6`}>
                         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                            <Upload className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
+                            <Upload className={`w-5 h-5 ${isDark ? 'text-blue-600' : 'text-blue-600'}`} />
                             Data Input
                         </h2>
 
@@ -454,7 +454,7 @@ const TerrainModeler = ({ isDark }) => {
                         {/* Manual Entry Form */}
                         <div className={`border-t ${isDark ? 'border-gray-700' : 'border-gray-100'} pt-4 mb-6`}>
                             <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-                                <Plus className={`w-4 h-4 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
+                                <Plus className={`w-4 h-4 ${isDark ? 'text-blue-600' : 'text-blue-600'}`} />
                                 Manual Point Entry
                             </h3>
                             <div className="grid grid-cols-3 gap-2 mb-3">
@@ -491,7 +491,7 @@ const TerrainModeler = ({ isDark }) => {
                             </div>
                             <button
                                 onClick={handleAddPoint}
-                                className={`w-full ${isDark ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-400' : 'bg-amber-500/10 hover:bg-blue-100 text-amber-500'} text-xs py-2 rounded border ${isDark ? 'border-amber-500/30' : 'border-amber-500/20'} transition-all flex items-center justify-center gap-1 font-medium`}
+                                className={`w-full ${isDark ? 'bg-amber-500/20 hover:bg-amber-500/30 text-blue-600' : 'bg-amber-500/10 hover:bg-blue-100 text-blue-600'} text-xs py-2 rounded border ${isDark ? 'border-amber-500/30' : 'border-amber-500/20'} transition-all flex items-center justify-center gap-1 font-medium`}
                             >
                                 <Plus className="w-3 h-3" />
                                 Add Point
@@ -579,7 +579,7 @@ const TerrainModeler = ({ isDark }) => {
                                         </tbody>
                                     </table>
                                 </div>
-                                <div className={`mt-2 p-2 ${isDark ? 'bg-blue-900/20 border-blue-900/30 text-blue-300' : 'bg-amber-500/10 border-blue-100 text-amber-500'} border rounded text-[11px] font-medium`}>
+                                <div className={`mt-2 p-2 ${isDark ? 'bg-blue-900/20 border-blue-900/30 text-blue-300' : 'bg-amber-500/10 border-blue-100 text-blue-600'} border rounded text-[11px] font-medium`}>
                                     Elev: {minRl?.toFixed(2)}m to {maxRl?.toFixed(2)}m (Range: {(maxRl - minRl)?.toFixed(2)}m)
                                 </div>
                             </div>
@@ -597,7 +597,7 @@ const TerrainModeler = ({ isDark }) => {
                     {/* Print Settings */}
                     <div className={`${isDark ? 'bg-gray-800' : 'bg-white shadow-sm border border-gray-200'} rounded-lg p-6`}>
                         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                            <Printer className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
+                            <Printer className={`w-5 h-5 ${isDark ? 'text-blue-600' : 'text-blue-600'}`} />
                             Print Settings
                         </h2>
 
@@ -634,7 +634,7 @@ const TerrainModeler = ({ isDark }) => {
                                     {scaleInfo.fitsWidth && scaleInfo.fitsHeight ? '✓ Map fits on paper' : '✗ Map does not fit'}
                                 </p>
                                 {!(scaleInfo.fitsWidth && scaleInfo.fitsHeight) && (
-                                    <p className={`${isDark ? 'text-yellow-400' : 'text-amber-600'} text-xs mt-2`}>
+                                    <p className={`${isDark ? 'text-yellow-400' : 'text-blue-600'} text-xs mt-2`}>
                                         Try scale: 1:{Math.ceil((Math.max(mapDimensions.width, mapDimensions.height) * 1000) / Math.min(scaleInfo.paperWidthMm, scaleInfo.paperHeightMm))}
                                     </p>
                                 )}
@@ -653,7 +653,7 @@ const TerrainModeler = ({ isDark }) => {
                     {/* Slope Analysis */}
                     <div className={`${isDark ? 'bg-gray-800' : 'bg-white shadow-sm border border-gray-200'} rounded-lg p-6`}>
                         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                            <Ruler className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-amber-500'}`} />
+                            <Ruler className={`w-5 h-5 ${isDark ? 'text-blue-600' : 'text-blue-600'}`} />
                             Slope Analysis
                         </h2>
 
@@ -683,8 +683,8 @@ const TerrainModeler = ({ isDark }) => {
                         {slopeResult && (
                             <div className={`p-3 ${isDark ? 'bg-gray-700' : 'bg-gray-50 border border-gray-200'} rounded space-y-2 text-sm shadow-inner`}>
                                 <p className="font-semibold mb-2">Results:</p>
-                                <p>Slope: <span className={`${isDark ? 'text-yellow-400' : 'text-amber-500'} font-bold`}>{slopeResult.slope_percent}%</span></p>
-                                <p>Angle: <span className={`${isDark ? 'text-yellow-400' : 'text-amber-500'} font-bold`}>{slopeResult.slope_degrees}°</span></p>
+                                <p>Slope: <span className={`${isDark ? 'text-yellow-400' : 'text-blue-600'} font-bold`}>{slopeResult.slope_percent}%</span></p>
+                                <p>Angle: <span className={`${isDark ? 'text-yellow-400' : 'text-blue-600'} font-bold`}>{slopeResult.slope_degrees}°</span></p>
                                 <p>Ratio: <span className="font-medium text-gray-500 dark:text-gray-300">{slopeResult.slope_ratio}</span></p>
                                 <p>H. Distance: <span className="font-medium text-gray-500 dark:text-gray-300">{slopeResult.horizontal_distance}m</span></p>
                                 <p>V. Distance: <span className="font-medium text-gray-500 dark:text-gray-300">{slopeResult.vertical_distance}m</span></p>

@@ -156,7 +156,7 @@ export default function CadGeneratorDxfView({
             </span>
           )}
           {isOfflineCache && (
-            <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
+            <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-blue-600">
               <WifiOff size={10} /> Offline cache
             </span>
           )}
@@ -218,7 +218,7 @@ export default function CadGeneratorDxfView({
             onStatus={setViewerStatus}
           />
           {viewerStatus?.state === 'error' && (
-            <div className="absolute bottom-2 left-2 right-2 rounded bg-amber-900/90 px-3 py-1.5 text-[11px] text-amber-100">
+            <div className="absolute bottom-2 left-2 right-2 rounded bg-amber-900/90 px-3 py-1.5 text-[11px] text-blue-600">
               MLightCAD viewer note: {viewerStatus.message}
             </div>
           )}

@@ -436,10 +436,10 @@ const RCBeamDesigner = ({
                 {/* Warnings & Checks Section */}
                 {span.design_checks?.warnings?.length > 0 && (
                   <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-800/30 dark:bg-amber-900/10 sm:p-4">
-                    <h4 className="mb-1 flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-300">
+                    <h4 className="mb-1 flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400">
                       <Info className="h-4 w-4" aria-hidden="true" /> Design notes &amp; warnings
                     </h4>
-                    <ul className="list-inside list-disc space-y-1 text-xs text-amber-900/90 dark:text-amber-200/90">
+                    <ul className="list-inside list-disc space-y-1 text-xs text-blue-600/90 dark:text-blue-400/90">
                       {span.design_checks.warnings.map((w, i) => (
                         <li key={i}>{w}</li>
                       ))}

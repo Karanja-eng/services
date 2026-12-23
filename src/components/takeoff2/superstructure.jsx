@@ -506,7 +506,7 @@ const RCCSuperstructureApp = () => {
                     <button
                       key={tab}
                       onClick={() => setCalcSubTab(tab)}
-                      className={`flex-1 px-4 py-2 text-xs font-bold transition-colors ${calcSubTab === tab ? 'border-b-2 border-amber-500 text-amber-500 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                      className={`flex-1 px-4 py-2 text-xs font-bold transition-colors ${calcSubTab === tab ? 'border-b-2 border-amber-500 text-blue-600 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
                     >
                       {tab === "automation" ? "AI AUTOMATION" : "MANUAL LISTS"}
                     </button>
@@ -518,12 +518,12 @@ const RCCSuperstructureApp = () => {
                     <div className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-200 rounded-xl space-y-3">
                       {processing ? (
                         <div className="flex flex-col items-center space-y-2">
-                          <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
+                          <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
                           <p className="text-xs font-bold text-gray-700">Detecting Structural Elements...</p>
                         </div>
                       ) : (
                         <>
-                          <Upload className="w-8 h-8 text-amber-400" />
+                          <Upload className="w-8 h-8 text-blue-600" />
                           <div className="text-center">
                             <h3 className="text-sm font-bold text-gray-900">RC Analysis</h3>
                             <p className="text-[10px] text-gray-500">Upload plan (Image, DXF, IFC) to auto-detect elements.</p>
@@ -882,7 +882,7 @@ const RCCSuperstructureApp = () => {
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
                           <span>Verified Items:</span>
-                          <span className="font-mono font-bold text-amber-500">{takeoffData.length}</span>
+                          <span className="font-mono font-bold text-blue-600">{takeoffData.length}</span>
                         </div>
                       </div>
                     </div>
@@ -960,7 +960,7 @@ const RCCSuperstructureApp = () => {
               <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                 {planImageUrl === "cad_placeholder" ? (
                   <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                    <Box size={64} className="text-amber-400" />
+                    <Box size={64} className="text-blue-600" />
                     <h3 className="text-xl font-bold">CAD File Render</h3>
                     <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                   </div>

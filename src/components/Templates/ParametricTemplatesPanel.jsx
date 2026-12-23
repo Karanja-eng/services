@@ -198,7 +198,7 @@ export default function ParametricTemplatesPanel() {
   if (loadError) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-        <AlertTriangle size={28} className="text-amber-400" />
+        <AlertTriangle size={28} className="text-blue-600" />
         <p className="max-w-md text-xs text-slate-300 whitespace-pre-line">{loadError}</p>
         <button
           type="button"

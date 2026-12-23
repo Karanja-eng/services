@@ -12,13 +12,14 @@ function rig() {
   let emit = () => {};
   const files = new Map<string, Uint8Array>();
   const crash = { after: Infinity };
-  const store = { getModel: () => model, subscribe: (l: Parameters<BIMStoreAPI['subscribe']>[0]) => { emit = () => l({ added: [], removed: [], modified: [], storeysChanged: false, metaChanged: false }, 'execute'); return () => {}; } } as unknown as BIMStoreAPI;
+  const store = { getModel: () => model, subscribe: (l: Parameters<BIMStoreAPI['subscribe']>[0]) => { emit = () => l({ added: [], removed: [], modified: [], storeysChanged: false, metaChanged: false, siteChanged: false }, 'execute'); return () => {}; } } as unknown as BIMStoreAPI;
   const sink: AutosaveSink = {
     read: async k => files.get(k) ?? null,
     write: async (k, d) => { if (crash.after-- <= 0) { files.set(k, d.slice(0, d.length >> 1)); throw new Error('crash'); } files.set(k, d); },
   };
   const edit = (elements: BIMElement[]) => { model = { ...model, elements }; emit(); };
-  return { store, sink, files, crash, edit, get: () => model };
+  const editModel = (next: BIMModel) => { model = next; emit(); };
+  return { store, sink, files, crash, edit, editModel, get: () => model };
 }
 
 describe('fundi file', () => {
@@ -64,6 +65,42 @@ describe('fundi file', () => {
   });
 });
 describe('autosave', () => {
+  it('persists site model changes in incremental recovery journals', async () => {
+    const r = rig();
+    const a = createAutosave(r.store, r.sink, { getViews: () => views });
+    expect(await a.flush()).toBe(true);
+
+    const site: NonNullable<BIMModel['site']> = {
+      crs: {
+        horizontalEpsg: 32737,
+        verticalDatum: 'EGM96',
+        calibration: {
+          horizontal: {
+            params: { a: 1, b: 0, tE: 10, tN: 20, scale: 1, rotationDeg: 0 },
+            residuals: [{ id: 'CP1', dE: 0.01, dN: 0, dist: 0.01 }],
+            rms: 0.01,
+            controlIds: ['CP1'],
+          },
+        },
+      },
+      stations: [],
+      boreholes: [],
+      audit: [{
+        id: 'audit-1',
+        timestamp: '2026-12-20T00:00:00.000Z',
+        action: 'upgrade_provenance',
+        targetIds: ['plot-1'],
+        fromProvenances: ['map-derived'],
+        toProvenance: 'field-verified',
+        attestation: { by: 'Surveyor', date: '2026-12-20', ref: 'REG-1' },
+      }],
+    };
+    r.editModel({ ...r.get(), site });
+    expect(await a.flush()).toBe(true);
+    expect((await a.recover())?.model.site).toEqual(site);
+    a.dispose();
+  });
+
   it('recovers the last state after many edits, and the previous one after a crash at any write', async () => {
     const r = rig();
     const a = createAutosave(r.store, r.sink, { snapshotEvery: 3, getViews: () => views });

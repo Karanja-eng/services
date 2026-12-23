@@ -550,7 +550,7 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-white dark:bg-[#111C38] rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-amber-500" size={28} />
+            <FileText className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800">Design Results - Beam</h3>
           </div>
 
@@ -565,7 +565,7 @@ const SteelDesignApp = ({ isDark = false }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Section Properties</h4>
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-amber-500/20 pb-2">Section Properties</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Section:</span> {results.section}</p>
                 <p><span className="font-semibold">Classification:</span> {results.classification}</p>
@@ -584,7 +584,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Capacities</h4>
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-amber-500/20 pb-2">Capacities</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Moment Capacity (Mc):</span> {results.Mc} kNm</p>
                 <p><span className="font-semibold">Buckling Moment (Mb):</span> {results.Mb} kNm</p>
@@ -641,7 +641,7 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-amber-500" size={28} />
+            <FileText className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800">Design Results - Column</h3>
           </div>
 
@@ -656,7 +656,7 @@ const SteelDesignApp = ({ isDark = false }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Section & Loading</h4>
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-amber-500/20 pb-2">Section & Loading</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Section:</span> {results.section}</p>
                 <p><span className="font-semibold">Axial Load (P):</span> {results.P} kN</p>
@@ -676,7 +676,7 @@ const SteelDesignApp = ({ isDark = false }) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">Capacities</h4>
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-amber-500/20 pb-2">Capacities</h4>
               <div className="space-y-2">
                 <p><span className="font-semibold">Axial Capacity (Pc):</span> {results.Pc} kN</p>
                 <p><span className="font-semibold">Major Moment Cap. (Mcx):</span> {results.Mcx} kNm</p>
@@ -796,7 +796,7 @@ const SteelDesignApp = ({ isDark = false }) => {
                     {Object.entries(factors).map(([memberId, df]) => (
                       <div key={memberId} className="flex justify-between text-xs">
                         <span className="text-gray-600">{memberId}:</span>
-                        <span className="font-bold text-amber-500">{df.toFixed(3)}</span>
+                        <span className="font-bold text-blue-600">{df.toFixed(3)}</span>
                       </div>
                     ))}
                   </div>
@@ -846,7 +846,7 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-slate-50 border-2 border-slate-200 p-6 rounded-xl overflow-hidden">
           <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-            <GitBranch className="text-amber-500" size={20} /> Frame Configuration
+            <GitBranch className="text-blue-600" size={20} /> Frame Configuration
           </h4>
           <div className="overflow-x-auto">
             <svg width={width} height={height} className="mx-auto">
@@ -914,14 +914,14 @@ const SteelDesignApp = ({ isDark = false }) => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-amber-500" size={28} />
+            <FileText className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800">Frame Analysis Results</h3>
           </div>
 
           <div className="grid grid-cols-2 gap-4 mb-6">
             <div className="p-4 bg-amber-500/10 rounded-lg border-2 border-amber-500/30">
               <p className="text-sm text-gray-600 dark:text-slate-400">Maximum Moment</p>
-              <p className="text-2xl font-bold text-amber-500">{results.maxMoment} kNm</p>
+              <p className="text-2xl font-bold text-blue-600">{results.maxMoment} kNm</p>
             </div>
             <div className="p-4 bg-green-50 rounded-lg border-2 border-green-300">
               <p className="text-sm text-gray-600 dark:text-slate-400">Maximum Shear</p>
@@ -1153,7 +1153,7 @@ const SteelDesignApp = ({ isDark = false }) => {
               <div className="pt-4 mt-4">
                 <div className="bg-amber-500/10 border-2 border-amber-500/20 rounded-lg p-4">
                   <h3 className="font-bold text-sm text-blue-800 mb-2">Quick Reference</h3>
-                  <div className="text-xs text-amber-500 space-y-1">
+                  <div className="text-xs text-blue-600 space-y-1">
                     <p><strong>UB:</strong> Universal Beam</p>
                     <p><strong>UC:</strong> Universal Column</p>
                     <p><strong>S275:</strong> fy=275 N/mm²</p>

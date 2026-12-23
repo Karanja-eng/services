@@ -166,7 +166,7 @@ export default function EnhancedSepticTakeoffApp({ isDark = false }) {
           container is responsive so it scrolls instead of overflowing. */}
       <header className="sticky top-0 z-20 shrink-0 border-b border-gray-200 bg-white px-3 py-2 shadow-sm dark:border-[#1E305C] dark:bg-[#111C38] sm:px-5 sm:py-3">
         <div className="flex items-center gap-2">
-          <Calculator className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+          <Calculator className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
           <div className="min-w-0">
             <h1 className="truncate text-base font-bold text-gray-900 dark:text-slate-100 sm:text-lg">
               Septic System Takeoff

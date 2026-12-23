@@ -669,7 +669,7 @@ const Staircase2DViewer = ({ staircaseData }) => {
                     className="p-2 bg-white rounded-lg shadow-lg hover:bg-gray-50 transition-colors"
                     title={showGrid ? "Hide grid" : "Show grid"}
                 >
-                    <Grid className={`w-5 h-5 ${showGrid ? 'text-amber-500' : 'text-gray-600'}`} />
+                    <Grid className={`w-5 h-5 ${showGrid ? 'text-blue-600' : 'text-gray-600'}`} />
                 </button>
 
                 <button
@@ -678,7 +678,7 @@ const Staircase2DViewer = ({ staircaseData }) => {
                     title={showDimensions ? "Hide dimensions" : "Show dimensions"}
                 >
                     {showDimensions ? (
-                        <Eye className="w-5 h-5 text-amber-500" />
+                        <Eye className="w-5 h-5 text-blue-600" />
                     ) : (
                         <EyeOff className="w-5 h-5 text-gray-600" />
                     )}

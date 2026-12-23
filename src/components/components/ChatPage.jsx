@@ -29,7 +29,7 @@ const QUICK_ACTIONS = [
     description: "Multi-storey frames, member design and analysis.",
     path: "/structural/workspace",
     icon: Building2,
-    iconClass: "bg-amber-500/10 text-amber-500 dark:bg-blue-900/30 dark:text-blue-300",
+    iconClass: "bg-amber-500/10 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300",
   },
   {
     id: "templates",
@@ -68,9 +68,9 @@ const TOOL_GROUPS = [
     description:
       "Concrete, steel, timber and masonry design with geotechnical checks.",
     icon: Building2,
-    iconClass: "bg-amber-500/10 text-amber-500 dark:bg-blue-900/30 dark:text-blue-300",
+    iconClass: "bg-amber-500/10 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300",
     chipClass:
-      "bg-amber-500/10 text-amber-500 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-200 dark:hover:bg-blue-900/50",
+      "bg-amber-500/10 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-200 dark:hover:bg-blue-900/50",
     borderHover:
       "hover:border-amber-500/30 dark:hover:border-blue-800",
     sections: [
@@ -222,9 +222,9 @@ const TOOL_GROUPS = [
     description:
       "Drawing, measurement, visualisation and CAD/IFC model inspection.",
     icon: Ruler,
-    iconClass: "bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300",
+    iconClass: "bg-amber-50 text-blue-600 dark:bg-amber-900/30 dark:text-blue-400",
     chipClass:
-      "bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-200 dark:hover:bg-amber-900/50",
+      "bg-amber-50 text-blue-600 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-blue-400 dark:hover:bg-amber-900/50",
     borderHover:
       "hover:border-amber-300 dark:hover:border-amber-800",
     sections: [
@@ -279,7 +279,7 @@ const QuickActionCard = ({ action, onNavigate }) => {
         <ArrowRight
           size={16}
           aria-hidden="true"
-          className="text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-500 dark:group-hover:text-amber-400"
+          className="text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-600"
         />
       </span>
       <span className="mt-3 block text-sm font-semibold text-gray-900 dark:text-white">
@@ -335,7 +335,7 @@ const CategoryCard = ({ group, onNavigate, onOpenDirectory }) => {
       <button
         type="button"
         onClick={(event) => onOpenDirectory(group.id, event.currentTarget)}
-        className="mt-4 inline-flex items-center gap-1 self-start rounded text-xs font-semibold text-amber-500 transition-colors hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-amber-400 dark:hover:text-blue-300"
+        className="mt-4 inline-flex items-center gap-1 self-start rounded text-xs font-semibold text-blue-600 transition-colors hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
       >
         Browse all {group.buttonLabel} tools
         <ArrowRight size={12} aria-hidden="true" />
@@ -465,7 +465,7 @@ const ToolDirectoryDialog = ({
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="mt-2 text-xs font-semibold text-amber-500 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-amber-400 dark:hover:text-blue-300"
+                className="mt-2 text-xs font-semibold text-blue-600 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 Clear search
               </button>
@@ -498,7 +498,7 @@ const ToolDirectoryDialog = ({
                               <button
                                 type="button"
                                 onClick={() => onNavigate(item.path)}
-                                className="group flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-gray-700 transition-colors hover:bg-white hover:text-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-blue-300"
+                                className="group flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-gray-700 transition-colors hover:bg-white hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-blue-300"
                               >
                                 <span className="truncate">{item.label}</span>
                                 <ChevronRight
@@ -644,13 +644,13 @@ const ChatPage = ({ renderSearch, isDark }) => {
         <img
           src={bgImage}
           alt=""
-          className="h-full w-full object-cover opacity-25 dark:opacity-10"
+          className="h-full w-full object-cover opacity-45 dark:opacity-25"
         />
         <div
           className={`absolute inset-0 transition-colors duration-500 ${
             isDark
-              ? "bg-gradient-to-br from-gray-950/95 via-gray-950/90 to-blue-950/90"
-              : "bg-gradient-to-br from-white/95 via-blue-50/90 to-gray-50/95"
+              ? "bg-gradient-to-br from-gray-950/75 via-gray-950/65 to-blue-950/70"
+              : "bg-gradient-to-br from-white/75 via-blue-50/65 to-gray-50/70"
           }`}
         />
       </div>
@@ -722,7 +722,7 @@ const ChatPage = ({ renderSearch, isDark }) => {
             <button
               type="button"
               onClick={(event) => openDirectory("all", event.currentTarget)}
-              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm backdrop-blur transition-colors hover:border-amber-500/30 hover:text-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B]/70 dark:text-gray-200 dark:hover:border-blue-800 dark:hover:text-blue-300"
+              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm backdrop-blur transition-colors hover:border-amber-500/30 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B]/70 dark:text-gray-200 dark:hover:border-blue-800 dark:hover:text-blue-300"
             >
               All tools
               <span className="font-normal text-gray-500 dark:text-gray-400">

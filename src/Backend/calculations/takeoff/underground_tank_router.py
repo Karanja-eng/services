@@ -81,6 +81,7 @@ def calculate_quantities(input_data: UndergroundTankInput) -> Dict[str, float]:
         # External dimensions
         ext_diam = int_diam + 2 * input_data.wall_thick
         ext_radius = ext_diam / 2
+        ext_area = math.pi * ext_radius**2
 
     else:  # rectangular
         if not input_data.int_L or not input_data.int_W:

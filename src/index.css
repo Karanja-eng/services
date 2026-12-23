@@ -128,14 +128,14 @@ textarea {
    Fundi design tokens (single source of truth for plain CSS and third-party
    chrome).
 
-   The values are the *measured* specifications of the Beam Designer Suite,
-   which is the application's visual reference:
-     - font family Inter (body rule above), body 14 px, label 12 px,
+   The values use the compact engineering form rhythm from Masonry Design:
+     - font family Inter (body) with mono field labels and numeric values,
+       body 14 px, label 10 px,
        heading 20 px on desktop / 16 px on phones
-     - form control height 40 px from `sm` up, 44 px on phones (touch target)
-     - button height 40 px / 44 px, 8 px radius, 14 px semibold label
+     - form control height 34 px from `sm` up, 44 px on phones (touch target)
+     - button height 32 px / 44 px, 8 px radius, compact semibold label
      - card radius 16 px, 1 px border, small shadow
-     - primary blue-600 #2563eb, border gray-200 #e5e7eb, focus blue-600
+     - primary blue-600 #2563eb, border gray-200 #e5e7eb, focus amber-500
 
    `src/components/shared/ui/tokens.js` carries the same values as Tailwind
    class strings for React components. The CSS variables below exist so that
@@ -146,15 +146,17 @@ textarea {
 :root {
   --fundi-font-family: Inter, ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fundi-font-family-data: "DM Mono", "Fira Mono", "Cascadia Mono", Consolas,
+    monospace;
   --fundi-font-size-body: 0.875rem; /* 14px */
-  --fundi-font-size-label: 0.75rem; /* 12px */
+  --fundi-font-size-label: 0.625rem; /* 10px */
   --fundi-font-size-helper: 0.6875rem; /* 11px */
   --fundi-font-size-heading: 1.25rem; /* 20px */
   --fundi-font-size-page-title: 1.125rem; /* 18px */
 
-  --fundi-control-height: 2.5rem; /* 40px */
+  --fundi-control-height: 2.125rem; /* 34px */
   --fundi-control-height-touch: 2.75rem; /* 44px */
-  --fundi-button-height: 2.5rem;
+  --fundi-button-height: 2rem; /* 32px */
   --fundi-button-height-touch: 2.75rem;
   --fundi-control-radius: 0.5rem; /* rounded-lg */
   --fundi-card-radius: 1rem; /* rounded-2xl */
@@ -174,7 +176,7 @@ textarea {
   --fundi-color-surface-muted: #f9fafb;
   --fundi-color-text: #111827;
   --fundi-color-text-muted: #6b7280;
-  --fundi-color-focus: #2563eb;
+  --fundi-color-focus: #f59e0b;
   --fundi-color-danger: #dc2626;
   --fundi-color-success: #16a34a;
   --fundi-color-warning: #d97706;
@@ -193,7 +195,7 @@ textarea {
 }
 
 /* Phones: controls stay touch-sized; type does not shrink below legibility. */
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :root {
     --fundi-control-height: var(--fundi-control-height-touch);
     --fundi-button-height: var(--fundi-button-height-touch);
@@ -220,8 +222,11 @@ textarea {
     display: block;
     font-size: var(--fundi-font-size-label);
     font-weight: 600;
+    font-family: var(--fundi-font-family-data);
+    letter-spacing: 0.08em;
     color: var(--fundi-color-text);
     margin-bottom: var(--fundi-spacing-field);
+    text-transform: uppercase;
   }
 
   .fundi-helper {
@@ -234,8 +239,8 @@ textarea {
     width: 100%;
     min-height: var(--fundi-control-height);
     padding: 0 var(--fundi-control-padding-x);
-    font-family: var(--fundi-font-family);
-    font-size: var(--fundi-font-size-body);
+    font-family: var(--fundi-font-family-data);
+    font-size: 0.75rem;
     color: var(--fundi-color-text);
     background-color: var(--fundi-color-surface);
     border: 1px solid var(--fundi-color-border-strong);
@@ -277,6 +282,58 @@ textarea {
 
   .fundi-button--primary:hover {
     background-color: var(--fundi-color-primary-hover);
+  }
+
+  .fundi-app-shell label:not(:has(input[type="checkbox"], input[type="radio"])) {
+    font-family: var(--fundi-font-family-data);
+    font-size: var(--fundi-font-size-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fundi-color-text-muted);
+  }
+
+  .fundi-app-shell
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]),
+  .fundi-app-shell select,
+  .fundi-app-shell textarea {
+    min-height: var(--fundi-control-height);
+    border-color: var(--fundi-color-border-strong);
+    border-radius: var(--fundi-control-radius);
+    background-color: var(--fundi-color-surface);
+    color: var(--fundi-color-text);
+    font-family: var(--fundi-font-family);
+    font-size: 0.8125rem;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .fundi-app-shell input[type="number"] {
+    font-family: var(--fundi-font-family-data);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fundi-app-shell
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]):focus,
+  .fundi-app-shell select:focus,
+  .fundi-app-shell textarea:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.24);
+    outline: none;
+  }
+
+  @media (min-width: 768px) {
+    .fundi-app-shell
+      input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]),
+    .fundi-app-shell select {
+      min-height: var(--fundi-control-height);
+      padding-top: 0.375rem;
+      padding-bottom: 0.375rem;
+      font-size: 0.75rem;
+    }
+
+    .fundi-app-shell textarea {
+      min-height: 2.5rem;
+      padding: 0.5rem 0.625rem;
+    }
   }
 
   .fundi-button--secondary {

@@ -81,7 +81,7 @@ function MaterialEditor({ materialId, spec, overrides, onChange }) {
   return (
     <div className="space-y-3 p-3">
       <div>
-        <p className="text-xs font-medium text-amber-400 mb-1 font-mono">{spec._label||materialId}</p>
+        <p className="text-xs font-medium text-blue-600 mb-1 font-mono">{spec._label||materialId}</p>
         <span className="text-[9px] text-zinc-500 bg-zinc-800 px-2 py-0.5 rounded">{spec._category}</span>
       </div>
       <label className="block">
@@ -159,7 +159,7 @@ export default function MaterialPicker({ onSelect, onDragStart, className='' }) 
     <div className={`flex flex-col bg-zinc-900 text-zinc-200 rounded-xl overflow-hidden border border-zinc-700/50 shadow-2xl ${className}`}
       style={{fontFamily:"'DM Mono','Courier New',monospace"}}>
       <div className="px-4 py-3 border-b border-zinc-800 bg-zinc-950/80">
-        <p className="text-[10px] text-amber-400 tracking-[0.2em] uppercase font-semibold mb-2">Material Library</p>
+        <p className="text-[10px] text-blue-600 tracking-[0.2em] uppercase font-semibold mb-2">Material Library</p>
         <input type="text" placeholder="Search materials…" value={search} onChange={e=>setSearch(e.target.value)}
           className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-amber-500/60 transition-colors"/>
       </div>

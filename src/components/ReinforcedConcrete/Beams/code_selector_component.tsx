@@ -153,4 +153,36 @@ const DesignCodeSelector = () => {
                     </div>
                     
                     <p className={`text-sm ${themeClasses.textSecondary} mb-2`}>
-                      {code.fullName
+                      {code.fullName}
+                    </p>
+                    <p className={`text-xs ${themeClasses.textSecondary} mb-2`}>
+                      {code.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {code.features.map((feature) => (
+                        <span
+                          key={feature}
+                          className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+                        >
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {selectedCode === 'bs8110' ? (
+        <EnhancedThreeMomentCalculator isDarkMode={isDarkMode} />
+      ) : (
+        <Eurocode2DesignCalculator isDarkMode={isDarkMode} analysisResults={analysisResults} />
+      )}
+    </div>
+  );
+};
+
+export default DesignCodeSelector;

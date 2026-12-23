@@ -85,7 +85,7 @@ const WallDesignCalculator = () => {
         {/* Header */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-6">
           <div className="flex items-center gap-3 mb-2">
-            <Building2 className="w-8 h-8 text-amber-500" />
+            <Building2 className="w-8 h-8 text-blue-600" />
             <h1 className="text-3xl font-bold text-gray-800">
               RC Wall Design Calculator
             </h1>
@@ -318,10 +318,10 @@ const WallDesignCalculator = () => {
                 {result.warnings && result.warnings.length > 0 && (
                   <div className="bg-amber-50 border-l-4 border-amber-500 rounded-lg p-4 mb-6">
                     <div className="flex items-start gap-2">
-                      <AlertCircle className="w-5 h-5 text-amber-500 mt-0.5" />
+                      <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
                       <div>
-                        <p className="text-amber-800 font-semibold text-sm">Design Warnings</p>
-                        <ul className="list-disc list-inside text-xs text-amber-700 mt-1">
+                        <p className="text-blue-600 font-semibold text-sm">Design Warnings</p>
+                        <ul className="list-disc list-inside text-xs text-blue-600 mt-1">
                           {result.warnings.map((warning, idx) => (
                             <li key={idx}>{warning}</li>
                           ))}
@@ -470,7 +470,7 @@ const WallDesignCalculator = () => {
                 {/* Code References */}
                 <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-6 border-l-4 border-amber-500">
                   <div className="flex items-start gap-3">
-                    <FileText className="w-5 h-5 text-amber-500 mt-1" />
+                    <FileText className="w-5 h-5 text-blue-600 mt-1" />
                     <div>
                       <h3 className="font-semibold text-gray-800 mb-2">
                         Design Standards Applied

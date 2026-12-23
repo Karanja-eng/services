@@ -69,7 +69,7 @@ export default function ElectricalApp({ isDark }) {
               onClick={() => setViewMode(mode)}
               className={`px-5 py-1.5 text-xs font-bold rounded-lg transition-all ${
                 viewMode === mode
-                  ? 'bg-white dark:bg-[#0D1730] shadow text-amber-500'
+                  ? 'bg-white dark:bg-[#0D1730] shadow text-blue-600'
                   : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
               }`}
             >{mode === '2D' ? '2D Plan' : '3D View'}</button>

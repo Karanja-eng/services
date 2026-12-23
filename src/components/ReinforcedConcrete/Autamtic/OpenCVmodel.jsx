@@ -58,8 +58,8 @@ export default function OpenCVApp() {
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
           <div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Box className="text-amber-500 w-8 h-8" />
-              OPENCV <span className="text-amber-500 italic underline decoration-2">ANALYTICS</span>
+              <Box className="text-blue-600 w-8 h-8" />
+              OPENCV <span className="text-blue-600 italic underline decoration-2">ANALYTICS</span>
             </h1>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Computer Vision Floorplan Analysis</p>
           </div>
@@ -95,7 +95,7 @@ export default function OpenCVApp() {
           <aside className="lg:col-span-1 space-y-4">
             <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
               <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                <Layers size={14} className="text-amber-500" /> Analysis Layers
+                <Layers size={14} className="text-blue-600" /> Analysis Layers
               </h3>
 
               <div className="grid grid-cols-1 gap-2">

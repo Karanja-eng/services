@@ -56,7 +56,7 @@ export const ErrorNotice = ({
 }) => {
   const palette =
     tone === "warn"
-      ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-200"
+      ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-900 text-blue-600 dark:text-blue-400"
       : "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900 text-red-800 dark:text-red-200";
   return (
     <div role="alert" className={`rounded-xl border p-3 sm:p-4 ${palette} ${className}`}>
@@ -92,7 +92,7 @@ export const LoadingState = ({ label = "Calculating…", detail, className = "" 
     aria-live="polite"
     className={`flex flex-col items-center justify-center gap-3 px-4 py-10 text-center ${className}`}
   >
-    <Loader2 size={28} className="animate-spin text-amber-500" aria-hidden="true" />
+    <Loader2 size={28} className="animate-spin text-blue-600" aria-hidden="true" />
     <p className={`text-sm font-semibold ${text.title}`}>{label}</p>
     {detail && <p className={`max-w-sm text-xs ${text.subtitle}`}>{detail}</p>}
   </div>

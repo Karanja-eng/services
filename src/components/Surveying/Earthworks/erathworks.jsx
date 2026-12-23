@@ -349,7 +349,7 @@ const EarthworksQSModule = () => {
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-gray-600">Total Fill:</span>
-                                            <span className="font-mono font-semibold text-amber-500">
+                                            <span className="font-mono font-semibold text-blue-600">
                                                 {cutFillResult.total_fill.toFixed(2)} m³
                                             </span>
                                         </div>

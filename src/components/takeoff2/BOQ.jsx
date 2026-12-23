@@ -492,7 +492,7 @@ const BOQ = ({
                   <span className="text-lg font-semibold text-blue-800">
                     Project Total:
                   </span>
-                  <p className="text-sm text-amber-500 mt-1">
+                  <p className="text-sm text-blue-600 mt-1">
                     {activeTab === "auto"
                       ? "Auto-generated from approximate quantities"
                       : "Manual entry BOQ"}

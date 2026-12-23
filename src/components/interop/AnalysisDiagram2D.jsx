@@ -311,7 +311,7 @@ export default function AnalysisDiagram2D({ results, onStatus, height = 420 }) {
             ))}
           </span>
           {model.deformation.exaggerated && (
-            <span className="text-amber-300">
+            <span className="text-blue-600">
               <Activity className="w-3 h-3 inline mr-1" />
               deformed shape exaggerated ×{model.deformation.scale} (display only)
             </span>
@@ -319,7 +319,7 @@ export default function AnalysisDiagram2D({ results, onStatus, height = 420 }) {
           <span className="ml-auto text-[#909399]">{model.deformation.note}</span>
         </div>
         {model.warnings.length > 0 && (
-          <div className="mt-1 text-amber-300 flex items-start gap-1">
+          <div className="mt-1 text-blue-600 flex items-start gap-1">
             <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
             <span>
               {model.warnings.length} diagram warning(s): {model.warnings[0]}

@@ -149,7 +149,7 @@ export default function DrawingImportScreen({
                   <span>Confidence: <b>{Math.round((units?.confidence || 0) * 100)}%</b></span>
                 </div>
                 {units?.needs_calibration && (
-                  <div className="mt-2 flex items-center gap-1.5 text-amber-500">
+                  <div className="mt-2 flex items-center gap-1.5 text-blue-600">
                     <AlertTriangle size={14} />
                     <span>{units.note || 'Unit signals conflict — verify scale before proceeding.'}</span>
                   </div>

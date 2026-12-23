@@ -426,11 +426,11 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
 
         {/* Combined Bending Moment Diagram */}
         <div className="bg-white dark:bg-[#0B132B] border border-gray-200 dark:border-[#1E305C] p-6 rounded-xl shadow-sm">
-          <h3 className="text-lg font-semibold mb-4 text-amber-500 dark:text-amber-400">
+          <h3 className="text-lg font-semibold mb-4 text-blue-600 dark:text-blue-400">
             Bending Moment Diagram (BMD) - Combined View
           </h3>
           <div className="mb-4 p-4 bg-amber-500/10 dark:bg-[#0D1730] rounded-lg border border-amber-500/30">
-            <h4 className="font-semibold text-amber-600 dark:text-amber-400 mb-2">
+            <h4 className="font-semibold text-blue-600 dark:text-blue-400 mb-2">
               Three-Moment Theorem Components:
             </h4>
             <div className="text-sm text-gray-700 dark:text-slate-300">
@@ -584,7 +584,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <Settings className="h-8 w-8 text-amber-500" />
+              <Settings className="h-8 w-8 text-blue-600" />
               <div>
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
                   Three-Moment Theorem Analysis
@@ -599,14 +599,14 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                 onClick={() => loadExample("Two-Span Continuous Beam")}
                 className="px-3 py-2 bg-gray-100 dark:bg-[#111C38] text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#162344] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm transition"
               >
-                <BookOpen className="h-4 w-4 inline mr-1 text-amber-500" />
+                <BookOpen className="h-4 w-4 inline mr-1 text-blue-600" />
                 Example 1
               </button>
               <button
                 onClick={() => loadExample("UDL Three-Span Beam")}
                 className="px-3 py-2 bg-gray-100 dark:bg-[#111C38] text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#162344] border border-gray-200 dark:border-[#1E305C] rounded-lg text-sm transition"
               >
-                <BookOpen className="h-4 w-4 inline mr-1 text-amber-500" />
+                <BookOpen className="h-4 w-4 inline mr-1 text-blue-600" />
                 Example 2
               </button>
             </div>
@@ -771,7 +771,7 @@ const EnhancedThreeMomentCalculator = ({ isDark = false, onAnalysisComplete }) =
                         <h4 className="font-medium text-gray-700 dark:text-slate-300">Loads</h4>
                         <button
                           onClick={() => addLoad(spanIndex)}
-                          className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 text-sm font-semibold"
+                          className="px-3 py-1 bg-amber-500/10 text-blue-600 border border-amber-500/30 rounded-lg hover:bg-amber-500/20 text-sm font-semibold"
                         >
                           <Plus className="h-4 w-4 inline mr-1" />
                           Add Load

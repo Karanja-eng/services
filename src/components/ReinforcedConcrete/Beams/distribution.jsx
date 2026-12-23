@@ -816,7 +816,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
         </h3>
 
         <div className="mb-4 p-4 bg-amber-500/10 rounded-lg border border-amber-500/20">
-          <div className="text-sm text-amber-400">
+          <div className="text-sm text-blue-600">
             <div className="font-semibold mb-2">
               Moment Distribution Process:
             </div>
@@ -1241,7 +1241,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <GitBranch className="h-8 w-8 text-amber-500" />
+              <GitBranch className="h-8 w-8 text-blue-600" />
               <div>
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-[#F8FAFC]">
                   Moment Distribution Method (Hardy Cross)
@@ -1271,7 +1271,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             <button
               onClick={() => setActiveTab("input")}
               className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "input"
-                ? "bg-white text-amber-500 shadow-sm"
+                ? "bg-white text-blue-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
                 }`}
             >
@@ -1281,7 +1281,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             <button
               onClick={() => setActiveTab("results")}
               className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "results"
-                ? "bg-white text-amber-500 shadow-sm"
+                ? "bg-white text-blue-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
                 }`}
               disabled={!results}
@@ -1292,7 +1292,7 @@ const MomentDistributionCalculator = ({ onAnalysisComplete }) => {
             <button
               onClick={() => setActiveTab("design-config")}
               className={`flex-1 px-4 py-2 rounded-md transition-colors ${activeTab === "design-config"
-                ? "bg-white text-amber-500 shadow-sm"
+                ? "bg-white text-blue-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-800"
                 }`}
             >

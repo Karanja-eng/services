@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { Calculator, Map, Grid3x3, Layers, TrendingUp, Wrench, Plus, Trash2, Download, Upload } from 'lucide-react';
+import { Calculator, Map, Grid3x3, TrendingUp, Wrench, Plus, Trash2 } from 'lucide-react';
 import { NumberField, SelectField } from '../shared/ui';
 import { API_BASE } from '../../config/runtime';
+import { useProjectContext } from '../../bim/ProjectContext';
+import { Commands } from '../../bim/engine/bim-store';
+import { levellingToStations, traverseToStations } from '../../bim/engine/site-field-adapters';
 
 // Main App Component
 export default function SurveyingApp({ isDark = false }) {
@@ -71,14 +74,16 @@ export default function SurveyingApp({ isDark = false }) {
 
 // Levelling Module (Rise and Fall + Height of Collimation)
 function LevellingModule({ isDark = false }) {
+  const { store } = useProjectContext();
   const [method, setMethod] = useState('rise-fall');
   const [benchmarkRL, setBenchmarkRL] = useState(100.000);
   const [rows, setRows] = useState([
-    { station: 'BM', bs: 1.525, is: '', fs: '', rise: '', fall: '', rl: '', remarks: 'RL of Benchmark' }
+    { station: 'BM', bs: 1.525, is: '', fs: '', rise: '', fall: '', rl: '', e: '', n: '', remarks: 'RL of Benchmark' }
   ]);
+  const [siteMessage, setSiteMessage] = useState('');
 
   const addRow = () => {
-    setRows([...rows, { station: `ST${rows.length}`, bs: '', is: '', fs: '', rise: '', fall: '', rl: '', remarks: '' }]);
+    setRows([...rows, { station: `ST${rows.length}`, bs: '', is: '', fs: '', rise: '', fall: '', rl: '', e: '', n: '', remarks: '' }]);
   };
 
   const deleteRow = (index) => {
@@ -185,6 +190,34 @@ function LevellingModule({ isDark = false }) {
   };
 
   const checks = getArithmeticChecks();
+  const sendToSiteModel = () => {
+    const names = rows.map((row) => row.station.trim());
+    if (names.some((name) => !name) || new Set(names).size !== names.length) {
+      setSiteMessage('Give every level station a unique name before sending it to the Site Model.');
+      return;
+    }
+    if (rows.some((row) => row.e === '' || row.n === '' || !Number.isFinite(Number(row.e)) || !Number.isFinite(Number(row.n)))) {
+      setSiteMessage('Enter project-CRS Easting and Northing for every level station before sending.');
+      return;
+    }
+    const coordsByStation = Object.fromEntries(rows.map((row) => [
+      row.station,
+      { e: Number(row.e), n: Number(row.n) },
+    ]));
+    const output = levellingToStations(
+      { rows, is_valid: method === 'rise-fall' && checks.isValid },
+      coordsByStation,
+    );
+    if (!output.stations.length) {
+      setSiteMessage('No stations with calculated RL values are available to send.');
+      return;
+    }
+    store.execute(Commands.composite(
+      output.stations.map((station) => Commands.addStation(station)),
+      'Send levelling stations to Site Model',
+    ));
+    setSiteMessage(`Added ${output.stations.length} levelling stations as ${output.provenance}.${output.warnings.length ? ` ${output.warnings.join('; ')}` : ''}`);
+  };
 
   return (
     <div className="space-y-6">
@@ -227,7 +260,16 @@ function LevellingModule({ isDark = false }) {
             <Plus className="w-5 h-5" />
             Add Row
           </button>
+          <button
+            type="button"
+            onClick={sendToSiteModel}
+            className="rounded-lg bg-slate-700 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+          >
+            Send to Site Model
+          </button>
         </div>
+        <p className="mt-2 text-xs text-slate-500">Enter coordinates in the project CRS. Field-verified provenance is used only when rise-and-fall arithmetic checks pass.</p>
+        {siteMessage && <p role="status" className="mt-2 text-xs text-blue-700 dark:text-blue-300">{siteMessage}</p>}
       </div>
 
       {/* Data Table */}
@@ -246,6 +288,8 @@ function LevellingModule({ isDark = false }) {
                 </>
               )}
               <th className="border border-slate-600 px-4 py-3">RL (m)</th>
+              <th className="border border-slate-600 px-4 py-3">Easting (m)</th>
+              <th className="border border-slate-600 px-4 py-3">Northing (m)</th>
               <th className="border border-slate-600 px-4 py-3">Remarks</th>
               <th className="border border-slate-600 px-4 py-3">Action</th>
             </tr>
@@ -300,8 +344,14 @@ function LevellingModule({ isDark = false }) {
                     </td>
                   </>
                 )}
-                <td className="border border-slate-300 px-4 py-2 bg-amber-500/10 text-center font-semibold text-amber-500">
+                <td className="border border-slate-300 px-4 py-2 bg-amber-500/10 text-center font-semibold text-blue-600">
                   {row.rl}
+                </td>
+                <td className="border border-slate-300 px-2 py-2">
+                  <input aria-label={`${row.station} Easting`} type="number" step="0.001" value={row.e} onChange={(e) => updateRow(index, 'e', e.target.value)} className="w-28 px-2 py-1 border border-slate-300 rounded" />
+                </td>
+                <td className="border border-slate-300 px-2 py-2">
+                  <input aria-label={`${row.station} Northing`} type="number" step="0.001" value={row.n} onChange={(e) => updateRow(index, 'n', e.target.value)} className="w-28 px-2 py-1 border border-slate-300 rounded" />
                 </td>
                 <td className="border border-slate-300 px-4 py-2 text-sm text-slate-600">
                   {row.remarks}
@@ -353,11 +403,14 @@ function LevellingModule({ isDark = false }) {
 
 // Traverse Module (Bowditch Method)
 function TraverseModule() {
+  const { store } = useProjectContext();
   const [stations, setStations] = useState([
     { station: 'A', bearing: '', distance: '', latitude: '', departure: '', corrLat: '', corrDep: '', easting: '', northing: '' }
   ]);
   const [startE, setStartE] = useState(1000);
   const [startN, setStartN] = useState(1000);
+  const [closureError, setClosureError] = useState(null);
+  const [siteMessage, setSiteMessage] = useState('');
 
   const addStation = () => {
     setStations([...stations, {
@@ -365,12 +418,14 @@ function TraverseModule() {
       bearing: '', distance: '', latitude: '', departure: '',
       corrLat: '', corrDep: '', easting: '', northing: ''
     }]);
+    setClosureError(null);
   };
 
   const updateStation = (index, field, value) => {
     const newStations = [...stations];
     newStations[index][field] = value;
     setStations(newStations);
+    setClosureError(null);
   };
 
   const calculateTraverse = () => {
@@ -392,6 +447,11 @@ function TraverseModule() {
       sumLat += lat;
       sumDep += dep;
       sumDist += distance;
+    }
+    if (!(sumDist > 0) || !Number.isFinite(sumDist)) {
+      setSiteMessage('Enter positive traverse distances before calculating or sending stations.');
+      setClosureError(null);
+      return;
     }
 
     // Bowditch correction
@@ -423,6 +483,33 @@ function TraverseModule() {
     }
 
     setStations(calculated);
+    setClosureError(Math.hypot(sumLat, sumDep));
+  };
+
+  const sendToSiteModel = () => {
+    if (closureError === null) {
+      setSiteMessage('Calculate the traverse after the latest input changes before sending it.');
+      return;
+    }
+    const output = traverseToStations({
+      closure_error: closureError,
+      stations: stations.map((station) => ({
+        station: station.station,
+        bearing: Number(station.bearing),
+        distance: Number(station.distance),
+        easting: Number(station.easting),
+        northing: Number(station.northing),
+      })),
+    });
+    if (!output.stations.length) {
+      setSiteMessage('No calculated traverse coordinates are available to send.');
+      return;
+    }
+    store.execute(Commands.composite(
+      output.stations.map((station) => Commands.addStation(station)),
+      'Send traverse stations to Site Model',
+    ));
+    setSiteMessage(`Added ${output.stations.length} traverse stations as ${output.provenance}.${output.warnings.length ? ` ${output.warnings.join('; ')}` : ''}`);
   };
 
   return (
@@ -436,7 +523,7 @@ function TraverseModule() {
             <input
               type="number"
               value={startE}
-              onChange={(e) => setStartE(parseFloat(e.target.value))}
+              onChange={(e) => { setStartE(parseFloat(e.target.value)); setClosureError(null); }}
               className="w-full px-4 py-2 border-2 border-slate-300 rounded-lg focus:border-teal-500 focus:outline-none"
             />
           </div>
@@ -445,7 +532,7 @@ function TraverseModule() {
             <input
               type="number"
               value={startN}
-              onChange={(e) => setStartN(parseFloat(e.target.value))}
+              onChange={(e) => { setStartN(parseFloat(e.target.value)); setClosureError(null); }}
               className="w-full px-4 py-2 border-2 border-slate-300 rounded-lg focus:border-teal-500 focus:outline-none"
             />
           </div>
@@ -466,7 +553,17 @@ function TraverseModule() {
             <Plus className="w-5 h-5" />
             Add Station
           </button>
+          <button
+            type="button"
+            onClick={sendToSiteModel}
+            className="rounded-lg bg-slate-700 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+          >
+            Send to Site Model
+          </button>
         </div>
+        <p className="mt-2 text-xs text-slate-500">Traverse coordinates use the project CRS. Field-verified provenance requires closure error ≤ 0.05 m.</p>
+        {closureError !== null && <p className="mt-1 text-xs text-slate-600">Calculated closure error: {closureError.toFixed(4)} m</p>}
+        {siteMessage && <p role="status" className="mt-2 text-xs text-blue-700 dark:text-blue-300">{siteMessage}</p>}
       </div>
 
       <div className="bg-white rounded-lg shadow-md p-6 overflow-x-auto">
@@ -633,7 +730,7 @@ function TacheometricModule() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border-2 border-amber-500/20">
               <p className="text-sm text-slate-600 mb-1">Staff Intercept</p>
-              <p className="text-2xl font-bold text-amber-500">{result.staffIntercept} m</p>
+              <p className="text-2xl font-bold text-blue-600">{result.staffIntercept} m</p>
             </div>
             <div className="bg-gradient-to-br from-teal-50 to-teal-100 p-4 rounded-lg border-2 border-teal-200">
               <p className="text-sm text-slate-600 mb-1">Horizontal Distance</p>
@@ -758,7 +855,7 @@ function SewerDesignModule() {
                       className="w-full px-2 py-1 border border-slate-300 rounded focus:border-teal-500 focus:outline-none"
                     />
                   </td>
-                  <td className="border border-slate-300 px-4 py-2 bg-amber-500/10 text-center font-semibold text-amber-500">
+                  <td className="border border-slate-300 px-4 py-2 bg-amber-500/10 text-center font-semibold text-blue-600">
                     {mh.depth}
                   </td>
                   <td className="border border-slate-300 px-4 py-2">

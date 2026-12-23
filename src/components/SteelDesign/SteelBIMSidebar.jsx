@@ -32,7 +32,7 @@ const SteelBIMSidebar = ({
                         `}
                     >
                         <span style={{ color: CAT_COLORS[cat] }} className="text-base">{CAT_ICONS[cat]}</span>
-                        <span className={`uppercase tracking-wider font-bold ${activeCategory === cat ? 'text-amber-500' : textSecondary}`}>
+                        <span className={`uppercase tracking-wider font-bold ${activeCategory === cat ? 'text-blue-600' : textSecondary}`}>
                             {cat}
                         </span>
                         <span className="ml-auto opacity-50 text-[9px]">{items.length}</span>
@@ -54,7 +54,7 @@ const SteelBIMSidebar = ({
                         }}
                         className={`w-full group flex items-center gap-2 px-3 py-2 rounded-md transition-all text-[11px] text-left border
                             ${activeStructure === entry.id
-                                ? 'bg-white dark:bg-[#0B132B] border-amber-500/30 text-amber-500 shadow-sm'
+                                ? 'bg-white dark:bg-[#0B132B] border-amber-500/30 text-blue-600 shadow-sm'
                                 : 'border-transparent hover:border-gray-200 dark:hover:border-gray-700 text-gray-600 dark:text-gray-400'}
                         `}
                     >

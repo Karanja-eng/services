@@ -239,7 +239,7 @@ const EnhancedStaircaseApp = () => {
                                                 onClick={() => setStaircaseType(type)}
                                                 className={`min-h-[44px] rounded-lg border px-2 py-2 text-[11px] font-bold uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                                     isActive
-                                                        ? 'border-amber-500 bg-amber-500/10 text-amber-500 dark:border-amber-500 dark:bg-blue-900/30 dark:text-blue-200'
+                                                        ? 'border-amber-500 bg-amber-500/10 text-blue-600 dark:border-amber-500 dark:bg-blue-900/30 dark:text-blue-200'
                                                         : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 dark:border-[#1E305C] dark:bg-[#0B132B] dark:text-slate-300'
                                                 }`}
                                             >
@@ -329,7 +329,7 @@ const EnhancedStaircaseApp = () => {
                                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                                         {Array.from({ length: inputs.num_flights }).map((_, idx) => (
                                             <div key={idx} className="rounded-xl border border-gray-200 bg-white p-3 dark:border-[#1E305C] dark:bg-[#0B132B]">
-                                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-amber-500 dark:text-blue-300">
+                                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-blue-600 dark:text-blue-300">
                                                     Flight {idx + 1}
                                                 </p>
                                                 <div className="space-y-2">

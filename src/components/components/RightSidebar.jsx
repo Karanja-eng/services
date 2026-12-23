@@ -1,6 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Settings, Sun, Moon, X, Server, CheckCircle2, AlertTriangle, RefreshCw } from "lucide-react";
 import { API_BASE, API_SOURCE_DETAIL, setRuntimeApiBase } from "../../config/runtime";
+import {
+  getDesktopBackendStatus,
+  isTauriDesktop,
+  restartDesktopBackend,
+  startDesktopBackend,
+} from "../../config/desktopBridge";
 
 const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
   const [serverUrl, setServerUrl] = useState(API_BASE);
@@ -8,6 +14,50 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
   const [connMsg, setConnMsg] = useState("");
   const [lastSuccessAt, setLastSuccessAt] = useState(null);
   const [lastError, setLastError] = useState("");
+  const [desktopBackend, setDesktopBackend] = useState(null);
+  const [desktopBackendAction, setDesktopBackendAction] = useState(false);
+  const isDesktop = isTauriDesktop();
+
+  useEffect(() => {
+    if (!isDesktop || !isOpen) return undefined;
+    let active = true;
+    const refreshStatus = async () => {
+      try {
+        const status = await getDesktopBackendStatus();
+        if (active && status) setDesktopBackend(status);
+      } catch (error) {
+        if (active) {
+          setDesktopBackend((current) => ({
+            ...current,
+            status: "error",
+            lastError: `Could not read the desktop backend status: ${error.message}`,
+          }));
+        }
+      }
+    };
+    refreshStatus();
+    const timer = window.setInterval(refreshStatus, 2000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [isDesktop, isOpen]);
+
+  const runDesktopBackendAction = async (action) => {
+    setDesktopBackendAction(true);
+    try {
+      const status = await action();
+      if (status) setDesktopBackend(status);
+    } catch (error) {
+      setDesktopBackend((current) => ({
+        ...current,
+        status: "error",
+        lastError: error.message,
+      }));
+    } finally {
+      setDesktopBackendAction(false);
+    }
+  };
 
   const testConnection = async (targetUrl = serverUrl) => {
     const clean = (targetUrl || "").trim().replace(/\/+$/, "");
@@ -108,6 +158,46 @@ const RightSidebar = ({ isOpen, onClose, isDark, toggleTheme }) => {
               Backend Server
             </h3>
             <div className="p-4 bg-gray-50 dark:bg-[#111C38] rounded-2xl border border-gray-100 dark:border-[#1E305C] space-y-3">
+              {isDesktop && (
+                <div className="space-y-2 rounded-lg border border-gray-200 bg-white p-3 dark:border-[#1E305C] dark:bg-[#0B132B]" aria-live="polite">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold">Desktop backend</span>
+                    <span className={`font-medium ${
+                      desktopBackend?.status === "running"
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : desktopBackend?.status === "error"
+                          ? "text-rose-600 dark:text-rose-400"
+                          : "text-blue-600 dark:text-blue-400"
+                    }`}>
+                      {desktopBackend?.status || "checking"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                    {desktopBackend?.apiBase || "http://127.0.0.1:8001"}
+                    {desktopBackend?.pid ? ` · PID ${desktopBackend.pid}` : ""}
+                  </p>
+                  {desktopBackend?.lastError && (
+                    <p role="alert" className="text-[11px] text-rose-600 dark:text-rose-400">
+                      {desktopBackend.lastError}
+                    </p>
+                  )}
+                  {desktopBackend?.recentLogs?.length > 0 && (
+                    <pre className="max-h-24 overflow-auto whitespace-pre-wrap text-[10px] text-gray-500 dark:text-gray-400">
+                      {desktopBackend.recentLogs.slice(-4).join("\n")}
+                    </pre>
+                  )}
+                  <button
+                    type="button"
+                    disabled={desktopBackendAction}
+                    onClick={() => runDesktopBackendAction(
+                      desktopBackend?.status === "running" ? restartDesktopBackend : startDesktopBackend,
+                    )}
+                    className="rounded-md border border-gray-300 px-2.5 py-1.5 text-[11px] font-semibold text-gray-700 hover:bg-gray-100 disabled:opacity-50 dark:border-[#1E305C] dark:text-slate-200 dark:hover:bg-[#162344]"
+                  >
+                    {desktopBackendAction ? "Starting…" : desktopBackend?.status === "running" ? "Restart backend" : "Start backend"}
+                  </button>
+                </div>
+              )}
               <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
                 {API_SOURCE_DETAIL}
               </p>

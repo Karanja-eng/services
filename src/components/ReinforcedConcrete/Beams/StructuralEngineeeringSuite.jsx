@@ -403,7 +403,7 @@ const StructuralEngineeringSuite = ({ isDark = false }) => {
             onClick={() => handleTypeSelect(type.id)}
             className="group flex min-h-[44px] flex-col items-start rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B] sm:p-6"
           >
-            <span className="mb-3 rounded-xl bg-amber-500/10 p-2.5 text-amber-500 dark:bg-amber-500/20 dark:text-amber-400">
+            <span className="mb-3 rounded-xl bg-amber-500/10 p-2.5 text-blue-600 dark:bg-amber-500/20 dark:text-blue-400">
               {type.icon}
             </span>
             <span className={`text-lg font-bold ${text.title}`}>{type.name}</span>
@@ -435,7 +435,7 @@ const StructuralEngineeringSuite = ({ isDark = false }) => {
             onClick={() => handleMethodSelect(method.id)}
             className="group rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-[#1E305C] dark:bg-[#0B132B] sm:p-5"
           >
-            <span className="mb-3 block text-amber-500 dark:text-amber-400">{method.icon}</span>
+            <span className="mb-3 block text-blue-600 dark:text-blue-400">{method.icon}</span>
             <span className={`block text-base font-bold ${text.title}`}>{method.name}</span>
             <span className={`mt-1 block text-xs leading-relaxed ${text.subtitle}`}>
               {method.description}

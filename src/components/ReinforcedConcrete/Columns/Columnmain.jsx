@@ -532,7 +532,7 @@ const ColumnApp = () => {
                       {result.status === "success" ? (
                         <div className="space-y-4">
                           <div className="bg-amber-500/10 p-4 rounded-lg border border-blue-100">
-                            <p className="text-xs font-bold text-amber-500 uppercase tracking-wider mb-1">Classification</p>
+                            <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Classification</p>
                             <p className="text-lg font-bold text-blue-900">
                               {result.is_inclined ? `Inclined (${result.classification})` : result.classification}
                             </p>
@@ -761,7 +761,7 @@ const TabButton = ({ active, onClick, children, icon, disabled }) => (
     onClick={onClick}
     disabled={disabled}
     className={`px-6 py-4 font-medium transition-all flex items-center gap-2 ${active
-      ? "text-amber-500 border-b-2 border-amber-500 bg-amber-500/10"
+      ? "text-blue-600 border-b-2 border-amber-500 bg-amber-500/10"
       : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
       } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
   >

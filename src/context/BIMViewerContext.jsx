@@ -1,9 +1,6 @@
 // Single shared ThatOpen Components + SimpleWorld instance for entire app.
 // All consumers get the same initialized world — no second WebGLRenderer ever created.
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
-import { bimEngineStatus } from '../components/interop/compat/thatOpenComponents';
-import { getViewportHost } from '../bim/ViewportHost';
 
 const PUBLIC_URL = (typeof process !== 'undefined' && process.env && process.env.PUBLIC_URL) || '';
 const WORKER_URL = `${PUBLIC_URL}/thatopen/thatopen-fragments-worker.mjs`;
@@ -30,7 +27,7 @@ export function BIMViewerProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState(null);
 
-  const engineStatus = bimEngineStatus();
+  const [engineStatus, setEngineStatus] = useState({ available: true, reason: null });
 
   const disposeViewer = useCallback(() => {
     initPromiseRef.current = null;
@@ -56,17 +53,24 @@ export function BIMViewerProvider({ children }) {
     if (componentsRef.current && worldRef.current && loaderRef.current) {
       return true;
     }
-    if (!engineStatus.available) {
-      const msg = engineStatus.reason || 'ThatOpen Components engine is unavailable.';
-      setError(msg);
-      return false;
-    }
     if (initPromiseRef.current) {
       return initPromiseRef.current;
     }
 
     initPromiseRef.current = (async () => {
       try {
+        const [{ bimEngineStatus }, { getViewportHost }] = await Promise.all([
+          import('../components/interop/compat/thatOpenComponents'),
+          import('../bim/ViewportHost'),
+        ]);
+        const status = bimEngineStatus();
+        setEngineStatus(status);
+        if (!status.available) {
+          const msg = status.reason || 'ThatOpen Components engine is unavailable.';
+          setError(msg);
+          initPromiseRef.current = null;
+          return false;
+        }
         const host = getViewportHost();
         const v = host.viewer;
         hostElRef.current = v.container;
@@ -100,7 +104,7 @@ export function BIMViewerProvider({ children }) {
     })();
 
     return initPromiseRef.current;
-  }, [engineStatus.available, engineStatus.reason]);
+  }, []);
 
   useEffect(() => {
     unmountedRef.current = false;
@@ -117,7 +121,9 @@ export function BIMViewerProvider({ children }) {
 
     ensureInitialized().then((ok) => {
       if (ok && !detached) {
-        unmountHost = getViewportHost().mount(containerEl);
+        import('../bim/ViewportHost').then(({ getViewportHost }) => {
+          if (!detached) unmountHost = getViewportHost().mount(containerEl);
+        });
       }
     });
 

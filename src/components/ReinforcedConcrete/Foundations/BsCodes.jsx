@@ -220,7 +220,7 @@ const BSCodesFoundation = ({ isDark = false, siteSoil = null }) => {
                 key={type}
                 onClick={() => setFoundationType(type)}
                 className={`min-h-[44px] p-3 rounded-lg border-2 transition-all font-medium text-sm flex items-center justify-center text-center ${foundationType === type
-                  ? "border-amber-500 bg-amber-500/10 text-amber-500 dark:text-amber-400 font-semibold shadow-sm"
+                  ? "border-amber-500 bg-amber-500/10 text-blue-600 dark:text-blue-400 font-semibold shadow-sm"
                   : "border-gray-200 dark:border-[#1E305C] hover:border-amber-400/50 dark:hover:border-amber-500/50 dark:bg-[#0D1730] text-gray-700 dark:text-slate-300"
                   }`}
               >
@@ -720,7 +720,7 @@ const BSCodesFoundation = ({ isDark = false, siteSoil = null }) => {
                 key={idx}
                 className="text-sm text-gray-700 flex items-start gap-2"
               >
-                <span className="text-amber-500 mt-1">•</span>
+                <span className="text-blue-600 mt-1">•</span>
                 <span>{ref}</span>
               </li>
             ))}
@@ -780,7 +780,7 @@ const BSCodesFoundation = ({ isDark = false, siteSoil = null }) => {
                 Professional BS Standard Compliant Tool (BS 8110 / BS 8004)
               </p>
             </div>
-            <Settings className="w-6 h-6 text-gray-400 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer transition-colors" />
+            <Settings className="w-6 h-6 text-gray-400 hover:text-blue-600 dark:hover:text-blue-600 cursor-pointer transition-colors" />
           </div>
         </div>
       </header>
@@ -922,7 +922,7 @@ const TabButton = ({ active, onClick, children, icon, disabled }) => (
     disabled={disabled}
     className={`min-h-[44px] px-4 sm:px-6 py-3 font-medium transition-all flex items-center gap-2 ${
       active
-        ? "text-amber-500 border-b-2 border-amber-500 bg-amber-500/10 dark:text-amber-400"
+        ? "text-blue-600 border-b-2 border-amber-500 bg-amber-500/10 dark:text-blue-400"
         : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#162344]"
     } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
   >

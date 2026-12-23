@@ -9,10 +9,10 @@
  * lightweight calculation and BOQ tools load instantaneously with minimal RAM.
  */
 
-// On-demand CAD & BIM Workbench loaders
-export const loadInteropWorkbench = () => import('../components/interop/InteropWorkbench');
-export const loadCadDrawer = () => import('../components/Drawings/cad_drawing');
-export const loadStructuralVisualizer = () => import('../components/Drawings/visualise_component');
+// On-demand CAD & BIM Workbench loaders (unified single shell)
+export const loadInteropWorkbench = () => import('../components/bim_studio/FundiStudioShell');
+export const loadCadDrawer = () => import('../components/bim_studio/FundiStudioShell');
+export const loadStructuralVisualizer = () => import('../components/bim_studio/FundiStudioShell');
 
 // Heavy WASM & ML loaders (isolated from the main bundle)
 export const loadOpenCascade = () => import('opencascade.js');

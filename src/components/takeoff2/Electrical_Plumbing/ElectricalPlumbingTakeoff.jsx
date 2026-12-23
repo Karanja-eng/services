@@ -241,13 +241,13 @@ const ElectricalPlumbingTakeoff = () => {
                             <div className="rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 p-4 text-center dark:border-[#1E305C] dark:bg-[#111C38]/60">
                                 {processing ? (
                                     <div className="flex flex-col items-center py-4">
-                                        <Loader2 className="mb-3 h-10 w-10 animate-spin text-amber-500" aria-hidden="true" />
+                                        <Loader2 className="mb-3 h-10 w-10 animate-spin text-blue-600" aria-hidden="true" />
                                         <h3 className={`text-sm font-bold ${text.title}`}>Analysing building systems</h3>
                                         <p className={`text-xs ${text.subtitle}`}>Identifying fixtures and routing conduits…</p>
                                     </div>
                                 ) : (
                                     <div className="flex flex-col items-center py-2">
-                                        <Upload className="mb-3 h-10 w-10 text-amber-500" aria-hidden="true" />
+                                        <Upload className="mb-3 h-10 w-10 text-blue-600" aria-hidden="true" />
                                         <h3 className={`text-sm font-bold ${text.title}`}>Extract MEP data</h3>
                                         <p className={`mb-4 text-xs ${text.subtitle}`}>
                                             Upload a plan to calculate conduits and pipes.
@@ -347,7 +347,7 @@ const ElectricalPlumbingTakeoff = () => {
                         <>
                             <div className="absolute left-3 top-3 z-10 flex flex-col gap-3 sm:left-6 sm:top-6">
                                 <div className="flex items-center gap-3 rounded-xl border border-slate-700/50 bg-slate-800/80 px-3 py-2 shadow-2xl backdrop-blur-md sm:px-4 sm:py-3">
-                                    <Zap className="h-5 w-5 text-amber-400" aria-hidden="true" />
+                                    <Zap className="h-5 w-5 text-blue-600" aria-hidden="true" />
                                     <div>
                                         <span className="block text-[10px] font-bold uppercase tracking-tight text-slate-400">System view</span>
                                         <span className="text-xs font-black text-slate-100 sm:text-sm">MEP network visualiser</span>

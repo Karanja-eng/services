@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { SiteBoreholeKind, SiteModel, SitePlot, SiteProvenance } from './engine/bim-contract';
 import { computeSetbackPolygon, type SetbackRulesConfig } from './engine/site-rules';
 import type { TerrainSurfaceResult } from './engine/site-terrain';
+import { buildTinSurface } from './engine/site-terrain';
 import { footprintSitePolygon } from './engine/site-transform';
 import { createLayerGroupWrapper, type ViewportHostAPI, type ViewportLayer } from './ViewportHost';
 
@@ -281,5 +282,46 @@ export function registerSiteLayers(
   for (const layer of layers) {
     host.addLayer(layer);
   }
+  return layers;
+}
+
+export function createSiteOverlayLayers(
+  site: SiteModel,
+  rules: SetbackRulesConfig = { default: 2, label: 'verify against county/planning rules' },
+): ViewportLayer[] {
+  const origin = resolveSiteOrigin(site);
+  const layers: ViewportLayer[] = [
+    createSiteBoundaryLayer(site, origin),
+    createSiteSetbacksLayer(site.plot, rules, origin),
+    createSiteFootprintsLayer(site, origin),
+    createSiteBoreholesLayer(site, origin),
+  ];
+  const surfaces = site.terrain?.surfaces ?? [];
+  const addSurface = (kind: 'EG' | 'FG', surfaceId?: string) => {
+    if (!surfaceId) return;
+    const surface = surfaces.find((item) => item.id === surfaceId);
+    const stationIds = new Set(surface?.stationIds ?? []);
+    const stations = site.stations.filter(
+      (station) =>
+        typeof station.rl === 'number' &&
+        (stationIds.size === 0 || stationIds.has(station.id)),
+    );
+    if (stations.length < 3) return;
+    const terrain = buildTinSurface({
+      id: surfaceId,
+      name: surface?.name ?? `${kind} terrain`,
+      kind,
+      stations,
+      contourIntervalM: surface?.contourIntervalM ?? 1,
+    });
+    if (kind === 'EG') {
+      layers.push(createSiteTerrainEgLayer(terrain, { origin }));
+      layers.push(createSiteContoursLayer(terrain, { origin }));
+    } else {
+      layers.push(createSiteTerrainFgLayer(terrain, { origin }));
+    }
+  };
+  addSurface('EG', site.terrain?.egSurfaceId);
+  addSurface('FG', site.terrain?.fgSurfaceId);
   return layers;
 }

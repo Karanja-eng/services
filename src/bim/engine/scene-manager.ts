@@ -439,7 +439,9 @@ export class SceneManager {
       for (const e of model.elements) if (next.get(e.storeyId) !== this.storeys.get(e.storeyId)) this.pending.add(e.id);
       this.storeys = next;
     }
-    for (const list of [c.removed, c.added, c.modified]) list.forEach(id => this.pending.add(id));
+    for (const list of [c.removed, c.added, c.modified, (c as unknown as { updated?: Id[] }).updated]) {
+      list?.forEach(id => this.pending.add(id));
+    }
     if (this.pending.size && !this.queued) {
       this.queued = true;
       queueMicrotask(() => this.flush());

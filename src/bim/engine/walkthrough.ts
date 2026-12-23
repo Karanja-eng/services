@@ -75,7 +75,7 @@ export class WalkthroughController{
       if(!ns.length)break;
       m=slideResolve(m,ns);if(it===0)m.add(push);
     }
-    if(Number.isFinite(m.x+m.y))this.pos.x+=m.x,this.pos.y+=m.y;
+    if(Number.isFinite(m.x+m.y)){this.pos.x+=m.x;this.pos.y+=m.y;}
   }
   update(ms:number){
     if(!this.enabled)return;

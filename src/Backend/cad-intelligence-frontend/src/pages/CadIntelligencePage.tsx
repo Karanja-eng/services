@@ -65,7 +65,7 @@ export function CadIntelligencePage() {
                 {structural.warnings.length === 0 ? (
                   <p className="text-sm text-gray-500">No warnings</p>
                 ) : (
-                  <ul className="list-disc pl-5 text-sm text-amber-700">
+                  <ul className="list-disc pl-5 text-sm text-blue-600">
                     {structural.warnings.map((warning, i) => <li key={i}>{warning}</li>)}
                   </ul>
                 )}

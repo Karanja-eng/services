@@ -192,19 +192,19 @@ const SettlementChart = ({ data, pointId, warningThreshold = -10, criticalThresh
             <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
                 <div className={`${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} p-2 rounded transition-colors`}>
                     <div className={isDark ? 'text-gray-400' : 'text-gray-600'}>Latest</div>
-                    <div className={`font-mono font-semibold ${isDark ? 'text-amber-400' : 'text-gray-900'}`}>
+                    <div className={`font-mono font-semibold ${isDark ? 'text-blue-600' : 'text-gray-900'}`}>
                         {data[data.length - 1]?.settlement_mm.toFixed(2)} mm
                     </div>
                 </div>
                 <div className={`${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} p-2 rounded transition-colors`}>
                     <div className={isDark ? 'text-gray-400' : 'text-gray-600'}>Total Change</div>
-                    <div className={`font-mono font-semibold ${isDark ? 'text-amber-400' : 'text-gray-900'}`}>
+                    <div className={`font-mono font-semibold ${isDark ? 'text-blue-600' : 'text-gray-900'}`}>
                         {(data[data.length - 1]?.settlement_mm - data[0]?.settlement_mm).toFixed(2)} mm
                     </div>
                 </div>
                 <div className={`${isDark ? 'bg-gray-700/50' : 'bg-gray-50'} p-2 rounded transition-colors`}>
                     <div className={isDark ? 'text-gray-400' : 'text-gray-600'}>Rate (last 30d)</div>
-                    <div className={`font-mono font-semibold ${isDark ? 'text-amber-400' : 'text-gray-900'}`}>
+                    <div className={`font-mono font-semibold ${isDark ? 'text-blue-600' : 'text-gray-900'}`}>
                         -0.84 mm/day
                     </div>
                 </div>
@@ -579,15 +579,15 @@ const MonitoringDashboard = ({ isDark }) => {
                     <div className="grid grid-cols-3 gap-4">
                         <div className="flex items-center gap-2">
                             <span className="font-bold uppercase opacity-50">Confidence:</span>
-                            <span className={isDark ? 'text-amber-400' : 'text-gray-900'}>95% (k=1.96)</span>
+                            <span className={isDark ? 'text-blue-600' : 'text-gray-900'}>95% (k=1.96)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="font-bold uppercase opacity-50">MDM:</span>
-                            <span className={isDark ? 'text-amber-400' : 'text-gray-900'}>5.54 mm</span>
+                            <span className={isDark ? 'text-blue-600' : 'text-gray-900'}>5.54 mm</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="font-bold uppercase opacity-50">Units:</span>
-                            <span className={isDark ? 'text-amber-400' : 'text-gray-900'}>Millimeters (mm)</span>
+                            <span className={isDark ? 'text-blue-600' : 'text-gray-900'}>Millimeters (mm)</span>
                         </div>
                     </div>
                 </div>

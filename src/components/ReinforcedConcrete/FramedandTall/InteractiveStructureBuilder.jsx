@@ -1041,7 +1041,7 @@ const InteractiveStructureBuilder = ({
                     role="status"
                     className={`flex flex-wrap items-center gap-2 border-b px-3 py-1.5 text-xs ${
                         analysisStale || designStale
-                            ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-100'
+                            ? 'border-amber-300 bg-amber-50 text-blue-600 dark:border-amber-800 dark:bg-amber-950/60 dark:text-blue-400'
                             : 'border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-100'
                     }`}
                 >
@@ -1742,7 +1742,7 @@ const InteractiveStructureBuilder = ({
                 }}>
                     <div style={{ position: 'relative', marginBottom: '40px' }}>
                         <Hammer
-                            className="animate-hit origin-top text-amber-500"
+                            className="animate-hit origin-top text-blue-600"
                             size={64}
                             style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
                         />
@@ -1757,7 +1757,7 @@ const InteractiveStructureBuilder = ({
                             boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
                             border: '1px solid #eef2f6'
                         }}>
-                            <Box size={20} className="text-amber-500" />
+                            <Box size={20} className="text-blue-600" />
                             <h2 style={{
                                 margin: 0,
                                 fontSize: '24px',

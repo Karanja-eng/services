@@ -1,13 +1,13 @@
 import React, { useState, useRef, useMemo } from 'react';
 import UnifiedViewportMount from '../../../bim/UnifiedViewportMount';
-const useThree = () => ({});
-const useFrame = () => {};
-const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 import { OrbitControls, Text, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { Stage, Layer, Rect, Line as KonvaLine, Circle, Text as KonvaText } from 'react-konva';
 import { LineChart, Line as RechartsLine, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { Upload, Download, Eye, EyeOff, Grid3x3, Layers } from 'lucide-react';
+const useThree = () => ({});
+const useFrame = () => {};
+const R3FViewport = (props) => <UnifiedViewportMount mode="3d" {...props} />;
 
 // ============================================================================
 // 3D CORRIDOR VISUALIZATION (React Three Fiber)
@@ -340,7 +340,7 @@ const SightDistanceEnvelope = ({ data, designSpeed, roadCondition }) => {
             <div className="mt-4 grid grid-cols-3 gap-4 text-xs">
                 <div className="p-2 bg-amber-500/10 rounded">
                     <div className="font-semibold text-blue-900">Design Speed</div>
-                    <div className="text-amber-500">{designSpeed} km/h</div>
+                    <div className="text-blue-600">{designSpeed} km/h</div>
                 </div>
                 <div className="p-2 bg-yellow-50 rounded">
                     <div className="font-semibold text-yellow-900">Road Condition</div>

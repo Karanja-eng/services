@@ -431,7 +431,7 @@ const DeflectionTableCalculator = () => {
                                 <tr key={i} className="hover:bg-gray-200/50 transition-colors">
                                     <td className="px-4 py-2 font-mono">{row.chainage}</td>
                                     <td className="px-4 py-2 text-right font-mono">{row.distance}</td>
-                                    <td className="px-4 py-2 text-right font-mono text-amber-500">{row.deflection}</td>
+                                    <td className="px-4 py-2 text-right font-mono text-blue-600">{row.deflection}</td>
                                     <td className="px-4 py-2 text-right font-mono">{row.chord}</td>
                                 </tr>
                             ))}
@@ -547,7 +547,7 @@ const OffsetCalculator = () => {
                     </div>
                     <div className="text-sm">
                         <span className="text-gray-600 block">Bearing:</span>
-                        <span className="font-mono font-semibold text-amber-500">{result.bearing}°</span>
+                        <span className="font-mono font-semibold text-blue-600">{result.bearing}°</span>
                     </div>
                 </div>
             )}

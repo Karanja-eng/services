@@ -1,111 +1,73 @@
-from fastapi import APIRouter, HTTPException
+"""Remote Qwen3-VL assistant router (/qwen_model/*), backed by central model_client."""
+from __future__ import annotations
+
+from typing import List, Optional
+
+import httpx
+from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-import subprocess
-import requests
-import json
-from typing import Optional, List
-import urllib3
 
-# Disable SSL warnings for ngrok/development tunnels
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-# Use a session for more robust streaming connections
-session = requests.Session()
-session.verify = False
-# session.headers.update({"ngrok-skip-browser-warning": "true"})
+from api.services.model_client import (
+    ModelUnavailableError,
+    build_user_message,
+    model_client,
+)
+from api.services.rag_orchestrator import (
+    ENGINEERING_GUARDRAIL,
+    augment_messages,
+    should_autoinject,
+)
 
 router = APIRouter()
 
+
 class Prompt(BaseModel):
-    text: str
-    images: Optional[List[str]] = None  # Base64 encoded images
+    text: str = ""
+    images: Optional[List[str]] = None  # Base64 encoded images or data URLs
     mode: Optional[str] = "fast"       # "fast" or "thinking"
+    adapter: Optional[str] = None      # Optional LoRA adapter ID
+
 
 def preload_model():
-    """
-    Preloads the Gemma3 model via local Ollama HTTP API.
-    """
-    print("🧠 Preloading Gemma3-1B model via Local HTTP API...")
-    try:
-        url = "http://localhost:11434/api/generate"
-        # url = "https://lorrie-hideless-niko.ngrok-free.dev/generate" # COLAB_FALLBACK
-        payload = {
-            "model": "gemma3:1b-it-qat",
-            "prompt": "hi",
-            "stream": False,
-            "keep_alive": -1 # Keep model loaded in RAM
-        }
-        # Short timeout as we just want to trigger loading
-        requests.post(url, json=payload, timeout=6)
-        print("✅ Gemma3-1B model preloaded and ready")
-    except Exception as e:
-        print(f"⚠️  Preload notification: Ollama API might be initializing... ({str(e)})")
+    """No-op on Lenovo: model weights are hosted remotely on Google Colab."""
+    return None
+
 
 @router.get("/status")
-def get_status():
-    """
-    Checks if the local AI model endpoint is reachable.
-    """
-    url = "http://localhost:11434/api/generate"
-    try:
-        # Increased timeout to 15s to allow for model loading/wake-up
-        response = requests.post(url, json={"model": "gemma3:1b-it-qat", "prompt": "hi", "stream": False}, timeout=15)
-        if response.status_code == 200:
-            print(f"✅ AI Live at {url}")
-            return {"status": "live", "message": "Local Gemma3 model found"}
-    except Exception as e:
-        print(f"⚠️ Local AI Status Check Failed: {str(e)}")
-            
-    return {"status": "offline", "message": "Local AI model not found"}
+async def get_status():
+    """Check remote Colab model readiness without exposing credentials."""
+    return await model_client.health()
+
 
 @router.post("/generate_stream")
-def generate_stream(prompt: Prompt):
-    try:
-        url = "http://localhost:11434/api/generate"
-        # url = "https://lorrie-hideless-niko.ngrok-free.dev/generate" # COLAB_FALLBACK
-        
-        # Build payload for local Ollama
-        payload = {
-            "model": "gemma3:1b-it-qat",
-            "prompt": prompt.text,
-            "stream": True,
-            "options": {
-                "temperature": 0.7,
-                "top_p": 0.9,
-                "num_thread": 6,
-                "num_ctx": 4096
-            }
-        }
+async def generate_stream(prompt: Prompt):
+    user_msg = build_user_message(prompt.text, prompt.images)
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You are Fundi Studio's construction and structural engineering AI assistant. "
+                f"{ENGINEERING_GUARDRAIL}"
+            ),
+        },
+        user_msg,
+    ]
+    if should_autoinject():
+        messages = augment_messages(messages, k=4, budget_chars=5000)
 
-        def stream():
-            try:
-                # with session.post(url, json=payload, stream=True, timeout=600, verify=False) as response: # COLAB_STYLE
-                with requests.post(url, json=payload, stream=True, timeout=600) as response:
-                    if response.status_code != 200:
-                        error_detail = response.text
-                        print(f"❌ Ollama error {response.status_code}: {error_detail}")
-                        yield f"Error: Ollama returned {response.status_code}. Details: {error_detail}\n"
-                        return
+    async def stream():
+        try:
+            async for chunk in model_client.stream_chat(
+                messages,
+                adapter=prompt.adapter,
+            ):
+                yield chunk
+        except ModelUnavailableError as exc:
+            yield f"Error: {exc}\n"
+        except httpx.HTTPError as exc:
+            yield f"Error: Remote model request failed ({exc})\n"
+        except Exception as exc:
+            yield f"Error: {exc}\n"
 
-                    # Handling local Ollama stream chunks
-                    for line in response.iter_lines():
-                        if line:
-                            try:
-                                chunk = json.loads(line)
-                                if "response" in chunk:
-                                    yield chunk["response"]
-                                if chunk.get("done"):
-                                    break
-                            except:
-                                yield line.decode('utf-8')
-
-            except Exception as stream_error:
-                print(f"❌ Streaming error: {str(stream_error)}")
-                yield f"Error: {str(stream_error)}\n"
-
-        return StreamingResponse(stream(), media_type="text/plain")
-
-    except Exception as e:
-        print(f"❌ Generate stream error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+    return StreamingResponse(stream(), media_type="text/plain")

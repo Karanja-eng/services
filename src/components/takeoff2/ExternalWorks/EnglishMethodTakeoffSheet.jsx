@@ -1019,7 +1019,7 @@ export default function EnglishMethodTakeoffSheet({
             <span>Spreadsheet View</span>
           </button>
         </div>
-        <div className="text-xs font-mono font-bold text-gray-800 dark:text-amber-400">
+        <div className="text-xs font-mono font-bold text-gray-800 dark:text-blue-400">
           Grand Total: {calculateGrandTotal().toLocaleString("en-KE", { style: "currency", currency: "KES" })}
         </div>
       </div>
@@ -1076,7 +1076,7 @@ export default function EnglishMethodTakeoffSheet({
               {/* Card Header */}
               <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2 dark:border-[#1E305C]">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-700 dark:bg-[#162344] dark:text-amber-400">
+                  <span className="rounded bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-700 dark:bg-[#162344] dark:text-blue-400">
                     {item.billNo}.{item.itemNo}
                   </span>
                   <input
@@ -1145,7 +1145,7 @@ export default function EnglishMethodTakeoffSheet({
                 </div>
                 <div>
                   <div className="text-[10px] uppercase font-bold text-gray-500 dark:text-slate-400">Amount</div>
-                  <div className="font-mono text-xs font-bold text-amber-600 dark:text-amber-400 truncate">
+                  <div className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400 truncate">
                     {item.amount != null ? item.amount.toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "0.00"}
                   </div>
                 </div>

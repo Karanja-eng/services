@@ -47,7 +47,7 @@ export default function SiteSoilSelector({
           className={`px-2 py-0.5 rounded font-semibold ${
             soilSource === 'site'
               ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300'
-              : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+              : 'bg-amber-100 text-blue-600 dark:bg-amber-900/40 dark:text-blue-400'
           }`}
         >
           {soilSource === 'site' ? 'Site Linked' : 'Manual Override'}

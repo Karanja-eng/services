@@ -150,7 +150,7 @@ export function RCSettings({
             {/* Structural Analysis Controls */}
             {analysisResults && (
                 <section className={`p-3 rounded ${bgSection} border border-amber-500/20`}>
-                    <h3 className="text-sm font-semibold mb-3 flex items-center text-amber-500">
+                    <h3 className="text-sm font-semibold mb-3 flex items-center text-blue-600">
                         <Code className="w-4 h-4 mr-2" />
                         Structural Analysis
                     </h3>

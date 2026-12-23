@@ -10,6 +10,12 @@ from typing import AsyncIterator
 import httpx
 
 from .query_handlers import AssistantResponse, ModelSource, cache
+from api.services.model_client import ModelUnavailableError, model_client
+from api.services.rag_orchestrator import (
+    ENGINEERING_GUARDRAIL,
+    augment_messages,
+    should_autoinject,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -58,17 +64,36 @@ async def _sse_data(response: httpx.Response) -> AsyncIterator[str]:
 
 
 async def _stream_qwen(prompt: str, url: str) -> AsyncIterator[str]:
-    """AI_MODEL_URL is the full URL of an OpenAI-compatible chat completions endpoint."""
-    headers = {}
-    if key := os.getenv("AI_MODEL_API_KEY"):
+    """Stream from the central OpenAI-compatible remote model client."""
+    messages = [
+        {
+            "role": "system",
+            "content": f"You are Fundi Studio's BIM engineering assistant. {ENGINEERING_GUARDRAIL}",
+        },
+        {"role": "user", "content": prompt},
+    ]
+    if should_autoinject():
+        messages = augment_messages(messages, k=4, budget_chars=5000)
+
+    cfg = model_client.config()
+    if cfg.configured and (url == cfg.base_url or url == cfg.chat_completions_url):
+        try:
+            async for chunk in model_client.stream_chat(messages, max_tokens=MAX_TOKENS):
+                yield chunk
+            return
+        except ModelUnavailableError as exc:
+            raise AIModelError(str(exc)) from exc
+
+    headers = {"ngrok-skip-browser-warning": "true"}
+    if key := (os.getenv("FUNDI_MODEL_API_KEY") or os.getenv("AI_MODEL_API_KEY")):
         headers["Authorization"] = f"Bearer {key}"
     body = {
-        "model": os.getenv("AI_MODEL_NAME", QWEN_MODEL),
-        "messages": [{"role": "user", "content": prompt}],
+        "model": os.getenv("FUNDI_MODEL_NAME") or os.getenv("AI_MODEL_NAME", QWEN_MODEL),
+        "messages": messages,
         "max_tokens": MAX_TOKENS,
         "stream": True,
     }
-    async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+    async with httpx.AsyncClient(timeout=TIMEOUT, verify=False) as client:
         async with client.stream("POST", url, json=body, headers=headers) as response:
             response.raise_for_status()
             async for data in _sse_data(response):
@@ -110,7 +135,9 @@ async def _stream_claude(prompt: str) -> AsyncIterator[str]:
 
 async def stream_ai_model(prompt: str) -> AsyncIterator[str]:
     """Qwen first when configured. Fall back only if it has produced no text."""
-    if url := os.getenv("AI_MODEL_URL"):
+    cfg = model_client.config()
+    url = cfg.chat_completions_url if cfg.enabled and cfg.configured else os.getenv("AI_MODEL_URL")
+    if url:
         produced = False
         try:
             async for chunk in _stream_qwen(prompt, url):

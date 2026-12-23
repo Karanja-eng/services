@@ -27,86 +27,11 @@ import Sidebar from "./components/Sidebar";
 import RightSidebar from "./components/RightSidebar";
 import MobileBottomNav from "./components/MobileBottomNav";
 import { useSwipeSidebar } from "../hooks/useSwipeSidebar";
-import ChatPage from "./components/ChatPage"; // Home Page
-import EngineeringMessageRenderer from "./chat/EngineeringMessageRenderer";
-import SurveyingApp from "./Surveying/surveying_app";
-import EarthworksQSModule from "./Surveying/Earthworks/erathworks";
-import GNSSModuleDemo from "./Surveying/Geoid_model/geoid_model";
-import RouteSurveyingModule from "./Surveying/Road_Railway/main_road";
-import UtilitiesInfrastructureModule from "./Surveying/Utilities/Utilities_infrastructure";
-import SurveyingDashboard from "./Surveying/Setting_&_construction/surveying_dashboard";
-import TerrainModeler from "./Surveying/Contouring/Contouring_terrain";
-import SiteWorkspace from "./Surveying/Site/SiteWorkspace";
-import MonitoringDashboard from "./Surveying/Deformation_&_Monitoring/monitoring_deformation";
-import SoilMechanicsModule from "./Soil_mechanics/soil_mechanics";
-
-import RoadApp from "./Drawing_Components/Roads/RoadApp";
-import ColumnsBeamsApp from "./Drawing_Components/Columns_Beams/ColumnsBeamsApp";
-import { RoofStructureApp } from "./Drawing_Components/roof-structure/index";
-import SlabModule from "./Drawing_Components/slabs/SlabModule";
-import DimensionsApp from "./Drawing_Components/Dimensions/App";
-import MaterialsApp from "./Drawing_Components/Materials/App";
-import ElectricalApp from "./electrical/ElectricalApp";
-import PlumbingApp from "./plumbing/PlumbingApp";
-
-import StructuralEngineeeringSuite from "./ReinforcedConcrete/Beams/StructuralEngineeeringSuite";
-import Columnmain from "./ReinforcedConcrete/Columns/Columnmain";
-import StairDesignerApp from "./ReinforcedConcrete/Stairs/stair_main_app";
-import FoundationMainApp from "./ReinforcedConcrete/Foundations/foundation_main_app";
-import WallDesignCalculator from "./ReinforcedConcrete/Walls/main_wall_app";
-import MainSlabApp from "./ReinforcedConcrete/Slabs/main_slab_app";
-import MainRetainingApp from "./ReinforcedConcrete/Rwall/main_app_component";
-
-import FramedStructureComponent from "./ReinforcedConcrete/FramedandTall/eurocode_structural_app";
-import { StructuralWorkspace } from "./structural-workspace";
-
-import SteelDesignApp from "./SteelDesign/steel_design_app";
-import BoltedConnectionsModule from "./SteelDesign/bolted_connections_frontend";
-import WeldedConnectionsModule from "./SteelDesign/welded_joints_frontend";
-
-//////////////////////////TakingOff /////////////////////
-// REPLACED COMPONENTS
-import EnglishMethodTakeoffSheet from "./takeoff2/ExternalWorks/EnglishMethodTakeoffSheet";
-import { UniversalSheet, UniversalBOQ } from "./takeoff2/universal_component";
-
-// import QuantityTakeoff from "./takeoff2/QuantityTakeoff"; // REMOVED
-// import ApproximateQuantities from "./takeoff2/ApproximateQuantities"; // REMOVED
-// import BOQ from "./takeoff2/BOQ"; // REMOVED
-
-import DocumentViewer from "./takeoff2/DocumentViewer";
-
-import DrainageComponenet from "./takeoff2/Manhole/MainTakeoff";
-import RoofComponent from "./takeoff2/RoofWorks/RoofMain";
-import ExternalWorksComponent from "./takeoff2/ExternalWorks/MainExternalWorks";
-import SepticTakeoffApp from "./takeoff2/septik/septik_tank";
-import SwimmingPoolTakeoffApp from "./takeoff2/swimming/swimming_pool";
-import BasementTakeoffApp from "./takeoff2/Basement_Takeoff";
-import RCCSuperstructureApp from "./takeoff2/superstructure";
-import DoorWindowTakeoff from "./takeoff2/Door_Window/Doors&Window";
-import InternalFinishesTakeoff from "./takeoff2/Internal_Finishes/internal_finishes";
-import SuperstructureTakeoffApp from "./takeoff2/Superstructure/Superstructure_takeoff";
-import UnderGroundTankComponent from "./takeoff2/underground_tank";
-import SubstructureTakeoffApp from "./takeoff2/SubStrucure_works/substructure_works";
-import StaircaseTakeoffApp from "./takeoff2/Stairs/Enhanced_Stairs";
-import ElectricalPlumbingTakeoff from "./takeoff2/Electrical_Plumbing/ElectricalPlumbingTakeoff";
-
-//////////////////////////TakingOff /////////////////////
-
-///////// Timber //////////
-///////// Timber //////////
-import TimberUI from "./Timber/Timber_ui";
-
-///////// Timber //////////
-
-//// Masonry //////
-import MasonryUI from "./masonry/Masonry_ui";
-
-//// Masonry //////
-
 import { getToolMeta, getGroupLabel } from "../navigation/toolRegistry";
 import { NavigationProvider, useNavigationController } from "../navigation/NavigationContext";
 import AgentComposer from "./chat/AgentComposer";
 import AgentWorkspaceShell from "./chat/AgentWorkspaceShell";
+import ArtifactWorkspaceRenderer from "./chat/ArtifactWorkspaceRenderer";
 import { AGENT_MODES, getModelProvider } from "../agent/modelAdapter";
 import {
   loadArtifacts,
@@ -119,11 +44,9 @@ import { API_BASE } from "../config/runtime";
 import { TakeoffBridgeProvider } from "../state/TakeoffBridgeContext";
 import { rememberToolVisit } from "../state/recentTools";
 import BrandLogo from "./shared/BrandLogo";
-
-// Lazy-loaded heavy CAD, BIM & 3D visualization engines (loaded on-demand to protect V8 heap memory)
-const CadDrawer = lazy(() => import("./Drawings/cad_drawing"));
-const StructuralVisualizationComponent = lazy(() => import("./Drawings/visualise_component"));
-const InteropWorkbench = lazy(() => import("./interop/InteropWorkbench"));
+const ChatPage = lazy(() => import("./components/ChatPage"));
+const SystemCheckPage = lazy(() => import("./SystemCheckPage"));
+const FundiStudioShell = lazy(() => import("./bim_studio/FundiStudioShell"));
 const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
 
 const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
@@ -154,202 +77,6 @@ const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
  * assistant", not "the backend is down".
  */
 const ASSISTANT_URL = `${API_BASE}/qwen_model/generate_stream`;
-
-/* -------------------------------------------------------------------------- */
-/*  Quantity-surveying document wrappers                                      */
-/*                                                                            */
-/*  These deliberately stay thin: the measurement documents (taking-off      */
-/*  sheet, dimension paper, BOQ) are standard documents and must not be       */
-/*  redesigned. Only the shared page header/action row is standardised, and   */
-/*  it collapses to a wrap-friendly layout on phones.                         */
-/* -------------------------------------------------------------------------- */
-
-const DocumentShell = ({ title, subtitle, actions, children }) => (
-  <div className="flex h-full min-h-0 flex-col">
-    <div className="flex flex-col gap-2 border-b border-gray-200 bg-white px-3 py-2.5 dark:border-[#1E305C] dark:bg-[#0B132B] sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
-      <div className="min-w-0">
-        <h1 className="truncate text-base font-bold text-gray-900 dark:text-white sm:text-xl">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mt-0.5 text-[11px] text-gray-500 dark:text-slate-400 sm:text-xs">
-            {subtitle}
-          </p>
-        )}
-      </div>
-      <div className="flex flex-wrap gap-2">{actions}</div>
-    </div>
-    <div className="min-h-0 flex-1 overflow-auto bg-gray-50 p-2 dark:bg-[#070D1E] sm:p-4">
-      {children}
-    </div>
-  </div>
-);
-
-const QuantityTakeoffWrapper = ({ takeoffData, setTakeoffData }) => {
-  const navigate = useNavigate();
-  return (
-    <DocumentShell
-      title="Quantity Takeoff (English Method)"
-      subtitle="Timesing · dimensioning · squaring"
-      actions={
-        <>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/approximate")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            View Sheet
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/boq")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            View BOQ
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/documents")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Documents
-          </button>
-        </>
-      }
-    >
-      <EnglishMethodTakeoffSheet
-        initialItems={takeoffData}
-        onChange={setTakeoffData}
-        projectInfo={{
-          projectName: "Manual Takeoff Project",
-          clientName: "Client Name",
-          projectDate: new Date().toLocaleDateString(),
-        }}
-      />
-    </DocumentShell>
-  );
-};
-
-const ApproximateQuantitiesWrapper = ({ takeoffData }) => {
-  const navigate = useNavigate();
-  return (
-    <DocumentShell
-      title="Dimension Paper"
-      subtitle="Standard dimension paper derived from the current takeoff"
-      actions={
-        <>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/taking-off")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Edit Takeoff
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/boq")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            View BOQ
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/documents")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Documents
-          </button>
-        </>
-      }
-    >
-      <UniversalSheet items={takeoffData} />
-    </DocumentShell>
-  );
-};
-
-const BOQWrapper = ({ takeoffData, setTakeoffData }) => {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("edit_takeoff");
-
-  return (
-    <DocumentShell
-      title={
-        activeTab === "edit_takeoff"
-          ? "Edit Takeoff (Elemental Method)"
-          : activeTab === "sheet"
-          ? "Dimension Paper"
-          : "Bill of Quantities"
-      }
-      subtitle={
-        activeTab === "edit_takeoff"
-          ? "Timesing · dimensioning · squaring"
-          : activeTab === "sheet"
-          ? "Standard dimension paper derived from the current takeoff"
-          : "Priced bill generated from the current takeoff"
-      }
-      actions={
-        <>
-          <button
-            type="button"
-            onClick={() => setActiveTab("edit_takeoff")}
-            className={`${action.base} ${activeTab === "edit_takeoff" ? action.primary : action.secondary}`}
-          >
-            Edit Takeoff (Elemental Method)
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("sheet")}
-            className={`${action.base} ${activeTab === "sheet" ? action.primary : action.secondary}`}
-          >
-            View Sheet
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("boq")}
-            className={`${action.base} ${activeTab === "boq" ? action.primary : action.secondary}`}
-          >
-            View BOQ
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/documents")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Documents
-          </button>
-        </>
-      }
-    >
-      {activeTab === "edit_takeoff" ? (
-        <EnglishMethodTakeoffSheet
-          initialItems={takeoffData}
-          onChange={setTakeoffData}
-          projectInfo={{
-            projectName: "Manual Takeoff Project",
-            clientName: "Client Name",
-            projectDate: new Date().toLocaleDateString(),
-          }}
-        />
-      ) : activeTab === "sheet" ? (
-        <UniversalSheet items={takeoffData} />
-      ) : (
-        <UniversalBOQ items={takeoffData} />
-      )}
-    </DocumentShell>
-  );
-};
-
-const DocumentViewerWrapper = () => {
-  const navigate = useNavigate();
-  return (
-    <DocumentViewer
-      onViewDiagram={() => {}}
-      onGoToTakeoff={() => navigate("/quantity/manual/taking-off")}
-      onGoToApproximate={() => navigate("/quantity/manual/approximate")}
-      onGoToBOQ={() => navigate("/quantity/manual/boq")}
-    />
-  );
-};
 
 /* -------------------------------------------------------------------------- */
 /*  Chat input                                                                */
@@ -413,7 +140,7 @@ const ChatInputWithLogic = ({
               <button
                 type="button"
                 onClick={handleExpandToggle}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-400 hover:text-blue-600 dark:hover:text-blue-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 title="Expand to fullscreen"
                 aria-label="Expand query editor"
               >
@@ -523,22 +250,41 @@ const ChatInputWithLogic = ({
  *   and a back control returns to the tool's registered parent route.
  */
 const IMMERSIVE_ROUTES = [
-  "/structural/workspace",
-  "/interop/cad-bim",
+  "/structural",
+  "/interop",
   "/drawing",
   "/visualise",
+  "/surveying",
+  "/quantity",
 ];
 
 const AppLayout = ({ children, isDark, toggleTheme }) => {
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(false);
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false);
+  const [workspaceMode, setWorkspaceMode] = useState(() => {
+    try {
+      return localStorage.getItem("fundi_workspace_mode") === "agentic" ? "agentic" : "ide";
+    } catch {
+      return "ide";
+    }
+  });
+  const [isDesktopWorkspace, setIsDesktopWorkspace] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches
+  );
 
   // Chat State
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [attachments, setAttachments] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false); // Toggle for chat results view
+  const [chatOpen, setChatOpen] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(min-width: 768px)").matches) return false;
+    try {
+      return localStorage.getItem("fundi_workspace_mode") === "agentic";
+    } catch {
+      return false;
+    }
+  });
   const fileInputRef = useRef(null);
 
   // Shared Takeoff State
@@ -560,6 +306,26 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
   const nav = useNavigationController();
   const isHomePage = location.pathname === "/";
   const isImmersive = IMMERSIVE_ROUTES.some((r) => location.pathname.startsWith(r));
+  const activeArtifact = useMemo(
+    () => artifacts.find((artifact) => artifact.id === activeArtifactId) || null,
+    [artifacts, activeArtifactId]
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const updateWorkspaceSize = () => setIsDesktopWorkspace(media.matches);
+    updateWorkspaceSize();
+    media.addEventListener("change", updateWorkspaceSize);
+    return () => media.removeEventListener("change", updateWorkspaceSize);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("fundi_workspace_mode", workspaceMode);
+    } catch {
+      // Storage can be unavailable in private or embedded webviews.
+    }
+  }, [workspaceMode]);
 
   useEffect(() => {
     saveArtifacts(artifacts);
@@ -623,10 +389,27 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
     );
   };
 
+  const handleArtifactFormResult = ({ design, cad, parameters }) => {
+    const record = createArtifactRecord({
+      type: "cad",
+      title: `Beam ${parameters.width_mm}×${parameters.depth_mm}mm Detail`,
+      sourceTool: "cad_draw",
+      data: { ...cad, parameters, design },
+      fileRef: cad?.dxf_api_url,
+    });
+    handleAddOrReviseArtifact(record);
+  };
+
+  const selectWorkspaceMode = (mode) => {
+    setWorkspaceMode(mode);
+    setChatOpen(mode === "agentic");
+  };
+
   const handleSend = async () => {
     if (!input.trim() && attachments.length === 0) return;
 
     const promptText = input.trim();
+    setWorkspaceMode("agentic");
     setChatOpen(true);
     const userMessage = {
       text: promptText,
@@ -699,10 +482,30 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
     }, 100);
 
     try {
+      const imageAttachments = (userMessage.attachments || []).filter(
+        (att) => att?.file && (!att.type || att.type.startsWith("image/"))
+      );
+      const images = await Promise.all(
+        imageAttachments.map(
+          (att) =>
+            new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ""));
+              reader.onerror = () => reject(reader.error || new Error("Failed to read image"));
+              reader.readAsDataURL(att.file);
+            })
+        )
+      );
+
+      const payload = { text: userMessage.text };
+      if (images.length > 0) {
+        payload.images = images;
+      }
+
       const response = await fetch(ASSISTANT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: userMessage.text }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
@@ -841,7 +644,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
       label: "AI Offline",
     },
     connecting: {
-      badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+      badge: "bg-amber-100 text-blue-600 dark:bg-amber-900/30 dark:text-blue-400",
       dot: "bg-amber-500 animate-pulse",
       label: "Connecting",
     },
@@ -859,7 +662,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
     <div
       className={`flex h-screen w-full flex-col overflow-hidden bg-gray-50 dark:bg-black transition-colors duration-300 ${
         isDark ? "dark" : ""
-      }`}
+      } fundi-app-shell`}
       // `100dvh` accounts for mobile browser chrome; the inline style wins over
       // the `h-screen` fallback regardless of Tailwind's utility ordering.
       style={{ height: "100dvh" }}
@@ -928,7 +731,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             </button>
           </div>
 
-          {/* Middle: active tool identity (and the inline chat input on ≥md) */}
+          {/* Middle: active tool identity */}
           <div className="min-w-0 flex-1 px-1">
             {!isHomePage && (
               <div className="min-w-0">
@@ -943,15 +746,39 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
             )}
           </div>
 
-          {/* Inline assistant input — desktop/tablet only; phones use the sheet. */}
-          {!isHomePage && (
-            <div className="hidden min-w-0 max-w-xl flex-1 md:block">
-              {renderSearchInput()}
-            </div>
-          )}
-
-          {/* Right: assistant + settings */}
+          {/* Desktop work mode: keep the engineering view primary and dock chat beside it. */}
           <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+            <div
+              className="hidden items-center rounded-lg border border-gray-200 bg-white p-0.5 dark:border-[#1E305C] dark:bg-[#0B132B] md:flex"
+              role="group"
+              aria-label="Workspace mode"
+            >
+              <button
+                type="button"
+                onClick={() => selectWorkspaceMode("ide")}
+                aria-pressed={workspaceMode === "ide"}
+                className={`min-h-8 rounded-md px-2.5 text-[11px] font-semibold transition-colors ${
+                  workspaceMode === "ide"
+                    ? "bg-amber-500/10 text-blue-600 dark:text-blue-400"
+                    : "text-gray-500 hover:bg-gray-50 dark:text-slate-400 dark:hover:bg-[#111C38]"
+                }`}
+              >
+                IDE
+              </button>
+              <button
+                type="button"
+                onClick={() => selectWorkspaceMode("agentic")}
+                aria-pressed={workspaceMode === "agentic"}
+                className={`min-h-8 rounded-md px-2.5 text-[11px] font-semibold transition-colors ${
+                  workspaceMode === "agentic"
+                    ? "bg-amber-500/10 text-blue-600 dark:text-blue-400"
+                    : "text-gray-500 hover:bg-gray-50 dark:text-slate-400 dark:hover:bg-[#111C38]"
+                }`}
+              >
+                Agentic
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => setChatOpen(true)}
@@ -973,150 +800,95 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
         </div>
       </header>
 
-      {/* ------------------------------------------------------- agentic chat + workspace */}
-      <AgentWorkspaceShell
-        open={chatOpen}
-        onClose={() => setChatOpen(false)}
-        messages={messages}
-        timeline={agentTimeline}
-        artifacts={artifacts}
-        activeArtifactId={activeArtifactId}
-        onSelectArtifact={setActiveArtifactId}
-        onAddOrReviseArtifact={handleAddOrReviseArtifact}
-        onUpdateArtifactData={handleUpdateArtifactData}
-        input={input}
-        setInput={setInput}
-        onSend={handleSend}
-        attachments={attachments}
-        setAttachments={setAttachments}
-        isSending={loading}
-        agentMode={agentMode}
-        onAgentModeChange={setAgentMode}
-        isDark={isDark}
-      />
-
-      {/* ---------------------------------------------------------- main region */}
-      <main
-        id="fundi-main"
-        className="relative z-0 min-h-0 flex-1 overflow-y-auto"
-        // Workflow pages own their own padding through the shared layout kit.
-        // No `overflow-x-hidden` here on purpose: widening an unwrapped technical
-        // table must never silently clip engineering data. Tables are wrapped in
-        // the shared `TableScrollRegion` instead.
+      <div
+        className={`relative ${
+          chatOpen && !(isDesktopWorkspace && workspaceMode === "agentic") ? "z-[100]" : "z-0"
+        } flex min-h-0 flex-1 overflow-hidden`}
       >
-        {/* Takeoff bridge: specialised tools publish generated items into the
-            global taking-off state used by the three document routes. Other
-            sources are never overwritten (see src/state/takeoffBridge.js). */}
-        <TakeoffBridgeProvider items={takeoffData} setItems={setTakeoffData}>
+        {/* Main engineering canvas stays visible while the assistant is docked. */}
+        <main
+          id="fundi-main"
+          className="relative min-h-0 min-w-0 flex-1 overflow-y-auto"
+          // Workflow pages own their own padding through the shared layout kit.
+          // No `overflow-x-hidden` here on purpose: widening an unwrapped technical
+          // table must never silently clip engineering data. Tables are wrapped in
+          // the shared `TableScrollRegion` instead.
+        >
+          {isDesktopWorkspace && activeArtifact ? (
+            <div className="flex h-full min-h-0 flex-col">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-2.5 dark:border-[#1E305C] dark:bg-[#0B132B]">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-400">
+                    Workspace output
+                  </p>
+                  <h1 className="truncate text-sm font-semibold text-gray-900 dark:text-white">
+                    {activeArtifact.title}
+                  </h1>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveArtifactId(null)}
+                  className="shrink-0 rounded-md border border-gray-200 px-2.5 py-1.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50 dark:border-[#1E305C] dark:text-slate-300 dark:hover:bg-[#111C38]"
+                >
+                  Back to {activeTool.title}
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-auto">
+                <ArtifactWorkspaceRenderer
+                  artifact={activeArtifact}
+                  isDark={isDark}
+                  onUpdateArtifact={handleUpdateArtifactData}
+                  onSubmitFormResult={handleArtifactFormResult}
+                />
+              </div>
+            </div>
+          ) : (
+            /* Takeoff bridge preserves the shared quantity state for routes. */
+            <TakeoffBridgeProvider items={takeoffData} setItems={setTakeoffData}>
+              <Suspense fallback={<WorkspaceSuspenseFallback title="Engineering Workspace" />}>
           <Routes>
           <Route path="/" element={<ChatPage isDark={isDark} renderSearch={renderSearchInput} />} />
-          <Route path="/surveying" element={<SurveyingApp isDark={isDark} />} />
-          <Route path="/surveying/geoid-model" element={<GNSSModuleDemo isDark={isDark} />} />
-          <Route path="/surveying/road-railway" element={<RouteSurveyingModule isDark={isDark} />} />
-          <Route path="/surveying/utilities" element={<UtilitiesInfrastructureModule isDark={isDark} />} />
-          <Route path="/surveying/earthworks" element={<EarthworksQSModule isDark={isDark} />} />
-          <Route path="/surveying/setting-out" element={<SurveyingDashboard isDark={isDark} />} />
-          <Route path="/surveying/contouring" element={<TerrainModeler isDark={isDark} />} />
-          <Route path="/surveying/site" element={<SiteWorkspace isDark={isDark} />} />
-          <Route path="/surveying/monitoring" element={<MonitoringDashboard isDark={isDark} />} />
-          <Route path="/surveying/soil-mechanics" element={<SoilMechanicsModule isDark={isDark} />} />
-          <Route path="/visualise" element={
-            <Suspense fallback={<WorkspaceSuspenseFallback title="3D BIM Visualization (Open)" />}>
-              <InteropWorkbench isDark={isDark} initialView="bim" />
-            </Suspense>
-          } />
-          <Route path="/drawing" element={
-            <Suspense fallback={<WorkspaceSuspenseFallback title="2D CAD Drawer (MLightCAD)" />}>
-              <InteropWorkbench isDark={isDark} initialView="cad" />
-            </Suspense>
-          } />
-          <Route path="/interop/cad-bim" element={
-            <Suspense fallback={<WorkspaceSuspenseFallback title="CAD/BIM Interop Workbench" />}>
-              <InteropWorkbench isDark={isDark} />
-            </Suspense>
-          } />
-          <Route path="/drawing/roads" element={<RoadApp isDark={isDark} />} />
-          <Route path="/drawing/columns_beams" element={<ColumnsBeamsApp isDark={isDark} />} />
-          <Route path="/drawing/roof_structure" element={<RoofStructureApp isDark={isDark} />} />
-          <Route path="/drawing/slabs" element={<SlabModule isDark={isDark} />} />
-          <Route path="/drawing/dimensions" element={<DimensionsApp /> /* Does not take isDark prop in its App.jsx */} />
-          <Route path="/drawing/materials" element={<MaterialsApp /> /* Does not take isDark prop in its App.jsx */} />
-          <Route path="/drawing/electrical" element={<ElectricalApp isDark={isDark} />} />
-          <Route path="/drawing/plumbing" element={<PlumbingApp isDark={isDark} />} />
-
-          <Route path="/structural/manual/beam" element={<StructuralEngineeeringSuite isDark={isDark} />} />
-          <Route path="/structural/manual/column" element={<Columnmain isDark={isDark} />} />
-          <Route path="/structural/manual/stairs" element={<StairDesignerApp isDark={isDark} />} />
-          <Route path="/structural/manual/retaining" element={<MainRetainingApp isDark={isDark} />} />
-          <Route path="/structural/manual/foundation" element={<FoundationMainApp isDark={isDark} />} />
-          <Route path="/structural/manual/wall" element={<WallDesignCalculator isDark={isDark} />} />
-          <Route path="/structural/manual/slabs" element={<MainSlabApp isDark={isDark} />} />
-          <Route path="/structural/manual/steel" element={<SteelDesignApp isDark={isDark} />} />
-          <Route path="/structural/automatic/bolt_connections" element={<BoltedConnectionsModule isDark={isDark} />} />
-          <Route path="/structural/automatic/weld_connections" element={<WeldedConnectionsModule isDark={isDark} />} />
-          <Route
-            path="/quantity/manual/taking-off"
-            element={<QuantityTakeoffWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />}
-          />
-          <Route
-            path="/quantity/manual/approximate"
-            element={<ApproximateQuantitiesWrapper takeoffData={takeoffData} />}
-          />
-          <Route path="/quantity/manual/boq" element={<BOQWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />} />
-          <Route path="/quantity/manual/documents" element={<DocumentViewerWrapper />} />
-
-          {/* // Taking Off ///////////////*/}
-          <Route path="/quantity/manual/drainage-taking-off" element={<DrainageComponenet isDark={isDark} />} />
-          <Route path="/quantity/manual/roof-taking-off" element={<RoofComponent isDark={isDark} />} />
-          <Route path="/quantity/manual/external-taking-off" element={<ExternalWorksComponent isDark={isDark} />} />
-          <Route path="/quantity/manual/septic-taking-off" element={<SepticTakeoffApp isDark={isDark} />} />
-          <Route path="/quantity/manual/swimming-pool-taking-off" element={<SwimmingPoolTakeoffApp isDark={isDark} />} />
-          <Route path="/quantity/manual/basement-taking-off" element={<BasementTakeoffApp isDark={isDark} />} />
-          <Route path="/quantity/manual/rcc-superstructure" element={<RCCSuperstructureApp isDark={isDark} />} />
-          <Route path="/quantity/manual/door_window" element={<DoorWindowTakeoff isDark={isDark} />} />
-          <Route path="/quantity/manual/internal_finishes" element={<InternalFinishesTakeoff isDark={isDark} />} />
-          <Route path="/quantity/manual/electrical_plumbing" element={<ElectricalPlumbingTakeoff isDark={isDark} />} />
-          <Route path="/quantity/manual/superstructure-takeoff" element={<SuperstructureTakeoffApp isDark={isDark} />} />
-          <Route path="/quantity/manual/Underground_tank" element={<UnderGroundTankComponent isDark={isDark} />} />
-          <Route path="/quantity/manual/substructure_works" element={<SubstructureTakeoffApp isDark={isDark} />} />
-          <Route
-            path="/structural/manual/eurocode_structural_app"
-            element={<FramedStructureComponent isDark={isDark} />}
-          />
-          <Route path="/quantity/manual/staircase_takeoff" element={<StaircaseTakeoffApp isDark={isDark} />} />
-          {/* // Taking Off ///////////////*/}
-
-          {/* Timber  */}
-          <Route path="/structural/manual/Timber_design" element={<TimberUI isDark={isDark} />} />
-
-          {/* Masonry */}
-          <Route path="/structural/manual/Masonry_design" element={<MasonryUI isDark={isDark} />} />
-
-          {/* ---- Fundi Studio — Unified Structural Workspace ---- */}
-          {/* New route, additive — all existing routes remain intact. */}
-          <Route
-            path="/structural/workspace"
-            element={
-              <StructuralWorkspace
-                projectName="Standard Commercial Center"
-                buildingName="Building A (6 Storeys)"
-                isDark={isDark}
-              />
-            }
-          />
-          {/* ---- Fundi Studio — Template Library Workspace ---- */}
-          <Route
-            path="/templates"
-            element={
-              <Suspense fallback={<WorkspaceSuspenseFallback title="Template Library" />}>
-                <TemplateLibrary isDark={isDark} />
-              </Suspense>
-            }
-          />
+          <Route path="/templates" element={<TemplateLibrary isDark={isDark} />} />
+          <Route path="/system-check" element={<SystemCheckPage isDark={isDark} />} />
+          <Route path="/surveying/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route path="/drawing/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route path="/visualise" element={<FundiStudioShell isDark={isDark} initialView="3d" />} />
+          <Route path="/interop/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route path="/structural/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route path="/quantity/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </TakeoffBridgeProvider>
-      </main>
+              </Suspense>
+            </TakeoffBridgeProvider>
+          )}
+        </main>
+
+        <AgentWorkspaceShell
+          open={chatOpen}
+          onClose={() => {
+            setChatOpen(false);
+            if (isDesktopWorkspace) setWorkspaceMode("ide");
+          }}
+          messages={messages}
+          timeline={agentTimeline}
+          artifacts={artifacts}
+          activeArtifactId={activeArtifactId}
+          onSelectArtifact={setActiveArtifactId}
+          onUpdateArtifactData={handleUpdateArtifactData}
+          onSubmitFormResult={handleArtifactFormResult}
+          input={input}
+          setInput={setInput}
+          onSend={handleSend}
+          attachments={attachments}
+          setAttachments={setAttachments}
+          isSending={loading}
+          agentMode={agentMode}
+          onAgentModeChange={setAgentMode}
+          isDark={isDark}
+          dockedOnDesktop={isDesktopWorkspace && workspaceMode === "agentic"}
+          renderArtifactInMain={isDesktopWorkspace}
+        />
+      </div>
 
       {/* ---------------------------------------------------------- mobile bottom nav */}
       <MobileBottomNav
@@ -1126,16 +898,18 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
       />
 
       {/* ---------------------------------------------------------- footer (desktop) */}
-      <footer className="relative z-30 hidden md:block shrink-0 border-t border-gray-200 bg-white/90 px-3 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] text-[10px] text-gray-500 dark:border-[#1E305C] dark:bg-[#061633]/95 dark:text-[#AFC2DF] sm:px-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate font-medium">
-            Fundi Studio · <span className="tracking-wider uppercase">Precision at Speed.</span>
-          </span>
-          <span className="hidden sm:inline tracking-wider uppercase text-gray-400 dark:text-[#AFC2DF]/80">
-            Design · Analyse · Build
-          </span>
-        </div>
-      </footer>
+      {!isImmersive && (
+        <footer className="relative z-30 hidden md:block shrink-0 border-t border-gray-200 bg-white/90 px-3 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] text-[10px] text-gray-500 dark:border-[#1E305C] dark:bg-[#061633]/95 dark:text-[#AFC2DF] sm:px-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate font-medium">
+              Fundi Studio · <span className="tracking-wider uppercase">Precision at Speed.</span>
+            </span>
+            <span className="hidden sm:inline tracking-wider uppercase text-gray-400 dark:text-[#AFC2DF]/80">
+              Design · Analyse · Build
+            </span>
+          </div>
+        </footer>
+      )}
 
       {/* Sidebars - Moved to Root for better z-index handling */}
       <Sidebar isOpen={leftSidebarOpen} onClose={() => setLeftSidebarOpen(false)} isDark={isDark} />
@@ -1154,15 +928,22 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
 const EngineeringApp = () => {
   const [isDark, setIsDark] = useState(() => {
     try {
-      return localStorage.getItem("fundi_theme") === "dark";
+      const savedTheme = localStorage.getItem("fundi_theme");
+      return savedTheme === null ? true : savedTheme === "dark";
     } catch {
-      return false;
+      return true;
     }
   });
 
   useEffect(() => {
     const mode = isDark ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", mode);
+    const root = document.documentElement;
+    const body = document.body;
+    root.setAttribute("data-theme", mode);
+    root.classList.toggle("dark", isDark);
+    body.classList.toggle("dark", isDark);
+    root.classList.toggle("light", !isDark);
+    body.classList.toggle("light", !isDark);
     try {
       localStorage.setItem("fundi_theme", mode);
     } catch {

@@ -133,7 +133,7 @@ const EurocodeDesigner = ({ isDark }) => {
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Calculator className="w-10 h-10 text-amber-500" />
+              <Calculator className="w-10 h-10 text-blue-600" />
               <div>
                 <h1 className={`text-3xl font-bold ${textPrimary}`}>
                   RC Structure Designer - EUROCODES
@@ -186,7 +186,7 @@ const EurocodeDesigner = ({ isDark }) => {
               <h2
                 className={`text-xl font-bold ${textPrimary} mb-4 flex items-center gap-2`}
               >
-                <Box className="w-5 h-5 text-amber-500" />
+                <Box className="w-5 h-5 text-blue-600" />
                 Structure Type
               </h2>
               <div className="grid grid-cols-3 gap-2">
@@ -445,7 +445,7 @@ const EurocodeDesigner = ({ isDark }) => {
                       {results.pressures.design_pressure}
                     </p>
                     <p className={`text-xs ${textSecondary} mt-1`}>kN/m²</p>
-                    <p className="text-xs text-amber-500 mt-2 capitalize">
+                    <p className="text-xs text-blue-600 mt-2 capitalize">
                       {results.pressures.pressure_type.replace("_", " ")}
                     </p>
                   </div>
@@ -487,7 +487,7 @@ const EurocodeDesigner = ({ isDark }) => {
                     <h2
                       className={`text-xl font-bold ${textPrimary} flex items-center gap-2`}
                     >
-                      <FileText className="w-5 h-5 text-amber-500" />
+                      <FileText className="w-5 h-5 text-blue-600" />
                       Detailed Eurocode Analysis
                     </h2>
                     {showDetails ? (
@@ -634,7 +634,7 @@ const EurocodeDesigner = ({ isDark }) => {
                             <p className={`text-sm ${textSecondary}`}>
                               Bar Configuration
                             </p>
-                            <p className="font-bold text-amber-500 text-lg">
+                            <p className="font-bold text-blue-600 text-lg">
                               {results.steel.notation}
                             </p>
                           </div>
@@ -688,7 +688,7 @@ const EurocodeDesigner = ({ isDark }) => {
                                 <p className="text-sm mt-1 ml-8 text-gray-600">
                                   Value: {check.value} | Limit: {check.limit}
                                 </p>
-                                <p className="text-xs mt-1 ml-8 text-amber-500 font-medium">
+                                <p className="text-xs mt-1 ml-8 text-blue-600 font-medium">
                                   {check.eurocode_reference}
                                 </p>
                               </div>

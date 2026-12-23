@@ -443,7 +443,7 @@ const MainWallDesignApp = ({ isDark = false }) => {
             {activeStandard === "bs" ? (
               <BookOpen className="w-5 h-5 text-teal-600 mt-0.5 flex-shrink-0" />
             ) : (
-              <Euro className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
+              <Euro className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
             )}
             <div>
               <h3 className={`font-semibold ${textPrimary} mb-1`}>

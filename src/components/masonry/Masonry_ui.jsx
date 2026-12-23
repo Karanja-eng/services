@@ -100,7 +100,7 @@ function Toggle({ label, checked, onChange, isDark }) {
             </div>
             <span className={`text-[10px] font-mono uppercase tracking-wider transition-colors
         ${checked
-                    ? (isDark ? "text-amber-500" : "text-amber-500")
+                    ? (isDark ? "text-blue-600" : "text-blue-600")
                     : "text-slate-600 group-hover:text-slate-400"}`}>
                 {label}
             </span>
@@ -112,7 +112,7 @@ function SectionBar({ children }) {
     return (
         <div className="flex items-center gap-2 my-4">
             <div className="h-px flex-1 bg-slate-800" />
-            <span className="text-[9px] font-mono tracking-[0.25em] text-amber-600 uppercase shrink-0">
+            <span className="text-[9px] font-mono tracking-[0.25em] text-blue-600 uppercase shrink-0">
                 {children}
             </span>
             <div className="h-px flex-1 bg-slate-800" />
@@ -153,7 +153,7 @@ function KV({ label, value, unit, accent, isDark }) {
         <div className={`flex justify-between py-1 border-b last:border-0 ${isDark ? "border-slate-800/50" : "border-gray-100"}`}>
             <span className={`text-[10px] font-mono ${isDark ? "text-slate-500" : "text-gray-400"}`}>{label}</span>
             <span className={`text-[11px] font-mono
-        ${accent ? (isDark ? "text-amber-400 font-bold" : "text-amber-500 font-bold") : (isDark ? "text-slate-300" : "text-gray-700")}`}>
+        ${accent ? (isDark ? "text-blue-600 font-bold" : "text-blue-600 font-bold") : (isDark ? "text-slate-300" : "text-gray-700")}`}>
                 {value}<span className={`ml-0.5 opacity-50 ${isDark ? "text-slate-500" : "text-gray-400"}`}>{unit}</span>
             </span>
         </div>
@@ -359,7 +359,7 @@ function VerticalResult({ result, isDark }) {
                     <PassBadge pass={result.SR_pass} size="lg" isDark={isDark} />
                 </div>
                 <div>
-                    <span className={`text-4xl font-mono font-bold ${isDark ? "text-amber-400" : "text-amber-500"}`}>
+                    <span className={`text-4xl font-mono font-bold ${isDark ? "text-blue-600" : "text-blue-600"}`}>
                         fk ≥ {result.required_fk_basic_N_per_mm2?.toFixed(3)}
                     </span>
                     <span className={`text-lg ml-2 font-mono ${isDark ? "text-slate-500" : "text-gray-400"}`}>N/mm²</span>
@@ -515,7 +515,7 @@ function PanelResult({ result, isDark }) {
             {!isDesign ? (
                 /* ── Max Wind Results ── */
                 <div className="flex flex-col gap-6">
-                    <div className={`rounded-xl border p-8 ${isDark ? "border-amber-500/30 bg-amber-500/5 text-amber-50" : "border-amber-500/30 bg-amber-500/10"}`}>
+                    <div className={`rounded-xl border p-8 ${isDark ? "border-amber-500/30 bg-amber-500/5 text-blue-600" : "border-amber-500/30 bg-amber-500/10"}`}>
                         <p className="text-[10px] font-mono tracking-widest uppercase mb-4 opacity-70">
                             BS 5628 §5.6 — Maximum Sustainable Pressure
                         </p>
@@ -618,7 +618,7 @@ export default function MasonryUI({ isDark }) {
                 <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6">
                     <div className="flex min-w-0 items-center gap-2 sm:gap-4">
                         <div className={`hidden p-2 rounded-lg sm:block ${isDark ? "bg-amber-500/10" : "bg-amber-500/10"}`}>
-                            <Layout className={`w-5 h-5 ${isDark ? "text-amber-400" : "text-amber-500"}`} />
+                            <Layout className={`w-5 h-5 ${isDark ? "text-blue-600" : "text-blue-600"}`} />
                         </div>
                         <div className="min-w-0">
                             <h1 className="truncate font-bold text-base tracking-tight sm:text-lg">Masonry Design</h1>
@@ -657,7 +657,7 @@ export default function MasonryUI({ isDark }) {
                             key={t.id}
                             onClick={() => { setTab(t.id); setShowVisualizer(false); }}
                             className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium transition-all ${tab === t.id
-                                ? (isDark ? "bg-slate-800 text-amber-400 shadow-sm" : "bg-white text-amber-500 shadow-sm")
+                                ? (isDark ? "bg-slate-800 text-blue-600 shadow-sm" : "bg-white text-blue-600 shadow-sm")
                                 : (isDark ? "text-slate-400 hover:text-slate-200" : "text-gray-500 hover:text-gray-700")
                                 }`}
                         >

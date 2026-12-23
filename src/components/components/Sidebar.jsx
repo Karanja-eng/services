@@ -11,6 +11,7 @@ import {
   Box,
   LayoutGrid,
   Trash2,
+  MapPin,
 } from "lucide-react";
 import { getToolMeta } from "../../navigation/toolRegistry";
 import { readRecentTools, clearRecentTools } from "../../state/recentTools";
@@ -31,6 +32,12 @@ const NAV_ITEMS = [
     label: "Quantity & surveying",
     path: "/quantity/manual/taking-off",
     icon: Calculator,
+  },
+  {
+    id: "site",
+    label: "Site & Surveying",
+    path: "/surveying/site",
+    icon: MapPin,
   },
   { id: "cad", label: "CAD & 3D", path: "/drawing", icon: Ruler },
   {
@@ -82,7 +89,7 @@ const Sidebar = ({ isOpen, onClose, isDark }) => {
 
   const handleNavigation = (path) => {
     navigate(path);
-    if (window.innerWidth < 1024) onClose();
+    onClose();
   };
 
   // Stop the page behind the drawer from scrolling while it is open (phones).

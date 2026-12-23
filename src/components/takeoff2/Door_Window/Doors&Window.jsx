@@ -277,7 +277,7 @@ const DoorWindowTakeoff = () => {
                                         <button
                                             key={tab}
                                             onClick={() => setCalcSubTab(tab)}
-                                            className={`flex-1 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'bg-white border-b-2 border-amber-500 text-amber-500' : 'text-gray-500 hover:bg-gray-100'}`}
+                                            className={`flex-1 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'bg-white border-b-2 border-amber-500 text-blue-600' : 'text-gray-500 hover:bg-gray-100'}`}
                                         >
                                             {tab === 'automation' ? 'AI Detection' : 'Manual Settings'}
                                         </button>
@@ -288,12 +288,12 @@ const DoorWindowTakeoff = () => {
                                         <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 text-center">
                                             {processing ? (
                                                 <div className="flex flex-col items-center py-4">
-                                                    <Loader2 className="w-8 h-8 text-amber-500 animate-spin mb-2" />
+                                                    <Loader2 className="w-8 h-8 text-blue-600 animate-spin mb-2" />
                                                     <span className="text-xs text-gray-500 font-medium">Extracting Openings...</span>
                                                 </div>
                                             ) : (
                                                 <div className="flex flex-col items-center">
-                                                    <Upload className="w-8 h-8 text-amber-400 mb-2" />
+                                                    <Upload className="w-8 h-8 text-blue-600 mb-2" />
                                                     <p className="text-xs text-gray-500 mb-3">Upload plan to list all doors & windows</p>
                                                     <input type="file" id="dw-upload" className="hidden" accept={getAcceptForContext('qs_import')} onChange={handleUpload} />
                                                     <label htmlFor="dw-upload" className="bg-amber-500 text-slate-950 font-semibold px-4 py-1.5 rounded text-xs font-bold cursor-pointer hover:bg-amber-600">Upload Plan (Img/CAD)</label>
@@ -325,10 +325,10 @@ const DoorWindowTakeoff = () => {
                                                 {buildingData.floors[0].windows.map((w, i) => (
                                                     <div key={`w-${i}`} onClick={() => selectExtractedItem(w, 'window')} className="flex items-center justify-between p-2 bg-amber-500/10 rounded border border-blue-100 cursor-pointer hover:bg-blue-100 transition-colors">
                                                         <div className="flex items-center gap-2">
-                                                            <Box className="w-3 h-3 text-amber-500" />
+                                                            <Box className="w-3 h-3 text-blue-600" />
                                                             <span className="text-[11px] font-medium">Window {i + 1} ({w.width.toFixed(1)}x{w.height.toFixed(1)}m)</span>
                                                         </div>
-                                                        <span className="text-[10px] bg-blue-200 text-amber-500 px-1.5 rounded italic">Pick</span>
+                                                        <span className="text-[10px] bg-blue-200 text-blue-600 px-1.5 rounded italic">Pick</span>
                                                     </div>
                                                 ))}
                                             </div>
@@ -567,7 +567,7 @@ const DoorWindowTakeoff = () => {
                                 <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                                     {planImageUrl === "cad_placeholder" ? (
                                         <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                                            <Box size={64} className="text-amber-400" />
+                                            <Box size={64} className="text-blue-600" />
                                             <h3 className="text-xl font-bold">CAD File Render</h3>
                                             <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                                         </div>

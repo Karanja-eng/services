@@ -220,7 +220,7 @@ function Retaining({ isDark, siteSoil = null }) {
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Calculator className="w-10 h-10 text-amber-500" />
+              <Calculator className="w-10 h-10 text-blue-600" />
               <div>
                 <h1 className="text-3xl font-bold text-gray-800">
                   RC Retaining Structure Designer
@@ -272,7 +272,7 @@ function Retaining({ isDark, siteSoil = null }) {
             {/* Wall Type Selection */}
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <Box className="w-5 h-5 text-amber-500" />
+                <Box className="w-5 h-5 text-blue-600" />
                 Wall Type
               </h2>
               <div className="grid grid-cols-2 gap-2">
@@ -425,7 +425,7 @@ function Retaining({ isDark, siteSoil = null }) {
                     name="auto_size"
                     checked={inputs.auto_size}
                     onChange={handleInputChange}
-                    className="w-4 h-4 text-amber-500"
+                    className="w-4 h-4 text-blue-600"
                   />
                   <label className="text-sm font-medium text-gray-700">Auto-Size Dimensions</label>
                 </div>
@@ -780,7 +780,7 @@ function Retaining({ isDark, siteSoil = null }) {
                     className="w-full flex items-center justify-between text-left"
                   >
                     <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-                      <FileText className="w-5 h-5 text-amber-500" />
+                      <FileText className="w-5 h-5 text-blue-600" />
                       Detailed Design Output
                     </h2>
                     {showDetails ? (
@@ -828,7 +828,7 @@ function Retaining({ isDark, siteSoil = null }) {
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Main Steel</span>
-                            <span className="font-semibold text-amber-500">{results.wall_design.main_steel.notation}</span>
+                            <span className="font-semibold text-blue-600">{results.wall_design.main_steel.notation}</span>
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Provided Area</span>
@@ -855,7 +855,7 @@ function Retaining({ isDark, siteSoil = null }) {
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Main Steel</span>
-                            <span className="font-semibold text-amber-500">{results.base_design.main_steel.notation}</span>
+                            <span className="font-semibold text-blue-600">{results.base_design.main_steel.notation}</span>
                           </div>
                           <div className="bg-gray-50 p-2 rounded">
                             <span className="block text-gray-500">Provided Area</span>
@@ -878,21 +878,21 @@ function Retaining({ isDark, siteSoil = null }) {
                           </h3>
                           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                             <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-amber-500 text-xs font-semibold uppercase">Thickness</span>
+                              <span className="block text-blue-600 text-xs font-semibold uppercase">Thickness</span>
                               <span className="font-bold text-lg">{results.counterfort_design.thickness} mm</span>
                             </div>
                             <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-amber-500 text-xs font-semibold uppercase">Spacing</span>
+                              <span className="block text-blue-600 text-xs font-semibold uppercase">Spacing</span>
                               <span className="font-bold text-lg">{results.counterfort_design.spacing} m</span>
                             </div>
                             <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-amber-500 text-xs font-semibold uppercase">Main Steel (Base)</span>
-                              <span className="font-bold text-lg text-amber-500">
+                              <span className="block text-blue-600 text-xs font-semibold uppercase">Main Steel (Base)</span>
+                              <span className="font-bold text-lg text-blue-600">
                                 {results.counterfort_design.main_steel[0].notation}
                               </span>
                             </div>
                             <div className="bg-amber-500/10 p-3 rounded-lg border border-blue-100">
-                              <span className="block text-amber-500 text-xs font-semibold uppercase">Design Moment</span>
+                              <span className="block text-blue-600 text-xs font-semibold uppercase">Design Moment</span>
                               <span className="font-bold text-lg">{results.counterfort_design.design_moments[0].toFixed(1)} kNm</span>
                             </div>
                           </div>

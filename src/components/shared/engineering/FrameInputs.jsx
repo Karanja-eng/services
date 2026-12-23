@@ -186,7 +186,7 @@ export const BuildingScopeSelector = ({ value, onChange }) => {
           >
             <span
               className={`mt-0.5 shrink-0 ${
-                active ? "text-amber-500 dark:text-blue-300" : "text-gray-400 dark:text-slate-500"
+                active ? "text-blue-600 dark:text-blue-300" : "text-gray-400 dark:text-slate-500"
               }`}
             >
               {opt.icon}

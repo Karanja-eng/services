@@ -1,8 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StructuralPanel from '../StructuralPanel';
 import { readBIMEntityFromSearch } from '../../../StructureBuilder/StructureBuilderLoader';
+
+afterEach(() => cleanup());
 
 const beam = {
   project_id: 'p1', bim_entity_id: 'b0', kind: 'beam', structural_member_id: 'BM-0001', code: 'BS8110',
@@ -49,7 +51,7 @@ describe('StructuralPanel', () => {
       .mockResolvedValue({ ok: true, status: 200, json: async () => beam });
     render(<StructuralPanel projectId="p1" entityId="b0" entityType="beam" fetchImpl={f as any} />);
     await userEvent.click(await screen.findByRole('button', { name: /retry/i }));
-    await waitFor(() => expect(screen.getByTestId('sp-type')).toBeInTheDocument());
+    expect(await screen.findByTestId('sp-type')).toBeInTheDocument();
     expect(f).toHaveBeenCalledTimes(2);
   });
 });

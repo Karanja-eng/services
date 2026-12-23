@@ -620,7 +620,7 @@ export default function MasonryVisualisation({ vertResult, panelResult }) {
                         className={`
               px-4 py-2.5 text-[10px] font-mono tracking-widest uppercase transition-colors border-b-2
               ${activeTab === tab.key
-                                ? "text-amber-400 border-amber-500 bg-slate-950/50"
+                                ? "text-blue-600 border-amber-500 bg-slate-950/50"
                                 : "text-slate-600 hover:text-slate-400 border-transparent"}
             `}>
                         {tab.label}

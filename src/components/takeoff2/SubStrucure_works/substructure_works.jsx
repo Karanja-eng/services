@@ -339,7 +339,7 @@ const SubstructureTakeoffApp = () => {
                     <button
                       key={tab}
                       onClick={() => setCalcSubTab(tab)}
-                      className={`px-6 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'border-b-2 border-amber-500 text-amber-500 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                      className={`px-6 py-3 text-sm font-medium transition-colors ${calcSubTab === tab ? 'border-b-2 border-amber-500 text-blue-600 bg-white' : 'text-gray-600 hover:bg-gray-100'}`}
                     >
                       {tab === "automation" ? "AI Substructure" : "Manual Params"}
                     </button>
@@ -350,7 +350,7 @@ const SubstructureTakeoffApp = () => {
                   <div className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-gray-200 rounded-xl space-y-4 mb-6">
                     {processing ? (
                       <div className="flex flex-col items-center space-y-3">
-                        <Loader2 className="w-12 h-12 text-amber-500 animate-spin" />
+                        <Loader2 className="w-12 h-12 text-blue-600 animate-spin" />
                         <p className="text-sm font-medium text-gray-700">Analyzing Substructure Geometry...</p>
                       </div>
                     ) : (
@@ -539,7 +539,7 @@ const SubstructureTakeoffApp = () => {
               <div className="relative inline-block border-4 border-white shadow-2xl rounded-lg overflow-hidden">
                 {planImageUrl === "cad_placeholder" ? (
                   <div className="w-[600px] h-[400px] bg-slate-900 flex flex-col items-center justify-center text-white p-8 space-y-4">
-                    <Box size={64} className="text-amber-400" />
+                    <Box size={64} className="text-blue-600" />
                     <h3 className="text-xl font-bold">CAD File Render</h3>
                     <p className="text-sm text-slate-400 text-center">AutoCAD/Revit/ArchiCAD data extracted successfully. Close this view to see calculated results in the forms.</p>
                   </div>

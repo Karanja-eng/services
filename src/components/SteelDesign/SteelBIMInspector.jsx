@@ -66,7 +66,7 @@ const SteelBIMInspector = ({ item, onChange, isDark = false }) => {
             {/* Header / Summary */}
             <div className="p-3 rounded-lg border border-amber-500/20 bg-amber-500/5 overflow-hidden">
                 <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">{item.id}</span>
+                    <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">{item.id}</span>
                     <span className={`text-[8px] px-1.5 py-0.5 rounded-full uppercase font-bold ${isMember ? 'bg-orange-100 text-orange-600' : 'bg-green-100 text-green-600'}`}>
                         {isMember ? 'Member' : 'Connection'}
                     </span>

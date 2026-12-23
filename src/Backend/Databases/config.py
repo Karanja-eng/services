@@ -8,6 +8,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from contextlib import contextmanager
 import os
+from pathlib import Path
 
 
 from sqlalchemy import text
@@ -21,12 +22,11 @@ def check_db_connection():
     except Exception as e:
         return False, f"Database connection failed: {str(e)}"
 
-# Database connection settings (defaults to local SQLite if DATABASE_URL is unset
-# so project/model persistence works out of the box without an external Postgres server)
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///./fundi_studio.db"
-)
+# Keep local desktop data outside the installed application directory, which may be
+# read-only under Program Files. DATABASE_URL remains the explicit deployment override.
+DATA_DIR = Path(os.getenv("FUNDI_DATA_DIR", Path.cwd())).expanduser()
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{(DATA_DIR / 'fundi_studio.db').as_posix()}")
 
 _engine_kwargs = {"pool_pre_ping": True, "echo": False}
 if DATABASE_URL.startswith("sqlite"):

@@ -28,8 +28,8 @@ function StatusBar({ selectedMesh, pendingMaterial }) {
     <div className="absolute bottom-0 left-0 right-0 h-7 bg-zinc-950/90 border-t border-zinc-800 flex items-center px-4 gap-4">
       <span className="text-[9px] text-zinc-600 font-mono tracking-wider">ARCH·STUDIO · Material & Rendering Engine · R3F + Three.js</span>
       {pendingMaterial && (
-        <span className="text-[9px] text-amber-400 font-mono">
-          Loaded: <span className="text-amber-300">{pendingMaterial.id}</span> — click any mesh to apply
+        <span className="text-[9px] text-blue-600 font-mono">
+          Loaded: <span className="text-blue-600">{pendingMaterial.id}</span> — click any mesh to apply
         </span>
       )}
       {selectedMesh && (
@@ -103,14 +103,14 @@ export default function App() {
         <div className="w-px h-4 bg-zinc-700 mx-2" />
         <button
           onClick={() => setShowStudioControls(!showStudioControls)}
-          className={`px-3 py-1 text-[10px] font-mono rounded transition-all ${showStudioControls ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' : 'text-zinc-400 border border-zinc-600/40 hover:bg-zinc-800/50'}`}
+          className={`px-3 py-1 text-[10px] font-mono rounded transition-all ${showStudioControls ? 'bg-amber-500/20 text-blue-600 border border-amber-500/40' : 'text-zinc-400 border border-zinc-600/40 hover:bg-zinc-800/50'}`}
         >
           STUDIO CONTROLS
         </button>
 
         <div className="ml-auto flex items-center gap-2">
           <span className={`text-[9px] px-2 py-0.5 rounded border font-mono uppercase tracking-wider
-            ${renderMode==='realistic'?'text-amber-400 border-amber-500/40 bg-amber-500/10':
+            ${renderMode==='realistic'?'text-blue-600 border-amber-500/40 bg-amber-500/10':
               renderMode==='wireframe'?'text-sky-400 border-sky-500/40 bg-sky-500/10':
               'text-zinc-400 border-zinc-600/40 bg-zinc-800/50'}`}>
             {renderMode}
@@ -126,7 +126,7 @@ export default function App() {
               {PANELS.map(p=>(
                 <button key={p.id} onClick={()=>setActivePanel(p.id)}
                   className={`flex-1 py-2.5 text-[9px] uppercase tracking-widest font-medium flex items-center justify-center gap-1.5 transition-all
-                    ${activePanel===p.id?'text-amber-400 border-b-2 border-amber-500 bg-zinc-900/60':'text-zinc-500 hover:text-zinc-300 border-b-2 border-transparent'}`}>
+                    ${activePanel===p.id?'text-blue-600 border-b-2 border-amber-500 bg-zinc-900/60':'text-zinc-500 hover:text-zinc-300 border-b-2 border-transparent'}`}>
                   <span>{p.icon}</span><span>{p.label}</span>
                 </button>
               ))}

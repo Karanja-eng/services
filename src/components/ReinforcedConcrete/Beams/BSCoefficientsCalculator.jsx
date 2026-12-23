@@ -121,7 +121,7 @@ const BSCoefficientsCalculator = ({ isDark = false, onAnalysisComplete, initialP
         <div className={`p-6 transition-colors ${isDark ? "bg-[#070D1E] text-white" : "bg-gray-50 text-gray-900"}`}>
             <div className="max-w-6xl mx-auto">
                 <div className="flex items-center mb-8">
-                    <Calculator className="h-10 w-10 text-amber-500 mr-4" />
+                    <Calculator className="h-10 w-10 text-blue-600 mr-4" />
                     <div>
                         <h1 className="text-3xl font-bold">BS 8110 Coefficients Method</h1>
                         <p className="text-gray-500 dark:text-slate-400">Simplified Continuous Beam Design (Table 3.5)</p>

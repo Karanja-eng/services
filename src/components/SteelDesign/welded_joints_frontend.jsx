@@ -646,7 +646,7 @@ const WeldedJointsModule = () => {
       return (
         <div className="mt-8 bg-white dark:bg-[#111C38] rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="text-amber-500" size={28} />
+            <Zap className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Design Results - {data.weld_type}
             </h3>
@@ -675,7 +675,7 @@ const WeldedJointsModule = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-bold text-lg text-amber-500 border-b-2 border-amber-500/20 pb-2">
+              <h4 className="font-bold text-lg text-blue-600 border-b-2 border-amber-500/20 pb-2">
                 Weld Properties
               </h4>
               <div className="space-y-2">
@@ -757,7 +757,7 @@ const WeldedJointsModule = () => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="text-amber-500" size={28} />
+            <Zap className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               Lap Joint Results
             </h3>
@@ -840,7 +840,7 @@ const WeldedJointsModule = () => {
       return (
         <div className="mt-8 bg-white rounded-lg shadow-xl p-6 border-2 border-gray-200 dark:border-[#1E305C]">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="text-amber-500" size={28} />
+            <Zap className="text-blue-600" size={28} />
             <h3 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
               T-Joint Results
             </h3>
@@ -920,7 +920,7 @@ const WeldedJointsModule = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Zap className="text-amber-500" size={32} />
+        <Zap className="text-blue-600" size={32} />
         <h2 className="text-3xl font-bold text-gray-800 dark:text-slate-100">
           Welded Joints Design
         </h2>
@@ -928,7 +928,7 @@ const WeldedJointsModule = () => {
 
       <div className="bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border-2 border-amber-500/20">
         <div className="flex items-start gap-2">
-          <Info className="text-amber-500 mt-1" size={20} />
+          <Info className="text-blue-600 mt-1" size={20} />
           <p className="text-sm text-gray-700 dark:text-slate-300">
             <strong>BS 5950-1:2000 Section 6.9:</strong> Design of welded
             connections including fillet welds, butt welds, lap joints, and

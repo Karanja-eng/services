@@ -40,8 +40,8 @@ function arw(c: C, tip: Vec2, d: Vec2) {
 }
 const lab = (c: C, v: number, pre = '') => c.o.textOverride ?? pre + formatLength(v, c.rs.style);
 const done = (c: C, k: Dim['dimKind'], d: Vec2[], v: number, tp: Vec2): Dim => ({
-  id: c.id, style: c.st, type: 'dimension', dimKind: k, defPoints: d, textPosition: tp, value: Number.isFinite(v) ? v : 0,
-  styleName: `${c.rs.style.name}@${c.rs.scale}`, graphics: c.out,
+  id: c.id, style: c.st, type: 'dimension', kind: k, dimKind: k, defPoints: d, textPosition: tp, value: Number.isFinite(v) ? v : 0,
+  text: c.o.textOverride ?? '', styleName: `${c.rs.style.name}@${c.rs.scale}`, graphics: c.out,
   ...(c.o.textOverride !== undefined ? { textOverride: c.o.textOverride } : {}), ...(c.o.sourceId ? { sourceId: c.o.sourceId } : {}),
 });
 function lineDim(c: C, a: Vec2, b: Vec2, L: Vec2, u: Vec2, s: string): Vec2 {

@@ -108,7 +108,7 @@ function useMarkups(viewId: string | undefined, projectId: string, author: strin
     let ws: WebSocket | null = null, poll: ReturnType<typeof setInterval> | undefined;
     const startPoll = () => { if (!poll) poll = setInterval(load, 10_000); };
     try {
-      const url = wsUrl || `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/bim_${projectId}`;
+      const url = wsUrl || `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws/bim_${projectId}`;
       ws = new WebSocket(url);
       ws.onmessage = (ev) => {
         try {

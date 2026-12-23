@@ -102,7 +102,7 @@ export function useMarkupSync({
     let stopped = false;
     let attempt = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const base = wsBaseUrl ?? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`;
+    const base = wsBaseUrl ?? `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.host}`;
     const url = `${base}/ws/bim/${encodeURIComponent(projectId)}`;
 
     const schedule = () => { attempt++; timer = setTimeout(connect, Math.min(30_000, 1000 * 2 ** attempt)); };

@@ -130,7 +130,7 @@ export default function DesignCodeToggle({
 
         const activeClass = isDark
           ? "bg-slate-600 text-blue-300 shadow-sm"
-          : "bg-white text-amber-500 shadow-sm";
+          : "bg-white text-blue-600 shadow-sm";
 
         const inactiveClass = isDark
           ? "text-slate-400 hover:text-slate-200"

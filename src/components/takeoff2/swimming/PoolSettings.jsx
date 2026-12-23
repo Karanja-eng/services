@@ -90,11 +90,11 @@ export function PoolSettings({ settings, onSettingsChange, isDark = false }) {
                 <h3 className={`text-sm font-semibold mb-2 ${text.title}`}>Pool info</h3>
                 <div className={`space-y-1.5 text-xs ${text.helper}`}>
                     <div className="flex items-center gap-2">
-                        <Box className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                        <Box className="w-4 h-4 text-blue-600" aria-hidden="true" />
                         <span>Swimming pool structure</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <Ruler className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                        <Ruler className="w-4 h-4 text-blue-600" aria-hidden="true" />
                         <span>Dimensions shown in metres</span>
                     </div>
                 </div>

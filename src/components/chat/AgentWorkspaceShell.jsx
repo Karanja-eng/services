@@ -1,28 +1,22 @@
 /**
  * Phase 13 — Unified Agentic Chat + Dynamic Artifact Workspace Shell.
  *
- * Desktop: Conversation + execution timeline on the left; dynamic artifact
- *          workspace on the right (expands when an artifact is opened).
- * Mobile:  Chat-first; opening an artifact focuses the workspace full-screen
- *          with a Back-to-Chat button integrated with NavigationContext.
+ * Desktop: Chat docks on the right while selected engineering output occupies
+ *          the main work area.
+ * Mobile:  Chat-first overlay and artifact workspace retain the existing flow.
  */
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   FileText,
   Layers,
-  MessageSquare,
   X,
 } from 'lucide-react';
 import EngineeringMessageRenderer from './EngineeringMessageRenderer';
 import AgentComposer from './AgentComposer';
 import ArtifactWorkspaceRenderer from './ArtifactWorkspaceRenderer';
 import { useNavigationController } from '../../navigation/NavigationContext';
-import { createArtifactRecord } from '../../agent/artifactRegistry';
-import BrandLogo from '../shared/BrandLogo';
 
 export default function AgentWorkspaceShell({
   open,
@@ -32,8 +26,8 @@ export default function AgentWorkspaceShell({
   artifacts = [],
   activeArtifactId,
   onSelectArtifact,
-  onAddOrReviseArtifact,
   onUpdateArtifactData,
+  onSubmitFormResult,
   input,
   setInput,
   onSend,
@@ -44,10 +38,11 @@ export default function AgentWorkspaceShell({
   agentMode,
   onAgentModeChange,
   isDark,
+  dockedOnDesktop = false,
+  renderArtifactInMain = false,
 }) {
   const nav = useNavigationController();
   const [mobileShowWorkspace, setMobileShowWorkspace] = useState(false);
-  const [chatCollapsed, setChatCollapsed] = useState(false);
 
   const activeArtifact = artifacts.find((a) => a.id === activeArtifactId) || artifacts[artifacts.length - 1] || null;
 
@@ -66,23 +61,15 @@ export default function AgentWorkspaceShell({
 
   if (!open) return null;
 
-  const handleFormResult = ({ design, cad, parameters }) => {
-    const rec = createArtifactRecord({
-      type: 'cad',
-      title: `Beam ${parameters.width_mm}×${parameters.depth_mm}mm Detail`,
-      sourceTool: 'cad_draw',
-      data: { ...cad, parameters, design },
-      fileRef: cad?.dxf_api_url,
-    });
-    onAddOrReviseArtifact?.(rec);
-  };
-
   return (
     <div
-      className="fixed inset-0 z-[100] flex flex-col bg-white dark:bg-black"
-      style={{ height: '100dvh' }}
-      role="dialog"
-      aria-modal="true"
+      className={`fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-white dark:bg-black ${
+        dockedOnDesktop
+          ? 'md:static md:inset-auto md:z-auto md:h-auto md:w-[min(28rem,38vw)] md:min-w-[22rem] md:shrink-0 md:border-l md:border-gray-200 md:dark:border-[#1E305C]'
+          : 'md:hidden'
+      }`}
+      role={dockedOnDesktop ? 'complementary' : 'dialog'}
+      aria-modal={dockedOnDesktop ? undefined : 'true'}
       aria-label="Fundi Agentic Engineering Workspace"
     >
       {/* Top Bar */}
@@ -97,12 +84,10 @@ export default function AgentWorkspaceShell({
               <ArrowLeft size={14} /> Chat
             </button>
           ) : (
-            <BrandLogo variant="symbol" size={26} className="rounded-md" />
+            <div className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
           )}
           <div className="min-w-0">
-            <h2 className="truncate text-sm font-bold text-gray-900 dark:text-white">
-              Fundi Studio Workspace
-            </h2>
+            <h2 className="truncate text-sm font-semibold text-gray-900 dark:text-white">Fundi Assistant</h2>
             <p className="truncate text-[10px] text-gray-500 dark:text-slate-400">
               {artifacts.length} artifact(s) · {agentMode === 'development' ? 'Deterministic Dev Agent' : 'Fundi AI Model'}
             </p>
@@ -110,16 +95,6 @@ export default function AgentWorkspaceShell({
         </div>
 
         <div className="flex items-center gap-1.5">
-          {activeArtifact && (
-            <button
-              type="button"
-              onClick={() => setChatCollapsed((v) => !v)}
-              className="hidden md:inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-medium text-gray-700 hover:bg-gray-100 dark:border-[#1E305C] dark:text-slate-200 dark:hover:bg-slate-800"
-            >
-              {chatCollapsed ? <ChevronRight size={13} /> : <ChevronLeft size={13} />}
-              {chatCollapsed ? 'Show Chat' : 'Expand Workspace'}
-            </button>
-          )}
           <button
             type="button"
             onClick={onClose}
@@ -138,15 +113,41 @@ export default function AgentWorkspaceShell({
           className={`flex min-h-0 flex-col border-r border-gray-200 dark:border-[#1E305C] ${
             mobileShowWorkspace && activeArtifact ? 'hidden md:flex' : 'flex'
           } ${
-            chatCollapsed && activeArtifact
-              ? 'hidden'
-              : activeArtifact
-                ? 'w-full md:w-[42%] lg:w-[38%]'
-                : 'w-full'
+            activeArtifact && !renderArtifactInMain
+              ? 'w-full md:w-[42%] lg:w-[38%]'
+              : 'w-full'
           }`}
         >
           <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-4">
             <div className="mx-auto max-w-3xl space-y-4">
+              {renderArtifactInMain && artifacts.length > 0 && (
+                <section
+                  aria-label="Workspace outputs"
+                  className="rounded-xl border border-gray-200 bg-white p-2.5 dark:border-[#1E305C] dark:bg-[#0B132B]"
+                >
+                  <p className="mb-2 text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-400">
+                    Workspace outputs
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {artifacts.map((artifact) => (
+                      <button
+                        key={artifact.id}
+                        type="button"
+                        aria-pressed={artifact.id === activeArtifactId}
+                        onClick={() => onSelectArtifact?.(artifact.id)}
+                        className={`max-w-full truncate rounded-md border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                          artifact.id === activeArtifactId
+                            ? 'border-amber-500 bg-amber-500/10 text-blue-600 dark:text-blue-400'
+                            : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-[#1E305C] dark:text-slate-300 dark:hover:bg-[#111C38]'
+                        }`}
+                      >
+                        {artifact.title}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {messages.length === 0 && (
                 <div className="mt-10 rounded-2xl border border-dashed border-gray-200 p-6 text-center text-xs text-gray-500 dark:border-[#1E305C]">
                   <p className="font-semibold text-gray-800 dark:text-slate-200">Start an engineering workflow</p>
@@ -204,7 +205,7 @@ export default function AgentWorkspaceShell({
         </section>
 
         {/* Right: Dynamic Artifact Workspace */}
-        {activeArtifact && (
+        {activeArtifact && !renderArtifactInMain && (
           <section
             className={`min-h-0 min-w-0 flex-1 flex-col bg-gray-50 dark:bg-[#070D1E] ${
               mobileShowWorkspace ? 'flex' : 'hidden md:flex'
@@ -240,7 +241,7 @@ export default function AgentWorkspaceShell({
                 artifact={activeArtifact}
                 isDark={isDark}
                 onUpdateArtifact={onUpdateArtifactData}
-                onSubmitFormResult={handleFormResult}
+                onSubmitFormResult={onSubmitFormResult}
               />
             </div>
           </section>

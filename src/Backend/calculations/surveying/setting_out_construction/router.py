@@ -105,6 +105,8 @@ def calculate_offset(request: OffsetRequest):
     
     Returns offset point coordinates and bearing
     """
+    if calculate_right_angle_offset is None:
+        raise HTTPException(status_code=501, detail="setting_out_construction.offsets submodule is not implemented")
     try:
         offset_point, bearing = calculate_right_angle_offset(
             request.baseline_start,
@@ -134,6 +136,8 @@ def calculate_oblique_offset_endpoint(baseline_start: Point2D,
     Args:
         offset_angle: Angle from baseline (degrees, +ve = right)
     """
+    if calculate_oblique_offset is None:
+        raise HTTPException(status_code=501, detail="setting_out_construction.offsets submodule is not implemented")
     try:
         offset_point = calculate_oblique_offset(
             baseline_start, baseline_end,
@@ -191,6 +195,8 @@ def create_profile_board(design_rl: float,
     """
     Calculate profile board for excavation/filling
     """
+    if calculate_profile_board is None:
+        raise HTTPException(status_code=501, detail="setting_out_construction.profiles submodule is not implemented")
     try:
         board = calculate_profile_board(
             design_rl, existing_rl, board_height, offset_distance
@@ -207,6 +213,8 @@ def create_batter_board(footing_level: float,
     """
     Calculate batter board for sloped excavation
     """
+    if calculate_batter_board is None:
+        raise HTTPException(status_code=501, detail="setting_out_construction.profiles submodule is not implemented")
     try:
         board = calculate_batter_board(
             footing_level, ground_level, footing_width, batter_slope
@@ -380,6 +388,8 @@ def get_superelevation(request: SuperelevationRequest):
     
     Returns superelevation rate and runoff length
     """
+    if calculate_superelevation is None:
+        raise HTTPException(status_code=501, detail="setting_out_construction.superelevation submodule is not implemented")
     try:
         super_e = calculate_superelevation(
             request.design_speed,
@@ -397,6 +407,8 @@ def get_curve_widening(request: WideningRequest):
     """
     Calculate curve widening (mechanical + psychological)
     """
+    if calculate_curve_widening is None:
+        raise HTTPException(status_code=501, detail="setting_out_construction.widening submodule is not implemented")
     try:
         widening = calculate_curve_widening(
             request.radius,

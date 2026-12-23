@@ -26,13 +26,13 @@ import { layout, surface, text } from "./tokens";
 export const WorkspacePage = ({
   children,
   className = "",
-  width = "default",
+  width = "wide",
   padded = true,
 }) => {
   const maxWidth =
-    width === "full" ? "max-w-none" : width === "wide" ? "max-w-[1600px]" : layout.maxWidth;
+    width === "full" ? "max-w-none" : width === "wide" ? "max-w-none" : layout.maxWidth;
   return (
-    <div className={`min-h-full w-full ${surface.page} ${className}`}>
+    <div className={`min-h-full w-full text-[13px] ${surface.page} ${className}`}>
       <div
         className={`mx-auto w-full ${maxWidth} ${padded ? `${layout.pageX} ${layout.pageY}` : ""}`}
       >
@@ -69,13 +69,13 @@ export const PageHeader = ({
   sticky = false,
 }) => (
   <header
-    className={`mb-4 sm:mb-6 ${sticky ? "sticky top-0 z-20 -mx-3 sm:-mx-5 lg:-mx-8 px-3 sm:px-5 lg:px-8 py-2 bg-gray-50/95 dark:bg-[#070D1E]/95 backdrop-blur border-b border-gray-200 dark:border-[#1E305C]" : ""} ${className}`}
+    className={`mb-3 sm:mb-4 ${sticky ? "sticky top-0 z-20 -mx-3 sm:-mx-4 lg:-mx-5 px-3 sm:px-4 lg:px-5 py-2 bg-gray-50/95 dark:bg-[#070D1E]/95 backdrop-blur border-b border-gray-200 dark:border-[#1E305C]" : ""} ${className}`}
   >
     {onBack && (
       <button
         type="button"
         onClick={onBack}
-        className="mb-2 -ml-1 inline-flex items-center gap-1 min-h-[36px] px-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-amber-500 hover:bg-gray-100 dark:text-slate-300 dark:hover:text-blue-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="mb-1.5 -ml-1 inline-flex items-center gap-1 min-h-[32px] px-2 rounded-md text-xs font-semibold text-gray-600 hover:text-blue-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:text-blue-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <ChevronLeft size={16} aria-hidden="true" />
         {backLabel}
@@ -85,12 +85,12 @@ export const PageHeader = ({
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex min-w-0 items-start gap-3">
         {icon && (
-          <div className="mt-0.5 shrink-0 rounded-xl bg-amber-500/10 p-2 text-amber-500 dark:bg-blue-900/30 dark:text-blue-300">
+          <div className="mt-0.5 shrink-0 rounded-lg bg-blue-50 p-1.5 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300">
             {icon}
           </div>
         )}
         <div className="min-w-0">
-          <h1 className={`text-xl font-bold leading-tight sm:text-2xl lg:text-3xl ${text.title}`}>
+          <h1 className={`text-base font-bold leading-tight sm:text-lg ${text.title}`}>
             {title}
           </h1>
           {subtitle && (
@@ -126,14 +126,14 @@ export const Section = ({
   as: Tag = "section",
 }) => (
   <Tag
-    className={`${tone === "muted" ? surface.cardMuted : surface.card} rounded-2xl p-3 shadow-sm sm:p-5 ${className}`}
+    className={`${tone === "muted" ? surface.cardMuted : surface.card} rounded-xl p-2.5 shadow-sm sm:p-3.5 ${className}`}
   >
     {(title || actions) && (
-      <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-2 flex flex-col gap-1.5 sm:mb-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-2">
-          {icon && <span className="shrink-0 text-amber-500">{icon}</span>}
+          {icon && <span className="shrink-0 text-blue-600 dark:text-blue-400">{icon}</span>}
           <div className="min-w-0">
-            <h2 className={`text-sm font-bold leading-tight sm:text-base ${text.title}`}>
+            <h2 className={`text-[13px] font-bold leading-tight sm:text-sm ${text.title}`}>
               {title}
             </h2>
             {description && (
@@ -143,7 +143,7 @@ export const Section = ({
             )}
           </div>
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-1.5">{actions}</div>}
       </div>
     )}
     {children}
@@ -222,10 +222,10 @@ export const MetaChip = ({ children, tone = "neutral", className = "" }) => {
   const tones = {
     neutral:
       "bg-gray-100 text-gray-700 dark:bg-[#111C38] dark:text-slate-300 border-transparent",
-    info: "bg-amber-500/10 text-amber-500 dark:bg-blue-900/30 dark:text-blue-200 border-blue-100 dark:border-blue-900",
+    info: "bg-amber-500/10 text-blue-600 dark:bg-blue-900/30 dark:text-blue-200 border-blue-100 dark:border-blue-900",
     success:
       "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-200 border-green-100 dark:border-green-900",
-    warn: "bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200 border-amber-100 dark:border-amber-900",
+    warn: "bg-amber-50 text-blue-600 dark:bg-amber-900/30 dark:text-blue-400 border-amber-100 dark:border-amber-900",
   };
   return (
     <span

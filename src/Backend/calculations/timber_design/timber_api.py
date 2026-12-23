@@ -21,6 +21,7 @@ from fastapi import FastAPI, HTTPException,APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, validator
 
+from . import timber_design as bs
 from .timber_design import *
 
 

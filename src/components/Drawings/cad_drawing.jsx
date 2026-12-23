@@ -1565,7 +1565,7 @@ export default function CadDrawer({
               <Layers size={18} />
             </button>
             <div className="font-bold flex items-center gap-2 text-sm md:text-base">
-              <Maximize size={18} className="text-amber-500" />
+              <Maximize size={18} className="text-blue-600" />
               <span className="hidden sm:inline">Universal CAD</span>
             </div>
           </div>
@@ -1584,7 +1584,7 @@ export default function CadDrawer({
                 key={tab.id}
                 onClick={() => setActiveToolbarTab(activeToolbarTab === tab.id ? null : tab.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-t-md transition-colors ${activeToolbarTab === tab.id
-                  ? (isDark ? "bg-gray-900 text-amber-400 border-b-2 border-amber-500" : "bg-gray-50 text-amber-500 border-b-2 border-amber-500")
+                  ? (isDark ? "bg-gray-900 text-blue-600 border-b-2 border-amber-500" : "bg-gray-50 text-blue-600 border-b-2 border-amber-500")
                   : (isDark ? "text-gray-400 hover:text-gray-200 hover:bg-gray-700" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100")
                   }`}
               >
@@ -1728,20 +1728,20 @@ export default function CadDrawer({
             {/* === VIEW TAB === */}
             {activeToolbarTab === "view" && (
               <>
-                <button onClick={() => setGridVisible(!gridVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${gridVisible ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setGridVisible(!gridVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${gridVisible ? "bg-amber-500/20 text-blue-600" : "hover:bg-gray-700/50"}`}>
                   <Grid3X3 size={14} /> Grid
                 </button>
-                <button onClick={() => setOrthoMode(!orthoMode)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${orthoMode ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setOrthoMode(!orthoMode)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${orthoMode ? "bg-amber-500/20 text-blue-600" : "hover:bg-gray-700/50"}`}>
                   <Zap size={14} /> Ortho
                 </button>
-                <button onClick={() => setShowDimensions(!showDimensions)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${showDimensions ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setShowDimensions(!showDimensions)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${showDimensions ? "bg-amber-500/20 text-blue-600" : "hover:bg-gray-700/50"}`}>
                   <Ruler size={14} /> Show Dimensions
                 </button>
                 <div className="w-px h-4 bg-gray-600 mx-1"></div>
-                <button onClick={() => setLeftPanelVisible(!leftPanelVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${leftPanelVisible ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setLeftPanelVisible(!leftPanelVisible)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${leftPanelVisible ? "bg-amber-500/20 text-blue-600" : "hover:bg-gray-700/50"}`}>
                   Layers Panel
                 </button>
-                <button onClick={() => setCopilotOpen(!copilotOpen)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${copilotOpen ? "bg-amber-500/20 text-amber-400" : "hover:bg-gray-700/50"}`}>
+                <button onClick={() => setCopilotOpen(!copilotOpen)} className={`px-2 py-1 rounded text-xs flex items-center gap-1 ${copilotOpen ? "bg-amber-500/20 text-blue-600" : "hover:bg-gray-700/50"}`}>
                   Copilot Panel
                 </button>
               </>
@@ -2123,7 +2123,7 @@ export default function CadDrawer({
                 <Command size={16} className="text-gray-400" />
                 <div className="flex-1 flex items-center bg-gray-900 rounded border border-gray-700 focus-within:border-amber-500 overflow-hidden">
                   {engine.commandController.activeCommand && (
-                    <span className="px-3 py-2 text-amber-400 font-mono text-sm whitespace-nowrap bg-gray-850 border-r border-gray-700">
+                    <span className="px-3 py-2 text-blue-600 font-mono text-sm whitespace-nowrap bg-gray-850 border-r border-gray-700">
                       {engine.commandController.activeCommand.prompt}
                     </span>
                   )}
@@ -2152,7 +2152,7 @@ export default function CadDrawer({
                     .slice(0, 5)
                     .map(([key, cmd]) => (
                       <div key={key} className="inline-block mr-3">
-                        <span className="font-bold text-amber-400">{key}</span> -{" "}
+                        <span className="font-bold text-blue-600">{key}</span> -{" "}
                         {cmd.name}
                       </div>
                     ))}
@@ -2195,7 +2195,7 @@ export default function CadDrawer({
                   key={tab.id}
                   onClick={() => setCopilotTab(tab.id)}
                   className={`flex-1 p-2 text-xs flex items-center justify-center gap-1 ${copilotTab === tab.id
-                    ? "text-amber-500 border-b-2 border-amber-500"
+                    ? "text-blue-600 border-b-2 border-amber-500"
                     : (isDark ? "text-gray-400 hover:text-gray-300" : "text-gray-500 hover:text-gray-700")
                     }`}
                 >
@@ -2346,7 +2346,7 @@ export default function CadDrawer({
                         key={key}
                         className={`${isDark ? "bg-gray-700" : "bg-gray-100"} p-2 rounded flex justify-between`}
                       >
-                        <span className="font-bold text-amber-500">{key}</span>
+                        <span className="font-bold text-blue-600">{key}</span>
                         <span className={isDark ? "text-gray-400" : "text-gray-600"}>{cmd.name}</span>
                       </div>
                     ))}
@@ -2430,8 +2430,8 @@ export default function CadDrawer({
         </div>
 
         <div className="ml-auto flex gap-4 text-gray-500 italic">
-          <div>Objects: <span className="font-bold text-amber-500">{objects.length}</span></div>
-          <div>Selection: <span className="font-bold text-amber-500">{selectedIds.length}</span></div>
+          <div>Objects: <span className="font-bold text-blue-600">{objects.length}</span></div>
+          <div>Selection: <span className="font-bold text-blue-600">{selectedIds.length}</span></div>
           <div className={apiConnected ? "text-green-500" : "text-red-500"}>● Backend: {apiConnected ? "Live" : "Down"}</div>
         </div>
       </div>

@@ -9,7 +9,8 @@
  * Rules of the house:
  * - Light + dark variants always travel together (`dark:` on the root shell sets
  *   `.dark` because tailwind.config.js uses darkMode: "class").
- * - Touch targets: interactive controls should be >= 44px tall on phones.
+ * - Dense desktop controls follow the compact Masonry form rhythm; touch
+ *   targets remain >= 44px on phones.
  * - Engineering values are never recoloured to convey status on their own; a
  *   text label always accompanies colour.
  */
@@ -32,7 +33,7 @@ export const text = {
   helper: "text-gray-500 dark:text-slate-400",
   unit: "text-gray-500 dark:text-slate-400",
   eyebrow:
-    "text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400",
+    "text-[10px] font-bold uppercase tracking-wide text-gray-500 dark:text-slate-400",
   mono: "font-mono tabular-nums",
 };
 
@@ -49,10 +50,10 @@ export const shadow = {
 };
 
 /* ----------------------------------------------------------------- controls */
-/* 44px minimum height on phones, 40px from sm upwards. */
+/* Masonry-inspired compact desktop controls, with touch-sized mobile targets. */
 export const control = {
   base:
-    "w-full min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-sm " +
+    "w-full min-h-[44px] md:min-h-[34px] px-3 py-1 text-xs font-mono " +
     "bg-white dark:bg-[#0D1730] text-gray-900 dark:text-slate-100 " +
     "border border-gray-300 dark:border-[#1E305C] rounded-lg " +
     "placeholder-gray-400 dark:placeholder-slate-500 " +
@@ -65,7 +66,7 @@ export const control = {
    * the module white.
    */
   onDark:
-    "w-full min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-sm " +
+    "w-full min-h-[44px] md:min-h-[34px] px-3 py-1 text-xs font-mono " +
     "bg-white/5 text-white border border-white/20 rounded-lg " +
     "placeholder-gray-400 " +
     "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent " +
@@ -78,8 +79,8 @@ export const control = {
 
 export const action = {
   base:
-    "inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[36px] px-3.5 py-1.5 " +
-    "text-xs sm:text-sm font-semibold rounded-lg transition-colors " +
+    "inline-flex items-center justify-center gap-1.5 min-h-[44px] md:min-h-[32px] px-3 py-1 " +
+    "text-xs font-semibold rounded-lg transition-colors " +
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 " +
     "focus-visible:ring-blue-500 dark:focus-visible:ring-offset-[#070D1E] " +
     "disabled:opacity-50 disabled:cursor-not-allowed",
@@ -93,7 +94,7 @@ export const action = {
     "bg-transparent text-gray-700 hover:bg-gray-100 dark:text-slate-200 dark:hover:bg-[#162344]",
   danger: "bg-red-600 text-white hover:bg-red-700",
   icon:
-    "inline-flex items-center justify-center h-10 w-10 sm:h-9 sm:w-9 rounded-lg " +
+    "inline-flex items-center justify-center h-11 w-11 md:h-8 md:w-8 rounded-lg " +
     "text-gray-600 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-[#162344] " +
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
 };
@@ -118,11 +119,11 @@ export const status = {
     label: "FAIL",
   },
   warn: {
-    badge: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100",
+    badge: "bg-amber-100 text-slate-800 dark:bg-amber-900/40 dark:text-slate-100",
     bar: "bg-amber-500",
     border: "border-amber-500",
     surface: "bg-amber-50 dark:bg-amber-900/15",
-    icon: "text-amber-600 dark:text-amber-400",
+    icon: "text-slate-700 dark:text-slate-200",
     label: "CHECK",
   },
   info: {
@@ -167,13 +168,13 @@ export const breakpoints = {
 
 /* ------------------------------------------------------------------- layout */
 export const layout = {
-  pageX: "px-3 sm:px-5 lg:px-8",
-  pageY: "py-4 sm:py-6 lg:py-8",
-  stack: "space-y-4 sm:space-y-6",
-  sectionStack: "space-y-3 sm:space-y-4",
+  pageX: "px-3 sm:px-4 lg:px-5",
+  pageY: "py-3 sm:py-4 lg:py-5",
+  stack: "space-y-3 sm:space-y-4",
+  sectionStack: "space-y-2.5 sm:space-y-3",
   /* Forms are single column on phones; extra columns appear when they earn it. */
-  formGrid: "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4",
-  formGridWide: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4",
+  formGrid: "grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3",
+  formGridWide: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3",
   maxWidth: "max-w-7xl",
 };
 

@@ -353,7 +353,7 @@ export default function BOQDashboard({ projectId, mode = "modal", onClose, token
                   type="button"
                   onClick={() => setShowWarnings((v) => !v)}
                   aria-expanded={showWarnings}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline self-start"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline self-start"
                 >
                   <AlertTriangle className="h-3.5 w-3.5" />
                   {view.warnings.length} {view.warnings.length === 1 ? "warning" : "warnings"}: some entities were not priced
