@@ -100,7 +100,7 @@ import PlumbingApp from "./plumbing/PlumbingApp";
 const ChatPage = lazy(() => import("./components/ChatPage"));
 const SystemCheckPage = lazy(() => import("./SystemCheckPage"));
 const FundiStudioShell = lazy(() => import("./bim_studio/FundiStudioShell"));
-const CadDxfViewer = lazy(() => import("./interop/CadDxfViewer"));
+const Universal2D = lazy(() => import("./universal2d/Universal2D"));
 const BIM3DViewport = lazy(() => import("./bim_studio/BIM3DViewport"));
 const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
 
@@ -1113,7 +1113,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <Route path="/surveying/hydrographic" element={<HydrographicDashboard />} />
           <Route path="/surveying/soil-mechanics" element={<SoilMechanicsModule isDark={isDark} />} />
           <Route path="/surveying/*" element={<FundiStudioShell isDark={isDark} />} />
-          <Route path="/drawing" element={<CadDxfViewer isDark={isDark} />} />
+          <Route path="/drawing" element={<Universal2D isDark={isDark} />} />
           <Route path="/drawing/roads" element={<RoadApp isDark={isDark} />} />
           <Route path="/drawing/columns_beams" element={<ColumnsBeamsApp isDark={isDark} />} />
           <Route path="/drawing/roof_structure" element={<RoofStructureApp isDark={isDark} />} />

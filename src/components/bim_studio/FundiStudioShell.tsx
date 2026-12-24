@@ -58,11 +58,13 @@ import SiblingModuleDock from './SiblingModuleDock';
 import type { Vec2 } from '../../bim/engine/bim-contract';
 
 const BIM3DViewport = lazy(() => import('./BIM3DViewport'));
+const Universal2D = lazy(() => import('../universal2d/Universal2D'));
 const SiteMapSurface = lazy(() => import('../Surveying/Site/SiteMapSurface'));
 
 const RIBBON_TABS: RibbonTab[] = ['Home', 'Draw', 'Modify', 'Annotate', 'Structure', 'QS', 'Site', 'View', 'Manage'];
 const WORKSPACE_TABS: Array<{ id: WorkspaceTab; label: string }> = [
   { id: 'plan', label: 'Plan' },
+  { id: '2d', label: '2D Drawing' },
   { id: '3d', label: '3D' },
   { id: 'section', label: 'Section' },
   { id: 'elevation', label: 'Elevation' },
@@ -105,6 +107,7 @@ export default function FundiStudioShell({
   const [selectedIds, setSelectedIds] = useSelection();
 
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>(activeModule.dockPreset.ribbonTab);
+  const [cad2dFile, setCad2dFile] = useState<{ name: string; data: ArrayBuffer } | null>(null);
   const [wsTab, setWsTab] = useState<WorkspaceTab>(initialView ?? activeModule.dockPreset.workspaceTab);
   const [activeTool, setActiveTool] = useState<PlanToolId>('select');
   const [lastDrawTool, setLastDrawTool] = useState<PlanToolId>('line');
@@ -441,7 +444,12 @@ export default function FundiStudioShell({
         onChange={(e) => {
           const f = e.target.files?.[0];
           e.target.value = '';
-          if (f) importDxfFile(f);
+          if (f) {
+            importDxfFile(f);
+            f.arrayBuffer().then((data) => {
+              setCad2dFile({ name: f.name, data });
+            }).catch(() => {});
+          }
         }}
       />
 
@@ -872,6 +880,11 @@ export default function FundiStudioShell({
                 onStatusMessage={setStatusMsg}
                 isDark={isDark}
               />
+            )}
+            {wsTab === '2d' && (
+              <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading Universal 2D CAD…</div>}>
+                <Universal2D file={cad2dFile} isDark={isDark} />
+              </Suspense>
             )}
             {wsTab === '3d' && (
               <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading 3D Engine…</div>}>

@@ -13,6 +13,7 @@ export type RibbonTab =
 
 export type WorkspaceTab =
   | 'plan'
+  | '2d'
   | '3d'
   | 'section'
   | 'elevation'

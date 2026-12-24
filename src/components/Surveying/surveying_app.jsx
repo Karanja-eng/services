@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator, Map, Grid3x3, TrendingUp, Wrench, Plus, Trash2 } from 'lucide-react';
+const Universal2D = lazy(() => import('../universal2d/Universal2D'));
 import { NumberField, SelectField } from '../shared/ui';
 import { API_BASE } from '../../config/runtime';
 import { useProjectContext } from '../../bim/ProjectContext';
@@ -10,6 +11,7 @@ import { levellingToStations, traverseToStations } from '../../bim/engine/site-f
 // Main App Component
 export default function SurveyingApp({ isDark = false }) {
   const [activeTab, setActiveTab] = useState('levelling');
+  const [show2DCanvas, setShow2DCanvas] = useState(false);
 
   const tabs = [
     { id: 'levelling', label: 'Levelling', icon: TrendingUp },
@@ -54,7 +56,25 @@ export default function SurveyingApp({ isDark = false }) {
                   {item.label}
                 </Link>
               ))}
+              <button
+                type="button"
+                onClick={() => setShow2DCanvas((v) => !v)}
+                className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${
+                  show2DCanvas
+                    ? 'border-blue-600 bg-blue-600 text-white'
+                    : 'border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100 dark:border-blue-500/40 dark:bg-blue-950/40 dark:text-blue-300'
+                }`}
+              >
+                {show2DCanvas ? 'Hide 2D Canvas' : '2D Canvas'}
+              </button>
             </div>
+            {show2DCanvas && (
+              <div className="mt-3 h-[520px] w-full overflow-hidden rounded-lg border border-gray-300 dark:border-[#1E305C]">
+                <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading 2D Canvas…</div>}>
+                  <Universal2D isDark={isDark} />
+                </Suspense>
+              </div>
+            )}
           </div>
         </header>
 

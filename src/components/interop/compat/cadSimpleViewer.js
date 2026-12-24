@@ -32,8 +32,11 @@
 
 import {
   AcApDocManager,
+  AcEdCommand,
+  AcEdCommandStack,
   AcEdOpenMode,
   MTEXT_RENDERER_WORKER_FILE,
+  acapRunDatabaseEdit,
   acedApplyUiTheme,
   acedSubscribeUiTheme,
 } from '@mlightcad/cad-simple-viewer';
@@ -99,7 +102,10 @@ export async function areCadWorkersReachable() {
 
 export {
   AcApDocManager,
+  AcEdCommand,
+  AcEdCommandStack,
   AcEdOpenMode,
+  acapRunDatabaseEdit,
   acedApplyUiTheme,
   acedSubscribeUiTheme,
   acuiRegisterSimpleUiPlugin,
