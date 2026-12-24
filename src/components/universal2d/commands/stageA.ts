@@ -34,8 +34,8 @@ export function registerStageACommands(
         const pt = await promptPoint('Specify column center (Esc to finish):');
         if (!pt) break;
         store.execute(
-          Commands.addElement(
-            {
+          Commands.addElements(
+            [{
               id: newId('col'),
               kind: 'column',
               name: `C-${store.getModel().elements.length + 1}`,
@@ -52,7 +52,7 @@ export function registerStageACommands(
               depth: 0.3,
               height: 3.0,
               rotation: 0,
-            },
+            }],
             'Place column',
           ),
         );
@@ -75,8 +75,8 @@ export function registerStageACommands(
         const p2 = await promptPoint('Specify beam end point:');
         if (!p2) break;
         store.execute(
-          Commands.addElement(
-            {
+          Commands.addElements(
+            [{
               id: newId('beam'),
               kind: 'beam',
               name: `B-${store.getModel().elements.length + 1}`,
@@ -92,7 +92,7 @@ export function registerStageACommands(
               width: 0.25,
               depth: 0.5,
               elevation: 3.0,
-            },
+            }],
             'Place beam',
           ),
         );

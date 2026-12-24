@@ -248,7 +248,7 @@ export default function Universal2D({
       setActiveFileName(fileName);
 
       try {
-        if (isDwgFile(fileName) && !isDwgConverterRegistered()) {
+        if (isDwgFile(fileName) && !isDwgConverterRegistered) {
           try {
             await registerLibreDwgConverter(LIBREDWG_WORKER_URL);
           } catch {

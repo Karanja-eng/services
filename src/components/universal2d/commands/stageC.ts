@@ -33,8 +33,8 @@ export function registerStageCCommands(
       const pt = await promptPoint('Specify door position:');
       if (!pt) return;
       store.execute(
-        Commands.addElement(
-          {
+        Commands.addElements(
+          [{
             id: newId('door'),
             kind: 'door',
             name: 'D1',
@@ -58,7 +58,7 @@ export function registerStageCCommands(
             hinge: 'left',
             familyId: 'door.single',
             operation: 'single',
-          },
+          }],
           'Place door',
         ),
       );
@@ -77,8 +77,8 @@ export function registerStageCCommands(
       const pt = await promptPoint('Specify window position:');
       if (!pt) return;
       store.execute(
-        Commands.addElement(
-          {
+        Commands.addElements(
+          [{
             id: newId('win'),
             kind: 'window',
             name: 'W1',
@@ -100,7 +100,7 @@ export function registerStageCCommands(
             frameDepth: 0.12,
             familyId: 'window.casement',
             operation: 'casement',
-          },
+          }],
           'Place window',
         ),
       );
@@ -119,8 +119,8 @@ export function registerStageCCommands(
       const pt = await promptPoint('Specify stair origin:');
       if (!pt) return;
       store.execute(
-        Commands.addElement(
-          {
+        Commands.addElements(
+          [{
             id: newId('stair'),
             kind: 'stair',
             name: 'Stair-1',
@@ -139,7 +139,7 @@ export function registerStageCCommands(
             treadDepth: 0.28,
             waist: 0.15,
             flightType: 'straight',
-          },
+          }],
           'Place stair',
         ),
       );
@@ -160,8 +160,8 @@ export function registerStageCCommands(
       const p2 = await promptPoint('Specify roof opposite corner:');
       if (!p2) return;
       store.execute(
-        Commands.addElement(
-          {
+        Commands.addElements(
+          [{
             id: newId('roof'),
             kind: 'roof',
             name: 'Roof-1',
@@ -179,7 +179,7 @@ export function registerStageCCommands(
             overhang: 0.5,
             eaveElevation: 3.0,
             thickness: 0.15,
-          },
+          }],
           'Place roof',
         ),
       );
@@ -201,8 +201,8 @@ export function registerStageCCommands(
       if (!p2) return;
       const area = Math.abs((p2.x - p1.x) * (p2.y - p1.y));
       store.execute(
-        Commands.addElement(
-          {
+        Commands.addElements(
+          [{
             id: newId('space'),
             kind: 'space',
             name: 'Room',
@@ -219,7 +219,7 @@ export function registerStageCCommands(
             holes: [],
             area,
             finishFloor: 'tiles',
-          },
+          }],
           'Place space',
         ),
       );

@@ -36,8 +36,8 @@ export function registerStageBCommands(
         const p2 = await promptPoint('Specify wall end point:');
         if (!p2) break;
         store.execute(
-          Commands.addElement(
-            {
+          Commands.addElements(
+            [{
               id: newId('wall'),
               kind: 'wall',
               name: `W-${store.getModel().elements.length + 1}`,
@@ -56,7 +56,7 @@ export function registerStageBCommands(
               justification: 'center',
               function: 'external',
               finishes: [],
-            },
+            }],
             'Place wall',
           ),
         );
@@ -84,8 +84,8 @@ export function registerStageBCommands(
         { x: p1.x, y: p2.y },
       ];
       store.execute(
-        Commands.addElement(
-          {
+        Commands.addElements(
+          [{
             id: newId('slab'),
             kind: 'slab',
             name: `S-${store.getModel().elements.length + 1}`,
@@ -101,7 +101,7 @@ export function registerStageBCommands(
             thickness: 0.175,
             elevation: 0,
             slabType: 'suspended',
-          },
+          }],
           'Place slab',
         ),
       );
