@@ -98,6 +98,19 @@ export default function FundiStudioShell({
     () => (presetModuleId ? getModule(presetModuleId) : resolveModuleForRoute(location.pathname)),
     [location.pathname, presetModuleId],
   );
+  const isStructure = activeModule.id === 'structure';
+  const effectiveDark = isStructure ? false : isDark;
+  const visibleRibbonTabs = useMemo(
+    () => (isStructure ? (['Home', 'Structure', 'View', 'Manage'] as RibbonTab[]) : RIBBON_TABS),
+    [isStructure],
+  );
+  const visibleWorkspaceTabs = useMemo(
+    () =>
+      isStructure
+        ? WORKSPACE_TABS.filter((t) => t.id === '2d' || t.id === '3d' || t.id === 'section' || t.id === 'elevation')
+        : WORKSPACE_TABS,
+    [isStructure],
+  );
 
   const store = useBIMStore();
   const { scheduler, exportFundiBytes, importFundiBytes, importDxfFile } = useProjectContext();
@@ -114,7 +127,7 @@ export default function FundiStudioShell({
   const [rightOpen, setRightOpen] = useState(activeModule.dockPreset.rightOpen);
   const [bottomOpen, setBottomOpen] = useState(activeModule.dockPreset.bottomOpen);
   const [leftWidth, setLeftWidth] = useState(232);
-  const [rightWidth, setRightWidth] = useState(264);
+  const [rightWidth, setRightWidth] = useState(isStructure ? 340 : 264);
   const [bottomHeight, setBottomHeight] = useState(230);
   const [ortho, setOrtho] = useState(false);
   const [polar, setPolar] = useState(true);
@@ -138,6 +151,7 @@ export default function FundiStudioShell({
     setLeftOpen(activeModule.dockPreset.leftOpen);
     setRightOpen(activeModule.dockPreset.rightOpen);
     setBottomOpen(activeModule.dockPreset.bottomOpen);
+    setRightWidth(activeModule.id === 'structure' ? 340 : 264);
   }, [activeModule, initialView]);
   const [cmdText, setCmdText] = useState('');
   const [statusMsg, setStatusMsg] = useState('Ready.');
@@ -390,10 +404,10 @@ export default function FundiStudioShell({
     setNewLayerName('');
   };
 
-  const themeShell = isDark
+  const themeShell = effectiveDark
     ? 'bg-[#0b1120] text-slate-200 border-slate-800'
     : 'bg-slate-100 text-slate-900 border-slate-300';
-  const panelBg = isDark ? 'bg-[#0f172a] border-slate-800' : 'bg-white border-slate-300';
+  const panelBg = effectiveDark ? 'bg-[#0f172a] border-slate-800' : 'bg-white border-slate-200';
 
   const ToolBtn = ({
     id,
@@ -414,7 +428,7 @@ export default function FundiStudioShell({
         className={`inline-flex flex-col items-center justify-center rounded px-2 py-1 text-[10px] leading-tight transition-colors ${
           active
             ? 'bg-sky-600 text-white'
-            : isDark
+            : effectiveDark
               ? 'text-slate-300 hover:bg-slate-800'
               : 'text-slate-700 hover:bg-slate-200'
         }`}
@@ -470,16 +484,20 @@ export default function FundiStudioShell({
 
       {/* TOP RIBBON TABS + TOOLBAR */}
       <div className={`shrink-0 border-b ${panelBg}`}>
-        <div className="flex items-center gap-1 border-b border-slate-800/70 px-2 pt-1 text-[11px]">
-          {RIBBON_TABS.map((t) => (
+        <div className={`flex items-center gap-1 border-b ${effectiveDark ? 'border-slate-800/70' : 'border-slate-200'} px-2 pt-1 text-[11px]`}>
+          {visibleRibbonTabs.map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setRibbonTab(t)}
               className={`rounded-t px-2.5 py-1 font-semibold transition-colors ${
                 ribbonTab === t
-                  ? 'border-b-2 border-sky-500 bg-slate-800/70 text-sky-300'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? effectiveDark
+                    ? 'border-b-2 border-sky-500 bg-slate-800/70 text-sky-300'
+                    : 'border-b-2 border-sky-600 bg-sky-50 text-sky-700'
+                  : effectiveDark
+                    ? 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {t}
@@ -490,7 +508,7 @@ export default function FundiStudioShell({
               type="button"
               onClick={() => store.undo()}
               disabled={!store.canUndo()}
-              className="rounded p-1 hover:bg-slate-800 disabled:opacity-30"
+              className={`rounded p-1 disabled:opacity-30 ${effectiveDark ? 'hover:bg-slate-800' : 'hover:bg-slate-200'}`}
               title="Undo (Ctrl+Z)"
               data-testid="btn-undo"
             >
@@ -500,7 +518,7 @@ export default function FundiStudioShell({
               type="button"
               onClick={() => store.redo()}
               disabled={!store.canRedo()}
-              className="rounded p-1 hover:bg-slate-800 disabled:opacity-30"
+              className={`rounded p-1 disabled:opacity-30 ${effectiveDark ? 'hover:bg-slate-800' : 'hover:bg-slate-200'}`}
               title="Redo (Ctrl+Y)"
               data-testid="btn-redo"
             >
@@ -509,25 +527,27 @@ export default function FundiStudioShell({
             <button
               type="button"
               onClick={() => setLeftOpen((v) => !v)}
-              className="rounded p-1 hover:bg-slate-800"
+              className={`rounded p-1 ${effectiveDark ? 'hover:bg-slate-800' : 'hover:bg-slate-200'}`}
               title="Toggle Project Tree"
             >
               <PanelLeft size={14} />
             </button>
-            <button
-              type="button"
-              onClick={() => setBottomOpen((v) => !v)}
-              className={`rounded p-1 hover:bg-slate-800 ${bottomOpen ? 'text-sky-400' : ''}`}
-              title="Toggle Module / Results Dock"
-              data-testid="toggle-bottom-dock"
-            >
-              <PanelBottom size={14} />
-            </button>
+            {!isStructure && (
+              <button
+                type="button"
+                onClick={() => setBottomOpen((v) => !v)}
+                className={`rounded p-1 hover:bg-slate-800 ${bottomOpen ? 'text-sky-400' : ''}`}
+                title="Toggle Module / Results Dock"
+                data-testid="toggle-bottom-dock"
+              >
+                <PanelBottom size={14} />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setRightOpen((v) => !v)}
-              className="rounded p-1 hover:bg-slate-800"
-              title="Toggle Properties"
+              className={`rounded p-1 ${effectiveDark ? 'hover:bg-slate-800' : 'hover:bg-slate-200'}`}
+              title="Toggle Right Panel"
             >
               <PanelRight size={14} />
             </button>
@@ -788,7 +808,13 @@ export default function FundiStudioShell({
                   <div
                     key={layer.name}
                     className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] ${
-                      cad.activeLayer === layer.name ? 'bg-slate-800' : 'hover:bg-slate-800/40'
+                      cad.activeLayer === layer.name
+                        ? effectiveDark
+                          ? 'bg-slate-800 text-slate-100 font-semibold'
+                          : 'bg-sky-100 text-slate-900 font-semibold'
+                        : effectiveDark
+                          ? 'text-slate-200 hover:bg-slate-800/40'
+                          : 'text-slate-800 hover:bg-slate-100'
                     }`}
                   >
                     <input
@@ -860,24 +886,28 @@ export default function FundiStudioShell({
 
         {/* CENTER: Tabbed Workspace + Bottom Dock */}
         <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
-          <div className={`flex shrink-0 items-center gap-1 border-b px-2 py-1 ${panelBg}`} role="tablist">
-            {WORKSPACE_TABS.map((t) => (
+          <div className={`flex shrink-0 items-center gap-1 overflow-x-auto border-b px-2 py-1 ${panelBg}`} role="tablist">
+            {visibleWorkspaceTabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 role="tab"
                 aria-selected={wsTab === t.id}
                 onClick={() => setWsTab(t.id)}
-                className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
-                  wsTab === t.id ? 'bg-sky-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                className={`shrink-0 rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  wsTab === t.id
+                    ? 'bg-sky-600 text-white'
+                    : effectiveDark
+                      ? 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                      : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900'
                 }`}
                 data-testid={`ws-tab-${t.id}`}
               >
                 {t.label}
               </button>
             ))}
-            <span className="ml-auto truncate text-[11px] font-medium text-slate-400" data-testid="active-module-badge">
-              {activeModule.title}
+            <span className={`ml-auto truncate text-[11px] font-medium ${effectiveDark ? 'text-slate-400' : 'text-slate-600'}`} data-testid="active-module-badge">
+              {isStructure ? 'Structural Design' : activeModule.title}
             </span>
           </div>
 
@@ -889,14 +919,14 @@ export default function FundiStudioShell({
                   bimStore={store}
                   activeStoreyId={activeStoreyId}
                   onSelectElementIds={(ids) => setSelectedIds(ids)}
-                  isDark={isDark}
+                  isDark={effectiveDark}
                 />
               </Suspense>
             )}
             {wsTab === '3d' && (
               <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading 3D Engine…</div>}>
                 <BIM3DViewport
-                  isDark={isDark}
+                  isDark={effectiveDark}
                   siteLayerVisibility={siteLayerVis}
                   structuralOverlays={structOverlays}
                   forceColorBy={colorByUtil ? 'utilisation' : null}
@@ -907,8 +937,8 @@ export default function FundiStudioShell({
                 />
               </Suspense>
             )}
-            {wsTab === 'section' && <VectorDrawingView mode="section" isDark={isDark} />}
-            {wsTab === 'elevation' && <VectorDrawingView mode="elevation" isDark={isDark} />}
+            {wsTab === 'section' && <VectorDrawingView mode="section" isDark={effectiveDark} />}
+            {wsTab === 'elevation' && <VectorDrawingView mode="elevation" isDark={effectiveDark} />}
             {wsTab === 'sheet' && <SheetComposerView />}
             {wsTab === 'schedule' && <ScheduleBoqView mode="schedule" />}
             {wsTab === 'boq' && <ScheduleBoqView mode="boq" />}
@@ -919,8 +949,8 @@ export default function FundiStudioShell({
             )}
           </div>
 
-          {/* BOTTOM MODULE / RESULTS DOCK */}
-          {bottomOpen && (
+          {/* BOTTOM MODULE / RESULTS DOCK (non-structural modules only) */}
+          {!isStructure && bottomOpen && (
             <>
               <div
                 role="separator"
@@ -929,26 +959,17 @@ export default function FundiStudioShell({
                 className="h-1 shrink-0 cursor-row-resize bg-slate-800 hover:bg-sky-500/40"
               />
               <section className="shrink-0 overflow-hidden border-t border-slate-800" style={{ height: bottomHeight }} data-testid="bottom-module-dock">
-                {activeModule.id === 'structure' ? (
-                  <StructureModuleDock
-                    overlays={structOverlays}
-                    onChangeOverlays={setStructOverlays}
-                    onStatusMessage={setStatusMsg}
-                    onSetColorByUtilisation={setColorByUtil}
-                  />
-                ) : (
-                  <SiblingModuleDock
-                    moduleDef={activeModule}
-                    onStatusMessage={setStatusMsg}
-                    onSwitchWorkspaceTab={(t) => setWsTab(t)}
-                  />
-                )}
+                <SiblingModuleDock
+                  moduleDef={activeModule}
+                  onStatusMessage={setStatusMsg}
+                  onSwitchWorkspaceTab={(t) => setWsTab(t)}
+                />
               </section>
             </>
           )}
         </main>
 
-        {/* RIGHT: Properties & Inspector */}
+        {/* RIGHT: Structural Design Panel (340px light) or Properties Inspector */}
         {rightOpen && (
           <>
           <div
@@ -958,10 +979,25 @@ export default function FundiStudioShell({
             className="w-1 shrink-0 cursor-col-resize bg-transparent hover:bg-sky-500/40"
           />
           <aside
-            className={`flex shrink-0 flex-col border-l overflow-y-auto p-2.5 gap-3 ${panelBg}`}
+            className={`flex shrink-0 flex-col border-l overflow-hidden ${isStructure ? '' : 'overflow-y-auto p-2.5 gap-3'} ${panelBg}`}
             style={{ width: rightWidth }}
-            data-testid="properties-panel"
+            data-testid={isStructure ? 'structure-right-panel' : 'properties-panel'}
           >
+            {isStructure ? (
+              <StructureModuleDock
+                lightTheme
+                overlays={structOverlays}
+                onChangeOverlays={setStructOverlays}
+                onStatusMessage={setStatusMsg}
+                onSetColorByUtilisation={setColorByUtil}
+                onSelectTool={(t) => {
+                  setWsTab('2d');
+                  selectTool(t);
+                }}
+                onLoadSample={handleLoadSample}
+              />
+            ) : (
+            <>
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                 Properties
@@ -1109,6 +1145,8 @@ export default function FundiStudioShell({
                 ))}
               </div>
             </div>
+            </>
+            )}
           </aside>
           </>
         )}

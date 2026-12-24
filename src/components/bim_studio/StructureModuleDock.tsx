@@ -45,21 +45,27 @@ interface StructureModuleDockProps {
   onChangeOverlays: React.Dispatch<React.SetStateAction<StructureOverlayState>>;
   onStatusMessage?: (msg: string) => void;
   onSetColorByUtilisation?: (on: boolean) => void;
+  lightTheme?: boolean;
+  onSelectTool?: (tool: string) => void;
+  onLoadSample?: () => void;
 }
 
-type StructSubTab = 'define' | 'assign' | 'analyze' | 'tables' | 'reports';
+type StructSubTab = 'model' | 'define' | 'assign' | 'analyze' | 'results' | 'design' | 'report';
 
 export default function StructureModuleDock({
   overlays,
   onChangeOverlays,
   onStatusMessage,
   onSetColorByUtilisation,
+  lightTheme = true,
+  onSelectTool,
+  onLoadSample,
 }: StructureModuleDockProps) {
   const navigate = useNavigate();
   const store = useBIMStore();
   const model = useBIMModel();
   const [selectedIds, setSelectedIds] = useSelection();
-  const [subTab, setSubTab] = useState<StructSubTab>('analyze');
+  const [subTab, setSubTab] = useState<StructSubTab>('model');
   const [code, setCode] = useState<'BS8110' | 'EN1992' | 'BS5950'>('BS8110');
   const [analysisMode, setAnalysisMode] = useState<'static' | 'modal' | 'pdelta' | 'response_spectrum'>('static');
   const [tableKind, setTableKind] = useState<'members' | 'nodes' | 'supports' | 'design'>('members');
@@ -277,91 +283,151 @@ export default function StructureModuleDock({
     onStatusMessage?.('Exported structural calculation report.');
   };
 
+  const rootCls = lightTheme
+    ? 'flex h-full flex-col bg-white text-slate-900 text-xs'
+    : 'flex h-full flex-col bg-[#0f172a] text-slate-200 text-xs';
+  const borderCls = lightTheme ? 'border-slate-200' : 'border-slate-800';
+  const cardCls = lightTheme
+    ? 'space-y-2 rounded border border-slate-200 bg-slate-50 p-2.5'
+    : 'space-y-2 rounded border border-slate-800 bg-slate-900/60 p-2.5';
+  const inputCls = lightTheme
+    ? 'rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900'
+    : 'rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-200';
+  const labelCls = lightTheme ? 'text-slate-600' : 'text-slate-400';
+  const headingCls = lightTheme
+    ? 'text-[11px] font-bold uppercase tracking-wide text-slate-500'
+    : 'text-[11px] font-bold uppercase tracking-wide text-slate-400';
+
   return (
-    <div className="flex h-full flex-col bg-[#0f172a] text-slate-200 text-xs" data-testid="structure-module-dock">
-      {/* Sub-navigation bar */}
-      <div className="flex flex-wrap items-center gap-1 border-b border-slate-800 px-3 py-1.5">
+    <div className={rootCls} data-testid="structure-module-dock">
+      {/* 7-step ETABS-like workflow bar: Model > Define > Assign > Analyze > Results > Design > Report */}
+      <div className={`flex flex-wrap items-center gap-1 border-b ${borderCls} px-2 py-1.5`} data-testid="structure-step-bar">
         {(
           [
-            ['define', 'Define', Layers],
-            ['assign', 'Assign', Calculator],
-            ['analyze', 'Analyze & Display', Activity],
-            ['tables', 'ETABS Tables', Table2],
-            ['reports', 'Reports', FileText],
+            ['model', 'Model'],
+            ['define', 'Define'],
+            ['assign', 'Assign'],
+            ['analyze', 'Analyze'],
+            ['results', 'Results'],
+            ['design', 'Design'],
+            ['report', 'Report'],
           ] as const
-        ).map(([id, label, Icon]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setSubTab(id)}
-            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold ${
-              subTab === id ? 'bg-sky-600 text-white' : 'bg-slate-800/70 text-slate-300 hover:bg-slate-800'
-            }`}
-            data-testid={`struct-tab-${id}`}
-          >
-            <Icon size={12} /> {label}
-          </button>
+        ).map(([id, label], idx) => (
+          <React.Fragment key={id}>
+            <button
+              type="button"
+              onClick={() => setSubTab(id)}
+              className={`rounded px-2 py-1 text-[11px] font-semibold transition-colors ${
+                subTab === id
+                  ? 'bg-sky-600 text-white'
+                  : lightTheme
+                    ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-slate-800/70 text-slate-300 hover:bg-slate-800'
+              }`}
+              data-testid={`struct-tab-${id}`}
+            >
+              {label}
+            </button>
+            {idx < 6 && <span className="text-[10px] text-slate-400">›</span>}
+          </React.Fragment>
         ))}
-
-        <div className="ml-auto flex items-center gap-2">
-          <select
-            value={code}
-            onChange={(e) => setCode(e.target.value as typeof code)}
-            className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px]"
-            aria-label="Design code"
-          >
-            <option value="BS8110">BS 8110 / BS 6399</option>
-            <option value="EN1992">EN 1990–1998 (Eurocode)</option>
-            <option value="BS5950">BS 5950 (Steel)</option>
-          </select>
-          <button
-            type="button"
-            onClick={handleRunAnalysis}
-            className="inline-flex items-center gap-1 rounded bg-sky-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-sky-500"
-            data-testid="struct-run-analysis"
-          >
-            <Play size={12} /> Run Analysis
-          </button>
-          <button
-            type="button"
-            onClick={handleRunCodeDesign}
-            className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-500"
-            data-testid="struct-run-design"
-          >
-            <CheckCircle2 size={12} /> Design All
-          </button>
-        </div>
       </div>
 
-      {/* Content */}
-      <div className="min-h-0 flex-1 overflow-auto p-2.5">
+      {/* Active Step Content */}
+      <div className="min-h-0 flex-1 overflow-y-auto p-2.5 space-y-3">
+        {subTab === 'model' && (
+          <div className="space-y-2.5">
+            <div className={cardCls}>
+              <div className={headingCls}>Structural Model</div>
+              <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div className="rounded border border-slate-200 bg-white px-2 py-1">
+                  <div className={labelCls}>Members</div>
+                  <div className="font-mono font-bold text-slate-900">{structuralElements.length}</div>
+                </div>
+                <div className="rounded border border-slate-200 bg-white px-2 py-1">
+                  <div className={labelCls}>Storeys</div>
+                  <div className="font-mono font-bold text-slate-900">{model.storeys.length}</div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {(['column', 'beam', 'slab', 'wall'] as const).map((tool) => (
+                  <button
+                    key={tool}
+                    type="button"
+                    onClick={() => onSelectTool?.(tool)}
+                    className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium capitalize text-slate-800 hover:bg-slate-100"
+                  >
+                    + {tool}
+                  </button>
+                ))}
+                {onLoadSample && (
+                  <button
+                    type="button"
+                    onClick={onLoadSample}
+                    className="rounded bg-sky-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-sky-500"
+                  >
+                    Load Sample
+                  </button>
+                )}
+              </div>
+            </div>
+            <div className={cardCls}>
+              <div className={headingCls}>Elements ({structuralElements.length})</div>
+              <div className="max-h-56 overflow-y-auto space-y-0.5">
+                {structuralElements.length === 0 ? (
+                  <div className="text-[11px] text-slate-500">No structural members yet. Draw in 2D or load sample.</div>
+                ) : (
+                  structuralElements.map((el) => (
+                    <button
+                      key={el.id}
+                      type="button"
+                      onClick={() => setSelectedIds([el.id])}
+                      className={`flex w-full items-center justify-between rounded px-2 py-1 text-left text-[11px] ${
+                        selectedIds.includes(el.id) ? 'bg-sky-100 text-sky-900 font-semibold' : 'hover:bg-slate-100'
+                      }`}
+                    >
+                      <span className="truncate">{el.name}</span>
+                      <span className="text-[10px] text-slate-500">{el.kind}</span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
         {subTab === 'define' && (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="space-y-2 rounded border border-slate-800 bg-slate-900/60 p-2.5">
-              <div className="text-[11px] font-bold uppercase text-slate-400">Grid & Stories</div>
+          <div className="space-y-2.5">
+            <div className={cardCls}>
+              <div className={headingCls}>Design Code & Grid</div>
               <label className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Grid X (m)</span>
-                <input
-                  value={gridXInput}
-                  onChange={(e) => setGridXInput(e.target.value)}
-                  className="w-48 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
-                />
+                <span className={labelCls}>Code</span>
+                <select
+                  value={code}
+                  onChange={(e) => setCode(e.target.value as typeof code)}
+                  className={`w-44 ${inputCls}`}
+                  aria-label="Design code"
+                >
+                  <option value="BS8110">BS 8110 / BS 6399</option>
+                  <option value="EN1992">EN 1990–1998 (Eurocode)</option>
+                  <option value="BS5950">BS 5950 (Steel)</option>
+                </select>
               </label>
               <label className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Grid Y (m)</span>
-                <input
-                  value={gridYInput}
-                  onChange={(e) => setGridYInput(e.target.value)}
-                  className="w-48 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
-                />
+                <span className={labelCls}>Grid X (m)</span>
+                <input value={gridXInput} onChange={(e) => setGridXInput(e.target.value)} className={`w-44 ${inputCls}`} />
               </label>
-              <div className="flex gap-2 pt-1">
+              <label className="flex items-center justify-between gap-2">
+                <span className={labelCls}>Grid Y (m)</span>
+                <input value={gridYInput} onChange={(e) => setGridYInput(e.target.value)} className={`w-44 ${inputCls}`} />
+              </label>
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 <button
                   type="button"
                   onClick={handleGenerateGridAndStories}
                   className="rounded bg-sky-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-sky-500"
                 >
-                  Apply Grid Definition
+                  Apply Grid
                 </button>
                 <button
                   type="button"
@@ -376,18 +442,18 @@ export default function StructureModuleDock({
                       ),
                     );
                   }}
-                  className="rounded border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] hover:bg-slate-700"
+                  className="rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] text-slate-800 hover:bg-slate-100"
                 >
-                  + Add Story ({model.storeys.length})
+                  + Story ({model.storeys.length})
                 </button>
               </div>
             </div>
-            <div className="space-y-1.5 rounded border border-slate-800 bg-slate-900/60 p-2.5">
-              <div className="text-[11px] font-bold uppercase text-slate-400">Load Cases & Combinations ({code})</div>
+            <div className={cardCls}>
+              <div className={headingCls}>Load Combinations ({code})</div>
               {analytical.loadCases.map((lc) => (
-                <div key={lc.id} className="flex items-center justify-between rounded bg-slate-950/70 px-2 py-1 text-[11px]">
-                  <span className="font-semibold text-sky-300">{lc.name}</span>
-                  <span className="font-mono text-slate-400">
+                <div key={lc.id} className="flex items-center justify-between rounded border border-slate-200 bg-white px-2 py-1 text-[11px]">
+                  <span className="font-semibold text-sky-700">{lc.name}</span>
+                  <span className="font-mono text-slate-600">
                     DL×{lc.factorDL} + LL×{lc.factorLL}
                   </span>
                 </div>
@@ -397,83 +463,82 @@ export default function StructureModuleDock({
         )}
 
         {subTab === 'assign' && (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="space-y-2 rounded border border-slate-800 bg-slate-900/60 p-2.5">
-              <div className="text-[11px] font-bold uppercase text-slate-400">
-                Assign to Selection ({selectedIds.length} selected)
-              </div>
+          <div className="space-y-2.5">
+            <div className={cardCls}>
+              <div className={headingCls}>Assign to Selection ({selectedIds.length} selected)</div>
               <label className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Base Support</span>
+                <span className={labelCls}>Base Support</span>
                 <select
                   value={supportType}
                   onChange={(e) => setSupportType(e.target.value as typeof supportType)}
-                  className="w-40 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
+                  className={`w-40 ${inputCls}`}
                 >
-                  <option value="fixed">Fixed (Ux,Uy,Uz,Rx,Ry,Rz)</option>
-                  <option value="pinned">Pinned (Ux,Uy,Uz)</option>
-                  <option value="roller">Roller (Uz)</option>
+                  <option value="fixed">Fixed</option>
+                  <option value="pinned">Pinned</option>
+                  <option value="roller">Roller</option>
                 </select>
               </label>
               <label className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Dead Load Gk (kN/m)</span>
-                <input
-                  type="number"
-                  value={deadLoadKNm}
-                  onChange={(e) => setDeadLoadKNm(e.target.value)}
-                  className="w-40 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
-                />
+                <span className={labelCls}>Dead Load Gk (kN/m)</span>
+                <input type="number" value={deadLoadKNm} onChange={(e) => setDeadLoadKNm(e.target.value)} className={`w-40 ${inputCls}`} />
               </label>
               <label className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Live Load Qk (kN/m)</span>
-                <input
-                  type="number"
-                  value={liveLoadKNm}
-                  onChange={(e) => setLiveLoadKNm(e.target.value)}
-                  className="w-40 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
-                />
+                <span className={labelCls}>Live Load Qk (kN/m)</span>
+                <input type="number" value={liveLoadKNm} onChange={(e) => setLiveLoadKNm(e.target.value)} className={`w-40 ${inputCls}`} />
               </label>
               <button
                 type="button"
                 onClick={handleAssignToSelected}
-                className="rounded bg-sky-600 px-3 py-1 text-[11px] font-semibold text-white hover:bg-sky-500"
+                className="w-full rounded bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
               >
                 Apply Assignment
               </button>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900/60 p-2.5 text-[11px] text-slate-300 space-y-1">
-              <div className="font-bold uppercase text-slate-400">Selected Element Analytical Link</div>
+            <div className={cardCls}>
+              <div className={headingCls}>Selected Element</div>
               {selectedElement ? (
-                <>
-                  <div>Element: <span className="text-sky-300 font-semibold">{selectedElement.name}</span> ({selectedElement.kind})</div>
-                  <div>Analytical Members: {(analytical.elementToMemberIds[selectedElement.id] ?? []).join(', ') || 'None'}</div>
+                <div className="space-y-1 text-[11px]">
+                  <div><span className="font-semibold text-sky-700">{selectedElement.name}</span> ({selectedElement.kind})</div>
+                  <div>Analytical: {(analytical.elementToMemberIds[selectedElement.id] ?? []).join(', ') || 'None'}</div>
                   <div>Support: {String(selectedElement.props?.support ?? 'auto')}</div>
-                  <div>Loads: DL={String(selectedElement.props?.deadLoadKNm ?? 12)} kN/m, LL={String(selectedElement.props?.liveLoadKNm ?? 5)} kN/m</div>
-                </>
+                  <div>Loads: DL={String(selectedElement.props?.deadLoadKNm ?? 12)}, LL={String(selectedElement.props?.liveLoadKNm ?? 5)} kN/m</div>
+                </div>
               ) : (
-                <p className="text-slate-500">Click any column, beam, or slab in Plan, 3D, or Tables to inspect or assign.</p>
+                <p className="text-[11px] text-slate-500">Select a column, beam, or slab to inspect or assign.</p>
               )}
             </div>
           </div>
         )}
 
         {subTab === 'analyze' && (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="space-y-2 rounded border border-slate-800 bg-slate-900/60 p-2.5">
-              <div className="text-[11px] font-bold uppercase text-slate-400">Analysis & Viewport Overlays</div>
+          <div className="space-y-2.5">
+            <div className={cardCls}>
+              <div className={headingCls}>Analysis Solver</div>
               <label className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Analysis Case</span>
+                <span className={labelCls}>Case</span>
                 <select
                   value={analysisMode}
                   onChange={(e) => setAnalysisMode(e.target.value as typeof analysisMode)}
-                  className="w-44 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
+                  className={`w-44 ${inputCls}`}
                 >
                   <option value="static">Linear Static (3D Frame)</option>
                   <option value="modal">Modal / Eigenvalue</option>
-                  <option value="pdelta">P-Delta Geometric Non-Linear</option>
+                  <option value="pdelta">P-Delta Non-Linear</option>
                   <option value="response_spectrum">Response Spectrum (EN 1998)</option>
                 </select>
               </label>
-              <div className="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+              <button
+                type="button"
+                onClick={handleRunAnalysis}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
+                data-testid="struct-run-analysis"
+              >
+                <Play size={12} /> Run Analysis ({analytical.members.length} members)
+              </button>
+            </div>
+            <div className={cardCls}>
+              <div className={headingCls}>Viewport Overlays</div>
+              <div className="grid grid-cols-1 gap-1 text-[11px]">
                 {(
                   [
                     ['showAnalytical', 'Analytical Model'],
@@ -484,7 +549,7 @@ export default function StructureModuleDock({
                     ['showUtilisation', 'Utilisation Colour'],
                   ] as const
                 ).map(([key, label]) => (
-                  <label key={key} className="flex items-center gap-1.5 rounded bg-slate-950/70 px-2 py-1 cursor-pointer">
+                  <label key={key} className="flex items-center gap-2 rounded border border-slate-200 bg-white px-2 py-1 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={overlays[key]}
@@ -500,216 +565,231 @@ export default function StructureModuleDock({
                 ))}
               </div>
             </div>
+          </div>
+        )}
 
-            <div className="rounded border border-slate-800 bg-slate-900/60 p-2.5" data-testid="analysis-summary-card">
-              <div className="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Solver Results Summary</div>
+        {subTab === 'results' && (
+          <div className="space-y-2.5">
+            <div className={cardCls} data-testid="analysis-summary-card">
+              <div className={headingCls}>Solver Results Summary</div>
               {lastAnalysis ? (
-                <div className="grid grid-cols-2 gap-2 text-[11px]">
-                  <div className="rounded bg-slate-950/70 p-2">
-                    <div className="text-slate-400">Max Moment</div>
-                    <div className="font-mono text-sm font-bold text-sky-400">{lastAnalysis.maxMomentKNm} kNm</div>
+                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                  <div className="rounded border border-slate-200 bg-white p-1.5">
+                    <div className={labelCls}>Max Moment</div>
+                    <div className="font-mono font-bold text-sky-700">{lastAnalysis.maxMomentKNm} kNm</div>
                   </div>
-                  <div className="rounded bg-slate-950/70 p-2">
-                    <div className="text-slate-400">Max Shear</div>
-                    <div className="font-mono text-sm font-bold text-emerald-400">{lastAnalysis.maxShearKN} kN</div>
+                  <div className="rounded border border-slate-200 bg-white p-1.5">
+                    <div className={labelCls}>Max Shear</div>
+                    <div className="font-mono font-bold text-emerald-700">{lastAnalysis.maxShearKN} kN</div>
                   </div>
-                  <div className="rounded bg-slate-950/70 p-2">
-                    <div className="text-slate-400">Max Deflection</div>
-                    <div className="font-mono text-sm font-bold text-amber-400">{lastAnalysis.maxDeflectionMm} mm</div>
+                  <div className="rounded border border-slate-200 bg-white p-1.5">
+                    <div className={labelCls}>Max Deflection</div>
+                    <div className="font-mono font-bold text-amber-700">{lastAnalysis.maxDeflectionMm} mm</div>
                   </div>
-                  <div className="rounded bg-slate-950/70 p-2">
-                    <div className="text-slate-400">Period T₁</div>
-                    <div className="font-mono text-sm font-bold text-slate-200">{lastAnalysis.fundamentalPeriodS} s</div>
+                  <div className="rounded border border-slate-200 bg-white p-1.5">
+                    <div className={labelCls}>Period T₁</div>
+                    <div className="font-mono font-bold text-slate-800">{lastAnalysis.fundamentalPeriodS} s</div>
                   </div>
                 </div>
               ) : (
-                <p className="text-slate-500">
-                  {analytical.members.length} analytical members, {analytical.nodes.length} nodes, {analytical.supports.length} supports ready. Click Run Analysis.
-                </p>
+                <p className="text-[11px] text-slate-500">Run Analysis first to view forces & deflections.</p>
               )}
             </div>
-          </div>
-        )}
 
-        {subTab === 'tables' && (
-          <div className="space-y-2">
-            <div className="flex gap-1">
-              {(['members', 'nodes', 'supports', 'design'] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setTableKind(k)}
-                  className={`rounded px-2 py-0.5 text-[11px] capitalize ${
-                    tableKind === k ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'
-                  }`}
-                >
-                  {k}
-                </button>
-              ))}
-            </div>
-            <table className="w-full border-collapse text-left text-[11px]" data-testid="etabs-table">
-              <thead>
-                <tr className="border-b border-slate-800 text-slate-400">
-                  {tableKind === 'members' && (
-                    <>
-                      <th className="py-1 px-2">Member</th>
-                      <th className="py-1 px-2">Kind</th>
-                      <th className="py-1 px-2">Width (m)</th>
-                      <th className="py-1 px-2">Depth (m)</th>
-                      <th className="py-1 px-2">M (kNm)</th>
-                      <th className="py-1 px-2">Util</th>
-                    </>
-                  )}
-                  {tableKind === 'nodes' && (
-                    <>
-                      <th className="py-1 px-2">Node</th>
-                      <th className="py-1 px-2">X (m)</th>
-                      <th className="py-1 px-2">Y (m)</th>
-                      <th className="py-1 px-2">Z (m)</th>
-                    </>
-                  )}
-                  {tableKind === 'supports' && (
-                    <>
-                      <th className="py-1 px-2">Node</th>
-                      <th className="py-1 px-2">Restraints</th>
-                    </>
-                  )}
-                  {tableKind === 'design' && (
-                    <>
-                      <th className="py-1 px-2">Element</th>
-                      <th className="py-1 px-2">Status</th>
-                      <th className="py-1 px-2">Util</th>
-                      <th className="py-1 px-2">Rebar</th>
-                    </>
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {tableKind === 'members' &&
-                  structuralElements
-                    .filter((e): e is BeamElement | ColumnElement => e.kind === 'beam' || e.kind === 'column')
-                    .map((el) => {
-                      const mr = lastAnalysis?.memberResults[el.id];
-                      const selected = selectedIds.includes(el.id);
-                      return (
-                        <tr
-                          key={el.id}
-                          onClick={() => setSelectedIds([el.id])}
-                          className={`cursor-pointer border-b border-slate-800/60 ${
-                            selected ? 'bg-sky-600/20' : 'hover:bg-slate-800/40'
-                          }`}
-                        >
-                          <td className="py-1 px-2 font-semibold">{el.name}</td>
-                          <td className="py-1 px-2">{el.kind}</td>
-                          <td className="py-1 px-2">
-                            <input
-                              type="number"
-                              step="0.05"
-                              value={el.width}
-                              onClick={(e) => e.stopPropagation()}
-                              onChange={(e) =>
-                                store.execute(
-                                  Commands.updateElements(
-                                    [{ id: el.id, patch: { width: Math.max(0.15, Number(e.target.value) || 0.25) } }],
-                                    'Edit member width',
-                                  ),
-                                )
-                              }
-                              className="w-16 rounded border border-slate-700 bg-slate-950 px-1 py-0.5 text-[11px]"
-                            />
-                          </td>
-                          <td className="py-1 px-2">
-                            <input
-                              type="number"
-                              step="0.05"
-                              value={el.depth}
-                              onClick={(e) => e.stopPropagation()}
-                              onChange={(e) =>
-                                store.execute(
-                                  Commands.updateElements(
-                                    [{ id: el.id, patch: { depth: Math.max(0.15, Number(e.target.value) || 0.3) } }],
-                                    'Edit member depth',
-                                  ),
-                                )
-                              }
-                              className="w-16 rounded border border-slate-700 bg-slate-950 px-1 py-0.5 text-[11px]"
-                            />
-                          </td>
-                          <td className="py-1 px-2 font-mono">{mr ? mr.momentKNm : '—'}</td>
-                          <td className="py-1 px-2 font-mono">
-                            {mr ? `${Math.round(mr.utilization * 100)}%` : '—'}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                {tableKind === 'nodes' &&
-                  analytical.nodes.slice(0, 50).map((n) => (
-                    <tr key={n.id} className="border-b border-slate-800/60">
-                      <td className="py-1 px-2 font-mono">{n.id}</td>
-                      <td className="py-1 px-2 font-mono">{n.x.toFixed(2)}</td>
-                      <td className="py-1 px-2 font-mono">{n.y.toFixed(2)}</td>
-                      <td className="py-1 px-2 font-mono">{n.z.toFixed(2)}</td>
-                    </tr>
+            <div className={cardCls}>
+              <div className="flex items-center justify-between">
+                <div className={headingCls}>ETABS Tables</div>
+                <div className="flex gap-1">
+                  {(['members', 'nodes', 'supports'] as const).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setTableKind(k)}
+                      className={`rounded px-1.5 py-0.5 text-[10px] capitalize ${
+                        tableKind === k ? 'bg-sky-600 text-white' : 'bg-white border border-slate-300 text-slate-700'
+                      }`}
+                    >
+                      {k}
+                    </button>
                   ))}
-                {tableKind === 'supports' &&
-                  analytical.supports.map((s) => (
-                    <tr key={s.nodeId} className="border-b border-slate-800/60">
-                      <td className="py-1 px-2 font-mono">{s.nodeId}</td>
-                      <td className="py-1 px-2 font-mono">{s.restraints.map((r) => (r ? '1' : '0')).join(' ')}</td>
-                    </tr>
-                  ))}
-                {tableKind === 'design' &&
-                  structuralElements
-                    .filter((e) => e.kind === 'beam' || e.kind === 'column')
-                    .map((el) => {
-                      const d = el.props?.design as { utilization?: number; status?: string; rebarSummary?: string } | undefined;
-                      const stale = isElementDesignStale(el, modelVersion, model);
-                      return (
-                        <tr
-                          key={el.id}
-                          onClick={() => setSelectedIds([el.id])}
-                          className="cursor-pointer border-b border-slate-800/60 hover:bg-slate-800/40"
-                        >
-                          <td className="py-1 px-2 font-semibold">{el.name}</td>
-                          <td className="py-1 px-2">
-                            {d ? `${d.status?.toUpperCase()}${stale ? ' (STALE)' : ''}` : 'Undesigned'}
-                          </td>
-                          <td className="py-1 px-2 font-mono">
-                            {d?.utilization !== undefined ? `${Math.round(d.utilization * 100)}%` : '—'}
-                          </td>
-                          <td className="py-1 px-2">{d?.rebarSummary ?? '—'}</td>
-                        </tr>
-                      );
-                    })}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {subTab === 'reports' && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between rounded border border-slate-800 bg-slate-900/60 p-3">
-              <div>
-                <div className="font-semibold text-slate-200">Structural Calculation Sheet ({code})</div>
-                <div className="text-[11px] text-slate-400">
-                  Includes analytical model summary, member forces, deflections, and code design checks.
                 </div>
               </div>
+              <div className="max-h-60 overflow-auto">
+                <table className="w-full border-collapse text-left text-[11px]" data-testid="etabs-table">
+                  <thead>
+                    <tr className={`border-b ${borderCls} ${labelCls}`}>
+                      {tableKind === 'members' && (
+                        <>
+                          <th className="py-1 px-1">Member</th>
+                          <th className="py-1 px-1">W</th>
+                          <th className="py-1 px-1">D</th>
+                          <th className="py-1 px-1">M</th>
+                        </>
+                      )}
+                      {tableKind === 'nodes' && (
+                        <>
+                          <th className="py-1 px-1">Node</th>
+                          <th className="py-1 px-1">X</th>
+                          <th className="py-1 px-1">Y</th>
+                          <th className="py-1 px-1">Z</th>
+                        </>
+                      )}
+                      {tableKind === 'supports' && (
+                        <>
+                          <th className="py-1 px-1">Node</th>
+                          <th className="py-1 px-1">Restraints</th>
+                        </>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tableKind === 'members' &&
+                      structuralElements
+                        .filter((e): e is BeamElement | ColumnElement => e.kind === 'beam' || e.kind === 'column')
+                        .map((el) => {
+                          const mr = lastAnalysis?.memberResults[el.id];
+                          return (
+                            <tr
+                              key={el.id}
+                              onClick={() => setSelectedIds([el.id])}
+                              className={`cursor-pointer border-b ${borderCls} hover:bg-sky-50`}
+                            >
+                              <td className="py-1 px-1 font-medium truncate max-w-[90px]">{el.name}</td>
+                              <td className="py-1 px-1">
+                                <input
+                                  type="number"
+                                  step="0.05"
+                                  value={el.width}
+                                  onClick={(e) => e.stopPropagation()}
+                                  onChange={(e) =>
+                                    store.execute(
+                                      Commands.updateElements(
+                                        [{ id: el.id, patch: { width: Math.max(0.15, Number(e.target.value) || 0.25) } }],
+                                        'Edit member width',
+                                      ),
+                                    )
+                                  }
+                                  className={`w-12 ${inputCls}`}
+                                />
+                              </td>
+                              <td className="py-1 px-1">
+                                <input
+                                  type="number"
+                                  step="0.05"
+                                  value={el.depth}
+                                  onClick={(e) => e.stopPropagation()}
+                                  onChange={(e) =>
+                                    store.execute(
+                                      Commands.updateElements(
+                                        [{ id: el.id, patch: { depth: Math.max(0.15, Number(e.target.value) || 0.3) } }],
+                                        'Edit member depth',
+                                      ),
+                                    )
+                                  }
+                                  className={`w-12 ${inputCls}`}
+                                />
+                              </td>
+                              <td className="py-1 px-1 font-mono">{mr ? mr.momentKNm : '—'}</td>
+                            </tr>
+                          );
+                        })}
+                    {tableKind === 'nodes' &&
+                      analytical.nodes.slice(0, 50).map((n) => (
+                        <tr key={n.id} className={`border-b ${borderCls}`}>
+                          <td className="py-1 px-1 font-mono">{n.id}</td>
+                          <td className="py-1 px-1 font-mono">{n.x.toFixed(1)}</td>
+                          <td className="py-1 px-1 font-mono">{n.y.toFixed(1)}</td>
+                          <td className="py-1 px-1 font-mono">{n.z.toFixed(1)}</td>
+                        </tr>
+                      ))}
+                    {tableKind === 'supports' &&
+                      analytical.supports.map((s) => (
+                        <tr key={s.nodeId} className={`border-b ${borderCls}`}>
+                          <td className="py-1 px-1 font-mono">{s.nodeId}</td>
+                          <td className="py-1 px-1 font-mono">{s.restraints.map((r) => (r ? '1' : '0')).join('')}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {subTab === 'design' && (
+          <div className="space-y-2.5">
+            <div className={cardCls}>
+              <div className={headingCls}>Code Design ({code})</div>
+              <button
+                type="button"
+                onClick={handleRunCodeDesign}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-emerald-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-500"
+                data-testid="struct-run-design"
+              >
+                <CheckCircle2 size={12} /> Design All Members
+              </button>
+              <div className="max-h-56 overflow-y-auto">
+                <table className="w-full border-collapse text-left text-[11px]">
+                  <thead>
+                    <tr className={`border-b ${borderCls} ${labelCls}`}>
+                      <th className="py-1 px-1">Element</th>
+                      <th className="py-1 px-1">Status</th>
+                      <th className="py-1 px-1">Util</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {structuralElements
+                      .filter((e) => e.kind === 'beam' || e.kind === 'column')
+                      .map((el) => {
+                        const d = el.props?.design as { utilization?: number; status?: string } | undefined;
+                        const stale = isElementDesignStale(el, modelVersion, model);
+                        return (
+                          <tr
+                            key={el.id}
+                            onClick={() => setSelectedIds([el.id])}
+                            className={`cursor-pointer border-b ${borderCls} hover:bg-sky-50`}
+                          >
+                            <td className="py-1 px-1 font-medium">{el.name}</td>
+                            <td className="py-1 px-1">
+                              {d ? `${d.status?.toUpperCase()}${stale ? ' (STALE)' : ''}` : 'Undesigned'}
+                            </td>
+                            <td className="py-1 px-1 font-mono">
+                              {d?.utilization !== undefined ? `${Math.round(d.utilization * 100)}%` : '—'}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div className={cardCls}>
+              <div className={headingCls}>Member Designers</div>
+              <div className="flex flex-wrap gap-1.5">
+                <button type="button" onClick={() => navigate('/structural/manual/beam')} className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100">RC Beam</button>
+                <button type="button" onClick={() => navigate('/structural/manual/column')} className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100">RC Column</button>
+                <button type="button" onClick={() => navigate('/structural/manual/slabs')} className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100">RC Slab</button>
+                <button type="button" onClick={() => navigate('/structural/manual/steel')} className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100">Steel</button>
+                <button type="button" onClick={() => navigate('/structural/manual/foundation')} className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] hover:bg-slate-100">Foundation</button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {subTab === 'report' && (
+          <div className="space-y-2.5">
+            <div className={cardCls}>
+              <div className={headingCls}>Calculation Report ({code})</div>
+              <p className="text-[11px] text-slate-600">
+                Analytical summary, member forces, deflections, and code design checks for {structuralElements.length} members.
+              </p>
               <button
                 type="button"
                 onClick={handleExportReport}
-                className="rounded bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
+                className="w-full rounded bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
               >
                 Export Calculation Report
               </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 rounded border border-slate-800 bg-slate-900/40 p-2">
-              <span className="text-[11px] text-slate-400 mr-1">Member Designers:</span>
-              <button type="button" onClick={() => navigate('/structural/manual/beam')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">RC Beam</button>
-              <button type="button" onClick={() => navigate('/structural/manual/column')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">RC Column</button>
-              <button type="button" onClick={() => navigate('/structural/manual/slabs')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">RC Slab</button>
-              <button type="button" onClick={() => navigate('/structural/manual/steel')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">Steel</button>
-              <button type="button" onClick={() => navigate('/structural/manual/foundation')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">Foundation</button>
             </div>
           </div>
         )}

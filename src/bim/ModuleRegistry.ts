@@ -190,9 +190,9 @@ registerModule({
   dockPreset: {
     ribbonTab: 'Structure',
     workspaceTab: '3d',
-    leftOpen: true,
+    leftOpen: false,
     rightOpen: true,
-    bottomOpen: true,
+    bottomOpen: false,
     bottomTab: 'analysis',
   },
   dataNamespace: 'structure',
