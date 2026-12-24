@@ -243,12 +243,13 @@ export default function EnglishMethodTakeoffSheet({
   onChange,
   planImageUrl,
   buildingData,
+  hideInternalTabs = false,
 }) {
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [editorSubTab, setEditorSubTab] = useState("editor"); // "editor" | "sheet" | "boq"
   const [infoExpanded, setInfoExpanded] = useState(false);
   const [editingInfo, setEditingInfo] = useState(false);
-  const [viewMode, setViewMode] = useState("auto"); // "auto" (cards on mobile, table on desktop), "cards", "table"
+  const [viewMode, setViewMode] = useState("table"); // "auto" (cards on mobile, table on desktop), "cards", "table"
   const [expandedCards, setExpandedCards] = useState({});
 
   const handleInlineItemUpdate = useCallback((itemId, patch) => {
@@ -660,21 +661,29 @@ export default function EnglishMethodTakeoffSheet({
         .takeoff-table {
           width: 100%;
           border-collapse: collapse;
-          margin-top: 20px;
-          font-size: 11px;
+          margin-top: 8px;
+          font-size: 13px;
+        }
+        .takeoff-table tr {
+          height: 32px;
         }
         .takeoff-table th,
         .takeoff-table td {
-          border: 1px solid #000;
-          padding: 6px 8px;
+          border: 1px solid #cbd5e1;
+          padding: 2px 6px;
+          height: 32px;
+          font-size: 13px;
           text-align: left;
           color: #000;
         }
         .takeoff-table th {
-          background: #f0f0f0;
+          background: #f1f5f9;
           font-weight: bold;
           text-align: center;
           color: #000;
+          position: sticky;
+          top: 0;
+          z-index: 10;
         }
         .dim-cell {
           text-align: right;
@@ -687,8 +696,9 @@ export default function EnglishMethodTakeoffSheet({
           color: #000;
         }
         .header-row td {
-          font-size: 12px;
-          padding: 10px;
+          font-size: 13px;
+          padding: 2px 6px;
+          height: 32px;
         }
         .dimension-row {
           background: #fafafa;
@@ -696,11 +706,14 @@ export default function EnglishMethodTakeoffSheet({
         .subtotal-row {
           background: #fffacd;
           font-weight: bold;
+          height: 32px;
         }
         input[type="text"],
         input[type="number"] {
           border: 1px solid #ddd;
-          padding: 4px;
+          height: 28px;
+          padding: 2px 6px;
+          font-size: 13px;
           width: 100%;
           box-sizing: border-box;
           font-family: inherit;
@@ -778,18 +791,19 @@ export default function EnglishMethodTakeoffSheet({
           </div>
         </div>
 
-        {/* Embedded Editor / Sheet View / BOQ Switcher */}
+        {/* Embedded Takeoff / Sheet / BOQ Switcher */}
+        {!hideInternalTabs && (
         <div className="inline-flex rounded-xl bg-gray-100 dark:bg-[#111C38] p-1 border border-gray-200 dark:border-[#1E305C]">
           {[
-            { id: "editor", label: "Takeoff Editor", Icon: Edit2 },
-            { id: "sheet", label: "Sheet View", Icon: Grid },
+            { id: "editor", label: "Takeoff", Icon: Edit2 },
+            { id: "sheet", label: "Sheet", Icon: Grid },
             { id: "boq", label: "BOQ", Icon: FileText },
           ].map(({ id, label, Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => setEditorSubTab(id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[13px] font-semibold transition-colors ${
                 editorSubTab === id
                   ? "bg-blue-600 text-white shadow-sm"
                   : "text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white"
@@ -800,6 +814,7 @@ export default function EnglishMethodTakeoffSheet({
             </button>
           ))}
         </div>
+        )}
       </div>
 
       {/* Plan Image Modal */}
@@ -1028,9 +1043,9 @@ export default function EnglishMethodTakeoffSheet({
         <UniversalBOQ items={takeoffItems} projectInfo={projectInfo} onUpdateItem={handleInlineItemUpdate} />
       ) : (
       <>
-      {/* View Mode Switcher */}
-      <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gray-100 p-2.5 dark:bg-[#111C38] dark:border dark:border-[#1E305C]">
-        <div className="flex items-center gap-1.5">
+      {/* View Mode Switcher (mobile only; desktop always shows Spreadsheet Table) */}
+      <div className="no-print mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-gray-100 px-2.5 py-1.5 dark:bg-[#111C38] dark:border dark:border-[#1E305C]">
+        <div className="flex items-center gap-1.5 md:hidden">
           <button
             type="button"
             onClick={() => setViewMode(viewMode === "cards" ? "table" : "cards")}
@@ -1062,7 +1077,7 @@ export default function EnglishMethodTakeoffSheet({
       </div>
 
       {/* MOBILE MEASUREMENT CARDS (C1 Requirement) */}
-      <div className={`no-print ${viewMode === "table" ? "hidden" : viewMode === "cards" ? "block" : "block md:hidden"} space-y-3 mb-6`}>
+      <div className={`no-print md:hidden ${viewMode === "table" ? "hidden" : "block"} space-y-3 mb-6`}>
         {takeoffItems.map((item, itemIndex) => {
           if (item.isHeader) {
             return (
@@ -1290,7 +1305,7 @@ export default function EnglishMethodTakeoffSheet({
       </div>
 
       {/* DESKTOP SPREADSHEET TABLE */}
-      <div className={`${viewMode === "cards" ? "hidden" : viewMode === "table" ? "block" : "hidden md:block"} overflow-x-auto rounded-lg border border-gray-300 dark:border-[#1E305C]`}>
+      <div className={`${viewMode === "cards" ? "hidden md:block" : "block"} overflow-x-auto rounded-lg border border-gray-300 dark:border-[#1E305C]`}>
       <table className="takeoff-table">
         <thead>
           <tr>
@@ -1313,8 +1328,27 @@ export default function EnglishMethodTakeoffSheet({
         <tbody>
           {takeoffItems.map((item, itemIndex) => {
             if (item.isHeader) {
+              const prevBillNo = itemIndex > 0 ? takeoffItems[itemIndex - 1]?.billNo : null;
               return (
                 <React.Fragment key={item.id}>
+                  {/* Close previous class with its own subtotal before starting the next class */}
+                  {prevBillNo && prevBillNo !== item.billNo && (
+                    <tr className="subtotal-row">
+                      <td
+                        colSpan="10"
+                        style={{ textAlign: "right", paddingRight: "20px" }}
+                      >
+                        Sub-total {prevBillNo}:
+                      </td>
+                      <td style={{ textAlign: "right" }}>
+                        {calculateSubtotal(prevBillNo).toLocaleString("en-KE", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </td>
+                      <td className="no-print"></td>
+                    </tr>
+                  )}
                   <tr className="header-row">
                     <td>{item.billNo}</td>
                     <td>
@@ -1358,28 +1392,6 @@ export default function EnglishMethodTakeoffSheet({
                       </button>
                     </td>
                   </tr>
-                  {/* Show subtotal before next section (if logic applies) */}
-                  {itemIndex > 0 &&
-                    takeoffItems[itemIndex - 1] &&
-                    takeoffItems[itemIndex - 1].billNo !== item.billNo && (
-                      <tr className="subtotal-row">
-                        <td
-                          colSpan="10"
-                          style={{ textAlign: "right", paddingRight: "20px" }}
-                        >
-                          Sub-total {takeoffItems[itemIndex - 1].billNo}:
-                        </td>
-                        <td style={{ textAlign: "right" }}>
-                          {calculateSubtotal(
-                            takeoffItems[itemIndex - 1].billNo
-                          ).toLocaleString("en-KE", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </td>
-                        <td className="no-print"></td>
-                      </tr>
-                    )}
                 </React.Fragment>
               );
             }
@@ -1545,12 +1557,27 @@ export default function EnglishMethodTakeoffSheet({
               </React.Fragment>
             );
           })}
+          {/* Closing subtotal for the last class */}
+          {takeoffItems.length > 0 && takeoffItems[takeoffItems.length - 1]?.billNo && (
+            <tr className="subtotal-row">
+              <td colSpan="10" style={{ textAlign: "right", paddingRight: "20px" }}>
+                Sub-total {takeoffItems[takeoffItems.length - 1].billNo}:
+              </td>
+              <td style={{ textAlign: "right" }}>
+                {calculateSubtotal(takeoffItems[takeoffItems.length - 1].billNo).toLocaleString("en-KE", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
+              </td>
+              <td className="no-print"></td>
+            </tr>
+          )}
           {/* Grand Total Row */}
           <tr className="subtotal-row" style={{ borderTop: "3px double #000" }}>
-            <td colSpan="10" style={{ textAlign: "right", paddingRight: "20px", fontSize: "14px" }}>
+            <td colSpan="10" style={{ textAlign: "right", paddingRight: "20px", fontSize: "13px" }}>
               <strong>GRAND TOTAL:</strong>
             </td>
-            <td style={{ textAlign: "right", fontSize: "14px" }}>
+            <td style={{ textAlign: "right", fontSize: "13px" }}>
               {calculateGrandTotal().toLocaleString("en-KE", {
                 style: "currency",
                 currency: "KES",

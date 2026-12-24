@@ -73,6 +73,8 @@ import MasonryUI from "./masonry/Masonry_ui";
 import EnglishMethodTakeoffSheet from "./takeoff2/ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalSheet, UniversalBOQ } from "./takeoff2/universal_component";
 import DocumentViewer from "./takeoff2/DocumentViewer";
+const Universal2D = lazy(() => import("./universal2d/Universal2D"));
+const BIM3DViewport = lazy(() => import("./bim_studio/BIM3DViewport"));
 
 import DrainageComponenet from "./takeoff2/Manhole/MainTakeoff";
 import RoofComponent from "./takeoff2/RoofWorks/RoofMain";
@@ -163,131 +165,98 @@ const DocumentShell = ({ title, subtitle, actions, children }) => (
   </div>
 );
 
-const QuantityTakeoffWrapper = ({ takeoffData, setTakeoffData }) => {
+const QSDrawingWorkspace = ({ initialTab = "takeoff", takeoffData, setTakeoffData }) => {
   const navigate = useNavigate();
-  return (
-    <DocumentShell
-      title="Quantity Takeoff (English Method)"
-      subtitle="Timesing · dimensioning · squaring"
-      actions={
-        <>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/approximate")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            View Sheet
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/boq")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            View BOQ
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/documents")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Documents
-          </button>
-        </>
-      }
-    >
-      <EnglishMethodTakeoffSheet
-        initialItems={takeoffData}
-        onChange={setTakeoffData}
-        projectInfo={{
-          projectName: "Manual Takeoff Project",
-          clientName: "Client Name",
-          projectDate: new Date().toLocaleDateString(),
-        }}
-      />
-    </DocumentShell>
-  );
-};
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [drawingMode, setDrawingMode] = useState("off"); // "off" | "split" | "full"
+  const [drawingEngine, setDrawingEngine] = useState("2d"); // "2d" | "3d"
+  const [splitPct, setSplitPct] = useState(52);
+  const containerRef = useRef(null);
 
-const ApproximateQuantitiesWrapper = ({ takeoffData }) => {
-  const navigate = useNavigate();
-  return (
-    <DocumentShell
-      title="Dimension Paper"
-      subtitle="Standard dimension paper derived from the current takeoff"
-      actions={
-        <>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/taking-off")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Edit Takeoff
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/boq")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            View BOQ
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate("/quantity/manual/documents")}
-            className={`${action.base} ${action.secondary}`}
-          >
-            Documents
-          </button>
-        </>
-      }
-    >
-      <UniversalSheet items={takeoffData} />
-    </DocumentShell>
-  );
-};
-
-const BOQWrapper = ({ takeoffData, setTakeoffData }) => {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("edit_takeoff");
+  const startSplitDrag = (e) => {
+    e.preventDefault();
+    const container = containerRef.current;
+    if (!container) return;
+    const onMove = (ev) => {
+      const rect = container.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = Math.min(80, Math.max(20, ((ev.clientX - rect.left) / rect.width) * 100));
+      setSplitPct(pct);
+    };
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  };
 
   return (
     <DocumentShell
       title={
-        activeTab === "edit_takeoff"
-          ? "Edit Takeoff (Elemental Method)"
+        activeTab === "takeoff"
+          ? "Quantity Takeoff"
           : activeTab === "sheet"
           ? "Dimension Paper"
           : "Bill of Quantities"
       }
-      subtitle={
-        activeTab === "edit_takeoff"
-          ? "Timesing · dimensioning · squaring"
-          : activeTab === "sheet"
-          ? "Standard dimension paper derived from the current takeoff"
-          : "Priced bill generated from the current takeoff"
-      }
+      subtitle="Timesing · Dimension · Squaring · BOQ"
       actions={
-        <>
-          <button
-            type="button"
-            onClick={() => setActiveTab("edit_takeoff")}
-            className={`${action.base} ${activeTab === "edit_takeoff" ? action.primary : action.secondary}`}
-          >
-            Edit Takeoff (Elemental Method)
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("sheet")}
-            className={`${action.base} ${activeTab === "sheet" ? action.primary : action.secondary}`}
-          >
-            View Sheet
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("boq")}
-            className={`${action.base} ${activeTab === "boq" ? action.primary : action.secondary}`}
-          >
-            View BOQ
-          </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: "takeoff", label: "Takeoff" },
+            { id: "sheet", label: "Sheet" },
+            { id: "boq", label: "BOQ" },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setActiveTab(t.id)}
+              className={`${action.base} ${activeTab === t.id ? action.primary : action.secondary}`}
+              data-testid={`qs-tab-${t.id}`}
+            >
+              {t.label}
+            </button>
+          ))}
+          <div className="mx-1 h-5 w-px bg-gray-300" />
+          <div className="inline-flex items-center rounded-md border border-gray-300 bg-white text-[13px] overflow-hidden" data-testid="qs-drawing-control">
+            <span className="px-2 py-1 font-medium text-gray-700 bg-gray-50 border-r border-gray-300">Drawing</span>
+            {[
+              { id: "off", label: "Off" },
+              { id: "split", label: "Side by side" },
+              { id: "full", label: "Full" },
+            ].map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setDrawingMode(m.id)}
+                className={`px-2 py-1 text-xs font-semibold ${
+                  drawingMode === m.id ? "bg-blue-600 text-white" : "text-gray-700 hover:bg-gray-100"
+                }`}
+                data-testid={`qs-drawing-${m.id}`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {drawingMode !== "off" && (
+            <div className="inline-flex items-center rounded-md border border-gray-300 bg-white text-xs overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setDrawingEngine("2d")}
+                className={`px-2 py-1 font-semibold ${drawingEngine === "2d" ? "bg-slate-800 text-white" : "text-gray-700"}`}
+              >
+                2D
+              </button>
+              <button
+                type="button"
+                onClick={() => setDrawingEngine("3d")}
+                className={`px-2 py-1 font-semibold ${drawingEngine === "3d" ? "bg-slate-800 text-white" : "text-gray-700"}`}
+              >
+                3D
+              </button>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => navigate("/quantity/manual/documents")}
@@ -295,27 +264,67 @@ const BOQWrapper = ({ takeoffData, setTakeoffData }) => {
           >
             Documents
           </button>
-        </>
+        </div>
       }
     >
-      {activeTab === "edit_takeoff" ? (
-        <EnglishMethodTakeoffSheet
-          initialItems={takeoffData}
-          onChange={setTakeoffData}
-          projectInfo={{
-            projectName: "Manual Takeoff Project",
-            clientName: "Client Name",
-            projectDate: new Date().toLocaleDateString(),
-          }}
-        />
-      ) : activeTab === "sheet" ? (
-        <UniversalSheet items={takeoffData} />
-      ) : (
-        <UniversalBOQ items={takeoffData} />
-      )}
+      <div ref={containerRef} className="flex h-[calc(100vh-140px)] min-h-[480px] w-full overflow-hidden">
+        <div
+          className={drawingMode === "full" ? "hidden" : "min-w-0 overflow-auto"}
+          style={{ width: drawingMode === "split" ? `${splitPct}%` : "100%" }}
+        >
+          {activeTab === "takeoff" ? (
+            <EnglishMethodTakeoffSheet
+              hideInternalTabs
+              initialItems={takeoffData}
+              onChange={setTakeoffData}
+              projectInfo={{
+                projectName: "Manual Takeoff Project",
+                clientName: "Client Name",
+                projectDate: new Date().toLocaleDateString(),
+              }}
+            />
+          ) : activeTab === "sheet" ? (
+            <UniversalSheet items={takeoffData} />
+          ) : (
+            <UniversalBOQ items={takeoffData} />
+          )}
+        </div>
+        {drawingMode === "split" && (
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            onMouseDown={startSplitDrag}
+            className="w-1.5 shrink-0 cursor-col-resize bg-gray-300 hover:bg-blue-500"
+            data-testid="qs-drawing-splitter"
+          />
+        )}
+        {drawingMode !== "off" && (
+          <div
+            className="min-w-0 flex-1 overflow-hidden border border-gray-300 rounded"
+            style={{ width: drawingMode === "full" ? "100%" : undefined }}
+            data-testid="qs-drawing-pane"
+          >
+            <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading Drawing…</div>}>
+              {drawingEngine === "2d" ? <Universal2D isDark={false} /> : <BIM3DViewport isDark={false} />}
+            </Suspense>
+          </div>
+        )}
+      </div>
     </DocumentShell>
   );
 };
+
+const QuantityTakeoffWrapper = ({ takeoffData, setTakeoffData }) => (
+  <QSDrawingWorkspace initialTab="takeoff" takeoffData={takeoffData} setTakeoffData={setTakeoffData} />
+);
+
+const ApproximateQuantitiesWrapper = ({ takeoffData, setTakeoffData }) => (
+  <QSDrawingWorkspace initialTab="sheet" takeoffData={takeoffData} setTakeoffData={setTakeoffData} />
+);
+
+const BOQWrapper = ({ takeoffData, setTakeoffData }) => (
+  <QSDrawingWorkspace initialTab="boq" takeoffData={takeoffData} setTakeoffData={setTakeoffData} />
+);
 
 const DocumentViewerWrapper = () => {
   const navigate = useNavigate();
@@ -1146,7 +1155,7 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           />
           <Route
             path="/quantity/manual/approximate"
-            element={<ApproximateQuantitiesWrapper takeoffData={takeoffData} />}
+            element={<ApproximateQuantitiesWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />}
           />
           <Route path="/quantity/manual/boq" element={<BOQWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />} />
           <Route path="/quantity/manual/documents" element={<DocumentViewerWrapper />} />

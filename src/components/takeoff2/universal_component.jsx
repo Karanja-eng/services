@@ -70,7 +70,7 @@ const InlineEditableCell = ({ value, displayValue, type = 'text', align = 'left'
                         }
                     }}
                     autoFocus
-                    className="w-full min-w-[60px] max-w-[160px] rounded border border-blue-500 bg-white dark:bg-[#0D1730] px-1.5 py-0.5 text-xs text-gray-900 dark:text-white focus:outline-none"
+                    className="h-7 w-full min-w-[60px] max-w-[160px] rounded border border-blue-500 bg-white dark:bg-[#0D1730] px-1.5 py-0.5 text-[13px] text-gray-900 dark:text-white focus:outline-none"
                 />
                 <button
                     type="button"
@@ -137,14 +137,14 @@ export const UniversalSheet = ({ items, projectInfo = {}, onUpdateItem }) => {
             </div>
 
             <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] border-collapse border border-gray-300 dark:border-[#1E305C]">
-                <thead>
-                    <tr className="bg-gray-100 text-xs uppercase text-gray-600">
-                        <th className="border border-gray-300 p-2 w-16 text-center">Timesing</th>
-                        <th className="border border-gray-300 p-2 w-24 text-center">Dimension</th>
-                        <th className="border border-gray-300 p-2 w-24 text-center">Squaring</th>
-                        <th className="border border-gray-300 p-2 text-left">Description</th>
-                        <th className="border border-gray-300 p-2 w-24 text-right">Quantity</th>
+            <table className="w-full min-w-[600px] border-collapse border border-gray-300 dark:border-[#1E305C] text-[13px]">
+                <thead className="sticky top-0 z-10">
+                    <tr className="h-8 bg-gray-100 text-[13px] uppercase text-gray-700">
+                        <th className="border border-gray-300 px-2 py-1 w-16 text-center">Timesing</th>
+                        <th className="border border-gray-300 px-2 py-1 w-24 text-center">Dimension</th>
+                        <th className="border border-gray-300 px-2 py-1 w-24 text-center">Squaring</th>
+                        <th className="border border-gray-300 px-2 py-1 text-left">Description</th>
+                        <th className="border border-gray-300 px-2 py-1 w-24 text-right">Quantity</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -312,92 +312,119 @@ export const UniversalBOQ = ({ items, projectInfo = {}, onUpdateItem }) => {
 
     const totalAmount = validItems.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
 
+    // Group items by class/header so each subtotal closes its own class
+    const groupedSections = [];
+    let currentSection = null;
+    for (const item of validItems) {
+        if (item.isHeader) {
+            if (currentSection) groupedSections.push(currentSection);
+            currentSection = { header: item, items: [], subtotal: 0 };
+        } else {
+            if (!currentSection) {
+                currentSection = { header: null, items: [], subtotal: 0 };
+            }
+            currentSection.items.push(item);
+            currentSection.subtotal += parseFloat(item.amount) || 0;
+        }
+    }
+    if (currentSection) groupedSections.push(currentSection);
+
     return (
-        <div className="bg-white dark:bg-[#111C38] dark:text-slate-100 rounded-lg shadow border border-gray-200 dark:border-[#1E305C] p-3 sm:p-6 h-full overflow-auto">
-            <div className="mb-4">
-                <h3 className="text-lg sm:text-xl font-bold border-b border-gray-300 dark:border-[#1E305C] pb-2">BILL OF QUANTITIES</h3>
-                <div className="mt-2 text-xs sm:text-sm text-gray-700 dark:text-slate-300 grid grid-cols-2 gap-2 sm:gap-4">
-                    <p><strong>Project:</strong> {projectInfo.projectName || 'N/A'}</p>
-                    <p><strong>Client:</strong> {projectInfo.clientName || 'N/A'}</p>
-                    <p><strong>Date:</strong> {projectInfo.date || new Date().toLocaleDateString()}</p>
-                    <p><strong>Currency:</strong> {projectInfo.currency || 'KES'}</p>
+        <div className="bg-white dark:bg-[#111C38] dark:text-slate-100 rounded-lg shadow border border-gray-200 dark:border-[#1E305C] p-3 h-full overflow-auto text-[13px]">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-gray-300 dark:border-[#1E305C] pb-2">
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white">BILL OF QUANTITIES</h3>
+                <div className="text-[13px] text-gray-700 dark:text-slate-300 flex flex-wrap gap-4">
+                    <span><strong>Project:</strong> {projectInfo.projectName || 'N/A'}</span>
+                    <span><strong>Client:</strong> {projectInfo.clientName || 'N/A'}</span>
+                    <span><strong>Date:</strong> {projectInfo.date || new Date().toLocaleDateString()}</span>
+                    <span><strong>Currency:</strong> {projectInfo.currency || 'KES'}</span>
                 </div>
             </div>
 
             <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-xs sm:text-sm border-collapse">
-                <thead>
-                    <tr className="bg-gray-800 text-white">
-                        <th className="p-3 text-left w-20 border border-gray-700">Item</th>
-                        <th className="p-3 text-left border border-gray-700">Description</th>
-                        <th className="p-3 text-center w-24 border border-gray-700">Unit</th>
-                        <th className="p-3 text-right w-32 border border-gray-700">Quantity</th>
-                        <th className="p-3 text-right w-32 border border-gray-700">Rate</th>
-                        <th className="p-3 text-right w-40 border border-gray-700">Amount</th>
+            <table className="w-full min-w-[640px] text-[13px] border-collapse">
+                <thead className="sticky top-0 z-10">
+                    <tr className="h-8 bg-gray-800 text-white text-[13px]">
+                        <th className="px-2 py-1 text-left w-16 border border-gray-700">Item</th>
+                        <th className="px-2 py-1 text-left border border-gray-700">Description</th>
+                        <th className="px-2 py-1 text-center w-20 border border-gray-700">Unit</th>
+                        <th className="px-2 py-1 text-right w-24 border border-gray-700">Quantity</th>
+                        <th className="px-2 py-1 text-right w-28 border border-gray-700">Rate</th>
+                        <th className="px-2 py-1 text-right w-32 border border-gray-700">Amount</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {validItems.map((item, index) => {
-                        if (item.isHeader) {
-                            return (
-                                <tr key={item.id || index} className="bg-gray-100 font-bold text-black text-lg">
-                                    <td className="p-3 border border-gray-300">{item.billNo}</td>
-                                    <td className="p-3 border border-gray-300 uppercase" colSpan={5}>{item.description}</td>
+                    {groupedSections.map((sec, sIdx) => (
+                        <React.Fragment key={sec.header?.id || `sec-${sIdx}`}>
+                            {sec.header && (
+                                <tr className="h-8 bg-gray-100 font-bold text-black text-[13px]">
+                                    <td className="px-2 py-1 border border-gray-300">{sec.header.billNo}</td>
+                                    <td className="px-2 py-1 border border-gray-300 uppercase" colSpan={5}>{sec.header.description}</td>
                                 </tr>
-                            );
-                        }
-                        return (
-                            <tr key={item.id || index} className="border-b border-gray-200 dark:border-[#1E305C] hover:bg-gray-50 dark:hover:bg-[#162344] text-gray-900 dark:text-slate-100">
-                                <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C]">{item.itemNo || item.billNo}</td>
-                                <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C] font-medium">
-                                    <InlineEditableCell
-                                        value={item.description}
-                                        onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { description: val }) : undefined}
-                                    />
-                                </td>
-                                <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C] text-center">
-                                    <InlineEditableCell
-                                        value={item.unit}
-                                        align="center"
-                                        onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { unit: val }) : undefined}
-                                    />
-                                </td>
-                                <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C] text-right font-mono font-bold">
-                                    <InlineEditableCell
-                                        value={item.quantity}
-                                        displayValue={item.quantity ? parseFloat(item.quantity).toFixed(2) : '-'}
-                                        type="number"
-                                        align="right"
-                                        onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { quantity: val }) : undefined}
-                                    />
-                                </td>
-                                <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C] text-right font-mono">
-                                    <InlineEditableCell
-                                        value={item.rate}
-                                        displayValue={item.rate ? parseFloat(item.rate).toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}
-                                        type="number"
-                                        align="right"
-                                        onSave={(val) => {
-                                            if (item.coreKey) {
-                                                setCoreItemRate(item.coreKey, val === '' ? null : Number(val));
-                                            }
-                                            if (onUpdateItem) {
-                                                onUpdateItem(item.id, { rate: val });
-                                            }
-                                        }}
-                                    />
-                                </td>
-                                <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C] text-right font-bold font-mono text-blue-700 dark:text-blue-400">
-                                    {item.amount ? parseFloat(item.amount).toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}
-                                </td>
-                            </tr>
-                        );
-                    })}
+                            )}
+                            {sec.items.map((item, index) => (
+                                <tr key={item.id || index} className="h-8 border-b border-gray-200 dark:border-[#1E305C] hover:bg-gray-50 dark:hover:bg-[#162344] text-gray-900 dark:text-slate-100">
+                                    <td className="px-2 py-1 border border-gray-300 dark:border-[#1E305C]">{item.itemNo || item.billNo}</td>
+                                    <td className="px-2 py-1 border border-gray-300 dark:border-[#1E305C] font-medium">
+                                        <InlineEditableCell
+                                            value={item.description}
+                                            onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { description: val }) : undefined}
+                                        />
+                                    </td>
+                                    <td className="px-2 py-1 border border-gray-300 dark:border-[#1E305C] text-center">
+                                        <InlineEditableCell
+                                            value={item.unit}
+                                            align="center"
+                                            onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { unit: val }) : undefined}
+                                        />
+                                    </td>
+                                    <td className="px-2 py-1 border border-gray-300 dark:border-[#1E305C] text-right font-mono font-bold">
+                                        <InlineEditableCell
+                                            value={item.quantity}
+                                            displayValue={item.quantity ? parseFloat(item.quantity).toFixed(2) : '-'}
+                                            type="number"
+                                            align="right"
+                                            onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { quantity: val }) : undefined}
+                                        />
+                                    </td>
+                                    <td className="px-2 py-1 border border-gray-300 dark:border-[#1E305C] text-right font-mono">
+                                        <InlineEditableCell
+                                            value={item.rate}
+                                            displayValue={item.rate ? parseFloat(item.rate).toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}
+                                            type="number"
+                                            align="right"
+                                            onSave={(val) => {
+                                                if (item.coreKey) {
+                                                    setCoreItemRate(item.coreKey, val === '' ? null : Number(val));
+                                                }
+                                                if (onUpdateItem) {
+                                                    onUpdateItem(item.id, { rate: val });
+                                                }
+                                            }}
+                                        />
+                                    </td>
+                                    <td className="px-2 py-1 border border-gray-300 dark:border-[#1E305C] text-right font-bold font-mono text-blue-700 dark:text-blue-400">
+                                        {item.amount ? parseFloat(item.amount).toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}
+                                    </td>
+                                </tr>
+                            ))}
+                            {sec.header && (
+                                <tr className="h-8 bg-amber-50 font-bold text-gray-900 text-[13px]">
+                                    <td colSpan={5} className="px-2 py-1 text-right border border-gray-300">
+                                        Sub-total {sec.header.billNo || sec.header.description}:
+                                    </td>
+                                    <td className="px-2 py-1 text-right font-mono border border-gray-300">
+                                        {sec.subtotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                    </td>
+                                </tr>
+                            )}
+                        </React.Fragment>
+                    ))}
 
                     {/* Total Row */}
-                    <tr className="bg-gray-200 font-bold text-lg">
-                        <td colSpan={5} className="p-4 text-right border border-gray-300">TOTAL AMOUNT</td>
-                        <td className="p-4 text-right border border-gray-300 text-blue-800">
+                    <tr className="h-8 bg-gray-200 font-bold text-[13px]">
+                        <td colSpan={5} className="px-2 py-1 text-right border border-gray-300">TOTAL AMOUNT</td>
+                        <td className="px-2 py-1 text-right border border-gray-300 text-blue-800 font-mono">
                             {totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                         </td>
                     </tr>
