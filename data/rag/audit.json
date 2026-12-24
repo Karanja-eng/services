@@ -1,0 +1,104 @@
+{
+  "archives": 25,
+  "json_files": 344,
+  "chunks": 3072,
+  "layers": {
+    "LOGIC": 663,
+    "RAG": 2276,
+    "WORKED": 133
+  },
+  "kinds": {
+    "RAG/formula": 484,
+    "RAG/definition": 356,
+    "RAG/code_requirement": 304,
+    "RAG/parameter": 262,
+    "RAG/concept": 251,
+    "LOGIC/design_check": 179,
+    "RAG/design_limit": 163,
+    "RAG/source_explanation": 122,
+    "RAG/table": 121,
+    "WORKED/worked_design": 121,
+    "LOGIC/decision_logic": 83,
+    "LOGIC/reasoning_chain": 83,
+    "LOGIC/failure_revision": 74,
+    "LOGIC/design_workflow": 72,
+    "LOGIC/decision_record": 61,
+    "RAG/rule": 46,
+    "RAG/def": 33,
+    "LOGIC/check": 28,
+    "RAG/param": 25,
+    "LOGIC/failure_revision_logic": 24,
+    "RAG/limit": 24,
+    "RAG/design_rule": 22,
+    "LOGIC/decision": 16,
+    "RAG/practical_guidance": 13,
+    "LOGIC/failure": 12,
+    "WORKED/worked_9.": 12,
+    "RAG/assumption": 12,
+    "RAG/engineering_relationship": 11,
+    "RAG/expl": 10,
+    "LOGIC/procedure": 9,
+    "RAG/design_decision": 8,
+    "RAG/failure_mode": 8,
+    "LOGIC/reasoning": 7,
+    "LOGIC/design_logic": 7,
+    "LOGIC/workflow": 4,
+    "LOGIC/chain": 4,
+    "RAG/common_error": 1
+  },
+  "standards": {
+    "BS8110": 2250,
+    "BS6399": 11,
+    "BS8004": 1,
+    "BS5950": 318,
+    "GENERAL": 492
+  },
+  "deps_total": 3792,
+  "deps_resolved": 3743,
+  "id_collisions": 0,
+  "dup_groups": 327,
+  "empty_files": [],
+  "bad_files": [],
+  "unresolved_top": [
+    [
+      "FORMULA_004",
+      4
+    ],
+    [
+      "FORMULA_005",
+      4
+    ],
+    [
+      "FORMULA_006",
+      2
+    ],
+    [
+      "FORMULA_013",
+      2
+    ],
+    [
+      "TABLE_003",
+      2
+    ],
+    [
+      "FORMULA_009",
+      2
+    ],
+    [
+      "FORMULA_024",
+      2
+    ],
+    [
+      "FORMULA_014",
+      2
+    ],
+    [
+      "FORMULA_015",
+      2
+    ],
+    [
+      "FORMULA_017",
+      2
+    ]
+  ]
+}

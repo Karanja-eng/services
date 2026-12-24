@@ -12,6 +12,9 @@
 
 # Allow directories
 !*/
+!/tests/
+!/tests/e2e/
+!/tests/e2e/routes.spec.ts
 
         
 # Keep gitignore itself
@@ -170,3 +173,9 @@
 !/src-tauri/src/
 !/src-tauri/src/**
 /src-tauri/target/
+
+# Private RAG pack and unapproved tender templates (never commit)
+/data/rag/fundi_rag.db
+/data/rag/chunks.jsonl
+/data/rag/*.db*
+/data/templates/

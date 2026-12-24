@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false
+  },
+  "include": [
+    "src/bim/**/*.ts",
+    "src/bim/**/*.tsx",
+    "src/lib/ThatOpenSingleton.ts"
+  ],
+  "exclude": [
+    "src/bim/**/__tests__/**",
+    "src/bim/**/*.test.ts",
+    "src/bim/**/*.test.tsx"
+  ]
+}

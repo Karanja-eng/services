@@ -4,7 +4,7 @@ import { defaultMaterials } from './materials';
 import { ensureCCW, ensureCW } from './geom-poly';
 import { CURRENT_FORMAT, isRec, migrate, type Rec } from './fundi-migrate';
 
-export interface FundiExtras { drawings?: DrawingDoc[]; thumbnail?: string; settings?: Record<string, unknown> }
+export interface FundiExtras { drawings?: DrawingDoc[]; thumbnail?: string; settings?: Record<string, unknown>; qs?: unknown }
 export interface LoadError { code: 'gzip' | 'parse' | 'not_fundi' | 'internal'; message: string; position: number }
 export interface LoadReport { ok: boolean; error?: LoadError; warnings: string[]; fixes: string[]; applied: number[]; tampered: boolean; readOnly: boolean; compressed: boolean }
 export interface LoadResult { model: BIMModel; views: ViewsState; extras: FundiExtras; report: LoadReport }

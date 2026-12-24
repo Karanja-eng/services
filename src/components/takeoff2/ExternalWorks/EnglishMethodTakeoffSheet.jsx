@@ -1,22 +1,37 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { Download, Printer, Plus, Trash2, Edit2, Copy, Eye, X, ChevronDown, ChevronUp, Grid, List, FileText } from "lucide-react";
-import descriptionsData from "../../takeoff2/descriptions";
 import { UniversalSheet, UniversalBOQ } from "../universal_component";
-
-// Flatten descriptions for auto-complete
-const ALL_DESCRIPTIONS = Object.values(descriptionsData).flat();
+import { searchQsDescriptions } from "../../../qs/qsLibraryBrowser";
+import { coreToSheetItems, qsStore, syncSheetItemsToCore } from "../../../qs/qsStore";
 
 const EditableDescription = ({ value, onChange, placeholder }) => {
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [filteredSuggestions, setFilteredSuggestions] = useState([]);
   const wrapperRef = useRef(null);
 
-  const filteredSuggestions = useMemo(() => {
-    if (!value) return [];
-    const lowerInput = value.toLowerCase();
-    return ALL_DESCRIPTIONS.filter((desc) =>
-      desc.toLowerCase().includes(lowerInput)
-    ).slice(0, 10);
-  }, [value]);
+  useEffect(() => {
+    const q = (value || "").trim();
+    if (!q || !showSuggestions) {
+      setFilteredSuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      searchQsDescriptions(q, { limit: 10 })
+        .then((items) => {
+          if (!cancelled) {
+            setFilteredSuggestions(items.map((it) => it.description));
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setFilteredSuggestions([]);
+        });
+    }, 80);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [value, showSuggestions]);
 
   const handleSelect = (desc) => {
     onChange(desc);
@@ -283,7 +298,12 @@ export default function EnglishMethodTakeoffSheet({
     setEditingInfo(false);
   };
 
-  const [takeoffItems, setTakeoffItems] = useState(initialItems);
+  const syncingToCoreRef = useRef(false);
+  const [takeoffItems, setTakeoffItems] = useState(() => {
+    const coreItems = coreToSheetItems(qsStore.getState());
+    if (coreItems.length > 0) return coreItems;
+    return initialItems;
+  });
 
   // Use a ref to keep the latest onChange callback without triggering the effect loop
   const onChangeRef = useRef(onChange);
@@ -291,12 +311,29 @@ export default function EnglishMethodTakeoffSheet({
     onChangeRef.current = onChange;
   }, [onChange]);
 
-  // Notify parent of changes whenever items update
+  // Notify parent and sync user edits into qsStore
   useEffect(() => {
     if (onChangeRef.current) {
       onChangeRef.current(takeoffItems);
     }
+    syncingToCoreRef.current = true;
+    try {
+      syncSheetItemsToCore(takeoffItems);
+    } finally {
+      syncingToCoreRef.current = false;
+    }
   }, [takeoffItems]);
+
+  // Reflect external qsStore updates (e.g. approved agent proposal, undo, .fundi load)
+  useEffect(() => {
+    return qsStore.subscribe(() => {
+      if (syncingToCoreRef.current) return;
+      const next = coreToSheetItems(qsStore.getState());
+      if (next.length > 0) {
+        setTakeoffItems(next);
+      }
+    });
+  }, []);
 
 
 

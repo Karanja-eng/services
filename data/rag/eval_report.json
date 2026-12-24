@@ -1,0 +1,194 @@
+{
+  "recall5": 0.9013254786450663,
+  "by_kind": {
+    "LOGIC/chain": {
+      "n": 4,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/check": {
+      "n": 25,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/decision": {
+      "n": 16,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/decision_logic": {
+      "n": 25,
+      "r1": 0.68,
+      "r5": 0.76
+    },
+    "LOGIC/decision_record": {
+      "n": 25,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/design_check": {
+      "n": 25,
+      "r1": 0.88,
+      "r5": 0.88
+    },
+    "LOGIC/design_logic": {
+      "n": 7,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/design_workflow": {
+      "n": 25,
+      "r1": 0.68,
+      "r5": 0.72
+    },
+    "LOGIC/failure": {
+      "n": 12,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/failure_revision": {
+      "n": 25,
+      "r1": 0.92,
+      "r5": 1.0
+    },
+    "LOGIC/failure_revision_logic": {
+      "n": 24,
+      "r1": 0.62,
+      "r5": 0.62
+    },
+    "LOGIC/procedure": {
+      "n": 9,
+      "r1": 0.89,
+      "r5": 1.0
+    },
+    "LOGIC/reasoning": {
+      "n": 7,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "LOGIC/reasoning_chain": {
+      "n": 25,
+      "r1": 0.8,
+      "r5": 0.8
+    },
+    "LOGIC/workflow": {
+      "n": 4,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/assumption": {
+      "n": 12,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/code_requirement": {
+      "n": 25,
+      "r1": 0.84,
+      "r5": 0.88
+    },
+    "RAG/common_error": {
+      "n": 1,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/concept": {
+      "n": 25,
+      "r1": 0.92,
+      "r5": 0.96
+    },
+    "RAG/def": {
+      "n": 25,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/definition": {
+      "n": 25,
+      "r1": 0.76,
+      "r5": 0.8
+    },
+    "RAG/design_decision": {
+      "n": 8,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/design_limit": {
+      "n": 25,
+      "r1": 0.72,
+      "r5": 0.8
+    },
+    "RAG/design_rule": {
+      "n": 22,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/engineering_relationship": {
+      "n": 11,
+      "r1": 0.91,
+      "r5": 1.0
+    },
+    "RAG/expl": {
+      "n": 10,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/failure_mode": {
+      "n": 8,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/formula": {
+      "n": 25,
+      "r1": 0.8,
+      "r5": 0.8
+    },
+    "RAG/limit": {
+      "n": 24,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/param": {
+      "n": 25,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/parameter": {
+      "n": 25,
+      "r1": 0.84,
+      "r5": 0.88
+    },
+    "RAG/practical_guidance": {
+      "n": 13,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/rule": {
+      "n": 25,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "RAG/source_explanation": {
+      "n": 25,
+      "r1": 0.72,
+      "r5": 0.72
+    },
+    "RAG/table": {
+      "n": 25,
+      "r1": 0.88,
+      "r5": 0.88
+    },
+    "WORKED/worked_9.": {
+      "n": 12,
+      "r1": 1.0,
+      "r5": 1.0
+    },
+    "WORKED/worked_design": {
+      "n": 25,
+      "r1": 0.72,
+      "r5": 0.8
+    }
+  },
+  "p50_ms": 88.07015419006348,
+  "p95_ms": 174.9744415283203,
+  "deps_pct": 98.707805907173,
+  "edges": 3743
+}

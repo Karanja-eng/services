@@ -16,6 +16,7 @@ const CREATE_NO_WINDOW: u32 = 0x08000000;
 const DEFAULT_HOST: &str = "127.0.0.1";
 const DEFAULT_PORT: u16 = 8001;
 const MAX_LOG_LINES: usize = 120;
+const STARTUP_TIMEOUT: Duration = Duration::from_secs(300);
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -241,7 +242,7 @@ impl BackendManager {
 
         let inner = self.inner.clone();
         std::thread::spawn(move || {
-            let deadline = Instant::now() + Duration::from_secs(30);
+            let deadline = Instant::now() + STARTUP_TIMEOUT;
             let mut tried_standalone_fallback = false;
 
             loop {
@@ -391,7 +392,7 @@ fn spawn_backend_process(
         ]);
     }
 
-    // Ensure Conda/Python OpenSSL DLLs are discoverable when launched outside an activated shell.
+    // Keep Python's adjacent DLL directory discoverable outside an activated shell.
     if let Ok(current_path) = std::env::var("PATH") {
         let mut extra_paths: Vec<String> = Vec::new();
         if let Some(parent) = python_exe.parent() {
@@ -400,34 +401,19 @@ fn spawn_backend_process(
                 extra_paths.push(lib_bin.to_string_lossy().to_string());
             }
         }
-        let miniconda_root = PathBuf::from(r"C:\Users\HP\miniconda3");
-        if miniconda_root.exists() {
-            cmd.env("CONDA_PREFIX", &miniconda_root);
-            for sub in [
-                "",
-                r"Library\mingw-w64\bin",
-                r"Library\usr\bin",
-                r"Library\bin",
-                "Scripts",
-            ] {
-                let p = if sub.is_empty() {
-                    miniconda_root.clone()
-                } else {
-                    miniconda_root.join(sub)
-                };
-                if p.exists() {
-                    extra_paths.push(p.to_string_lossy().to_string());
-                }
-            }
-        }
         if !extra_paths.is_empty() {
             cmd.env("PATH", format!("{};{}", extra_paths.join(";"), current_path));
         }
     }
 
     cmd.env("PYTHONUNBUFFERED", "1");
-    // If .venv-ifc exists alongside the repo, expose its site-packages (e.g. ifcopenshell/ezdxf)
-    // even when using the base miniconda interpreter to avoid Windows venv _ssl DLL issues.
+    if let Some(data_dir) = local_data_dir() {
+        if let Err(error) = std::fs::create_dir_all(&data_dir) {
+            return Err(format!("Could not create Fundi Studio data directory ({}): {}", data_dir.display(), error));
+        }
+        cmd.env("FUNDI_DATA_DIR", data_dir);
+    }
+    // Expose optional repository-local CAD packages when running from a source checkout.
     if let Some(repo_root) = backend_dir.parent().and_then(|p| p.parent()) {
         let venv_sp = repo_root.join(".venv-ifc").join("Lib").join("site-packages");
         if venv_sp.exists() {
@@ -486,15 +472,22 @@ fn find_python_exe(backend_dir: &Path) -> Option<PathBuf> {
     }
 
     let mut candidates: Vec<PathBuf> = Vec::new();
+    #[cfg(target_os = "windows")]
+    if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
+        candidates.push(
+            PathBuf::from(local_app_data)
+                .join("FundiStudio")
+                .join("backend-venv")
+                .join("Scripts")
+                .join("python.exe"),
+        );
+    }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(exe_dir) = exe.parent() {
             candidates.push(exe_dir.join("backend-venv").join("Scripts").join("python.exe"));
             candidates.push(exe_dir.join("python").join("python.exe"));
         }
     }
-    // Prefer miniconda3 directly when present because Windows venv shims around conda
-    // fail to locate OpenSSL DLLs (_ssl) outside an activated conda shell.
-    candidates.push(PathBuf::from(r"C:\Users\HP\miniconda3\python.exe"));
     if let Some(repo_root) = backend_dir.parent().and_then(|p| p.parent()) {
         candidates.push(repo_root.join("backend-venv").join("Scripts").join("python.exe"));
         candidates.push(repo_root.join(".venv-ifc").join("Scripts").join("python.exe"));
@@ -510,6 +503,27 @@ fn find_python_exe(backend_dir: &Path) -> Option<PathBuf> {
 
     // Fallback to PATH
     Some(PathBuf::from("python"))
+}
+
+fn local_data_dir() -> Option<PathBuf> {
+    if let Ok(override_dir) = std::env::var("FUNDI_DATA_DIR") {
+        let path = PathBuf::from(override_dir);
+        if path.is_absolute() {
+            return Some(path);
+        }
+    }
+
+    #[cfg(target_os = "windows")]
+    if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
+        return Some(PathBuf::from(local_app_data).join("FundiStudio").join("data"));
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    if let Ok(data_home) = std::env::var("XDG_DATA_HOME") {
+        return Some(PathBuf::from(data_home).join("fundi-studio"));
+    }
+
+    None
 }
 
 pub fn probe_http_health(api_base: &str) -> bool {

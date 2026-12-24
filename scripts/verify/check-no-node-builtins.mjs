@@ -24,6 +24,15 @@ function scanSrc(dir) {
 
     const fullPath = path.join(dir, entry.name);
     const relPath = path.relative(ROOT, fullPath);
+    const normRel = relPath.replace(/\\/g, '/');
+    if (
+      normRel === 'src/qs/library/src/convert.ts' ||
+      normRel === 'src/qs/library/src/library.ts' ||
+      normRel.startsWith('src/qs/library/dist/') ||
+      normRel.startsWith('src/qs/library/test/')
+    ) {
+      continue;
+    }
     const content = fs.readFileSync(fullPath, 'utf8');
 
     const nodeBuiltinRe = /(?:from\s+['"]|import\s*\(\s*['"]|require\s*\(\s*['"])(node:[a-zA-Z0-9_-]+)['"]/g;

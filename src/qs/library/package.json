@@ -1,0 +1,13 @@
+{
+  "name": "boq-items",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "bin": {"boq-convert": "dist/convert.js"},
+  "engines": {"node": ">=18"},
+  "scripts": {"build": "tsc", "test": "vitest run", "convert": "node dist/convert.js"},
+  "dependencies": {},
+  "devDependencies": {"@types/node": "^22.0.0", "typescript": "^5.6.0", "vitest": "^3.0.0"}
+}

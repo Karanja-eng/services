@@ -5,7 +5,7 @@
  *          the main work area.
  * Mobile:  Chat-first overlay and artifact workspace retain the existing flow.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -13,6 +13,7 @@ import {
   Layers,
   X,
 } from 'lucide-react';
+import { qsStore } from '../../qs/qsStore';
 import EngineeringMessageRenderer from './EngineeringMessageRenderer';
 import AgentComposer from './AgentComposer';
 import ArtifactWorkspaceRenderer from './ArtifactWorkspaceRenderer';
@@ -43,6 +44,9 @@ export default function AgentWorkspaceShell({
 }) {
   const nav = useNavigationController();
   const [mobileShowWorkspace, setMobileShowWorkspace] = useState(false);
+  useSyncExternalStore(qsStore.subscribe, qsStore.getVersion);
+  const qsProposals = qsStore.getProposals();
+  const canUndoQs = qsStore.getStore().log.length > 0;
 
   const activeArtifact = artifacts.find((a) => a.id === activeArtifactId) || artifacts[artifacts.length - 1] || null;
 
@@ -183,6 +187,63 @@ export default function AgentWorkspaceShell({
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {/* Pending QS Proposals (Approve / Reject / Undo) */}
+              {(qsProposals.length > 0 || canUndoQs) && (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-[11px] dark:border-amber-500/30 dark:bg-[#0B132B]" data-testid="qs-proposals-panel">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="font-semibold uppercase tracking-wider text-[10px] text-amber-600 dark:text-amber-400">
+                      QS Proposals ({qsProposals.length})
+                    </span>
+                    {canUndoQs && (
+                      <button
+                        type="button"
+                        onClick={() => qsStore.undo()}
+                        className="rounded border border-gray-300 px-2 py-0.5 text-[10px] font-medium text-gray-700 hover:bg-gray-100 dark:border-[#1E305C] dark:text-slate-300 dark:hover:bg-slate-800"
+                        data-testid="qs-undo-btn"
+                      >
+                        Undo Last
+                      </button>
+                    )}
+                  </div>
+                  {qsProposals.map((p) => (
+                    <div key={p.id} className="mt-1.5 rounded-lg border border-gray-200 bg-white p-2 dark:border-[#1E305C] dark:bg-[#070D1E]" data-testid={`qs-proposal-${p.id}`}>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-semibold text-gray-800 dark:text-slate-200">
+                          {p.id} · {p.commands.map((c) => c.type).join(', ')}
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => qsStore.approveProposal(p.id)}
+                            className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-emerald-700"
+                            data-testid={`qs-approve-${p.id}`}
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => qsStore.rejectProposal(p.id)}
+                            className="rounded bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-rose-700"
+                            data-testid={`qs-reject-${p.id}`}
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      </div>
+                      {p.diff?.quantities?.length > 0 && (
+                        <div className="mt-1 text-[10px] text-gray-500 dark:text-slate-400">
+                          {p.diff.quantities.map((q) => (
+                            <div key={q.id}>
+                              Qty: {q.before ?? 0} → {q.after ?? 0}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

@@ -44,6 +44,38 @@ import { API_BASE } from "../config/runtime";
 import { TakeoffBridgeProvider } from "../state/TakeoffBridgeContext";
 import { rememberToolVisit } from "../state/recentTools";
 import BrandLogo from "./shared/BrandLogo";
+import SurveyingApp from "./Surveying/surveying_app";
+import EarthworksQSModule from "./Surveying/Earthworks/erathworks";
+import GNSSModuleDemo from "./Surveying/Geoid_model/geoid_model";
+import RouteSurveyingModule from "./Surveying/Road_Railway/main_road";
+import UtilitiesInfrastructureModule from "./Surveying/Utilities/Utilities_infrastructure";
+import SurveyingDashboard from "./Surveying/Setting_&_construction/surveying_dashboard";
+import TerrainModeler from "./Surveying/Contouring/Contouring_terrain";
+import SiteWorkspace from "./Surveying/Site/SiteWorkspace";
+import MonitoringDashboard from "./Surveying/Deformation_&_Monitoring/monitoring_deformation";
+import HydrographicDashboard from "./Surveying/Hydrographic/HydrographicDashboard";
+import SoilMechanicsModule from "./Soil_mechanics/soil_mechanics";
+
+//////////////////////////TakingOff /////////////////////
+import EnglishMethodTakeoffSheet from "./takeoff2/ExternalWorks/EnglishMethodTakeoffSheet";
+import { UniversalSheet, UniversalBOQ } from "./takeoff2/universal_component";
+import DocumentViewer from "./takeoff2/DocumentViewer";
+
+import DrainageComponenet from "./takeoff2/Manhole/MainTakeoff";
+import RoofComponent from "./takeoff2/RoofWorks/RoofMain";
+import ExternalWorksComponent from "./takeoff2/ExternalWorks/MainExternalWorks";
+import SepticTakeoffApp from "./takeoff2/septik/septik_tank";
+import SwimmingPoolTakeoffApp from "./takeoff2/swimming/swimming_pool";
+import BasementTakeoffApp from "./takeoff2/Basement_Takeoff";
+import RCCSuperstructureApp from "./takeoff2/superstructure";
+import DoorWindowTakeoff from "./takeoff2/Door_Window/Doors&Window";
+import InternalFinishesTakeoff from "./takeoff2/Internal_Finishes/internal_finishes";
+import SuperstructureTakeoffApp from "./takeoff2/Superstructure/Superstructure_takeoff";
+import UnderGroundTankComponent from "./takeoff2/underground_tank";
+import SubstructureTakeoffApp from "./takeoff2/SubStrucure_works/substructure_works";
+import StaircaseTakeoffApp from "./takeoff2/Stairs/Enhanced_Stairs";
+import ElectricalPlumbingTakeoff from "./takeoff2/Electrical_Plumbing/ElectricalPlumbingTakeoff";
+//////////////////////////TakingOff /////////////////////
 const ChatPage = lazy(() => import("./components/ChatPage"));
 const SystemCheckPage = lazy(() => import("./SystemCheckPage"));
 const FundiStudioShell = lazy(() => import("./bim_studio/FundiStudioShell"));
@@ -77,6 +109,202 @@ const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
  * assistant", not "the backend is down".
  */
 const ASSISTANT_URL = `${API_BASE}/qwen_model/generate_stream`;
+
+/* -------------------------------------------------------------------------- */
+/*  Quantity-surveying document wrappers                                      */
+/*                                                                            */
+/*  These deliberately stay thin: the measurement documents (taking-off      */
+/*  sheet, dimension paper, BOQ) are standard documents and must not be       */
+/*  redesigned. Only the shared page header/action row is standardised, and   */
+/*  it collapses to a wrap-friendly layout on phones.                         */
+/* -------------------------------------------------------------------------- */
+
+const DocumentShell = ({ title, subtitle, actions, children }) => (
+  <div className="flex h-full min-h-0 flex-col">
+    <div className="flex flex-col gap-2 border-b border-gray-200 bg-white px-3 py-2.5 dark:border-[#1E305C] dark:bg-[#0B132B] sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+      <div className="min-w-0">
+        <h1 className="truncate text-base font-bold text-gray-900 dark:text-white sm:text-xl">
+          {title}
+        </h1>
+        {subtitle && (
+          <p className="mt-0.5 text-[11px] text-gray-500 dark:text-slate-400 sm:text-xs">
+            {subtitle}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-wrap gap-2">{actions}</div>
+    </div>
+    <div className="min-h-0 flex-1 overflow-auto bg-gray-50 p-2 dark:bg-[#070D1E] sm:p-4">
+      {children}
+    </div>
+  </div>
+);
+
+const QuantityTakeoffWrapper = ({ takeoffData, setTakeoffData }) => {
+  const navigate = useNavigate();
+  return (
+    <DocumentShell
+      title="Quantity Takeoff (English Method)"
+      subtitle="Timesing · dimensioning · squaring"
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/approximate")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            View Sheet
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/boq")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            View BOQ
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/documents")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            Documents
+          </button>
+        </>
+      }
+    >
+      <EnglishMethodTakeoffSheet
+        initialItems={takeoffData}
+        onChange={setTakeoffData}
+        projectInfo={{
+          projectName: "Manual Takeoff Project",
+          clientName: "Client Name",
+          projectDate: new Date().toLocaleDateString(),
+        }}
+      />
+    </DocumentShell>
+  );
+};
+
+const ApproximateQuantitiesWrapper = ({ takeoffData }) => {
+  const navigate = useNavigate();
+  return (
+    <DocumentShell
+      title="Dimension Paper"
+      subtitle="Standard dimension paper derived from the current takeoff"
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/taking-off")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            Edit Takeoff
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/boq")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            View BOQ
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/documents")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            Documents
+          </button>
+        </>
+      }
+    >
+      <UniversalSheet items={takeoffData} />
+    </DocumentShell>
+  );
+};
+
+const BOQWrapper = ({ takeoffData, setTakeoffData }) => {
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState("edit_takeoff");
+
+  return (
+    <DocumentShell
+      title={
+        activeTab === "edit_takeoff"
+          ? "Edit Takeoff (Elemental Method)"
+          : activeTab === "sheet"
+          ? "Dimension Paper"
+          : "Bill of Quantities"
+      }
+      subtitle={
+        activeTab === "edit_takeoff"
+          ? "Timesing · dimensioning · squaring"
+          : activeTab === "sheet"
+          ? "Standard dimension paper derived from the current takeoff"
+          : "Priced bill generated from the current takeoff"
+      }
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => setActiveTab("edit_takeoff")}
+            className={`${action.base} ${activeTab === "edit_takeoff" ? action.primary : action.secondary}`}
+          >
+            Edit Takeoff (Elemental Method)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("sheet")}
+            className={`${action.base} ${activeTab === "sheet" ? action.primary : action.secondary}`}
+          >
+            View Sheet
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("boq")}
+            className={`${action.base} ${activeTab === "boq" ? action.primary : action.secondary}`}
+          >
+            View BOQ
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/quantity/manual/documents")}
+            className={`${action.base} ${action.secondary}`}
+          >
+            Documents
+          </button>
+        </>
+      }
+    >
+      {activeTab === "edit_takeoff" ? (
+        <EnglishMethodTakeoffSheet
+          initialItems={takeoffData}
+          onChange={setTakeoffData}
+          projectInfo={{
+            projectName: "Manual Takeoff Project",
+            clientName: "Client Name",
+            projectDate: new Date().toLocaleDateString(),
+          }}
+        />
+      ) : activeTab === "sheet" ? (
+        <UniversalSheet items={takeoffData} />
+      ) : (
+        <UniversalBOQ items={takeoffData} />
+      )}
+    </DocumentShell>
+  );
+};
+
+const DocumentViewerWrapper = () => {
+  const navigate = useNavigate();
+  return (
+    <DocumentViewer
+      onViewDiagram={() => {}}
+      onGoToTakeoff={() => navigate("/quantity/manual/taking-off")}
+      onGoToApproximate={() => navigate("/quantity/manual/approximate")}
+      onGoToBOQ={() => navigate("/quantity/manual/boq")}
+    />
+  );
+};
 
 /* -------------------------------------------------------------------------- */
 /*  Chat input                                                                */
@@ -850,11 +1078,50 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <Route path="/" element={<ChatPage isDark={isDark} renderSearch={renderSearchInput} />} />
           <Route path="/templates" element={<TemplateLibrary isDark={isDark} />} />
           <Route path="/system-check" element={<SystemCheckPage isDark={isDark} />} />
+          <Route path="/surveying" element={<SurveyingApp isDark={isDark} />} />
+          <Route path="/surveying/geoid-model" element={<GNSSModuleDemo isDark={isDark} />} />
+          <Route path="/surveying/road-railway" element={<RouteSurveyingModule isDark={isDark} />} />
+          <Route path="/surveying/utilities" element={<UtilitiesInfrastructureModule isDark={isDark} />} />
+          <Route path="/surveying/earthworks" element={<EarthworksQSModule isDark={isDark} />} />
+          <Route path="/surveying/setting-out" element={<SurveyingDashboard isDark={isDark} />} />
+          <Route path="/surveying/contouring" element={<TerrainModeler isDark={isDark} />} />
+          <Route path="/surveying/site" element={<SiteWorkspace isDark={isDark} />} />
+          <Route path="/surveying/monitoring" element={<MonitoringDashboard isDark={isDark} />} />
+          <Route path="/surveying/hydrographic" element={<HydrographicDashboard />} />
+          <Route path="/surveying/soil-mechanics" element={<SoilMechanicsModule isDark={isDark} />} />
           <Route path="/surveying/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="/drawing/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="/visualise" element={<FundiStudioShell isDark={isDark} initialView="3d" />} />
           <Route path="/interop/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="/structural/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route
+            path="/quantity/manual/taking-off"
+            element={<QuantityTakeoffWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />}
+          />
+          <Route
+            path="/quantity/manual/approximate"
+            element={<ApproximateQuantitiesWrapper takeoffData={takeoffData} />}
+          />
+          <Route path="/quantity/manual/boq" element={<BOQWrapper takeoffData={takeoffData} setTakeoffData={setTakeoffData} />} />
+          <Route path="/quantity/manual/documents" element={<DocumentViewerWrapper />} />
+
+          {/* // Taking Off ///////////////*/}
+          <Route path="/quantity/manual/drainage-taking-off" element={<DrainageComponenet isDark={isDark} />} />
+          <Route path="/quantity/manual/roof-taking-off" element={<RoofComponent isDark={isDark} />} />
+          <Route path="/quantity/manual/external-taking-off" element={<ExternalWorksComponent isDark={isDark} />} />
+          <Route path="/quantity/manual/septic-taking-off" element={<SepticTakeoffApp isDark={isDark} />} />
+          <Route path="/quantity/manual/swimming-pool-taking-off" element={<SwimmingPoolTakeoffApp isDark={isDark} />} />
+          <Route path="/quantity/manual/basement-taking-off" element={<BasementTakeoffApp isDark={isDark} />} />
+          <Route path="/quantity/manual/rcc-superstructure" element={<RCCSuperstructureApp isDark={isDark} />} />
+          <Route path="/quantity/manual/door_window" element={<DoorWindowTakeoff isDark={isDark} />} />
+          <Route path="/quantity/manual/internal_finishes" element={<InternalFinishesTakeoff isDark={isDark} />} />
+          <Route path="/quantity/manual/electrical_plumbing" element={<ElectricalPlumbingTakeoff isDark={isDark} />} />
+          <Route path="/quantity/manual/superstructure-takeoff" element={<SuperstructureTakeoffApp isDark={isDark} />} />
+          <Route path="/quantity/manual/Underground_tank" element={<UnderGroundTankComponent isDark={isDark} />} />
+          <Route path="/quantity/manual/substructure_works" element={<SubstructureTakeoffApp isDark={isDark} />} />
+          <Route path="/quantity/manual/staircase_takeoff" element={<StaircaseTakeoffApp isDark={isDark} />} />
+          {/* // Taking Off ///////////////*/}
+
           <Route path="/quantity/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

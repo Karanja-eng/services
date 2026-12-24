@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "identifier": "com.fundistudio.app",
   "build": {
-    "beforeDevCommand": "npm start",
+    "beforeDevCommand": "npm.cmd start",
     "devUrl": "http://localhost:3000",
-    "beforeBuildCommand": "npm run build:desktop",
+    "beforeBuildCommand": "npm.cmd run build:desktop",
     "frontendDist": "../build"
   },
   "app": {
@@ -29,6 +29,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "msi"],
+    "resources": {
+      "target/backend-resources/Backend/": "Backend/"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

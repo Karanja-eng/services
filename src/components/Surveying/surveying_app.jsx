@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Calculator, Map, Grid3x3, TrendingUp, Wrench, Plus, Trash2 } from 'lucide-react';
 import { NumberField, SelectField } from '../shared/ui';
 import { API_BASE } from '../../config/runtime';
@@ -32,6 +33,28 @@ export default function SurveyingApp({ isDark = false }) {
             <p className="mt-1 hidden text-xs text-gray-500 dark:text-slate-400 sm:block sm:text-sm">
               Professional field surveying tools
             </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {[
+                { to: '/surveying/site', label: 'Site & Map' },
+                { to: '/surveying/earthworks', label: 'Earthworks' },
+                { to: '/surveying/contouring', label: 'Contouring' },
+                { to: '/surveying/road-railway', label: 'Road & Railway' },
+                { to: '/surveying/geoid-model', label: 'GNSS / Geoid' },
+                { to: '/surveying/utilities', label: 'Utilities' },
+                { to: '/surveying/setting-out', label: 'Setting Out' },
+                { to: '/surveying/monitoring', label: 'Monitoring' },
+                { to: '/surveying/hydrographic', label: 'Hydrographic' },
+                { to: '/surveying/soil-mechanics', label: 'Soil Mechanics' },
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700 dark:border-[#1E305C] dark:bg-[#111C38] dark:text-slate-200 dark:hover:bg-[#162344]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </header>
 

@@ -206,7 +206,8 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
 
   const exportFundiBytes = useCallback(async () => {
     const { saveFundi } = await import('./engine/fundi-file');
-    return saveFundi(store.getModel(), viewsRef.current);
+    const { qsStore } = await import('../qs/qsStore');
+    return saveFundi(store.getModel(), viewsRef.current, { qs: qsStore.getState() });
   }, [store]);
 
   const importFundiBytes = useCallback(
@@ -217,6 +218,16 @@ export function ProjectProvider({ children, initialModel, autosaveSink }: Projec
         store.setModel(res.model, 'import:fundi');
         setViews(res.views);
         if (res.model.storeys[0]?.id) setActiveStoreyId(res.model.storeys[0].id);
+        const qsData = res.extras?.qs as { lines?: unknown[]; wastes?: Record<string, string>; rates?: Record<string, number>; deletedBim?: string[] } | undefined;
+        if (qsData && Array.isArray(qsData.lines)) {
+          const { qsStore } = await import('../qs/qsStore');
+          qsStore.replaceState({
+            lines: qsData.lines as never[],
+            wastes: qsData.wastes ?? {},
+            rates: qsData.rates ?? {},
+            deletedBim: Array.isArray(qsData.deletedBim) ? qsData.deletedBim : [],
+          });
+        }
       }
       if (res.report.warnings.length) {
         pushDiagnostics(

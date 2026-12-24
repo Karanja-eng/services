@@ -1,0 +1,353 @@
+[
+  {
+    "route": "/",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/beam",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/slabs",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/column",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/stairs",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/foundation",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/wall",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/retaining",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/workspace",
+    "loads": true,
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/eurocode_structural_app",
+    "loads": true,
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/steel",
+    "loads": false,
+    "consoleErrors": [],
+    "pageErrors": [
+      "goto_err: page.goto: Timeout 10000ms exceeded."
+    ]
+  },
+  {
+    "route": "/structural/automatic/bolt_connections",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/automatic/weld_connections",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/Timber_design",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/structural/manual/Masonry_design",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/taking-off",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/approximate",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/boq",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/documents",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/roof-taking-off",
+    "loads": false,
+    "consoleErrors": [],
+    "pageErrors": [
+      "goto_err: page.goto: Timeout 10000ms exceeded."
+    ]
+  },
+  {
+    "route": "/quantity/manual/septic-taking-off",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/drainage-taking-off",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/external-taking-off",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/swimming-pool-taking-off",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/basement-taking-off",
+    "loads": true,
+    "consoleErrors": [
+      "W",
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/rcc-superstructure",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/superstructure-takeoff",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/substructure_works",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/staircase_takeoff",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/door_window",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/internal_finishes",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/electrical_plumbing",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/quantity/manual/Underground_tank",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/site",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/earthworks",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/contouring",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/road-railway",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/geoid-model",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/utilities",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/setting-out",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/monitoring",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/surveying/soil-mechanics",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/visualise",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/interop/cad-bim",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/roads",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/columns_beams",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/roof_structure",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/slabs",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/dimensions",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/materials",
+    "loads": false,
+    "consoleErrors": [],
+    "pageErrors": [
+      "goto_err: page.goto: Timeout 10000ms exceeded."
+    ]
+  },
+  {
+    "route": "/drawing/electrical",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/drawing/plumbing",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/templates",
+    "loads": true,
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/system-check",
+    "loads": true,
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "categories": 221,
+  "inputLines": 4182,
+  "items": 4177,
+  "duplicatesMerged": 5,
+  "skippedLines": 0,
+  "withCode": 0,
+  "possibleCodesNotExtracted": 0,
+  "crossCategoryRepeats": 0,
+  "units": {
+    "stated": 0,
+    "inferred": 343,
+    "unknown": 3834
+  },
+  "invalidCategories": [
+    "Driven_cast_in_place_concrete_piles"
+  ],
+  "emptyCategories": [],
+  "conflictingVariants": []
+}

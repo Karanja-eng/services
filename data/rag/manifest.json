@@ -1,0 +1,20 @@
+{
+  "version": "rag-20261220-b77bf3d1",
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "dim": "384",
+  "n_chunks": "3072",
+  "built": "2026-12-20T20:36:54",
+  "chunks_sha256": "b77bf3d1f3dcad9d72d655a1f256c22ca7c4b07f4fd21c2e0bbe419494ca9e73",
+  "layers": {
+    "LOGIC": 663,
+    "RAG": 2276,
+    "WORKED": 133
+  },
+  "standards": {
+    "BS8110": 2250,
+    "BS6399": 11,
+    "BS8004": 1,
+    "BS5950": 318,
+    "GENERAL": 492
+  }
+}

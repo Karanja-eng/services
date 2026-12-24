@@ -10,6 +10,10 @@
  */
 import axios from 'axios';
 import { API_BASE } from '../config/runtime';
+import { TOOLS as CORE_TOOLS, runTool as runCoreTool } from '../qs/core/tools';
+import { tools as LIBRARY_TOOLS, callTool as callLibraryTool } from '../qs/library/src/tools';
+import { getBrowserQsLibrary } from '../qs/qsLibraryBrowser';
+import { displayUnit, qsStore } from '../qs/qsStore';
 
 export const TOOL_SCHEMAS = {
   beam_design: {
@@ -42,6 +46,12 @@ export const TOOL_SCHEMAS = {
       { key: 'preferred_solver', label: 'Solver', type: 'select', options: ['auto', 'anastruct', 'pynite', 'opensees'], defaultValue: 'auto' },
     ],
   },
+  ...Object.fromEntries(
+    CORE_TOOLS.map((t) => [t.name, { id: t.name, label: t.name, description: t.description, inputSchema: t.inputSchema }]),
+  ),
+  ...Object.fromEntries(
+    LIBRARY_TOOLS.map((t) => [t.name, { id: t.name, label: t.name, description: t.description, inputSchema: t.input_schema }]),
+  ),
 };
 
 function deterministicEc2BeamCheck({ span_m = 6, width_mm = 300, depth_mm = 600, udl_kn_m = 25, fck_mpa = 30 }) {
@@ -129,44 +139,73 @@ export async function executeTool(toolName, params = {}) {
       return { ok: true, tool: 'structural_analysis', verified: true, data: res.data };
     }
 
+    case 'search_items':
+    case 'get_item': {
+      const data = await callLibraryTool(getBrowserQsLibrary(), toolName, params);
+      return { ok: !data?.error, tool: toolName, verified: true, data };
+    }
+
+    case 'add_dimension':
+    case 'edit_dimension':
+    case 'set_rate':
+    case 'undo': {
+      const proposal = runCoreTool(qsStore.getStore(), toolName, params);
+      qsStore.notifyExternalMutation();
+      return { ok: true, tool: toolName, verified: true, proposal, data: proposal };
+    }
+
+    case 'abstract':
+    case 'build_boq':
+    case 'get_diff': {
+      const data = runCoreTool(qsStore.getStore(), toolName, params);
+      return { ok: true, tool: toolName, verified: true, data };
+    }
+
     case 'takeoff_extract': {
-      const L = Number(params.span_m || 6.0);
-      const b = Number(params.width_mm || 300) / 1000;
-      const h = Number(params.depth_mm || 600) / 1000;
-      const vol = Number((L * b * h).toFixed(3));
-      const formArea = Number((L * (b + 2 * h)).toFixed(2));
-      const steelKg = Number((vol * 120).toFixed(1));
+      const items = runCoreTool(qsStore.getStore(), 'abstract', {});
       return {
         ok: true,
         tool: 'takeoff_extract',
         verified: true,
         data: {
-          sourceRef: params.sourceRef || 'Beam B1',
-          items: [
-            { id: 'TK-1', description: 'In-situ Concrete C30/37 in beam', dims: `${L}m × ${b}m × ${h}m`, unit: 'm³', quantity: vol },
-            { id: 'TK-2', description: 'Sawn formwork to soffit & sides of beam', dims: `${L}m × (${b} + 2×${h})m`, unit: 'm²', quantity: formArea },
-            { id: 'TK-3', description: 'High-yield reinforcement B500B (approx. 120 kg/m³)', dims: `${vol}m³ @ 120kg/m³`, unit: 'kg', quantity: steelKg },
-          ],
+          sourceRef: params.sourceRef || 'QS Core Abstract',
+          items: items.map((it, idx) => ({
+            id: `TK-${idx + 1}`,
+            key: it.key,
+            bill: it.bill,
+            section: it.section,
+            description: it.text,
+            dims: `${it.trace.length} line(s)`,
+            unit: displayUnit(it.unit),
+            quantity: it.quantity,
+          })),
         },
       };
     }
 
     case 'boq_generate': {
-      const items = params.items || [
-        { code: 'E10/1', description: 'In-situ concrete C30/37 in suspended beams', unit: 'm³', quantity: 1.08, rate: 18500 },
-        { code: 'E20/1', description: 'Formwork to beam sides and soffit', unit: 'm²', quantity: 9.0, rate: 1650 },
-        { code: 'E30/1', description: 'Reinforcement bar B500B cut and bent', unit: 'kg', quantity: 129.6, rate: 210 },
-      ];
-      const rows = items.map((it, idx) => ({
-        code: it.code || `B-${idx + 1}`,
-        description: it.description,
-        unit: it.unit,
-        quantity: Number(it.quantity),
-        rate: Number(it.rate || (it.unit === 'm³' ? 18500 : it.unit === 'm²' ? 1650 : 210)),
-        amount: Number((Number(it.quantity) * Number(it.rate || (it.unit === 'm³' ? 18500 : it.unit === 'm²' ? 1650 : 210))).toFixed(2)),
-      }));
-      const total = rows.reduce((acc, r) => acc + r.amount, 0);
-      return { ok: true, tool: 'boq_generate', verified: true, data: { currency: 'KES', rows, total } };
+      const boq = runCoreTool(qsStore.getStore(), 'build_boq', {});
+      const rows = [];
+      for (const bill of boq.bills) {
+        for (const sec of bill.sections) {
+          for (const it of sec.items) {
+            rows.push({
+              code: `${it.bill}/${it.letter}`,
+              description: it.text,
+              unit: displayUnit(it.unit),
+              quantity: it.quantity,
+              rate: it.rateCents === null ? 0 : it.rateCents / 100,
+              amount: it.amountCents === null ? 0 : it.amountCents / 100,
+            });
+          }
+        }
+      }
+      return {
+        ok: true,
+        tool: 'boq_generate',
+        verified: true,
+        data: { currency: 'KES', rows, total: boq.totalCents / 100, boq },
+      };
     }
 
     case 'document_report': {

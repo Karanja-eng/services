@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore, useMemo } from 'react';
 import { FileText, List, Grid, Calculator, Box, Pencil, Check, X } from 'lucide-react';
+import { displayUnit, getCoreBoq, qsStore, setCoreItemRate } from '../../qs/qsStore';
 
 // Universal Tab Navigation
 export const UniversalTabs = ({ activeTab, setActiveTab, tabs = ['calculator', 'takeoff', 'sheet', 'boq'] }) => {
@@ -259,7 +260,46 @@ export const UniversalSheet = ({ items, projectInfo = {}, onUpdateItem }) => {
 
 // Universal BOQ (with optional low-emphasis inline editing)
 export const UniversalBOQ = ({ items, projectInfo = {}, onUpdateItem }) => {
-    if (!items || items.length === 0) {
+    const coreVersion = useSyncExternalStore(qsStore.subscribe, qsStore.getVersion);
+
+    const coreRows = useMemo(() => {
+        if (qsStore.getState().lines.length === 0) return null;
+        try {
+            const boq = getCoreBoq();
+            const rows = [];
+            for (const bill of boq.bills) {
+                for (const sec of bill.sections) {
+                    rows.push({
+                        id: `core-hdr-${bill.bill}-${sec.section}`,
+                        billNo: bill.bill,
+                        description: sec.section,
+                        isHeader: true,
+                    });
+                    for (const it of sec.items) {
+                        rows.push({
+                            id: it.key,
+                            coreKey: it.key,
+                            billNo: it.bill,
+                            itemNo: it.letter,
+                            description: it.text,
+                            unit: displayUnit(it.unit),
+                            quantity: it.quantity,
+                            rate: it.rateCents === null ? 0 : it.rateCents / 100,
+                            amount: it.amountCents === null ? 0 : it.amountCents / 100,
+                            isHeader: false,
+                        });
+                    }
+                }
+            }
+            return rows;
+        } catch {
+            return null;
+        }
+    }, [coreVersion]);
+
+    const sourceItems = coreRows && coreRows.length > 0 ? coreRows : items;
+
+    if (!sourceItems || sourceItems.length === 0) {
         return (
             <div className="p-8 text-center text-gray-500 dark:text-slate-400 bg-white dark:bg-[#111C38] rounded-lg shadow border border-gray-200 dark:border-[#1E305C]">
                 No items to display. Please add items in the Takeoff tab first.
@@ -268,7 +308,7 @@ export const UniversalBOQ = ({ items, projectInfo = {}, onUpdateItem }) => {
     }
 
     // Filter out empty items or invalid ones, but keep headers and items with descriptions
-    const validItems = items.filter(item => item.isHeader || (item.description && (item.quantity !== undefined || item.amount !== undefined)));
+    const validItems = sourceItems.filter(item => item.isHeader || (item.description && (item.quantity !== undefined || item.amount !== undefined)));
 
     const totalAmount = validItems.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
 
@@ -337,7 +377,14 @@ export const UniversalBOQ = ({ items, projectInfo = {}, onUpdateItem }) => {
                                         displayValue={item.rate ? parseFloat(item.rate).toLocaleString(undefined, { minimumFractionDigits: 2 }) : '-'}
                                         type="number"
                                         align="right"
-                                        onSave={onUpdateItem ? (val) => onUpdateItem(item.id, { rate: val }) : undefined}
+                                        onSave={(val) => {
+                                            if (item.coreKey) {
+                                                setCoreItemRate(item.coreKey, val === '' ? null : Number(val));
+                                            }
+                                            if (onUpdateItem) {
+                                                onUpdateItem(item.id, { rate: val });
+                                            }
+                                        }}
                                     />
                                 </td>
                                 <td className="p-2 sm:p-3 border border-gray-300 dark:border-[#1E305C] text-right font-bold font-mono text-blue-700 dark:text-blue-400">

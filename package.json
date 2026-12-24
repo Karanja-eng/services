@@ -62,6 +62,7 @@
         "verify:peers": "node scripts/verify/find-unmet-peers.mjs",
         "verify:browser-env": "node scripts/verify/check-no-node-builtins.mjs",
         "check:3d-singletons": "node scripts/check-3d-singletons.mjs",
+        "verify:app": "tsc --noEmit --project tsconfig.bim.json && eslint src --quiet && npm run check:3d-singletons -- --strict && vitest run src/bim --environment jsdom && npm run build",
         "start": "react-scripts start",
         "build": "node scripts/build.js",
         "build:cra": "react-scripts build",
@@ -79,7 +80,11 @@
         "android:update": "npm run build:android && npx cap sync android && npx cap run android",
         "tauri": "tauri",
         "desktop:dev": "node scripts/build-desktop.js dev",
-        "desktop:build": "node scripts/build-desktop.js build"
+        "desktop:build": "node scripts/build-desktop.js build",
+        "e2e:site": "node scripts/e2e-site-runner.cjs",
+        "windows:setup": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/setup-backend-windows.ps1",
+        "windows:dev": "node scripts/start-local.cjs",
+        "windows:build": "node scripts/build-desktop.js build"
     },
     "eslintConfig": {
         "extends": [
@@ -100,6 +105,7 @@
         ]
     },
     "devDependencies": {
+        "@playwright/test": "^1.66.0",
         "@tauri-apps/cli": "^2.13.0",
         "@testing-library/dom": "^10.4.2",
         "@testing-library/react": "^16.3.3",

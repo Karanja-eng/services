@@ -182,6 +182,7 @@ export const TOOLS = [
   { path: "/surveying/utilities", title: "Utilities Infrastructure", group: "survey", parent: "/surveying" },
   { path: "/surveying/setting-out", title: "Setting Out", group: "survey", parent: "/surveying" },
   { path: "/surveying/monitoring", title: "Deformation Monitoring", group: "survey", parent: "/surveying" },
+  { path: "/surveying/hydrographic", title: "Hydrographic Surveying", group: "survey", parent: "/surveying" },
   { path: "/surveying/soil-mechanics", title: "Soil Mechanics", group: "survey", parent: "/surveying" },
 
   // -------------------------------------------------------------------- CAD/BIM

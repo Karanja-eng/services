@@ -161,17 +161,54 @@ export const DevelopmentModelProvider = {
       };
     }
 
+    // Scenario 2b: Agent proposes adding a QS dimension line (creates pending proposal)
+    if (
+      (lower.includes('add') || lower.includes('propose') || lower.includes('measure')) &&
+      (lower.includes('dimension') || lower.includes('trench') || lower.includes('excavat') || lower.includes('qs') || lower.includes('line'))
+    ) {
+      step('Searching QS item library');
+      const searchRes = await executeTool('search_items', { query: q.replace(/add|propose|measure|dimension|line|qs/gi, '').trim() || 'excavate trench', limit: 3 });
+      const firstHit = searchRes.data?.items?.[0];
+      const text = firstHit?.description || 'Excavate foundation trench not exceeding 1.5 m deep';
+      const unit = ['nr', 'm', 'm2', 'm3', 'kg', 't'].includes(firstHit?.unit) ? firstHit.unit : 'm3';
+      const dims = unit === 'nr' ? [] : unit === 'm' ? [10] : unit === 'm2' ? [10, 0.6] : [10, 0.6, 1.2];
+      step('Creating QS proposal for review');
+      const propRes = await executeTool('add_dimension', {
+        timesing: [1],
+        dims,
+        descriptions: [{ bill: 'B', section: 'EARTHWORKS (Class E)', text, unit }],
+      });
+      const p = propRes.proposal;
+      return {
+        provider: this.id,
+        reply: `Proposed QS dimension line **${p?.id}** for **"${text}"** (${dims.join(' × ') || '1'} ${unit}). Review and click **Approve** or **Reject** below.`,
+        actions: [],
+      };
+    }
+
+    // Scenario 2c: Agent proposes QS undo
+    if (lower.includes('undo') && (lower.includes('qs') || lower.includes('takeoff') || lower.includes('boq') || lower.includes('last'))) {
+      step('Creating QS undo proposal');
+      const propRes = await executeTool('undo', {});
+      const p = propRes.proposal;
+      return {
+        provider: this.id,
+        reply: `Proposed **Undo** (**${p?.id}**). Review and click **Approve** or **Reject** below.`,
+        actions: [],
+      };
+    }
+
     // Scenario 2: Quantity Takeoff & BOQ
     if (lower.includes('boq') || lower.includes('takeoff') || lower.includes('quantit')) {
       step('Extracting project takeoff quantities');
-      const takeoff = await executeTool('takeoff_extract', { span_m: 6, width_mm: 300, depth_mm: 600 });
+      const takeoff = await executeTool('takeoff_extract', {});
       step('Building priced BOQ from takeoff');
-      const boq = await executeTool('boq_generate', { items: takeoff.data.items });
+      const boq = await executeTool('boq_generate', {});
       step('Opening BOQ & Takeoff workspaces');
 
       return {
         provider: this.id,
-        reply: `Prepared **Quantity Takeoff** (3 items) and **Bill of Quantities** (Total: **KES ${boq.data.total.toLocaleString()}**). You can edit rates/quantities directly in the BOQ workspace or open the full BOQ editor.`,
+        reply: `Prepared **Quantity Takeoff** (${takeoff.data.items.length} items) and **Bill of Quantities** (Total: **KES ${boq.data.total.toLocaleString()}**). You can edit rates/quantities directly in the BOQ workspace or open the full BOQ editor.`,
         actions: [
           {
             type: 'generate_artifact',
