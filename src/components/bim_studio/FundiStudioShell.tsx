@@ -45,6 +45,7 @@ import {
 import { Commands, emptyModel, newId } from '../../bim/engine/bim-store';
 import { getCadState } from '../../bim/engine/cad-2d';
 import { exportModelToIfc4, importIfcTextToModel, type IfcSpatialNode } from '../../bim/engine/ifc-codec';
+import { getViewportHost } from '../../bim/ViewportHost';
 import { applyDesignResultsCommand, isElementDesignStale } from '../../bim/StructuralBridge';
 import { getModule, resolveModuleForRoute, type ModuleId, type RibbonTab, type WorkspaceTab } from '../../bim/ModuleRegistry';
 import { createSampleBuildingModel } from '../../bim/sampleModel';
@@ -283,12 +284,28 @@ export default function FundiStudioShell({
   };
 
   const handleImportIfc = async (file: File) => {
-    const text = await file.text();
-    const res = importIfcTextToModel(text, file.name);
-    store.setModel(res.model, 'import:ifc');
-    setIfcTree(res.spatialTree);
-    if (res.model.storeys[0]?.id) setActiveStoreyId(res.model.storeys[0].id);
-    setStatusMsg(`Imported ${file.name}: ${res.elementCount} elements (${res.schema}).`);
+    try {
+      setStatusMsg(`Loading IFC ${file.name}...`);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const text = new TextDecoder().decode(bytes);
+      const res = importIfcTextToModel(text, file.name);
+      store.setModel(res.model, 'import:ifc');
+      setIfcTree(res.spatialTree);
+      if (res.model.storeys[0]?.id) setActiveStoreyId(res.model.storeys[0].id);
+
+      const host = getViewportHost();
+      const { itemCount } = await host.viewer.loadIfcBytes(bytes, file.name);
+      host.invalidate();
+      const loaded = itemCount > 0 ? itemCount : res.elementCount;
+      const editable = res.elementCount;
+      const skipped = Math.max(0, loaded - editable);
+      setStatusMsg(
+        `IFC ${file.name}: ${loaded} loaded, ${editable} editable, ${skipped} skipped (${res.schema}).`,
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setStatusMsg(`IFC import failed (${file.name}): ${msg}`);
+    }
   };
 
   const handleLoadSample = useCallback(() => {

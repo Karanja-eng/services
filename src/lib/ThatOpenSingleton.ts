@@ -4,8 +4,9 @@ import { getRenderProfile, type RenderProfile } from './bim/renderProfile';
 import { createModelLoader } from './bim/modelLoader';
 
 // Copy these from node_modules into public/ so Android works offline.
-const WORKER_URL = '/thatopen/worker.mjs';
-const WASM_DIR = '/thatopen/wasm/';
+const BASE_URL = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const WORKER_URL = `${BASE_URL}/thatopen/thatopen-fragments-worker.mjs`;
+const WASM_DIR = `${BASE_URL}/thatopen/`;
 
 export type ThatOpenViewer = ReturnType<typeof createViewer>;
 
@@ -125,11 +126,26 @@ function createViewer(profile: RenderProfile) {
       throw error;
     }));
 
-  const fitToModel = async () => {
-    const model = loader.model;
+  let activeIfcModel: Awaited<ReturnType<typeof ifcLoader.load>> | null = null;
+
+  const fitToModel = async (targetModel?: Awaited<ReturnType<typeof ifcLoader.load>> | null) => {
+    const model = targetModel ?? activeIfcModel ?? loader.model;
     if (!model) return;
-    const sphere = model.box.getBoundingSphere(new THREE.Sphere());
+    const box = model.box && !model.box.isEmpty()
+      ? model.box
+      : new THREE.Box3().setFromObject(model.object);
+    if (box.isEmpty()) return;
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    if (sphere.radius <= 0 || !Number.isFinite(sphere.radius)) return;
+    const cam = world.camera.three;
+    const neededFar = Math.max(2000, sphere.radius * 20);
+    if (cam.far < neededFar) {
+      cam.far = neededFar;
+      cam.near = Math.max(0.05, sphere.radius * 0.0005);
+      cam.updateProjectionMatrix();
+    }
     await world.camera.controls.fitToSphere(sphere, false);
+    await fragments.core.update(true);
   };
 
   const loader = createModelLoader({
@@ -150,5 +166,35 @@ function createViewer(profile: RenderProfile) {
     },
   });
 
-  return { components, world, fragments, container, profile, loader, fitToModel };
+  const loadIfcBytes = async (bytes: Uint8Array, name = 'import.ifc') => {
+    await init();
+    if (activeIfcModel) {
+      try {
+        await fragments.core.disposeModel(activeIfcModel.modelId);
+      } catch {}
+      activeIfcModel = null;
+    }
+    if (loader.model && loader.model !== activeIfcModel) {
+      try {
+        await fragments.core.disposeModel(loader.model.modelId);
+      } catch {}
+    }
+    const modelId = `ifc-${++sequence}-${name.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+    const model = await ifcLoader.load(bytes, true, modelId);
+    activeIfcModel = model;
+    await fragments.core.update(true);
+    await fitToModel(model);
+    let itemCount = 0;
+    try {
+      const ids = await model.getItemsIdsWithGeometry();
+      itemCount = ids.length;
+    } catch {
+      itemCount = model.object?.children?.length ?? 0;
+    }
+    return { model, itemCount };
+  };
+
+  const hasLoadedIfc = () => Boolean(activeIfcModel || loader.model);
+
+  return { components, world, fragments, container, profile, loader, fitToModel, loadIfcBytes, hasLoadedIfc };
 }

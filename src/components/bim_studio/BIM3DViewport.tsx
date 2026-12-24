@@ -160,6 +160,9 @@ export default function BIM3DViewport({
       const sm = host.attachSceneManager(
         store,
         (elItem: BIMElement, m: BIMModel) => {
+          if (host.viewer.hasLoadedIfc() && elItem.ifcGuid) {
+            return [];
+          }
           const meshes = buildModelMeshes({ ...m, elements: [elItem] });
           if (colorByRef.current === 'type') {
             const c = TYPE_COLORS[elItem.kind] ?? 'generic';
