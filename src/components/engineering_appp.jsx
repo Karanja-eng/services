@@ -92,7 +92,17 @@ import ElectricalPlumbingTakeoff from "./takeoff2/Electrical_Plumbing/Electrical
 const ChatPage = lazy(() => import("./components/ChatPage"));
 const SystemCheckPage = lazy(() => import("./SystemCheckPage"));
 const FundiStudioShell = lazy(() => import("./bim_studio/FundiStudioShell"));
+const CadDxfViewer = lazy(() => import("./interop/CadDxfViewer"));
+const BIM3DViewport = lazy(() => import("./bim_studio/BIM3DViewport"));
 const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
+import RoadApp from "./Drawing_Components/Roads/RoadApp";
+import ColumnsBeamsApp from "./Drawing_Components/Columns_Beams/ColumnsBeamsApp";
+import { RoofStructureApp } from "./Drawing_Components/roof-structure/index";
+import SlabModule from "./Drawing_Components/slabs/SlabModule";
+import DimensionsApp from "./Drawing_Components/Dimensions/App";
+import MaterialsApp from "./Drawing_Components/Materials/App";
+import ElectricalApp from "./electrical/ElectricalApp";
+import PlumbingApp from "./plumbing/PlumbingApp";
 
 const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
   <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#04112B] text-slate-400">
@@ -1103,8 +1113,18 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <Route path="/surveying/hydrographic" element={<HydrographicDashboard />} />
           <Route path="/surveying/soil-mechanics" element={<SoilMechanicsModule isDark={isDark} />} />
           <Route path="/surveying/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route path="/drawing" element={<CadDxfViewer isDark={isDark} />} />
+          <Route path="/drawing/roads" element={<RoadApp isDark={isDark} />} />
+          <Route path="/drawing/columns_beams" element={<ColumnsBeamsApp isDark={isDark} />} />
+          <Route path="/drawing/roof_structure" element={<RoofStructureApp isDark={isDark} />} />
+          <Route path="/drawing/slabs" element={<SlabModule isDark={isDark} />} />
+          <Route path="/drawing/dimensions" element={<DimensionsApp />} />
+          <Route path="/drawing/materials" element={<MaterialsApp />} />
+          <Route path="/drawing/electrical" element={<ElectricalApp isDark={isDark} />} />
+          <Route path="/drawing/plumbing" element={<PlumbingApp isDark={isDark} />} />
           <Route path="/drawing/*" element={<FundiStudioShell isDark={isDark} />} />
-          <Route path="/visualise" element={<FundiStudioShell isDark={isDark} initialView="3d" />} />
+          <Route path="/visualise" element={<BIM3DViewport isDark={isDark} />} />
+          <Route path="/interop/cad-bim" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="/interop/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="/structural/manual/beam" element={<StructuralEngineeeringSuite isDark={isDark} />} />
           <Route path="/structural/manual/column" element={<Columnmain isDark={isDark} />} />
