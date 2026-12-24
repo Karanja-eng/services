@@ -1,15 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Archive,
   Bookmark,
   Clock,
   ExternalLink,
+  FileCode2,
   Layers,
   Maximize2,
   Minimize2,
   Play,
   Search,
+  Upload,
   Wifi,
   WifiOff,
   X,
@@ -18,7 +20,10 @@ import { API_BASE } from '../../config/runtime';
 import { tokens, colors } from '../../theme/tokens';
 import { fetchGenerators } from '../interop/cadIfcApi';
 import UnifiedCadBimPanel from '../interop/UnifiedCadBimPanel';
-import ResourcePreviewSvg from './ResourcePreviewSvg';
+import { getViewportHost } from '../../bim/ViewportHost';
+
+const Universal2D = lazy(() => import('../universal2d/Universal2D'));
+const BIM3DViewport = lazy(() => import('../bim_studio/BIM3DViewport'));
 import {
   DISCIPLINES,
   RESOURCE_TYPES,
@@ -70,6 +75,23 @@ export const TemplateLibrary = ({ isDark = true }) => {
   const [config, setConfig] = useState({});
   const [inlineGenCount, setInlineGenCount] = useState(0);
   const [searchFocused, setSearchFocused] = useState(false);
+  const [importedTemplate, setImportedTemplate] = useState(null); // { name, kind: '2d' | '3d', data: ArrayBuffer }
+  const importInputRef = useRef(null);
+
+  const handleImportTemplateFile = async (file) => {
+    if (!file) return;
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const buf = await file.arrayBuffer();
+    if (ext === 'ifc') {
+      setImportedTemplate({ name: file.name, kind: '3d', data: buf });
+      try {
+        await getViewportHost().viewer.loadIfcBytes(new Uint8Array(buf), file.name);
+        getViewportHost().invalidate();
+      } catch {}
+    } else if (ext === 'dxf' || ext === 'dwg') {
+      setImportedTemplate({ name: file.name, kind: '2d', data: buf });
+    }
+  };
 
   const templateSrc = `${process.env.PUBLIC_URL || ''}/template-library.html?api_base=${encodeURIComponent(API_BASE)}`;
 
@@ -252,6 +274,28 @@ export const TemplateLibrary = ({ isDark = true }) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={importInputRef}
+            type="file"
+            accept=".dxf,.dwg,.ifc"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = '';
+              if (f) handleImportTemplateFile(f);
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => importInputRef.current?.click()}
+            style={{ background: theme.accentBlue, color: '#FFFFFF', borderRadius: 6 }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold"
+            data-testid="import-template-btn"
+          >
+            <Upload size={13} />
+            <span>Import template</span>
+          </button>
+
           {/* Online / Offline badge */}
           <span
             style={{
@@ -304,7 +348,34 @@ export const TemplateLibrary = ({ isDark = true }) => {
         </div>
       </header>
 
-      {tab === 'archive' ? (
+      {importedTemplate ? (
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden" data-testid="template-imported-viewer">
+          <div
+            style={{ background: theme.bgBase, borderBottom: `1px solid ${theme.borderSubtle}` }}
+            className="flex items-center justify-between px-4 py-2 text-xs"
+          >
+            <span className="font-semibold">
+              Imported Template: {importedTemplate.name} ({importedTemplate.kind === '2d' ? 'Universal 2D' : '3D Viewer'})
+            </span>
+            <button
+              type="button"
+              onClick={() => setImportedTemplate(null)}
+              className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold bg-slate-700 text-white hover:bg-slate-600"
+            >
+              <X size={13} /> Close
+            </button>
+          </div>
+          <div className="relative flex-1 min-h-0">
+            <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading viewer…</div>}>
+              {importedTemplate.kind === '2d' ? (
+                <Universal2D file={{ name: importedTemplate.name, data: importedTemplate.data }} isDark={isDark} />
+              ) : (
+                <BIM3DViewport isDark={isDark} />
+              )}
+            </Suspense>
+          </div>
+        </div>
+      ) : tab === 'archive' ? (
         <div className="flex-1 w-full relative min-h-0">
           <iframe
             src={templateSrc}
@@ -429,7 +500,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                   No engineering resources match the current filters.
                 </div>
               ) : (
-                <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
                   {filteredResources.map((res) => {
                     const isSaved = savedIds.includes(res.id);
                     const isSelected = selectedResourceId === res.id;
@@ -443,78 +514,47 @@ export const TemplateLibrary = ({ isDark = true }) => {
                         style={{
                           background: theme.bgSurface,
                           border: `1px solid ${isSelected ? theme.borderActive : theme.borderSubtle}`,
-                          borderRadius: 10,
+                          borderRadius: 8,
                           overflow: 'hidden',
                           boxShadow: isSelected ? `0 0 12px ${theme.accentGlow}` : 'none',
                         }}
                         className="group flex flex-col cursor-pointer"
                       >
-                        {/* PREVIEW AREA (top 55%) */}
-                        <div
-                          style={{
-                            backgroundColor: theme.bgCanvas,
-                            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)',
-                            backgroundSize: '20px 20px',
-                            padding: 24,
-                            borderBottom: '1px solid rgba(59,130,246,0.15)',
-                            color: theme.accentBlue,
-                          }}
-                          className="relative flex items-center justify-center"
-                        >
-                          <ResourcePreviewSvg kind={res.previewKind} className="w-full h-24" />
-                          <button
-                            type="button"
-                            onClick={(e) => handleToggleSave(res.id, e)}
-                            aria-label={isSaved ? 'Remove from saved' : 'Save resource'}
-                            style={{
-                              background: 'rgba(0,0,0,0.5)',
-                              backdropFilter: 'blur(6px)',
-                              borderRadius: 6,
-                              color: isSaved ? theme.accentBlue : theme.textMuted,
-                            }}
-                            className="absolute top-2.5 right-2.5 p-1.5"
-                          >
-                            <Bookmark
-                              size={14}
-                              stroke={isSaved ? theme.accentBlue : theme.textMuted}
-                              fill={isSaved ? theme.accentBlue : 'none'}
-                            />
-                          </button>
-                        </div>
-
-                        {/* CONTENT AREA (bottom 45%) */}
-                        <div style={{ padding: 14 }} className="flex-1 flex flex-col">
-                          <div className="flex items-center justify-between gap-2">
+                        <div className="p-3 flex-1 flex flex-col">
+                          <div className="flex items-center justify-between gap-1.5">
                             <span
                               style={{
                                 fontFamily: theme.fontMono,
                                 fontSize: 10,
-                                letterSpacing: '0.12em',
+                                letterSpacing: '0.08em',
                                 color: theme.textLabel,
                               }}
-                              className="uppercase truncate"
+                              className="inline-flex items-center gap-1 uppercase truncate"
                             >
+                              <FileCode2 size={11} />
                               {disciplineLabel(res.discipline)}
                             </span>
-                            <span
-                              style={{
-                                fontFamily: theme.fontMono,
-                                fontSize: 10,
-                                letterSpacing: '0.12em',
-                                color: theme.textMuted,
-                              }}
-                              className="uppercase shrink-0"
+                            <button
+                              type="button"
+                              onClick={(e) => handleToggleSave(res.id, e)}
+                              aria-label={isSaved ? 'Remove from saved' : 'Save resource'}
+                              style={{ color: isSaved ? theme.accentBlue : theme.textMuted }}
+                              className="p-1 shrink-0"
                             >
-                              {typeLabel(res.resourceType)}
-                            </span>
+                              <Bookmark
+                                size={13}
+                                stroke={isSaved ? theme.accentBlue : theme.textMuted}
+                                fill={isSaved ? theme.accentBlue : 'none'}
+                              />
+                            </button>
                           </div>
 
                           <h3
                             style={{
-                              fontSize: 15,
+                              fontSize: 13,
                               fontWeight: 600,
                               color: theme.textPrimary,
-                              marginTop: 6,
+                              marginTop: 4,
                             }}
                             className="line-clamp-1"
                           >
@@ -523,9 +563,9 @@ export const TemplateLibrary = ({ isDark = true }) => {
 
                           <p
                             style={{
-                              fontSize: 12,
+                              fontSize: 11,
                               color: theme.textMuted,
-                              lineHeight: 1.6,
+                              lineHeight: 1.45,
                               marginTop: 4,
                             }}
                             className="line-clamp-2 flex-1"
@@ -536,28 +576,13 @@ export const TemplateLibrary = ({ isDark = true }) => {
                           <div
                             style={{
                               borderTop: `1px solid ${theme.borderSubtle}`,
-                              marginTop: 12,
-                              paddingTop: 10,
+                              marginTop: 8,
+                              paddingTop: 6,
                             }}
-                            className="flex items-center justify-between gap-2"
+                            className="flex items-center justify-between gap-1"
                           >
-                            <span className="inline-flex items-center gap-1.5">
-                              <span
-                                style={{
-                                  width: 6,
-                                  height: 6,
-                                  borderRadius: '50%',
-                                  backgroundColor: res.offlineCapable ? theme.statusGreen : theme.statusAmber,
-                                }}
-                              />
-                              <span
-                                style={{
-                                  fontSize: 10,
-                                  color: res.offlineCapable ? theme.statusGreen : theme.textMuted,
-                                }}
-                              >
-                                {res.offlineCapable ? 'Offline Ready' : 'Requires Backend'}
-                              </span>
+                            <span className="text-[10px] uppercase" style={{ color: theme.textMuted }}>
+                              {typeLabel(res.resourceType)}
                             </span>
                             <span
                               style={{
@@ -565,7 +590,7 @@ export const TemplateLibrary = ({ isDark = true }) => {
                                 color: theme.accentBlue,
                                 fontWeight: 500,
                               }}
-                              className="group-hover:underline"
+                              className="group-hover:underline truncate"
                             >
                               {res.destinationLabel} →
                             </span>
@@ -625,14 +650,18 @@ export const TemplateLibrary = ({ isDark = true }) => {
                   <div
                     style={{
                       backgroundColor: theme.bgCanvas,
-                      backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)',
-                      backgroundSize: '20px 20px',
                       border: `1px solid ${theme.borderSubtle}`,
                       borderRadius: 8,
-                      padding: 20,
+                      padding: 12,
                     }}
+                    className="flex items-center justify-between text-xs"
                   >
-                    <ResourcePreviewSvg kind={selectedResource.previewKind} className="w-full h-32" />
+                    <span className="font-mono uppercase" style={{ color: theme.accentBlue }}>
+                      {disciplineLabel(selectedResource.discipline)}
+                    </span>
+                    <span style={{ color: theme.textMuted }}>
+                      {typeLabel(selectedResource.resourceType)} · {selectedResource.offlineCapable ? 'Offline Ready' : 'Backend'}
+                    </span>
                   </div>
 
                   <p style={{ color: theme.textMuted, fontSize: 12, lineHeight: 1.6 }}>
