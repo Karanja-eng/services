@@ -21,9 +21,6 @@ import { tokens, colors } from '../../theme/tokens';
 import { fetchGenerators } from '../interop/cadIfcApi';
 import UnifiedCadBimPanel from '../interop/UnifiedCadBimPanel';
 import { getViewportHost } from '../../bim/ViewportHost';
-
-const Universal2D = lazy(() => import('../universal2d/Universal2D'));
-const BIM3DViewport = lazy(() => import('../bim_studio/BIM3DViewport'));
 import {
   DISCIPLINES,
   RESOURCE_TYPES,
@@ -39,6 +36,9 @@ import {
   toggleSavedId,
   writeWorkspaceHandoff,
 } from './libraryStorage';
+
+const Universal2D = lazy(() => import('../universal2d/Universal2D'));
+const BIM3DViewport = lazy(() => import('../bim_studio/BIM3DViewport'));
 
 /**
  * Fundi Studio — Engineering Resource Library (`/templates`)

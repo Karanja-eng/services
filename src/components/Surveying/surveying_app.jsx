@@ -1,12 +1,13 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator, Map, Grid3x3, TrendingUp, Wrench, Plus, Trash2 } from 'lucide-react';
-const Universal2D = lazy(() => import('../universal2d/Universal2D'));
 import { NumberField, SelectField } from '../shared/ui';
 import { API_BASE } from '../../config/runtime';
 import { useProjectContext } from '../../bim/ProjectContext';
 import { Commands } from '../../bim/engine/bim-store';
 import { levellingToStations, traverseToStations } from '../../bim/engine/site-field-adapters';
+
+const Universal2D = lazy(() => import('../universal2d/Universal2D'));
 
 // Main App Component
 export default function SurveyingApp({ isDark = false }) {
