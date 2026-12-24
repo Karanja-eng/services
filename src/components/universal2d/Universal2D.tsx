@@ -25,6 +25,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { getAcceptForContext } from '../../utils/uploadConfig';
+import { getViewportHost } from '../../bim/ViewportHost';
 import {
   AcApDocManager,
   AcEdOpenMode,
@@ -315,6 +316,9 @@ export default function Universal2D({
   );
 
   useEffect(() => {
+    try {
+      getViewportHost().suspend();
+    } catch {}
     let disposed = false;
     let instance: any = null;
 

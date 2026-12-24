@@ -135,6 +135,9 @@ class ViewportHostImpl implements ViewportHostAPI {
   }
 
   mount(el: HTMLElement): () => void {
+    if (this._suspended) {
+      this.resume();
+    }
     const v = this.viewer;
     const renderer = v.world.renderer!;
     this._activeHost = el;

@@ -58,7 +58,8 @@ export function disposeThatOpenViewer(): void {
 function createViewer(profile: RenderProfile) {
   // One detached host element. Views move it into their DOM; the canvas is never recreated.
   const container = document.createElement('div');
-  container.style.cssText = 'position:absolute;inset:0;';
+  container.style.cssText =
+    'position:absolute;inset:0;background:linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);';
 
   const components = new OBC.Components();
   const world = components
@@ -100,8 +101,13 @@ function createViewer(profile: RenderProfile) {
   }
 
   const gl = world.renderer.three;
+  gl.outputColorSpace = THREE.SRGBColorSpace;
+  gl.toneMapping = THREE.ACESFilmicToneMapping;
+  gl.toneMappingExposure = 1.05;
   gl.shadowMap.enabled = profile.shadows;
-  gl.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, profile.maxPixelRatio));
+  gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  gl.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, Math.min(2, profile.maxPixelRatio)));
+  world.scene.three.background = null;
   components.init();
 
   const fragments = components.get(OBC.FragmentsManager);

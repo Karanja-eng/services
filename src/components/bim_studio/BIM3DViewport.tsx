@@ -138,12 +138,15 @@ export default function BIM3DViewport({
       const scene = viewer.world.scene.three;
       const renderer = viewer.world.renderer?.three;
       if (renderer) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 2));
       }
-      scene.background = new THREE.Color(isDark ? '#090f1d' : '#eef2f6');
+      scene.background = null;
+      viewer.container.style.background = 'linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)';
 
       // Ensure ground grid + axes helper exist once
       if (!scene.getObjectByName('fundi:ground-grid')) {
