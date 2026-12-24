@@ -55,6 +55,19 @@ import SiteWorkspace from "./Surveying/Site/SiteWorkspace";
 import MonitoringDashboard from "./Surveying/Deformation_&_Monitoring/monitoring_deformation";
 import HydrographicDashboard from "./Surveying/Hydrographic/HydrographicDashboard";
 import SoilMechanicsModule from "./Soil_mechanics/soil_mechanics";
+import StructuralEngineeeringSuite from "./ReinforcedConcrete/Beams/StructuralEngineeeringSuite";
+import Columnmain from "./ReinforcedConcrete/Columns/Columnmain";
+import StairDesignerApp from "./ReinforcedConcrete/Stairs/stair_main_app";
+import FoundationMainApp from "./ReinforcedConcrete/Foundations/foundation_main_app";
+import WallDesignCalculator from "./ReinforcedConcrete/Walls/main_wall_app";
+import MainSlabApp from "./ReinforcedConcrete/Slabs/main_slab_app";
+import MainRetainingApp from "./ReinforcedConcrete/Rwall/main_app_component";
+import FramedStructureComponent from "./ReinforcedConcrete/FramedandTall/eurocode_structural_app";
+import SteelDesignApp from "./SteelDesign/steel_design_app";
+import BoltedConnectionsModule from "./SteelDesign/bolted_connections_frontend";
+import WeldedConnectionsModule from "./SteelDesign/welded_joints_frontend";
+import TimberUI from "./Timber/Timber_ui";
+import MasonryUI from "./masonry/Masonry_ui";
 
 //////////////////////////TakingOff /////////////////////
 import EnglishMethodTakeoffSheet from "./takeoff2/ExternalWorks/EnglishMethodTakeoffSheet";
@@ -1093,6 +1106,19 @@ const AppLayout = ({ children, isDark, toggleTheme }) => {
           <Route path="/drawing/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route path="/visualise" element={<FundiStudioShell isDark={isDark} initialView="3d" />} />
           <Route path="/interop/*" element={<FundiStudioShell isDark={isDark} />} />
+          <Route path="/structural/manual/beam" element={<StructuralEngineeeringSuite isDark={isDark} />} />
+          <Route path="/structural/manual/column" element={<Columnmain isDark={isDark} />} />
+          <Route path="/structural/manual/stairs" element={<StairDesignerApp isDark={isDark} />} />
+          <Route path="/structural/manual/retaining" element={<MainRetainingApp isDark={isDark} />} />
+          <Route path="/structural/manual/foundation" element={<FoundationMainApp isDark={isDark} />} />
+          <Route path="/structural/manual/wall" element={<WallDesignCalculator isDark={isDark} />} />
+          <Route path="/structural/manual/slabs" element={<MainSlabApp isDark={isDark} />} />
+          <Route path="/structural/manual/steel" element={<SteelDesignApp isDark={isDark} />} />
+          <Route path="/structural/automatic/bolt_connections" element={<BoltedConnectionsModule isDark={isDark} />} />
+          <Route path="/structural/automatic/weld_connections" element={<WeldedConnectionsModule isDark={isDark} />} />
+          <Route path="/structural/manual/eurocode_structural_app" element={<FramedStructureComponent isDark={isDark} />} />
+          <Route path="/structural/manual/Timber_design" element={<TimberUI isDark={isDark} />} />
+          <Route path="/structural/manual/Masonry_design" element={<MasonryUI isDark={isDark} />} />
           <Route path="/structural/*" element={<FundiStudioShell isDark={isDark} />} />
           <Route
             path="/quantity/manual/taking-off"

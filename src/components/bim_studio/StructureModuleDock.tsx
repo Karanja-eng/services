@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Activity, Calculator, CheckCircle2, FileText, Layers, Play, Table2 } from 'lucide-react';
 import { useBIMModel, useBIMStore, useSelection } from '../../bim/ProjectContext';
 import { Commands, newId } from '../../bim/engine/bim-store';
@@ -54,6 +55,7 @@ export default function StructureModuleDock({
   onStatusMessage,
   onSetColorByUtilisation,
 }: StructureModuleDockProps) {
+  const navigate = useNavigate();
   const store = useBIMStore();
   const model = useBIMModel();
   const [selectedIds, setSelectedIds] = useSelection();
@@ -685,20 +687,30 @@ export default function StructureModuleDock({
         )}
 
         {subTab === 'reports' && (
-          <div className="flex items-center justify-between rounded border border-slate-800 bg-slate-900/60 p-3">
-            <div>
-              <div className="font-semibold text-slate-200">Structural Calculation Sheet ({code})</div>
-              <div className="text-[11px] text-slate-400">
-                Includes analytical model summary, member forces, deflections, and code design checks.
+          <div className="space-y-2">
+            <div className="flex items-center justify-between rounded border border-slate-800 bg-slate-900/60 p-3">
+              <div>
+                <div className="font-semibold text-slate-200">Structural Calculation Sheet ({code})</div>
+                <div className="text-[11px] text-slate-400">
+                  Includes analytical model summary, member forces, deflections, and code design checks.
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={handleExportReport}
+                className="rounded bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
+              >
+                Export Calculation Report
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={handleExportReport}
-              className="rounded bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
-            >
-              Export Calculation Report
-            </button>
+            <div className="flex flex-wrap items-center gap-1.5 rounded border border-slate-800 bg-slate-900/40 p-2">
+              <span className="text-[11px] text-slate-400 mr-1">Member Designers:</span>
+              <button type="button" onClick={() => navigate('/structural/manual/beam')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">RC Beam</button>
+              <button type="button" onClick={() => navigate('/structural/manual/column')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">RC Column</button>
+              <button type="button" onClick={() => navigate('/structural/manual/slabs')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">RC Slab</button>
+              <button type="button" onClick={() => navigate('/structural/manual/steel')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">Steel</button>
+              <button type="button" onClick={() => navigate('/structural/manual/foundation')} className="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">Foundation</button>
+            </div>
           </div>
         )}
       </div>
