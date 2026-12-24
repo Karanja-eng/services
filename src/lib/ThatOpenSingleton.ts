@@ -90,7 +90,7 @@ function createViewer(profile: RenderProfile) {
     gridMaterial.opacity = 0.38;
   }
   world.scene.three.add(grid);
-  for (const light of world.scene.directionalLights.values()) {
+  for (const light of world.scene.directionalLights?.values?.() ?? []) {
     light.castShadow = profile.shadows;
     if (profile.shadows) {
       light.shadow.mapSize.set(1024, 1024);

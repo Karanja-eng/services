@@ -73,8 +73,6 @@ import MasonryUI from "./masonry/Masonry_ui";
 import EnglishMethodTakeoffSheet from "./takeoff2/ExternalWorks/EnglishMethodTakeoffSheet";
 import { UniversalSheet, UniversalBOQ } from "./takeoff2/universal_component";
 import DocumentViewer from "./takeoff2/DocumentViewer";
-const Universal2D = lazy(() => import("./universal2d/Universal2D"));
-const BIM3DViewport = lazy(() => import("./bim_studio/BIM3DViewport"));
 
 import DrainageComponenet from "./takeoff2/Manhole/MainTakeoff";
 import RoofComponent from "./takeoff2/RoofWorks/RoofMain";
