@@ -89,12 +89,6 @@ import SubstructureTakeoffApp from "./takeoff2/SubStrucure_works/substructure_wo
 import StaircaseTakeoffApp from "./takeoff2/Stairs/Enhanced_Stairs";
 import ElectricalPlumbingTakeoff from "./takeoff2/Electrical_Plumbing/ElectricalPlumbingTakeoff";
 //////////////////////////TakingOff /////////////////////
-const ChatPage = lazy(() => import("./components/ChatPage"));
-const SystemCheckPage = lazy(() => import("./SystemCheckPage"));
-const FundiStudioShell = lazy(() => import("./bim_studio/FundiStudioShell"));
-const CadDxfViewer = lazy(() => import("./interop/CadDxfViewer"));
-const BIM3DViewport = lazy(() => import("./bim_studio/BIM3DViewport"));
-const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
 import RoadApp from "./Drawing_Components/Roads/RoadApp";
 import ColumnsBeamsApp from "./Drawing_Components/Columns_Beams/ColumnsBeamsApp";
 import { RoofStructureApp } from "./Drawing_Components/roof-structure/index";
@@ -103,6 +97,12 @@ import DimensionsApp from "./Drawing_Components/Dimensions/App";
 import MaterialsApp from "./Drawing_Components/Materials/App";
 import ElectricalApp from "./electrical/ElectricalApp";
 import PlumbingApp from "./plumbing/PlumbingApp";
+const ChatPage = lazy(() => import("./components/ChatPage"));
+const SystemCheckPage = lazy(() => import("./SystemCheckPage"));
+const FundiStudioShell = lazy(() => import("./bim_studio/FundiStudioShell"));
+const CadDxfViewer = lazy(() => import("./interop/CadDxfViewer"));
+const BIM3DViewport = lazy(() => import("./bim_studio/BIM3DViewport"));
+const TemplateLibrary = lazy(() => import("./Templates/TemplateLibrary"));
 
 const WorkspaceSuspenseFallback = ({ title = "Engineering Workspace" }) => (
   <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#04112B] text-slate-400">
