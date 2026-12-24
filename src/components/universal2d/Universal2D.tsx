@@ -33,6 +33,11 @@ import {
   cadEngineStatus,
   CAD_WORKER_URLS,
 } from '../interop/compat/cadSimpleViewer';
+import { BimCadSync } from './bimSync';
+import { registerStageACommands } from './commands/stageA';
+import { registerStageBCommands } from './commands/stageB';
+import { registerStageCCommands } from './commands/stageC';
+import type { BIMStoreAPI, Id } from '../../bim/engine/bim-contract';
 import {
   DwgConverterUnavailableError,
   isDwgConverterRegistered,
@@ -68,6 +73,9 @@ export interface Universal2DProps {
   onDirty?: (dirty: boolean) => void;
   onDocReady?: (manager: any) => void;
   onSelectHandles?: (handles: string[]) => void;
+  onSelectElementIds?: (ids: Id[]) => void;
+  bimStore?: BIMStoreAPI;
+  activeStoreyId?: Id;
   extraToolbar?: React.ReactNode;
   dark?: boolean;
   isDark?: boolean;
@@ -134,6 +142,9 @@ export default function Universal2D({
   onDirty,
   onDocReady,
   onSelectHandles,
+  onSelectElementIds,
+  bimStore,
+  activeStoreyId,
   extraToolbar,
   dark,
   isDark = true,
@@ -148,6 +159,10 @@ export default function Universal2D({
   const handleIndexRef = useRef<Map<string, string>>(new Map());
   const selectionBindingRef = useRef<any>(null);
   const dbDirtyCleanupRef = useRef<(() => void) | null>(null);
+  const bimSyncRef = useRef<BimCadSync | null>(null);
+  const bimCleanupRef = useRef<(() => void) | null>(null);
+  const storeyRef = useRef<Id>(activeStoreyId || 'storey-1');
+  storeyRef.current = activeStoreyId || bimStore?.getModel().storeys[0]?.id || 'storey-1';
 
   const [phase, setPhase] = useState<'idle' | 'loading' | 'ready' | 'error' | 'unavailable'>(
     ENGINE_STATUS.available ? 'idle' : 'unavailable'
@@ -189,6 +204,39 @@ export default function Universal2D({
     [markDirty]
   );
 
+  const setupBimSyncForDoc = useCallback(
+    (manager: any) => {
+      bimCleanupRef.current?.();
+      bimCleanupRef.current = null;
+      bimSyncRef.current = null;
+      if (!bimStore || !manager?.curDocument?.database) return;
+
+      const sync = new BimCadSync(manager, bimStore, (msg) => setStatusMessage(msg));
+      bimSyncRef.current = sync;
+      const getStorey = () => storeyRef.current;
+      const resync = () => sync.project(getStorey());
+
+      const cmdStack = manager.commandManager;
+      if (cmdStack?.addCommand) {
+        registerStageACommands(cmdStack, bimStore, getStorey, resync);
+        registerStageBCommands(cmdStack, bimStore, getStorey, resync);
+        registerStageCCommands(cmdStack, bimStore, getStorey, resync);
+      }
+
+      sync.project(getStorey());
+      const unbindDb = sync.bindDatabaseEvents(getStorey);
+      const unsubStore = bimStore.subscribe((cs: any) => {
+        const ids = [...(cs?.added ?? []), ...(cs?.updated ?? []), ...(cs?.removed ?? [])];
+        if (ids.length) sync.redrawElements(ids, getStorey());
+      });
+      bimCleanupRef.current = () => {
+        unbindDb();
+        unsubStore();
+      };
+    },
+    [bimStore]
+  );
+
   const openBuffer = useCallback(
     async (fileName: string, data: ArrayBuffer | Uint8Array | string) => {
       const manager = managerRef.current;
@@ -225,6 +273,7 @@ export default function Universal2D({
         setStatusMessage(`Opened ${fileName} (${handleIndexRef.current.size} entities)`);
         markDirty(false);
         bindDatabaseDirtyEvents(manager);
+        setupBimSyncForDoc(manager);
         try {
           manager.sendStringToExecute('zoom\ne\n');
         } catch {
@@ -328,9 +377,13 @@ export default function Universal2D({
           const selectionSet = manager.curView?.selectionSet;
           if (selectionSet?.events?.selectionAdded) {
             const handler = ({ ids }: { ids?: unknown[] }) => {
-              if (!onSelectHandles) return;
               const handles = (ids || []).map((id) => handleIndexRef.current.get(String(id))).filter(Boolean) as string[];
-              if (handles.length) onSelectHandles(handles);
+              if (handles.length && onSelectHandles) onSelectHandles(handles);
+              if (handles.length && onSelectElementIds && bimSyncRef.current) {
+                const map = bimSyncRef.current.getHandleMap();
+                const elIds = handles.map((h) => map.get(h)).filter((x): x is Id => Boolean(x) && !x!.startsWith('grid:'));
+                if (elIds.length) onSelectElementIds(elIds);
+              }
             };
             selectionSet.events.selectionAdded.addEventListener(handler);
             selectionBindingRef.current = { selectionSet, handler };
@@ -376,6 +429,8 @@ export default function Universal2D({
       disposed = true;
       dbDirtyCleanupRef.current?.();
       dbDirtyCleanupRef.current = null;
+      bimCleanupRef.current?.();
+      bimCleanupRef.current = null;
       try {
         const b = selectionBindingRef.current;
         if (b?.selectionSet?.events?.selectionAdded?.removeEventListener) {
@@ -408,6 +463,13 @@ export default function Universal2D({
     lastUrlRef.current = dxfUrl;
     loadFromUrl(dxfUrl);
   }, [dxfUrl, loadFromUrl]);
+
+  // Re-project linked BIM entities on storey switch
+  useEffect(() => {
+    if (bimSyncRef.current && activeStoreyId) {
+      bimSyncRef.current.project(activeStoreyId);
+    }
+  }, [activeStoreyId]);
 
   const runCmd = useCallback((cmd: string, label?: string) => {
     const manager = managerRef.current;
@@ -525,6 +587,16 @@ export default function Universal2D({
               <Icon size={12} /> {label}
             </button>
           ))}
+          {bimStore && (
+            <>
+              <span className="mx-1 h-4 w-px bg-[#4c4d4f]" />
+              <button type="button" onClick={() => runCmd('S_COLUMN', 'Column')} disabled={phase !== 'ready'} className={toolbarBtn} title="S_COLUMN">Col</button>
+              <button type="button" onClick={() => runCmd('S_BEAM', 'Beam')} disabled={phase !== 'ready'} className={toolbarBtn} title="S_BEAM">Beam</button>
+              <button type="button" onClick={() => runCmd('S_WALL', 'Wall')} disabled={phase !== 'ready'} className={toolbarBtn} title="S_WALL">Wall</button>
+              <button type="button" onClick={() => runCmd('S_SLAB', 'Slab')} disabled={phase !== 'ready'} className={toolbarBtn} title="S_SLAB">Slab</button>
+              <button type="button" onClick={() => runCmd('S_GRID', 'Grid')} disabled={phase !== 'ready'} className={toolbarBtn} title="S_GRID">Grid</button>
+            </>
+          )}
           {extraToolbar && (
             <>
               <span className="mx-1 h-4 w-px bg-[#4c4d4f]" />

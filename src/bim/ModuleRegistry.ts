@@ -1,4 +1,4 @@
-import type { PlanToolId } from '../components/bim_studio/Plan2DEditor';
+export type PlanToolId = string;
 
 export type RibbonTab =
   | 'Home'

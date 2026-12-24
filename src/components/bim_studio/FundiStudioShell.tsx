@@ -48,7 +48,6 @@ import { exportModelToIfc4, importIfcTextToModel, type IfcSpatialNode } from '..
 import { applyDesignResultsCommand, isElementDesignStale } from '../../bim/StructuralBridge';
 import { getModule, resolveModuleForRoute, type ModuleId, type RibbonTab, type WorkspaceTab } from '../../bim/ModuleRegistry';
 import { createSampleBuildingModel } from '../../bim/sampleModel';
-import Plan2DEditor, { type PlanToolId } from './Plan2DEditor';
 import VectorDrawingView from './VectorDrawingView';
 import SheetComposerView from './SheetComposerView';
 import ScheduleBoqView from './ScheduleBoqView';
@@ -63,8 +62,7 @@ const SiteMapSurface = lazy(() => import('../Surveying/Site/SiteMapSurface'));
 
 const RIBBON_TABS: RibbonTab[] = ['Home', 'Draw', 'Modify', 'Annotate', 'Structure', 'QS', 'Site', 'View', 'Manage'];
 const WORKSPACE_TABS: Array<{ id: WorkspaceTab; label: string }> = [
-  { id: 'plan', label: 'Plan' },
-  { id: '2d', label: '2D Drawing' },
+  { id: '2d', label: '2D' },
   { id: '3d', label: '3D' },
   { id: 'section', label: 'Section' },
   { id: 'elevation', label: 'Elevation' },
@@ -109,7 +107,7 @@ export default function FundiStudioShell({
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>(activeModule.dockPreset.ribbonTab);
   const [cad2dFile, setCad2dFile] = useState<{ name: string; data: ArrayBuffer } | null>(null);
   const [wsTab, setWsTab] = useState<WorkspaceTab>(initialView ?? activeModule.dockPreset.workspaceTab);
-  const [activeTool, setActiveTool] = useState<PlanToolId>('select');
+  const [activeTool, setActiveTool] = useState<string>('select');
   const [lastDrawTool, setLastDrawTool] = useState<PlanToolId>('line');
   const [leftOpen, setLeftOpen] = useState(activeModule.dockPreset.leftOpen);
   const [rightOpen, setRightOpen] = useState(activeModule.dockPreset.rightOpen);
@@ -867,23 +865,15 @@ export default function FundiStudioShell({
           </div>
 
           <div className="relative min-h-0 flex-1">
-            {wsTab === 'plan' && (
-              <Plan2DEditor
-                activeTool={activeTool}
-                onToolChange={setActiveTool}
-                ortho={ortho}
-                polar={polar}
-                osnap={osnap}
-                showGrid={showGrid}
-                commandInputRef={cmdInputRef}
-                onCursorMove={setCursorPt}
-                onStatusMessage={setStatusMsg}
-                isDark={isDark}
-              />
-            )}
-            {wsTab === '2d' && (
+            {(wsTab === 'plan' || wsTab === '2d') && (
               <Suspense fallback={<div className="flex h-full items-center justify-center text-xs">Loading Universal 2D CAD…</div>}>
-                <Universal2D file={cad2dFile} isDark={isDark} />
+                <Universal2D
+                  file={cad2dFile}
+                  bimStore={store}
+                  activeStoreyId={activeStoreyId}
+                  onSelectElementIds={(ids) => setSelectedIds(ids)}
+                  isDark={isDark}
+                />
               </Suspense>
             )}
             {wsTab === '3d' && (
