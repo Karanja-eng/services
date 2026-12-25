@@ -1,0 +1,268 @@
+[
+  {
+    "route": "/surveying",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying.png"
+  },
+  {
+    "route": "/surveying/site",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_site.png"
+  },
+  {
+    "route": "/surveying/earthworks",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_earthworks.png"
+  },
+  {
+    "route": "/surveying/contouring",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_contouring.png"
+  },
+  {
+    "route": "/surveying/road-railway",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_road-railway.png"
+  },
+  {
+    "route": "/surveying/geoid-model",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_geoid-model.png"
+  },
+  {
+    "route": "/surveying/utilities",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_utilities.png"
+  },
+  {
+    "route": "/surveying/setting-out",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_setting-out.png"
+  },
+  {
+    "route": "/surveying/monitoring",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_monitoring.png"
+  },
+  {
+    "route": "/surveying/hydrographic",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/surveying_hydrographic.png"
+  },
+  {
+    "route": "/surveying/soil-mechanics",
+    "ownUi": "Y",
+    "errors": 1,
+    "sampleError": "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "shot": "chats/P48_phase1_evidence/surveying_soil-mechanics.png"
+  },
+  {
+    "route": "/structural/workspace",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_workspace.png"
+  },
+  {
+    "route": "/structural/manual/eurocode_structural_app",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_eurocode_structural_app.png"
+  },
+  {
+    "route": "/structural/manual/beam",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_beam.png"
+  },
+  {
+    "route": "/structural/manual/column",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_column.png"
+  },
+  {
+    "route": "/structural/manual/slabs",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_slabs.png"
+  },
+  {
+    "route": "/structural/manual/foundation",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_foundation.png"
+  },
+  {
+    "route": "/structural/manual/retaining",
+    "ownUi": "Y",
+    "errors": 1,
+    "sampleError": "Failed to fetch constants: SyntaxError: Unexpected token '<', \"<!doctype \"... is",
+    "shot": "chats/P48_phase1_evidence/structural_manual_retaining.png"
+  },
+  {
+    "route": "/structural/manual/wall",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_wall.png"
+  },
+  {
+    "route": "/structural/manual/stairs",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_stairs.png"
+  },
+  {
+    "route": "/structural/manual/steel",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_steel.png"
+  },
+  {
+    "route": "/structural/automatic/bolt_connections",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_automatic_bolt_connections.png"
+  },
+  {
+    "route": "/structural/automatic/weld_connections",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_automatic_weld_connections.png"
+  },
+  {
+    "route": "/structural/manual/Timber_design",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_Timber_design.png"
+  },
+  {
+    "route": "/structural/manual/Masonry_design",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/structural_manual_Masonry_design.png"
+  },
+  {
+    "route": "/drawing",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing.png"
+  },
+  {
+    "route": "/visualise",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/visualise.png"
+  },
+  {
+    "route": "/interop/cad-bim",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/interop_cad-bim.png"
+  },
+  {
+    "route": "/drawing/roads",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_roads.png"
+  },
+  {
+    "route": "/drawing/columns_beams",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_columns_beams.png"
+  },
+  {
+    "route": "/drawing/roof_structure",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_roof_structure.png"
+  },
+  {
+    "route": "/drawing/slabs",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_slabs.png"
+  },
+  {
+    "route": "/drawing/dimensions",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_dimensions.png"
+  },
+  {
+    "route": "/drawing/materials",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_materials.png"
+  },
+  {
+    "route": "/drawing/electrical",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_electrical.png"
+  },
+  {
+    "route": "/drawing/plumbing",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/drawing_plumbing.png"
+  },
+  {
+    "route": "/quantity/manual/taking-off",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/quantity_manual_taking-off.png"
+  },
+  {
+    "route": "/quantity/manual/boq",
+    "ownUi": "Y",
+    "errors": 0,
+    "sampleError": "",
+    "shot": "chats/P48_phase1_evidence/quantity_manual_boq.png"
+  }
+]
